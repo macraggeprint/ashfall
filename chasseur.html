@@ -3666,7 +3666,7 @@ const H=(x,z)=>{const f=sm((Math.hypot(x,z)-2600)/2800);if(!f)return 0;const a=f
 
 /* ---------- monde 3D ---------- */
 const C2=$('c'),X=C2.getContext('2d'),ren=new THREE.WebGLRenderer({canvas:$('w'),antialias:true}),scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(70,1,.3,70000);
-ren.toneMapping=THREE.ACESFilmicToneMapping;ren.toneMappingExposure=1.15;
+ren.toneMapping=THREE.ACESFilmicToneMapping;ren.toneMappingExposure=1.35;
 scene.fog=new THREE.FogExp2(HZ,.000075);const hemi=new THREE.HemisphereLight(0xd6e6ff,0x5a6a3c,.9);scene.add(hemi);
 const sun=new THREE.DirectionalLight(0xfff1d8,1.1);sun.position.set(3,4,2);scene.add(sun,sun.target);ren.shadowMap.enabled=true;sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-30,right:30,top:30,bottom:-30,near:1,far:500});sun.shadow.camera.updateProjectionMatrix();sun.shadow.bias=-.0004;sun.shadow.normalBias=.02;
 const dg=new THREE.SphereGeometry(40000,24,16),dpos=dg.attributes.position,dc=[],c1=new THREE.Color(HZ),c2=new THREE.Color(0x2f67c4),c3=new THREE.Color();
@@ -3907,7 +3907,7 @@ function finishLoad(sc,key){
   m.needsUpdate=true});
  if(key!=='a7'&&key!=='f16'){sc.rotation.y=MODEL_ROT[key]||Math.PI;sc.updateMatrixWorld(true);
   const box=new THREE.Box3().setFromObject(sc),c=box.getCenter(V3(0,0,0)),sz=box.getSize(V3(0,0,0));
-  CUR.model=sc;CUR.baseY=-1.95-box.min.y;
+  CUR.model=sc;CUR.baseY=-1.95-box.min.y+.8;
   sc.position.set(-c.x,CUR.baseY+(CUR.yOff||0),-c.z);
   const cy=c.y+sc.position.y;
   CUR.hb=[[0,cy,0,sz.x*.18,sz.y*.35,sz.z*.45,0],[0,cy,0,sz.x*.48,sz.y*.08,sz.z*.18,1],[0,cy+sz.y*.1,sz.z*.35,sz.x*.15,sz.y*.25,sz.z*.15,2]]}
@@ -3918,7 +3918,7 @@ function finishLoad(sc,key){
 function loadA7(){const b=atob($('a7').textContent.trim()),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);
  new THREE.GLTFLoader().parse(u.buffer,'',g=>finishLoad(g.scene,'a7'),e=>console.error(e))}
 function loadA10(){new THREE.GLTFLoader().load('https://raw.githubusercontent.com/macraggeprint/macraggeprint-eldoria/HEAD/a10_thunderbolt_ii.glb',g=>finishLoad(g.scene,'a10'),undefined,e=>{console.error(e);toast('Erreur chargement A-10')})}
-function loadF16(){f16parts.forEach(c=>{plane.add(c);c.traverse(o=>{if(o.isMesh&&o.material){const m=o.material;m.envMapIntensity=.25;if(m.metalness!==undefined)m.metalness=.2;if(m.roughness!==undefined)m.roughness=.65}})})}
+function loadF16(){f16parts.forEach(c=>plane.add(c))}
 const GH='https://raw.githubusercontent.com/macraggeprint/ashfall/vibe/chasseur-ameliore-d38d51/planes/';
 function loadGLB(file,key){new THREE.GLTFLoader().load(GH+file,g=>finishLoad(g.scene,key),undefined,e=>{console.error(e);toast('Erreur chargement '+key)})}
 const a7sh=new THREE.Mesh(new THREE.PlaneGeometry(14,17).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({map:(()=>{const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d');g.fillStyle='#000';g.beginPath();[[64,6],[70,50],[124,86],[124,92],[70,84],[68,112],[84,120],[84,124],[44,124],[44,120],[60,112],[58,84],[4,92],[4,86],[58,50]].forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.closePath();g.fill();return new THREE.CanvasTexture(c)})(),transparent:true,opacity:.4,depthWrite:false,fog:false}));a7sh.renderOrder=1;scene.add(a7sh);
@@ -4004,7 +4004,7 @@ function step(dt){
    vf=vp.dot(wf),vl=vp.dot(wl),ml=pist?.85:.55,Fw=V3(0,Fn,0).addScaledVector(wf,-Math.tanh(vf*6)*((pist?.02:.07)+(i?bk*(pist?1:.6):0))*Fn).addScaledVector(wl,-cl(vl*8e3,-ml*Fn,ml*Fn));
    F.add(Fw);GT.add(V3(0,0,0).crossVectors(rw,Fw).applyQuaternion(QI))})}
  Gnd=on;M.nz+=(F.dot(up)/(m*G)-M.nz)*.2;F.y-=m*G;
- if(agl<16&&(CUR.hb||CUR.key==='a7')){RM.makeRotationFromQuaternion(Q);const R_=RM.elements;
+ if(agl<16&&CUR.key==='a7'){RM.makeRotationFromQuaternion(Q);const R_=RM.elements;
   for(const b of (CUR.hb||HB)){const lx=b[0]+(R_[1]>0?-1:1)*b[3],ly=b[1]+(R_[5]>0?-1:1)*b[4],lz=b[2]+(R_[9]>0?-1:1)*b[5],
    ox=R_[0]*lx+R_[4]*ly+R_[8]*lz,oy=R_[1]*lx+R_[5]*ly+R_[9]*lz,oz=R_[2]*lx+R_[6]*ly+R_[10]*lz;if(P.y+oy>gnd+8)continue;
    const g=Math.max(H(P.x+ox,P.z+oz),-20),pen=g-(P.y+oy);if(pen<=0)continue;
