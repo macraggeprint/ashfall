@@ -145,24 +145,40 @@ function groundRayHit(x,z,fromY){
   const hits = groundRaycaster.intersectObject(islandGroup,true);
   return hits.length ? hits[0].point.y : null;
 }
-function heightAt(x,z){
-  if(!islandGroup) return 0;
-  const key = Math.round(x*2)+','+Math.round(z*2);
+let MAP_GROUND_Y = 0;
+function groundHeightAt(x,z,fromY){
+  const key = Math.round(x*4)+','+Math.round(z*4)+','+Math.round(fromY*2);
   let v = _ghCache.get(key);
   if(v===undefined){
-    let h = groundRayHit(x,z,100);
-    if(h===null){
-      const hs = [];
-      for(const [dx,dz] of [[2,0],[-2,0],[0,2],[0,-2],[4,0],[-4,0],[0,4],[0,-4]]){
-        const hh = groundRayHit(x+dx,z+dz,100);
-        if(hh!==null) hs.push(hh);
-      }
-      if(hs.length){ hs.sort((a,b)=>a-b); h = hs[Math.floor(hs.length/2)]; }
+    let best = MAP_GROUND_Y;
+    if(islandGroup){
+      groundRaycaster.set(new THREE.Vector3(x,fromY,z),new THREE.Vector3(0,-1,0));
+      groundRaycaster.far = fromY+300;
+      const hits = groundRaycaster.intersectObject(islandGroup,true);
+      if(hits.length && hits[0].point.y>best && hits[0].point.y<=fromY+0.01) best = hits[0].point.y;
     }
-    v = h===null ? 0 : h;
+    v = best;
     _ghCache.set(key,v);
   }
   return v;
+}
+function heightAt(x,z){
+  return groundHeightAt(x,z,MAP_GROUND_Y+2);
+}
+function estimateGroundY(bb){
+  if(!islandGroup) return 0;
+  const rc = new THREE.Raycaster();
+  const lows = [];
+  const top = bb.max.y+50;
+  for(let x=bb.min.x; x<=bb.max.x; x+=4) for(let z=bb.min.z; z<=bb.max.z; z+=4){
+    rc.set(new THREE.Vector3(x,top,z),new THREE.Vector3(0,-1,0));
+    rc.far = top-bb.min.y+100;
+    const hits = rc.intersectObject(islandGroup,true);
+    if(hits.length) lows.push(hits[hits.length-1].point.y);
+  }
+  if(!lows.length) return 0;
+  lows.sort((a,b)=>a-b);
+  return lows[Math.floor(lows.length*0.25)];
 }
 const groundRaycaster = new THREE.Raycaster();
 function meshHeightAt(x,z){
@@ -559,7 +575,7 @@ function updatePlayer(dt){
   player.pos.x += player.vel.x*dt;
   player.pos.z += player.vel.z*dt;
   player.pos.y += player.vel.y*dt;
-  const gh = heightAt(player.pos.x,player.pos.z);
+  const gh = groundHeightAt(player.pos.x,player.pos.z,player.pos.y+0.6);
   if(player.pos.y<=gh || (player.onGround && player.vel.y<=0 && player.pos.y-gh<0.6)){ player.pos.y = gh; player.vel.y = 0; player.onGround = true; }
   collideCircle(player.pos);
   const bob = player.onGround ? Math.sin(performance.now()*0.012*(sprint?1.4:1))*0.035*Math.min(1,Math.hypot(player.vel.x,player.vel.z)/4) : 0;
@@ -2313,7 +2329,7 @@ function snapFree(x,z){
       const px = x+Math.cos(ang)*ring*1.5, pz = z+Math.sin(ang)*ring*1.5;
       if(Math.abs(px)>WORLD_LIMIT-1||Math.abs(pz)>WORLD_LIMIT-1) continue;
       if(pointBlocked(px,pz,0.6)) continue;
-      if(groundRayHit(px,pz,100)===null && MAP_HAS_GROUND) continue;
+      if(heightAt(px,pz)>MAP_GROUND_Y+1.5) continue;
       return [px,pz];
     }
   }
@@ -2321,7 +2337,7 @@ function snapFree(x,z){
   for(let gx=-WORLD_LIMIT+1; gx<=WORLD_LIMIT-1; gx+=2)
     for(let gz=-WORLD_LIMIT+1; gz<=WORLD_LIMIT-1; gz+=2){
       if(pointBlocked(gx,gz,0.6)) continue;
-      if(groundRayHit(gx,gz,100)===null && MAP_HAS_GROUND) continue;
+      if(heightAt(gx,gz)>MAP_GROUND_Y+1.5) continue;
       const d = (gx-tx0)*(gx-tx0)+(gz-tz0)*(gz-tz0);
       if(d<bd){ bd = d; best = [gx,gz]; }
     }
@@ -2357,7 +2373,9 @@ function setupMap(g,mapScale){
   MAP_RX = Math.max(2,Math.max(-bb.min.x,bb.max.x));
   MAP_RZ = Math.max(2,Math.max(-bb.min.z,bb.max.z));
   WORLD_LIMIT = Math.max(3,Math.floor(Math.min(MAP_RX,MAP_RZ)));
-  ground.visible = true; ground.position.y = 0;
+  MAP_GROUND_Y = estimateGroundY(bb);
+  _ghCache.clear();
+  ground.visible = true; ground.position.y = MAP_GROUND_Y;
   ground.material.map = null; ground.material.color.setHex(0x55534f); ground.material.needsUpdate = true;
   if(!solidMeshes.includes(ground)) solidMeshes.push(ground);
   MAP_HAS_GROUND = false;
