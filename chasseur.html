@@ -3969,9 +3969,9 @@ function step(dt){
  const de=cl(dTr+IN.p*(IN.p>0?.36*lim:.28)*gf-.25*q*au,-.4,.45),da=IN.r*.33*cl(gf*2.4,.3,1)-.012*p*au,
  dr=cl(IN.y*.3*cl(gf*1.5,.3,1)-.1*r*au+au*(.2*IN.r+.9*be),-.45,.45),
  k1=AC.b/(2*Math.max(sp,25)),k2=AC.c/(2*Math.max(sp,25)),
- Lm=qS*AC.b*(-.08*be-.35*p*k1+.1*r*k1+.14*da+.06*sx*sSide+(R()-.5)*.03*bf-.04*ge*da*Math.sign(da)),
- Mm=qS*AC.c*(.02-.07*fp-.65*al+1.6*de-8*q*k2-.9*sm((Ma-.9)/.12)-1.1*sx*Math.sign(al)+(R()-.5)*.1*bf+.15*stall*Math.sign(al)*sm((Ma-.3)/.4)),
- Nm=qS*AC.b*(.14*be-.28*r*k1-.03*p*k1-.012*da+.07*dr+.04*sx*sSide-.05*ge*be+.03*stall*be),
+ Lm=qS*AC.b*(-.1*be-.55*p*k1+.03*r*k1+.14*da+.06*sx*sSide+(R()-.5)*.03*bf),
+ Mm=qS*AC.c*(.02-.07*fp-.65*al+1.6*de-10*q*k2-.9*sm((Ma-.9)/.12)-1.1*sx*Math.sign(al)+(R()-.5)*.1*bf),
+ Nm=qS*AC.b*(.1*be-.45*r*k1-.02*p*k1-.012*da+.07*dr+.04*sx*sSide+(R()-.5)*.02*bf),
  F=V3(0,0,0).crossVectors(rt,vn).normalize().multiplyScalar(CL*qS).addScaledVector(vn,-CD*qS).addScaledVector(rt,qS*(-.95*be-.17*dr)).addScaledVector(fw,Th);
  M.aoa=al/D;M.de=IN.p;M.da=IN.r;M.dr=IN.y;
  let GT=V3(0,0,0),on=0;const wv=Wb.clone().applyQuaternion(Q);QI.copy(Q).invert();
@@ -3992,6 +3992,9 @@ function step(dt){
    F.add(Fw);GT.add(V3(0,0,0).crossVectors(rw,Fw).applyQuaternion(QI));if(performance.now()>scT){scT=performance.now()+1500;toast('Contact avec le sol : '+LBL[b[6]])}}}
  if(Ma>1.25||Math.abs(M.nz)>11){crash='Rupture structurale'+(Ma>1.25?' (survitesse)':' (surcharge)');return}
  p+=(Lm-GT.z+(Ip-Iw)*q*r)/Ir*dt;q+=(Mm+GT.x+(Iw-Ir)*r*p)/Ip*dt;r+=(Nm-GT.y+(Ir-Ip)*p*q)/Iw*dt;
+ const sas=cl(qb/2e4,.15,1);
+ p-=p*1.1*sas*dt;q-=q*.9*sas*dt;r-=r*.9*sas*dt;
+ p=cl(p,-2.2,2.2);q=cl(q,-1.5,1.5);r=cl(r,-1.5,1.5);
  Wb.set(q,-r,-p);V.addScaledVector(F,dt/m);P.addScaledVector(V,dt);
  const w=Wb.length();if(w>1e-6)Q.multiply(QW.setFromAxisAngle(Wb.clone().divideScalar(w),w*dt)).normalize()}
 function meas(dt){
