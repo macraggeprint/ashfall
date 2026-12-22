@@ -3714,9 +3714,9 @@ vec3 N=normalize(normalize(n)+(vec3(fb(p*.014),.5,fb(p*.014+7.))-.5)*1.8*smooths
 float ndl=max(dot(N,normalize(vec3(3,4,2))),0.);
 float cloudLight=1.-.55*smoothstep(.5,.66,fb(p*.0005+t*.012));
 float l=ndl*cloudLight*mix(1.,.22,night);
-vec3 ambient=mix(vec3(.38,.46,.62)+vec3(.1,.12,.15)*N.y,vec3(.035,.05,.11)+vec3(.02,.03,.06)*N.y,night);
-vec3 sunCol=mix(vec3(1.2,1.05,.82),vec3(.3,.4,.65),night);
-vec3 lit=pow(col*(ambient+sunCol*l*.95),vec3(1.1))*1.12;
+vec3 ambient=mix(vec3(.5,.58,.74)+vec3(.12,.14,.18)*N.y,vec3(.035,.05,.11)+vec3(.02,.03,.06)*N.y,night);
+vec3 sunCol=mix(vec3(1.35,1.18,.92),vec3(.3,.4,.65),night);
+vec3 lit=pow(col*(ambient+sunCol*l*.95),vec3(1.02))*1.3;
 if(lon>.5){vec3 L0=lp0-w;float d0=length(L0);L0/=max(d0,.01);vec3 L1=lp1-w;float d1=length(L1);L1/=max(d1,.01);
  float s0=smoothstep(.86,.96,dot(-L0,ld0))*max(dot(N,L0),0.)/(1.+d0*d0*.0012);
  float s1=smoothstep(.86,.96,dot(-L1,ld1))*max(dot(N,L1),0.)/(1.+d1*d1*.0012);
@@ -3854,7 +3854,7 @@ scene.add(plane);
 /* ---------- A-7 Corsair II : modèle 3D texturé, hitboxes, train ---------- */
 const HB=[[0.0,1.48,-4.01,0.64,0.41,0.9,0],[-0.0,-0.03,5.54,0.11,0.16,0.76,5],[-2.31,1.3,3.17,1.43,0.24,0.91,1],[2.31,1.3,3.17,1.43,0.24,0.91,1],[-2.34,1.26,-0.05,1.55,0.23,1.48,1],[2.34,1.26,-0.05,1.55,0.23,1.48,1],[-2.72,0.28,0.76,0.4,0.15,1.04,4],[2.72,0.28,0.76,0.4,0.15,1.04,4],[-2.72,-0.01,0.76,0.13,0.15,1.04,4],[2.72,-0.01,0.76,0.13,0.15,1.04,4],[-2.72,0.86,1.13,0.12,0.35,1.34,4],[2.72,0.86,1.14,0.12,0.35,1.34,4],[-3.78,0.83,2.16,0.12,0.31,1.27,4],[3.77,0.83,2.16,0.12,0.31,1.26,4],[-1.73,0.94,0.81,0.12,0.31,1.27,4],[1.73,0.94,0.81,0.12,0.31,1.28,4],[-2.72,0.29,0.51,0.22,0.24,0.48,4],[-2.72,0.5,0.49,0.03,0.01,0.0,4],[2.72,0.29,0.51,0.22,0.23,0.48,4],[0.63,0.75,-4.5,0.17,0.14,1.43,5],[0.0,2.92,8.01,0.03,1.2,0.78,3],[-1.07,0.83,-1.0,0.21,0.2,1.47,4],[1.07,0.83,-1.0,0.21,0.2,1.47,4],[-1.85,0.77,7.21,1.25,0.13,1.61,2],[1.85,0.77,7.21,1.25,0.13,1.61,2],[-1.73,0.26,1.14,0.42,0.38,2.91,4],[1.73,0.26,1.14,0.42,0.38,2.91,4],[-4.95,1.0,4.02,0.97,0.16,0.62,1],[4.95,1.0,4.02,0.97,0.16,0.62,1],[-5.18,0.99,2.14,1.27,0.18,1.23,1],[5.18,0.99,2.14,1.27,0.18,1.23,1],[-6.9,1.0,4.0,0.3,0.2,0.8,1],[6.9,1.0,4.0,0.3,0.2,0.8,1],[-6.3,0.6,4.0,0.3,0.2,0.8,1],[6.3,0.6,4.0,0.3,0.2,0.8,1],[-6.0,1.0,3.6,0.6,0.2,1.2,1],[6.0,1.0,3.6,0.6,0.2,1.2,1],[-4.8,1.0,2.8,0.6,0.2,1.2,1],[4.8,1.0,2.8,0.6,0.2,1.2,1],[-3.9,1.0,2.8,0.3,0.2,2.0,1],[3.9,1.0,2.8,0.3,0.2,2.0,1],[-3.9,1.4,2.4,0.3,0.2,1.6,1],[3.9,1.4,2.4,0.3,0.2,1.6,1],[-3.3,1.2,2.0,0.3,0.4,2.0,1],[3.3,1.2,2.0,0.3,0.4,2.0,1],[-2.7,1.2,1.6,0.3,0.4,1.6,1],[2.7,1.2,1.6,0.3,0.4,1.6,1],[-2.1,1.0,1.2,0.3,0.2,2.0,1],[2.1,1.0,1.2,0.3,0.2,2.0,1],[-1.8,1.4,1.2,0.6,0.2,2.0,1],[1.8,1.4,1.2,0.6,0.2,2.0,1],[-1.5,1.0,0.4,0.3,0.2,1.2,1],[1.5,1.0,0.4,0.3,0.2,1.2,1],[-0.9,-0.6,-2.0,0.3,0.2,3.6,0],[0.9,-0.6,-2.0,0.3,0.2,3.6,0],[-0.9,-0.2,-0.4,0.3,0.2,6.0,0],[0.9,-0.2,-0.4,0.3,0.2,6.0,0],[-0.9,0.2,0.4,0.3,0.2,6.8,0],[0.9,0.2,0.4,0.3,0.2,6.8,0],[-0.9,0.8,1.6,0.3,0.4,7.2,0],[0.9,1.0,1.6,0.3,0.2,7.2,0],[-0.9,1.4,2.0,0.3,0.2,6.0,0],[0.9,1.4,2.0,0.3,0.2,6.0,0],[-0.9,1.8,2.0,0.3,0.2,2.8,0],[0.9,1.8,2.0,0.3,0.2,2.8,0],[0.0,-1.0,-1.2,0.6,0.2,0.4,0],[0.0,2.2,-1.2,0.6,0.2,0.4,0],[0.0,-0.6,-1.2,0.6,0.2,5.2,0],[0.0,-0.2,0.0,0.6,0.2,6.4,0],[0.0,0.2,0.4,0.6,0.2,7.6,0],[0.0,0.8,0.8,0.6,0.4,8.0,0],[0.0,1.4,1.2,0.6,0.2,7.6,0],[0.0,1.8,-5.2,0.6,0.2,0.4,0],[0.0,1.8,2.4,0.6,0.2,6.4,0],[0.0,2.2,5.6,0.6,0.2,3.2,0],[0.0,2.6,6.4,0.6,0.2,2.4,0],[0.0,3.0,6.8,0.6,0.2,2.0,0],[0.0,3.6,7.2,0.6,0.4,1.6,0],[0.0,4.2,8.0,0.6,0.2,1.6,0],[0.0,4.6,8.4,0.6,0.2,1.2,0],[0.0,5.0,8.0,0.6,0.2,0.8,0],[0.9,0.6,1.2,0.3,0.2,7.6,0]],MT={"lowy":-1.2,"rud":[[-0.03,1.72,7.22],[0.03,4.12,8.79]],"stab":[[-3.1,0.64,5.59],[3.1,0.91,8.82]]},TX=JSON.parse($('a7t').textContent),WB=MT.lowy-.75,AC={S:34.8,b:11.8,c:3,Ip:105e3,Ir:24e3,Iw:120e3,T0:66.7e3,W:[[0,-4.1],[-1.4,.8],[1.4,.8]]};
 const envA7=(()=>{const g=new THREE.SphereGeometry(50,32,16),p=g.attributes.position,cs=[],mx=(a,b,t)=>a+(b-a)*t;for(let i=0;i<p.count;i++){const h=p.getY(i)/50,t=Math.pow(Math.abs(h),.5);cs.push(...(h>0?[mx(.78,.3,t),mx(.86,.5,t),mx(.95,.85,t)]:[mx(.62,.28,t),mx(.66,.32,t),mx(.6,.22,t)]))}g.setAttribute('color',new THREE.Float32BufferAttribute(cs,3));const sc=new THREE.Scene();sc.add(new THREE.Mesh(g,new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.BackSide})));return pg.fromScene(sc,0,.1,200).texture})();
-const a7fix=m=>{m.envMap=envA7;m.envMapIntensity=.9;m.metalness=.3;m.roughness=.5;if(m.map)m.map.encoding=THREE.sRGBEncoding;m.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace('#include <encodings_fragment>','gl_FragColor.rgb=pow(gl_FragColor.rgb,vec3(1./2.2));')};m.needsUpdate=true};
+const a7fix=m=>{m.envMap=envA7;m.envMapIntensity=.45;m.metalness=.3;m.roughness=.55;if(m.map)m.map.encoding=THREE.sRGBEncoding;if(m.color)m.color.multiplyScalar(.85);m.needsUpdate=true};
 let a7st,a7rud;
 while(plane.children.length)plane.remove(plane.children[0]);
 const hbg=new THREE.Group();hbg.visible=false;plane.add(hbg);
@@ -3918,7 +3918,7 @@ function anim(dt){if(!view)return;st.forEach((g,i)=>g.rotation.x=-M.de*.45+(i?-1
 const S={},E={},IN={p:0,r:0,y:0},M={pit:0,bank:0,hdg:0,alt:0,cas:0,ma:0,nz:1,aoa:0,rr:0,vs:0,de:0,da:0,dr:0,ga:0,gb:0,ra:0,bd:0,br:0},K={},P=V3(0,0,0),V=V3(0,0,0),Wb=V3(0,0,0),Q=new THREE.Quaternion(),look={y:0,p:0};
 let crash='',paused=0,inv=0,Gnd=1,intro=1,drag=0,lk=0,DP=1,VT={s:1,tx:0,ty:0},view=0,zoom=22,cq=new THREE.Quaternion(),ht=0,last=0,ft=0,camY=1.68,camZ=-2.95;
 const HIT=[];
-function reset(){dTr=0;Object.assign(S,{gear:1,gp:1,fl:0,fp:0,sb:0,pb:1,hud:1,thr:0,start:0,ld:0,smoke:0,pc:0,night:0});Object.assign(E,{on:0,st:0,rpm:0,tf:0,ab:0,ftit:20,fuel:3800,ign:0});IN.p=IN.r=IN.y=0;P.set(0,1.82,1000);V.set(0,0,0);Wb.set(0,0,0);Q.identity();crash='';Gnd=1;ft=0}
+function reset(){dTr=0;Object.assign(S,{gear:1,gp:1,fl:0,fp:0,sb:0,pb:1,hud:1,thr:0,start:0,ld:0,smoke:0,pc:0,night:0});Object.assign(E,{on:0,st:0,rpm:0,tf:0,ab:0,ftit:20,fuel:3800,ign:0});IN.p=IN.r=IN.y=0;P.set(0,1.82,1000);V.set(0,0,0);Wb.set(0,0,0);Q.identity();crash='';Gnd=1;ft=0;GU.set(0,0,0)}
 function fast(){E.on=1;E.st=0;E.rpm=70;E.ftit=500;S.fl=1;S.fp=1}
 const tgl=k=>{if(k=='start'){if(!E.on&&E.fuel>0)E.st=1;return}if(k=='gear'&&Gnd)return;S[k]^=1};
 
@@ -3995,6 +3995,7 @@ function step(dt){
  const sas=cl(qb/2e4,.15,1);
  p-=p*1.1*sas*dt;q-=q*.9*sas*dt;r-=r*.9*sas*dt;
  p=cl(p,-2.2,2.2);q=cl(q,-1.5,1.5);r=cl(r,-1.5,1.5);
+ if(agl<3&&sp<45){const gd=cl(dt*4,0,1);p-=p*gd;q-=q*gd;r-=r*gd}
  Wb.set(q,-r,-p);V.addScaledVector(F,dt/m);P.addScaledVector(V,dt);
  const w=Wb.length();if(w>1e-6)Q.multiply(QW.setFromAxisAngle(Wb.clone().divideScalar(w),w*dt)).normalize()}
 function meas(dt){
