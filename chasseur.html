@@ -3897,7 +3897,7 @@ const fMat=new THREE.ShaderMaterial({uniforms:{map:{value:fireTex}},
 const firePoints=new THREE.Points(fGeo,fMat);firePoints.frustumCulled=false;scene.add(firePoints);
 let fireAcc=0,fCursor=0;
 const CUR={key:'a7',mass:10500,nozzles:[V3(0,0,7.8)],hb:null,theme:{accent:'#5dff8f',name:'A-7 Corsair II'}};
-const THEMES={a7:{accent:'#5dff8f',name:'A-7 Corsair II'},a10:{accent:'#ffb347',name:'A-10 Thunderbolt II'},f16:{accent:'#4db8ff',name:'F-16 Fighting Falcon'},f4:{accent:'#ffaa00',name:'F-4 Phantom II'},l39:{accent:'#7dff9a',name:'L-39 Albatros'},f117:{accent:'#ff5a4b',name:'F-117 Nighthawk'}};
+const THEMES={a7:{accent:'#5dff8f',name:'A-7 Corsair II',stick:'center',seats:1,canopy:'bubble'},a10:{accent:'#ffb347',name:'A-10 Thunderbolt II',stick:'center',seats:1,canopy:'wide'},f16:{accent:'#4db8ff',name:'F-16 Fighting Falcon',stick:'side',seats:1,canopy:'bubble'},f4:{accent:'#ffaa00',name:'F-4 Phantom II',stick:'center',seats:2,canopy:'long'},l39:{accent:'#7dff9a',name:'L-39 Albatros',stick:'center',seats:2,canopy:'long'},f117:{accent:'#ff5a4b',name:'F-117 Nighthawk',stick:'side',seats:1,canopy:'faceted'}};
 const txTex=s=>{const i=new Image(),t=new THREE.Texture(i);i.onload=()=>{t.needsUpdate=true};i.src=s;t.flipY=false;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=8;return t};
 const MODEL_ROT={a10:Math.PI,f4:Math.PI/2,l39:Math.PI,f117:Math.PI};
 function finishLoad(sc,key){
@@ -4052,9 +4052,10 @@ path=(p,f)=>{X.fillStyle=f;X.beginPath();p.forEach((q,i)=>q.length>2?X.quadratic
 line=(x,y,a,b,w,c)=>{X.lineWidth=w;X.strokeStyle=c;X.beginPath();X.moveTo(x,y);X.lineTo(a,b);X.stroke()};
 function screw(x,y){X.fillStyle='#666b73';X.beginPath();X.arc(x,y,3.2,0,TAU);X.fill();box(x-3,y-.7,6,1.4,'#111')}
 function ck0(){X.lineCap='round';
- [-1,1].forEach(k=>{const x=v=>800+k*v;
-  path([[x(1700),230],[x(820),390],[x(640),440,x(520),600],[x(520),900],[x(1700),900]],lg(0,390,0,700,'#3a3f46','#1b1e22','#0c0d0f'));
-  line(x(1700),230,x(820),390,7,'#70777f');line(x(820),390,x(560),555,7,'#4a5058');
+ const st=CUR.theme.canopy||'bubble',wide=st=='wide'?1.15:st=='long'?.92:st=='faceted'?1.05:1;
+ [-1,1].forEach(k=>{const x=v=>800+k*v*wide;
+  if(st=='faceted'){path([[x(1700),230],[x(700),360],[x(560),560],[x(560),900],[x(1700),900]],lg(0,390,0,700,'#3a3f46','#1b1e22','#0c0d0f'));line(x(1700),230,x(700),360,7,'#70777f');line(x(700),360,x(560),560,7,'#4a5058')}
+  else{path([[x(1700),230],[x(820),390],[x(640),440,x(520),600],[x(520),900],[x(1700),900]],lg(0,390,0,700,'#3a3f46','#1b1e22','#0c0d0f'));line(x(1700),230,x(820),390,7,'#70777f');line(x(820),390,x(560),555,7,'#4a5058')}
   line(x(760),-300,x(420),330,28,'rgba(255,255,255,.035)')})}
 function mfd(x,y,t,fn){box(x,y,200,120,lg(x,y,x,y+120,'#44484f','#1a1c20'));for(let i=0;i<5;i++){box(x+30+i*30,y+3,18,9,'#0c0d0f');box(x+30+i*30,y+108,18,9,'#0c0d0f')}
  box(x+14,y+15,172,90,'#021006');X.save();X.beginPath();X.rect(x+14,y+15,172,90);X.clip();X.translate(x+100,y+60);fn();X.restore();T(t,x+40,y+24,10,'#5dff8f');screw(x+7,y+7);screw(x+193,y+7)}
@@ -4148,11 +4149,15 @@ function draw(){
  gauge(1400,842,30,E.tf*100+E.ab*55,0,160,-120,120,20,10,v=>v/20,'POUSS %');
  box(396,700,8,176,'#0a0a0a');const rph=176*cl(E.rpm/100,0,1);box(396,876-rph,8,rph,E.on?'#2f9':'#e8a33a');
  cons();
- // manche central
- X.save();X.translate(800+IN.r*70,908+IN.p*26);X.rotate(IN.r*.4);const kk=1+IN.p*.12;X.scale(kk,kk);X.fillStyle='#17181b';X.fillRect(-9,-92,18,92);
+ // siege(s)
+ const seat=(x,y,s)=>{X.save();X.translate(x,y);X.scale(s,s);X.fillStyle='#14161a';X.beginPath();X.roundRect?X.roundRect(-42,-130,84,160,16):X.rect(-42,-130,84,160);X.fill();X.fillStyle='#23262c';X.beginPath();X.roundRect?X.roundRect(-34,-118,68,95,12):X.rect(-34,-118,68,95);X.fill();X.fillStyle='#0e0f12';X.fillRect(-42,18,84,28);X.restore()};
+ if(CUR.theme.seats==2){seat(800,760,.55);seat(800,910,.85)}else seat(800,910,.85);
+ // manche
+ if(CUR.theme.stick=='center'){X.save();X.translate(800+IN.r*70,908+IN.p*26);X.rotate(IN.r*.4);const kk=1+IN.p*.12;X.scale(kk,kk);X.fillStyle='#17181b';X.fillRect(-9,-92,18,92);
  const gg=X.createLinearGradient(-16,0,16,0);gg.addColorStop(0,'#26282c');gg.addColorStop(.5,'#3c3f45');gg.addColorStop(1,'#1c1d20');X.fillStyle=gg;X.beginPath();X.roundRect?X.roundRect(-17,-170,34,84,10):X.rect(-17,-170,34,84);X.fill();
  X.fillStyle='#c0392b';X.beginPath();X.arc(0,-150,5,0,TAU);X.fill();X.fillStyle='#555';X.fillRect(-4,-128,8,14);
  [['#3b3f2c',34,150,70,60,.6],['#2a2620',4,-112,31,42,0],['#332e26',-14,-128,12,25,1.2],['#332e26',-16,-108,10,23,1.4],['#332e26',-13,-90,10,21,1.5]].forEach(([c,x,y,a,b,r])=>{X.fillStyle=c;X.beginPath();X.ellipse(x,y,a,b,r,0,TAU);X.fill()});X.restore()}
+ else{X.save();X.translate(1130+IN.r*25,855+IN.p*18);X.rotate(IN.r*.3);X.fillStyle='#17181b';X.fillRect(-7,-55,14,55);const sg=X.createLinearGradient(-12,0,12,0);sg.addColorStop(0,'#26282c');sg.addColorStop(.5,'#3c3f45');sg.addColorStop(1,'#1c1d20');X.fillStyle=sg;X.beginPath();X.roundRect?X.roundRect(-12,-100,24,48,8):X.rect(-12,-100,24,48);X.fill();X.fillStyle=CUR.theme.accent;X.beginPath();X.arc(0,-90,4,0,TAU);X.fill();X.restore()}}
 
 /* ---------- entrées et sons ---------- */
 let au,en,ng,wn,ssg;
