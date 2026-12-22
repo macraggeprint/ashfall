@@ -3940,7 +3940,7 @@ function step(dt){
  F=V3(0,0,0).crossVectors(rt,vn).normalize().multiplyScalar(CL*qS).addScaledVector(vn,-CD*qS).addScaledVector(rt,qS*(-.95*be-.17*dr)).addScaledVector(fw,Th);
  M.aoa=al/D;M.de=IN.p;M.da=IN.r;M.dr=IN.y;
  let GT=V3(0,0,0),on=0;const wv=Wb.clone().applyQuaternion(Q);QI.copy(Q).invert();
- if(S.gp>.9){const fh=V3(fw.x,0,fw.z).normalize(),rh=V3(-fh.z,0,fh.x),sa=cl(IN.y+IN.r,-1,1)*.5*cl(1-sp/90,.15,1),bk=K[' ']||S.pb?.5:0;
+ if(S.gp>.9){const fh=V3(fw.x,0,fw.z).normalize(),rh=V3(-fh.z,0,fh.x),sa=cl(IN.y+IN.r,-1,1)*.65*cl(1-sp/110,.2,1),bk=K[' ']||S.pb?.5:0;
   AC.W.forEach(([x,z],i)=>{const rw=V3(x,WB,z).applyQuaternion(Q),pw=rw.clone().add(P),pen=Math.max(H(pw.x,pw.z),-20)-pw.y;if(pen<=0)return;on=1;
    const pist=Math.abs(pw.x)<24&&Math.abs(pw.z)<1210,vp=V.clone().add(V3(0,0,0).crossVectors(wv,rw)),Fn=cl(3.5e5*Math.min(pen,.75)+4.5e4*Math.max(0,-vp.y)+3e6*Math.max(0,pen-.75),0,1.5e6),s=i?0:sa,
    wf=fh.clone().multiplyScalar(Math.cos(s)).addScaledVector(rh,Math.sin(s)),wl=rh.clone().multiplyScalar(Math.cos(s)).addScaledVector(fh,-Math.sin(s)),
@@ -4029,6 +4029,13 @@ function hudDraw(){
  if(M.nz>7.3)T('⚠ G-LIM',cx,cy+160,16,warn?'#ff4444':c);
  if(M.cas>20){const fx=cx+cl(M.gb,-12,12)*pd,fy=cy+cl(M.ga,-12,12)*pd;X.beginPath();X.arc(fx,fy,8,0,TAU);X.moveTo(fx-8,fy);X.lineTo(fx-20,fy);X.moveTo(fx+8,fy);X.lineTo(fx+20,fy);X.moveTo(fx,fy-8);X.lineTo(fx,fy-16);X.stroke();X.beginPath();X.moveTo(fx,fy);X.lineTo(fx+cl(-M.gb*2,-30,30),fy+cl(M.ga*2,-30,30));X.stroke()}
  X.beginPath();X.moveTo(cx-10,cy);X.lineTo(cx+10,cy);X.moveTo(cx,cy-10);X.lineTo(cx,cy+10);X.stroke();
+ // speed tape avec marqueurs de décollage
+ const stx=572,sc=.8;X.beginPath();X.moveTo(stx,250);X.lineTo(stx,480);X.stroke();
+ for(let v=Math.max(0,Math.round((M.cas-140)/20)*20);v<=M.cas+140;v+=20){const y=cy-(v-M.cas)*sc;if(y<255||y>475)continue;X.beginPath();X.moveTo(stx-5,y);X.lineTo(stx+5,y);X.stroke();if(v%40===0)T(''+v,stx-9,y,10,c,'right')}
+ [[150,'Vr','#ffaa00'],[140,'Vref','#4db8ff']].forEach(([v,l,col])=>{const y=cy-(v-M.cas)*sc;if(y<255||y>475)return;X.strokeStyle=col;X.lineWidth=3;X.beginPath();X.moveTo(stx-9,y);X.lineTo(stx+9,y);X.stroke();T(l,stx+14,y,11,col,'left');X.strokeStyle=c;X.lineWidth=2});
+ // phase de vol
+ const agl=M.ra,phase=Gnd?(M.cas>135?'ROTATION — TIREZ LE MANCHE':'ROULAGE'):(agl<60?'INITIAL CLIMB':M.vs<-200?'DESCENTE':'EN VOL');
+ T(phase,cx,530,15,Gnd&&M.cas>135?(warn?'#ff4444':'#ffaa00'):c);
  X.restore()}
 function cons(){
  [['start','DÉMAR.',air],['gear','TRAIN'],['fl','VOLETS'],['sb','AÉROFREIN'],['pb','FREINS'],['hud','HUD',()=>{hbg.visible=!hbg.visible;toast('Hitbox : '+(hbg.visible?'visibles (vue externe)':'masquées'))}]].forEach(([k,l,g],i)=>sw(112+(i%3)*92,692+(i>2?88:0),k,l,g));
@@ -4065,6 +4072,8 @@ function draw(){
   X.save();X.rotate(M.br*D);X.fillStyle='#ff4bd8';X.beginPath();X.moveTo(0,-r*.97);X.lineTo(-7,-r*.74);X.lineTo(7,-r*.74);X.fill();X.restore();X.restore();
   X.fillStyle='#ffc21a';X.beginPath();X.moveTo(0,-14);X.lineTo(4,0);X.lineTo(14,6);X.lineTo(4,6);X.lineTo(3,14);X.lineTo(-3,14);X.lineTo(-4,6);X.lineTo(-14,6);X.lineTo(-4,0);X.fill()});
  T('BASE '+M.bd.toFixed(1)+' NM  '+Math.round(M.br)+'°',1091,704,13,'#ff9bea');
+ dial(1000,732,22,r=>{scale(r,-2000,2000,-120,120,1000,500,v=>v===0?'0':''+v/1000);arc(r,-2000,-500,-120,120,'#e33');arc(r,500,2000,-120,120,'#e33');ndl(ang(cl(M.vs,-2000,2000),-2000,2000,-120,120),r*.8,2)},'V/S');
+ dial(1182,732,22,r=>{X.strokeStyle='#ddd';X.lineWidth=1.5;X.beginPath();X.arc(0,0,r*.7,Math.PI,0);X.stroke();for(let a=-30;a<=30;a+=15){X.save();X.rotate(a*D);X.beginPath();X.moveTo(0,-r*.7);X.lineTo(0,-r*.55);X.stroke();X.restore()}const b=cl(M.gb/8,-1,1)*r*.45;X.fillStyle='#ffc21a';X.beginPath();X.arc(b,r*.32,3.5,0,TAU);X.fill();X.fillStyle='#fff';X.fillRect(-1.5,-r*.78,3,r*.2)},'');
  gauge(1290,735,46,M.nz,-5,10,-130,140,5,1,v=>v,'G',[[7.3,10,'#e33']]);
  gauge(1400,735,46,M.aoa,0,30,-120,120,10,5,v=>v,'AOA',[[10,16,'#2fa84f'],[17,30,'#e33']]);
  cons();
