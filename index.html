@@ -979,6 +979,8 @@ function spawnBot(x,z,opts={}){
   }
   bot.bodyBox = new THREE.Box3();
   bot.headBox = new THREE.Box3();
+  toonify(obj);
+  addOutlines(obj,0.025);
   bots.push(bot);
   updateBotBoxes(bot);
   attachEnemyGun(bot);
@@ -2079,6 +2081,8 @@ addEventListener('resize',()=>{
   camera.updateProjectionMatrix();
   renderer.setSize(innerWidth,innerHeight);
   postRT.setSize(innerWidth,innerHeight);
+  bloomA.setSize(Math.max(1,innerWidth>>1),Math.max(1,innerHeight>>1));
+  bloomB.setSize(Math.max(1,innerWidth>>1),Math.max(1,innerHeight>>1));
 });
 
 new THREE.GLTFLoader().load(ROBOT_GLB,gltf=>{
@@ -2191,6 +2195,7 @@ function attachEnemyGun(bot){
   if(bot.isSoldier) holder.position.set(0.35,1.25,-0.45);
   else{ holder.position.set(-0.35,1.25,0.45); holder.rotation.y = Math.PI; }
   bot.obj.add(holder); bot.enemyGun = holder;
+  toonify(holder);
 }
 function placeIsland(g){
   CITY_MODE = true;
@@ -2274,7 +2279,7 @@ function loadAssets(){
     soldierHeight = Math.max(0.01,bb.max.y-bb.min.y); soldierFootOffset = -bb.min.y*(1.8/soldierHeight);
     assetLoaded();
   },undefined,err=>{ console.warn(err); assetLoaded(); });
-  new THREE.GLTFLoader().load(ASSETS.island,gltf=>{ placeIsland(gltf.scene); assetLoaded(); },undefined,err=>{ console.warn(err); assetLoaded(); });
+  new THREE.GLTFLoader().load(ASSETS.island,gltf=>{ placeIsland(gltf.scene); toonify(islandGroup); assetLoaded(); },undefined,err=>{ console.warn(err); assetLoaded(); });
   new THREE.GLTFLoader().load(ASSETS.fennec,gltf=>{ installFennecViewmodel(gltf); assetLoaded(); },undefined,err=>{ console.warn(err); assetLoaded(); });
   new THREE.GLTFLoader().load(ASSETS.gun,gltf=>{
     enemyGunSource = gltf.scene; optimizeMaterials(enemyGunSource,true);
@@ -2297,7 +2302,9 @@ const postMaterial = new THREE.ShaderMaterial({
     tDiffuse:{value:postRT.texture},
     uTime:{value:0},
     uDamage:{value:0},
-    uLowHealth:{value:0}
+    uLowHealth:{value:0},
+    tBloom:{value:null},
+    uBloom:{value:0.9}
   },
   vertexShader:[
     'varying vec2 vUv;',
@@ -2308,6 +2315,8 @@ const postMaterial = new THREE.ShaderMaterial({
     'uniform float uTime;',
     'uniform float uDamage;',
     'uniform float uLowHealth;',
+    'uniform sampler2D tBloom;',
+    'uniform float uBloom;',
     'varying vec2 vUv;',
     'float hash(vec2 p){ return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453); }',
     'void main(){',
@@ -2319,6 +2328,7 @@ const postMaterial = new THREE.ShaderMaterial({
     '  col.r = texture2D(tDiffuse,uv+c*ca).r;',
     '  col.g = texture2D(tDiffuse,uv).g;',
     '  col.b = texture2D(tDiffuse,uv-c*ca).b;',
+    '  col += texture2D(tBloom,vUv).rgb*uBloom;',
     '  float lum = dot(col,vec3(0.299,0.587,0.114));',
     '  col = mix(col,vec3(lum),0.16);',
     '  col *= vec3(0.96,0.99,1.06);',
@@ -2338,7 +2348,13 @@ const postMaterial = new THREE.ShaderMaterial({
   ].join('\n'),
   depthTest:false, depthWrite:false
 });
-postScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2,2),postMaterial));
+const postMesh = new THREE.Mesh(new THREE.PlaneGeometry(2,2),postMaterial);
+postScene.add(postMesh);
+function blit(mat,target){
+  postMesh.material = mat;
+  renderer.setRenderTarget(target);
+  renderer.render(postScene,postCamera);
+}
 
 const ASH_COUNT = 1400;
 const ashGeo = new THREE.BufferGeometry();
@@ -2391,6 +2407,98 @@ const ash = new THREE.Points(ashGeo,ashMat);
 ash.frustumCulled = false;
 scene.add(ash);
 
+const bloomA = new THREE.WebGLRenderTarget(Math.max(1,innerWidth>>1),Math.max(1,innerHeight>>1),{minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter,format:THREE.RGBAFormat,depthBuffer:false});
+const bloomB = new THREE.WebGLRenderTarget(Math.max(1,innerWidth>>1),Math.max(1,innerHeight>>1),{minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter,format:THREE.RGBAFormat,depthBuffer:false});
+postMaterial.uniforms.tBloom.value = bloomA.texture;
+const fsVertex = 'varying vec2 vUv;\nvoid main(){ vUv = uv; gl_Position = vec4(position.xy,0.0,1.0); }';
+const brightMat = new THREE.ShaderMaterial({
+  uniforms:{ tDiffuse:{value:null}, uThreshold:{value:0.72} },
+  vertexShader:fsVertex,
+  fragmentShader:[
+    'uniform sampler2D tDiffuse;',
+    'uniform float uThreshold;',
+    'varying vec2 vUv;',
+    'void main(){',
+    '  vec3 c = texture2D(tDiffuse,vUv).rgb;',
+    '  float l = max(c.r,max(c.g,c.b));',
+    '  float k = smoothstep(uThreshold,uThreshold+0.25,l);',
+    '  gl_FragColor = vec4(c*k,1.0);',
+    '}'
+  ].join('\n'),
+  depthTest:false, depthWrite:false
+});
+const blurMat = new THREE.ShaderMaterial({
+  uniforms:{ tDiffuse:{value:null}, uDirection:{value:new THREE.Vector2(1,0)} },
+  vertexShader:fsVertex,
+  fragmentShader:[
+    'uniform sampler2D tDiffuse;',
+    'uniform vec2 uDirection;',
+    'varying vec2 vUv;',
+    'void main(){',
+    '  vec3 c = texture2D(tDiffuse,vUv).rgb*0.227027;',
+    '  c += texture2D(tDiffuse,vUv+uDirection*1.3846153846).rgb*0.3162162162;',
+    '  c += texture2D(tDiffuse,vUv-uDirection*1.3846153846).rgb*0.3162162162;',
+    '  c += texture2D(tDiffuse,vUv+uDirection*3.2307692308).rgb*0.0702702703;',
+    '  c += texture2D(tDiffuse,vUv-uDirection*3.2307692308).rgb*0.0702702703;',
+    '  gl_FragColor = vec4(c,1.0);',
+    '}'
+  ].join('\n'),
+  depthTest:false, depthWrite:false
+});
+
+// --- Toon shading (cel bands) & inverted-hull outlines ---
+const toonGradient = new THREE.DataTexture(new Uint8Array([70,70,70,255,150,150,150,255,255,255,255,255]),3,1,THREE.RGBAFormat);
+toonGradient.minFilter = THREE.NearestFilter;
+toonGradient.magFilter = THREE.NearestFilter;
+toonGradient.needsUpdate = true;
+const toonCache = new Map();
+function toonify(root){
+  if(!root) return;
+  root.traverse(o=>{
+    if(!o.isMesh && !o.isSkinnedMesh) return;
+    const convert = m=>{
+      if(!m || !m.isMeshStandardMaterial) return m;
+      if(toonCache.has(m)) return toonCache.get(m);
+      const t = new THREE.MeshToonMaterial({
+        color:m.color?m.color.clone():new THREE.Color(0xffffff),
+        map:m.map||null, gradientMap:toonGradient,
+        emissive:m.emissive?m.emissive.clone():new THREE.Color(0x000000),
+        emissiveMap:m.emissiveMap||null,
+        emissiveIntensity:m.emissiveIntensity!==undefined?m.emissiveIntensity:1,
+        transparent:m.transparent, opacity:m.opacity, side:m.side
+      });
+      toonCache.set(m,t);
+      return t;
+    };
+    o.material = Array.isArray(o.material)?o.material.map(convert):convert(o.material);
+  });
+}
+function addOutlines(root,worldWidth){
+  if(!root) return;
+  const width = worldWidth/(root.scale.x||1);
+  const targets = [];
+  root.traverse(o=>{ if((o.isMesh||o.isSkinnedMesh) && o.material && !o.material.isMeshBasicMaterial) targets.push(o); });
+  for(const m of targets){
+    const om = new THREE.MeshBasicMaterial({color:0x181410,side:THREE.BackSide});
+    om.onBeforeCompile = shader=>{
+      shader.uniforms.outlineWidth = {value:width};
+      shader.vertexShader = 'uniform float outlineWidth;\n'+shader.vertexShader.replace(
+        '#include <begin_vertex>',
+        '#include <begin_vertex>\n\ttransformed += normalize(objectNormal)*outlineWidth;'
+      );
+    };
+    let outline;
+    if(m.isSkinnedMesh){
+      outline = new THREE.SkinnedMesh(m.geometry,om);
+      outline.bind(m.skeleton,m.bindMatrix);
+    }else{
+      outline = new THREE.Mesh(m.geometry,om);
+    }
+    outline.raycast = ()=>{};
+    m.add(outline);
+  }
+}
+
 function renderFrame(dt){
   const t = performance.now()*0.001;
   postMaterial.uniforms.uTime.value = t;
@@ -2401,6 +2509,18 @@ function renderFrame(dt){
   ashMat.uniforms.uCam.value.copy(camera.position);
   renderer.setRenderTarget(postRT);
   renderer.render(scene,camera);
+  brightMat.uniforms.tDiffuse.value = postRT.texture;
+  blit(brightMat,bloomA);
+  for(let i=0;i<2;i++){
+    const r = i+1;
+    blurMat.uniforms.tDiffuse.value = bloomA.texture;
+    blurMat.uniforms.uDirection.value.set(r/bloomA.width,0);
+    blit(blurMat,bloomB);
+    blurMat.uniforms.tDiffuse.value = bloomB.texture;
+    blurMat.uniforms.uDirection.value.set(0,r/bloomA.height);
+    blit(blurMat,bloomA);
+  }
+  postMesh.material = postMaterial;
   renderer.setRenderTarget(null);
   renderer.render(postScene,postCamera);
 }
