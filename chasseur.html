@@ -3895,7 +3895,7 @@ const fMat=new THREE.ShaderMaterial({uniforms:{map:{value:fireTex}},
  transparent:true,depthWrite:false,blending:THREE.AdditiveBlending});
 const firePoints=new THREE.Points(fGeo,fMat);firePoints.frustumCulled=false;scene.add(firePoints);
 let fireAcc=0,fCursor=0;
-const CUR={key:'a7',mass:10500};
+const CUR={key:'a7',mass:10500,nozzles:[V3(0,0,7.8)]};
 const txTex=s=>{const i=new Image(),t=new THREE.Texture(i);i.onload=()=>{t.needsUpdate=true};i.src=s;t.flipY=false;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=8;return t};
 function finishLoad(sc,key){
  sc.traverse(o=>{if(!o.isMesh)return;o.castShadow=o.receiveShadow=true;const m=o.material;
@@ -3913,7 +3913,7 @@ function finishLoad(sc,key){
 function loadA7(){const b=atob($('a7').textContent.trim()),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);
  new THREE.GLTFLoader().parse(u.buffer,'',g=>finishLoad(g.scene,'a7'),e=>console.error(e))}
 function loadA10(){new THREE.GLTFLoader().load('https://raw.githubusercontent.com/macraggeprint/macraggeprint-eldoria/HEAD/a10_thunderbolt_ii.glb',g=>finishLoad(g.scene,'a10'),undefined,e=>{console.error(e);toast('Erreur chargement A-10')})}
-function loadF16(){f16parts.forEach(c=>plane.add(c))}
+function loadF16(){f16parts.forEach(c=>{plane.add(c);c.traverse(o=>{if(o.isMesh&&o.material){const m=o.material;m.envMapIntensity=.25;if(m.metalness!==undefined)m.metalness=.2;if(m.roughness!==undefined)m.roughness=.65}})})}
 const a7sh=new THREE.Mesh(new THREE.PlaneGeometry(14,17).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({map:(()=>{const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d');g.fillStyle='#000';g.beginPath();[[64,6],[70,50],[124,86],[124,92],[70,84],[68,112],[84,120],[84,124],[44,124],[44,120],[60,112],[58,84],[4,92],[4,86],[58,50]].forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.closePath();g.fill();return new THREE.CanvasTexture(c)})(),transparent:true,opacity:.4,depthWrite:false,fog:false}));a7sh.renderOrder=1;scene.add(a7sh);
 anim=function(dt){const a=P.y-Math.max(H(P.x,P.z),-20),sx=P.x-.75*a,sz=P.z-.5*a,gy=Math.max(H(sx,sz),-20);a7sh.position.set(sx,gy+.15,sz);a7sh.rotation.y=-M.hdg*D;a7sh.material.opacity=.42*cl((a-4)/6,0,1)*cl(1-a/350,0,1);a7sh.visible=gy>-19;
  if(!view)return;if(a7st)a7st.rotation.x=-M.de*.35;if(a7rud)a7rud.rotation.y=M.dr*.35;a7gr.visible=CUR.key==='a7'&&S.gp>.02;a7gr.scale.y=Math.max(S.gp,.01);
@@ -4190,9 +4190,9 @@ function loop(t){requestAnimationFrame(loop);const dt=Math.min(.05,(t-last)/1000
  U.lon.value=S.ld?1:0;
  if(S.ld){U.lp0.value.copy(V3(-1.9,-.55,-4.2).applyQuaternion(Q).add(P));U.ld0.value.copy(V3(0,-25,-66).normalize().applyQuaternion(Q));
   U.lp1.value.copy(V3(1.9,-.55,-4.2).applyQuaternion(Q).add(P));U.ld1.value.copy(V3(0,-25,-66).normalize().applyQuaternion(Q))}
- if(S.smoke&&!paused){smokeAcc+=dt;while(smokeAcc>.04){smokeAcc-=.04;const o=smokePool[smokeIdx++%smokePool.length],back=V3(0,0,7).applyQuaternion(Q).add(P);o.sp.position.copy(back);o.sp.visible=true;o.life=1;o.vel.copy(V).multiplyScalar(.15).add(V3((R()-.5)*3,(R()-.5)*3+1,(R()-.5)*3));o.sp.material.rotation=R()*TAU;o.sp.scale.set(2,2,1)}}
+ if(S.smoke&&!paused){smokeAcc+=dt;while(smokeAcc>.04){smokeAcc-=.04;const o=smokePool[smokeIdx++%smokePool.length],back=CUR.nozzles[smokeIdx%CUR.nozzles.length].clone().applyQuaternion(Q).add(P);o.sp.position.copy(back);o.sp.visible=true;o.life=1;o.vel.copy(V).multiplyScalar(.15).add(V3((R()-.5)*3,(R()-.5)*3+1,(R()-.5)*3));o.sp.material.rotation=R()*TAU;o.sp.scale.set(2,2,1)}}
  smokePool.forEach(o=>{if(o.life>0){o.life-=dt*.35;o.sp.position.addScaledVector(o.vel,dt);o.sp.scale.multiplyScalar(1+dt*.9);o.sp.material.opacity=Math.max(0,o.life)*.55;if(o.life<=0)o.sp.visible=false}});
- if(E.ab>.05&&!paused){fireAcc+=dt;while(fireAcc>.004){fireAcc-=.004;const i=fCursor++%FIRE_N,fw=V3(0,0,-1).applyQuaternion(Q),nozzle=V3(0,0,7.8).applyQuaternion(Q).add(P);
+ if(E.ab>.05&&!paused){fireAcc+=dt;while(fireAcc>.004){fireAcc-=.004;const i=fCursor++%FIRE_N,fw=V3(0,0,-1).applyQuaternion(Q),nozzle=CUR.nozzles[i%CUR.nozzles.length].clone().applyQuaternion(Q).add(P);
   fPos[i*3]=nozzle.x+(R()-.5)*.35;fPos[i*3+1]=nozzle.y+(R()-.5)*.35;fPos[i*3+2]=nozzle.z+(R()-.5)*.35;
   fVel[i].copy(V).addScaledVector(fw,-(35+75*E.ab)).add(V3((R()-.5)*7,(R()-.5)*7,(R()-.5)*7));
   fLife[i]=1;fSize[i]=1.5+R()*1.5;fAlpha[i]=.85}}
@@ -4215,8 +4215,8 @@ const air=()=>{reset();fast();Object.assign(S,{pb:0,gear:0,gp:0,fl:0,fp:0,thr:.7
 rs();
 {const menu=$('menu');menu.querySelectorAll('button').forEach(b=>b.onclick=()=>{
  const k=b.dataset.p;CUR.key=k;
- if(k==='a10'){CUR.mass=18000;camY=2.5;camZ=-4;Object.assign(AC,{S:47,b:17.5,T0:80e3});loadA10();toast('A-10 Thunderbolt II')}
- else if(k==='f16'){CUR.mass=12000;camY=1.55;camZ=-2.6;Object.assign(AC,{S:28,b:10,T0:95e3});loadF16();toast('F-16 Fighting Falcon')}
- else{CUR.mass=10500;camY=1.68;camZ=-2.95;Object.assign(AC,{S:34.8,b:11.8,T0:66.7e3});loadA7();toast('A-7 Corsair II')}
+ if(k==='a10'){CUR.mass=18000;CUR.nozzles=[V3(-1.8,.3,5.5),V3(1.8,.3,5.5)];camY=2.5;camZ=-4;Object.assign(AC,{S:47,b:17.5,T0:80e3});loadA10();toast('A-10 Thunderbolt II')}
+ else if(k==='f16'){CUR.mass=12000;CUR.nozzles=[V3(0,0,7.8)];camY=1.55;camZ=-2.6;Object.assign(AC,{S:28,b:10,T0:95e3});loadF16();toast('F-16 Fighting Falcon')}
+ else{CUR.mass=10500;CUR.nozzles=[V3(0,0,7.8)];camY=1.68;camZ=-2.95;Object.assign(AC,{S:34.8,b:11.8,T0:66.7e3});loadA7();toast('A-7 Corsair II')}
  menu.style.display='none';reset();meas(.016);requestAnimationFrame(loop);})}
 </script></body></html>
