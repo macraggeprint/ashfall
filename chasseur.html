@@ -3666,7 +3666,7 @@ const dg=new THREE.SphereGeometry(40000,24,16),dpos=dg.attributes.position,dc=[]
 for(let i=0;i<dpos.count;i++){c3.copy(c1).lerp(c2,Math.pow(cl(dpos.getY(i)/40000,0,1),.5));dc.push(c3.r,c3.g,c3.b)}
 dg.setAttribute('color',new THREE.Float32BufferAttribute(dc,3));
 const dome=new THREE.Mesh(dg,new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.BackSide,fog:false,depthWrite:false}));scene.add(dome);
-const U={t:{value:0},night:{value:0}},GL=`uniform float night;
+const U={t:{value:0},night:{value:0},lp0:{value:V3(0,0,0)},lp1:{value:V3(0,0,0)},ld0:{value:V3(0,0,1)},ld1:{value:V3(0,0,1)},lon:{value:0}},GL=`uniform float night;uniform vec3 lp0;uniform vec3 lp1;uniform vec3 ld0;uniform vec3 ld1;uniform float lon;
 float hh(vec2 p){vec3 q=fract(p.xyx*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
 float nz(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hh(i),hh(i+vec2(1,0)),f.x),mix(hh(i+vec2(0,1)),hh(i+1.),f.x),f.y);}
 float fb(vec2 p){float s=0.,a=.5;for(int i=0;i<4;i++){s+=a*nz(p);p=p*2.07+7.;a*=.5;}return s;}
@@ -3717,6 +3717,10 @@ float l=ndl*cloudLight*mix(1.,.22,night);
 vec3 ambient=mix(vec3(.38,.46,.62)+vec3(.1,.12,.15)*N.y,vec3(.035,.05,.11)+vec3(.02,.03,.06)*N.y,night);
 vec3 sunCol=mix(vec3(1.2,1.05,.82),vec3(.3,.4,.65),night);
 vec3 lit=pow(col*(ambient+sunCol*l*.95),vec3(1.1))*1.12;
+if(lon>.5){vec3 L0=lp0-w;float d0=length(L0);L0/=max(d0,.01);vec3 L1=lp1-w;float d1=length(L1);L1/=max(d1,.01);
+ float s0=smoothstep(.86,.96,dot(-L0,ld0))*max(dot(N,L0),0.)/(1.+d0*d0*.0012);
+ float s1=smoothstep(.86,.96,dot(-L1,ld1))*max(dot(N,L1),0.)/(1.+d1*d1*.0012);
+ lit+=col*vec3(1.,.95,.82)*(s0+s1)*3.5;}
 gl_FragColor=vec4(fog(lit,w),1.);}`,
 WFS=`uniform float t;void main(){vec2 p=w.xz*.04;
 float w1=nz(p+vec2(t*.6,t*.3))-nz(p*1.7-vec2(t*.4,t*.2));
@@ -3781,10 +3785,10 @@ vec3 nc=mix(vec3(.02,.03,.09),vec3(.004,.008,.03),pow(e,.45));
 nc=mix(nc,vec3(.03,.04,.06),smoothstep(0.,-.15,d.y));
 float moon=max(dot(d,normalize(vec3(-.45,.55,-.5))),0.);
 nc+=vec3(.75,.8,1.)*(pow(moon,2200.)*4.+pow(moon,90.)*.25+pow(moon,12.)*.04);
-vec2 sp=floor(d.xz/(e+.25)*260.);
+vec2 sp=floor(d.xz/(e+.25)*170.);
 float sh=hh(sp);
-float star=smoothstep(.985,1.,sh)*smoothstep(.03,.2,e);
-nc+=vec3(.9,.95,1.)*star*(.6+.4*sin(t*3.+sh*100.))*2.2;
+float star=smoothstep(.997,1.,sh)*smoothstep(.06,.28,e);
+nc+=vec3(.9,.95,1.)*star*(.6+.4*sin(t*3.+sh*100.))*1.4;
 c=mix(c,nc,night);
 float cl1=fb(d.xz/(e+.06)*vec2(.8,2.2)+vec2(t*.003,t*.001));
 float cl2=fb(d.xz/(e+.1)*vec2(1.8,4.5)-vec2(t*.005,t*.002));
@@ -3861,7 +3865,7 @@ AC.W.forEach(([x,z],i)=>{const r=i?.45:.34,hh=-(WB+r+.7);pm(new THREE.CylinderGe
 WHT.envMap=BK.envMap=envA7;WHT.envMapIntensity=.45;
 const landingLights=[];
 [[-1.9,-.55,-4.2],[1.9,-.55,-4.2]].forEach(([x,y,z])=>{
- const s=new THREE.SpotLight(0xfff2d0,0,150,.45,.5,1.2);s.position.set(x,y,z);s.target.position.set(x,y-25,z-70);
+ const s=new THREE.SpotLight(0xfff2d0,0,260,.5,.5,1.1);s.position.set(x,y,z);s.target.position.set(x,y-25,z-70);
  plane.add(s,s.target);
  const bulb=new THREE.Mesh(new THREE.SphereGeometry(.14,8,6),new THREE.MeshBasicMaterial({color:0x333333}));
  bulb.position.set(x,y,z);plane.add(bulb);landingLights.push({s,bulb})});
@@ -3965,10 +3969,9 @@ function step(dt){
  const de=cl(dTr+IN.p*(IN.p>0?.36*lim:.28)*gf-.25*q*au,-.4,.45),da=IN.r*.33*cl(gf*2.4,.3,1)-.012*p*au,
  dr=cl(IN.y*.3*cl(gf*1.5,.3,1)-.1*r*au+au*(.2*IN.r+.9*be),-.45,.45),
  k1=AC.b/(2*Math.max(sp,25)),k2=AC.c/(2*Math.max(sp,25)),
- flut=sm((Ma-.82)/.35),
- Lm=qS*AC.b*(-.08*be-.35*p*k1+.1*r*k1+.14*da+.06*sx*sSide+(R()-.5)*.03*bf-.04*ge*da*Math.sign(da))+qS*AC.b*flut*(R()-.5)*.06,
- Mm=qS*AC.c*(.02-.07*fp-.65*al+1.6*de-8*q*k2-.9*sm((Ma-.9)/.12)-1.1*sx*Math.sign(al)+(R()-.5)*.1*bf+.15*stall*Math.sign(al)*sm((Ma-.3)/.4))+qS*AC.c*flut*(R()-.5)*.04,
- Nm=qS*AC.b*(.14*be-.28*r*k1-.03*p*k1-.012*da+.07*dr+.04*sx*sSide-.05*ge*be+.03*stall*be)+qS*AC.b*flut*(R()-.5)*.05,
+ Lm=qS*AC.b*(-.08*be-.35*p*k1+.1*r*k1+.14*da+.06*sx*sSide+(R()-.5)*.03*bf-.04*ge*da*Math.sign(da)),
+ Mm=qS*AC.c*(.02-.07*fp-.65*al+1.6*de-8*q*k2-.9*sm((Ma-.9)/.12)-1.1*sx*Math.sign(al)+(R()-.5)*.1*bf+.15*stall*Math.sign(al)*sm((Ma-.3)/.4)),
+ Nm=qS*AC.b*(.14*be-.28*r*k1-.03*p*k1-.012*da+.07*dr+.04*sx*sSide-.05*ge*be+.03*stall*be),
  F=V3(0,0,0).crossVectors(rt,vn).normalize().multiplyScalar(CL*qS).addScaledVector(vn,-CD*qS).addScaledVector(rt,qS*(-.95*be-.17*dr)).addScaledVector(fw,Th);
  M.aoa=al/D;M.de=IN.p;M.da=IN.r;M.dr=IN.y;
  let GT=V3(0,0,0),on=0;const wv=Wb.clone().applyQuaternion(Q);QI.copy(Q).invert();
@@ -4140,7 +4143,7 @@ const pup=e=>{if(e.pointerId==dragId){drag=0;dragId=-1}if(lpH&&e.pointerId==lpId
 addEventListener('pointerup',pup);addEventListener('pointercancel',pup);
 addEventListener('dblclick',()=>{look.y=look.p=0});addEventListener('wheel',e=>{zoom=cl(zoom+e.deltaY*.02,12,90)});
 addEventListener('keydown',e=>{aud0();intro=0;const k=e.key.toLowerCase();K[k]=1;if(k.startsWith('arrow')||k==' '||k=='tab')e.preventDefault();if(e.repeat)return;
- if(k=='tab'||k=='t'){view^=1;look.y=look.p=0;rs()}if(k=='e')tgl('start');if(k=='g')tgl('gear');if(k=='v')S.fl=1;if(k=='c')S.fl=0;if(k=='b')S.sb^=1;if(k=='k')S.pb^=1;if(k=='h')S.hud^=1;if(k=='x')fast();if(k=='enter')reset();if(k=='escape')paused^=1;if(k=='i')inv^=1;if(k=='j')hbg.visible=!hbg.visible;if(k=='p')S.pc^=1;if(k=='n')S.night^=1});
+ if(k=='tab'||k=='t'){view^=1;look.y=look.p=0;rs()}if(k=='e')tgl('start');if(k=='g')tgl('gear');if(k=='v')S.fl=1;if(k=='c')S.fl=0;if(k=='b')S.sb^=1;if(k=='k')S.pb^=1;if(k=='h')S.hud^=1;if(k=='x')fast();if(k=='enter')reset();if(k=='escape')paused^=1;if(k=='i')inv^=1;if(k=='j')hbg.visible=!hbg.visible;if(k=='p')S.pc^=1;if(k=='n')S.night^=1;if(k=='f'){if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen().catch(()=>{})}});
 addEventListener('keyup',e=>{K[e.key.toLowerCase()]=0});
 const KEYS='↑↓ profondeur (↓ tire) · ←→ roulis · Q/D palonnier · Z/S gaz · G train · V/C volets · B aérofrein · Espace freins · K frein de parc · H HUD · J hitboxes · Tab ou T vue cockpit / 3e personne · molette zoom · glisser : regarder · Échap pause · Entrée recommencer';
 const TH='MANCHE : glisse sur le manche central (vers le bas = cabrer)\nGAZ : glisse la manette de gauche\nINTERRUPTEURS : touche-les (appui long DÉMAR. = en vol, HUD = hitboxes)\nVUE : touche le haut de l’écran';
@@ -4162,7 +4165,10 @@ function loop(t){requestAnimationFrame(loop);const dt=Math.min(.05,(t-last)/1000
  sun.intensity=1.1*(1-nv*.88);sun.color.setRGB(1-.6*nv,.945-.55*nv,.847-.3*nv);
  hemi.intensity=.9*(1-nv*.82);hemi.color.setRGB(.84-.72*nv,.9-.78*nv,1-.55*nv);
  scene.fog.color.setRGB(.682-.667*nv,.796-.771*nv,.918-.858*nv);cam3(dt);trails();
- landingLights.forEach(o=>{o.s.intensity=S.ld?3:0;o.bulb.material.color.setHex(S.ld?0xfff2d0:0x333333)});
+ landingLights.forEach(o=>{o.s.intensity=S.ld?5:0;o.bulb.material.color.setHex(S.ld?0xfff2d0:0x333333)});
+ U.lon.value=S.ld?1:0;
+ if(S.ld){U.lp0.value.copy(V3(-1.9,-.55,-4.2).applyQuaternion(Q).add(P));U.ld0.value.copy(V3(0,-25,-66).normalize().applyQuaternion(Q));
+  U.lp1.value.copy(V3(1.9,-.55,-4.2).applyQuaternion(Q).add(P));U.ld1.value.copy(V3(0,-25,-66).normalize().applyQuaternion(Q))}
  if(S.smoke&&!paused){smokeAcc+=dt;while(smokeAcc>.04){smokeAcc-=.04;const o=smokePool[smokeIdx++%smokePool.length],back=V3(0,0,7).applyQuaternion(Q).add(P);o.sp.position.copy(back);o.sp.visible=true;o.life=1;o.vel.copy(V).multiplyScalar(.15).add(V3((R()-.5)*3,(R()-.5)*3+1,(R()-.5)*3));o.sp.material.rotation=R()*TAU;o.sp.scale.set(2,2,1)}}
  smokePool.forEach(o=>{if(o.life>0){o.life-=dt*.35;o.sp.position.addScaledVector(o.vel,dt);o.sp.scale.multiplyScalar(1+dt*.9);o.sp.material.opacity=Math.max(0,o.life)*.55;if(o.life<=0)o.sp.visible=false}});
  if(E.ab>.05&&!paused){fireAcc+=dt;while(fireAcc>.004){fireAcc-=.004;const i=fCursor++%FIRE_N,fw=V3(0,0,-1).applyQuaternion(Q),nozzle=V3(0,0,7.8).applyQuaternion(Q).add(P);
@@ -4175,6 +4181,11 @@ function loop(t){requestAnimationFrame(loop);const dt=Math.min(.05,(t-last)/1000
   fAlpha[i]=Math.max(0,fLife[i])*.85}
  fGeo.attributes.position.needsUpdate=true;fGeo.attributes.aColor.needsUpdate=true;fGeo.attributes.aSize.needsUpdate=true;fGeo.attributes.aAlpha.needsUpdate=true;sun.target.position.copy(P);sun.position.copy(P).add(V3(120,160,80));ren.render(scene,cam);draw();aud();hud(dt);$('g').style.opacity=cl((M.nz-4.5)/4,0,.92)}
 {const jy=document.createElement('div');jy.id='jy';jy.className='tc';document.body.append(jy);
+ const fsB=document.createElement('div');fsB.textContent='⛶';fsB.title='Plein écran (F)';
+ fsB.style.cssText='position:fixed;right:10px;top:10px;z-index:20;width:36px;height:36px;background:#0009;color:#e8eef7;border:1px solid #7c9;border-radius:6px;font:18px system-ui;display:flex;align-items:center;justify-content:center;cursor:pointer;user-select:none';
+ document.body.append(fsB);
+ const toggleFs=()=>{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen().catch(()=>{})};
+ fsB.onclick=toggleFs;
  let o=null;const go=e=>{if(!o)return;const f=v=>{const a=Math.abs(v);return a<.07?0:Math.sign(v)*Math.pow(a,1.5)};TP.x=f(cl((e.clientX-o[0])/o[2],-1,1));TP.y=f(cl((e.clientY-o[1])/o[2],-1,1))};
  jy.onpointerdown=e=>{e.stopPropagation();e.preventDefault();aud0();intro=0;if(crash){reset();return}jy.setPointerCapture(e.pointerId);o=[e.clientX,e.clientY,95*VT.s/DP]};
  jy.onpointermove=e=>{if(jy.hasPointerCapture(e.pointerId))go(e)};
