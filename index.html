@@ -582,6 +582,7 @@ function updatePlayer(dt){
   camera.position.set(player.pos.x,player.pos.y+player.eye+bob,player.pos.z);
   camera.rotation.y = player.yaw;
   camera.rotation.x = player.pitch;
+  updateDbgLabel();
   if(performance.now()/1000 - player.lastHurt > 7 && player.health<100 && state.mode==='playing'){
     player.health = Math.min(100,player.health+6*dt);
   }
@@ -1848,6 +1849,18 @@ function resetRun(){
   rifleModel.visible = lobbyWeapon==='rifle'; launcherModel.visible = lobbyWeapon==='launcher';
   if(shotgunModel) shotgunModel.visible = lobbyWeapon==='shotgun';
   state.score = 0; state.kills = 0; state.playTime = 0;
+}
+let dbgLabel = null, dbgT = 0;
+function updateDbgLabel(){
+  if(!dbgLabel){
+    dbgLabel = document.createElement('div');
+    dbgLabel.style.cssText = 'position:fixed;left:8px;bottom:8px;z-index:9999;color:#9f9;font:12px monospace;background:rgba(0,0,0,.55);padding:4px 8px;pointer-events:none;white-space:pre';
+    document.body.appendChild(dbgLabel);
+  }
+  const now = performance.now();
+  if(now-dbgT<250) return;
+  dbgT = now;
+  dbgLabel.textContent = 'ASHFALL v2.4.0-sol2 | map '+lobbyMap+' | solY '+MAP_GROUND_Y.toFixed(2)+' | y '+player.pos.y.toFixed(2)+' | ground '+player.onGround;
 }
 function beginPlay(){
   initAudio();
