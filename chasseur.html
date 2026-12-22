@@ -3916,7 +3916,7 @@ function anim(dt){if(!view)return;st.forEach((g,i)=>g.rotation.x=-M.de*.45+(i?-1
 
 /* ---------- état ---------- */
 const S={},E={},IN={p:0,r:0,y:0},M={pit:0,bank:0,hdg:0,alt:0,cas:0,ma:0,nz:1,aoa:0,rr:0,vs:0,de:0,da:0,dr:0,ga:0,gb:0,ra:0,bd:0,br:0},K={},P=V3(0,0,0),V=V3(0,0,0),Wb=V3(0,0,0),Q=new THREE.Quaternion(),look={y:0,p:0};
-let crash='',paused=0,inv=0,Gnd=1,intro=1,drag=0,lk=0,DP=1,VT={s:1,tx:0,ty:0},view=0,zoom=22,cq=new THREE.Quaternion(),ht=0,last=0,ft=0;
+let crash='',paused=0,inv=0,Gnd=1,intro=1,drag=0,lk=0,DP=1,VT={s:1,tx:0,ty:0},view=0,zoom=22,cq=new THREE.Quaternion(),ht=0,last=0,ft=0,camY=1.68,camZ=-2.95;
 const HIT=[];
 function reset(){dTr=0;Object.assign(S,{gear:1,gp:1,fl:0,fp:0,sb:0,pb:1,hud:1,thr:0,start:0,ld:0,smoke:0,pc:0,night:0});Object.assign(E,{on:0,st:0,rpm:0,tf:0,ab:0,ftit:20,fuel:3800,ign:0});IN.p=IN.r=IN.y=0;P.set(0,1.82,1000);V.set(0,0,0);Wb.set(0,0,0);Q.identity();crash='';Gnd=1;ft=0}
 function fast(){E.on=1;E.st=0;E.rpm=70;E.ftit=500;S.fl=1;S.fp=1}
@@ -4013,7 +4013,7 @@ function cam3(dt){
  if(view){cq.slerp(new THREE.Quaternion().setFromEuler(new THREE.Euler(M.pit*D*.4,-M.hdg*D,0,'YXZ')),1-Math.exp(-dt*2.5));he.set(-(14+look.p)*D,look.y*D,0);
   cam.position.copy(P).add(V3(0,0,zoom).applyEuler(he).applyQuaternion(cq));cam.position.y=Math.max(cam.position.y,Math.max(H(cam.position.x,cam.position.z),-20)+1.5);
   cam.lookAt(P.clone().add(V3(0,.8,-5).applyQuaternion(cq)));dome.position.copy(cam.position);return}
- cam.position.copy(V3(0,1.6,-3.7).applyQuaternion(Q).add(P));
+ cam.position.copy(V3(0,camY,camZ).applyQuaternion(Q).add(P));
  if(E.on){const s=.004+.012*E.ab+.01*cl((M.aoa-15)/10,0,1);cam.position.x+=(R()-.5)*s;cam.position.y+=(R()-.5)*s}
  he.set(look.p*D,look.y*D,0);hq.setFromEuler(he);cam.quaternion.copy(Q).multiply(hq);dome.position.copy(cam.position)}
 
@@ -4144,7 +4144,7 @@ addEventListener('pointermove',e=>{if(drag&&e.pointerId==dragId)drag.drag(vp(e)[
 const pup=e=>{if(e.pointerId==dragId){drag=0;dragId=-1}if(lpH&&e.pointerId==lpId){clearTimeout(lpT);const g=lpH;lpH=0;if(e.type=='pointerup')g.fn()}
  if(e.pointerId==lkId){lk=0;lkId=-1;if(e.type=='pointerup'&&tapS&&performance.now()-tapS[2]<350&&Math.hypot(e.clientX-tapS[0],e.clientY-tapS[1])<14&&tapS[1]<innerHeight*.14){view^=1;look.y=look.p=0;rs()}tapS=0}};
 addEventListener('pointerup',pup);addEventListener('pointercancel',pup);
-addEventListener('dblclick',()=>{look.y=look.p=0});addEventListener('wheel',e=>{zoom=cl(zoom+e.deltaY*.02,12,90)});
+addEventListener('dblclick',()=>{look.y=look.p=0});addEventListener('wheel',e=>{if(view)zoom=cl(zoom+e.deltaY*.02,12,90);else camZ=cl(camZ+e.deltaY*.002,-4.6,-1.8)});
 addEventListener('keydown',e=>{aud0();intro=0;const k=e.key.toLowerCase();K[k]=1;if(k.startsWith('arrow')||k==' '||k=='tab')e.preventDefault();if(e.repeat)return;
  if(k=='tab'||k=='t'){view^=1;look.y=look.p=0;rs()}if(k=='e')tgl('start');if(k=='g')tgl('gear');if(k=='v')S.fl=1;if(k=='c')S.fl=0;if(k=='b')S.sb^=1;if(k=='k')S.pb^=1;if(k=='h')S.hud^=1;if(k=='x')fast();if(k=='enter')reset();if(k=='escape')paused^=1;if(k=='i')inv^=1;if(k=='j')hbg.visible=!hbg.visible;if(k=='p')S.pc^=1;if(k=='n')S.night^=1;if(k=='f'){if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen().catch(()=>{})}});
 addEventListener('keyup',e=>{K[e.key.toLowerCase()]=0});
