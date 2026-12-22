@@ -3977,9 +3977,9 @@ function step(dt){
  let GT=V3(0,0,0),on=0;const wv=Wb.clone().applyQuaternion(Q);QI.copy(Q).invert();
  if(S.gp>.9){const fh=V3(fw.x,0,fw.z).normalize(),rh=V3(-fh.z,0,fh.x),sa=cl(IN.y+IN.r,-1,1)*.65*cl(1-sp/110,.2,1),bk=K[' ']||S.pb?.5:0;
   AC.W.forEach(([x,z],i)=>{const rw=V3(x,WB,z).applyQuaternion(Q),pw=rw.clone().add(P),pen=Math.max(H(pw.x,pw.z),-20)-pw.y;if(pen<=0)return;on=1;
-   const pist=Math.abs(pw.x)<24&&Math.abs(pw.z)<1210,vp=V.clone().add(V3(0,0,0).crossVectors(wv,rw)),Fn=cl(3.5e5*Math.min(pen,.75)+4.5e4*Math.max(0,-vp.y)+3e6*Math.max(0,pen-.75),0,1.5e6),s=i?0:sa,
+   const pist=Math.abs(pw.x)<24&&Math.abs(pw.z)<1210,vp=V.clone().add(V3(0,0,0).crossVectors(wv,rw)),Fn=cl(3.5e5*Math.min(pen,.75)+2.2e5*(-vp.y)+3e6*Math.max(0,pen-.75),0,1.5e6),s=i?0:sa,
    wf=fh.clone().multiplyScalar(Math.cos(s)).addScaledVector(rh,Math.sin(s)),wl=rh.clone().multiplyScalar(Math.cos(s)).addScaledVector(fh,-Math.sin(s)),
-   vf=vp.dot(wf),vl=vp.dot(wl),ml=pist?.85:.55,Fw=V3(0,Fn,0).addScaledVector(wf,-Math.tanh(vf*6)*((pist?.02:.07)+(i?bk*(pist?1:.6):0))*Fn).addScaledVector(wl,-cl(vl*1.5e4,-ml*Fn,ml*Fn));
+   vf=vp.dot(wf),vl=vp.dot(wl),ml=pist?.85:.55,Fw=V3(0,Fn,0).addScaledVector(wf,-Math.tanh(vf*6)*((pist?.02:.07)+(i?bk*(pist?1:.6):0))*Fn).addScaledVector(wl,-cl(vl*8e3,-ml*Fn,ml*Fn));
    F.add(Fw);GT.add(V3(0,0,0).crossVectors(rw,Fw).applyQuaternion(QI))})}
  Gnd=on;M.nz+=(F.dot(up)/(m*G)-M.nz)*.2;F.y-=m*G;
  if(agl<16){RM.makeRotationFromQuaternion(Q);const R_=RM.elements;
@@ -3995,7 +3995,7 @@ function step(dt){
  const sas=cl(qb/2e4,.15,1);
  p-=p*1.1*sas*dt;q-=q*.9*sas*dt;r-=r*.9*sas*dt;
  p=cl(p,-2.2,2.2);q=cl(q,-1.5,1.5);r=cl(r,-1.5,1.5);
- if(agl<3&&sp<45){const gd=cl(dt*4,0,1);p-=p*gd;q-=q*gd;r-=r*gd}
+ if(agl<3&&sp<45){const gd=cl(dt*4,0,1);p-=p*gd;q-=q*gd;r-=r*gd*2.5}
  Wb.set(q,-r,-p);V.addScaledVector(F,dt/m);P.addScaledVector(V,dt);
  const w=Wb.length();if(w>1e-6)Q.multiply(QW.setFromAxisAngle(Wb.clone().divideScalar(w),w*dt)).normalize()}
 function meas(dt){
@@ -4016,7 +4016,9 @@ function cam3(dt){
   cam.lookAt(P.clone().add(V3(0,.8,-5).applyQuaternion(cq)));dome.position.copy(cam.position);return}
  cam.position.copy(V3(0,camY,camZ).applyQuaternion(Q).add(P));
  if(E.on){const s=.004+.012*E.ab+.01*cl((M.aoa-15)/10,0,1);cam.position.x+=(R()-.5)*s;cam.position.y+=(R()-.5)*s}
- he.set(look.p*D,look.y*D,0);hq.setFromEuler(he);cam.quaternion.copy(Q).multiply(hq);dome.position.copy(cam.position)}
+ he.set(look.p*D,look.y*D,0);hq.setFromEuler(he);cam.quaternion.copy(Q).multiply(hq);dome.position.copy(cam.position);
+ const vw=innerWidth,vh=innerHeight,vs=Math.min(vw/1600,vh/900),vty=vh-900*vs;
+ cam.setViewOffset(vw,vh,0,Math.round(vh/2-vty-345*vs),vw,vh)}
 
 /* ---------- cockpit 2D ---------- */
 const ang=(v,a,b,A,B)=>(A+(cl(v,a,b)-a)/(b-a)*(B-A))*D;
