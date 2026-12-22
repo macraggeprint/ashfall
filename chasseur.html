@@ -22,7 +22,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
 #menu button small{display:block;font-weight:400;font-size:12px;color:#9fb2c4;margin-top:4px}
 </style></head><body>
 <canvas id="w"></canvas><canvas id="c"></canvas><div id="g"></div><div id="t"></div><div id="m">Cliquez ici pour activer le clavier</div>
-<div id="menu"><h1>Choisissez votre avion</h1><button data-p="a7">A-7 Corsair II<small>Avion d’attaque monoréacteur — agile</small></button><button data-p="a10">A-10 Thunderbolt II<small>Avion d’attaque bimoteur — robuste</small></button></div>
+<div id="menu"><h1>Choisissez votre avion</h1><button data-p="a7">A-7 Corsair II<small>Avion d’attaque monoréacteur — agile</small></button><button data-p="a10">A-10 Thunderbolt II<small>Avion d’attaque bimoteur — robuste</small></button><button data-p="f16">F-16 Fighting Falcon<small>Chasseur multirôle — réactif</small></button></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>( function () {
 
@@ -3862,6 +3862,7 @@ const HB=[[0.0,1.48,-4.01,0.64,0.41,0.9,0],[-0.0,-0.03,5.54,0.11,0.16,0.76,5],[-
 const envA7=(()=>{const g=new THREE.SphereGeometry(50,32,16),p=g.attributes.position,cs=[],mx=(a,b,t)=>a+(b-a)*t;for(let i=0;i<p.count;i++){const h=p.getY(i)/50,t=Math.pow(Math.abs(h),.5);cs.push(...(h>0?[mx(.78,.3,t),mx(.86,.5,t),mx(.95,.85,t)]:[mx(.62,.28,t),mx(.66,.32,t),mx(.6,.22,t)]))}g.setAttribute('color',new THREE.Float32BufferAttribute(cs,3));const sc=new THREE.Scene();sc.add(new THREE.Mesh(g,new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.BackSide})));return pg.fromScene(sc,0,.1,200).texture})();
 const a7fix=m=>{m.envMap=envA7;m.envMapIntensity=.45;m.metalness=.3;m.roughness=.55;if(m.map)m.map.encoding=THREE.sRGBEncoding;if(m.color)m.color.multiplyScalar(.85);m.needsUpdate=true};
 let a7st,a7rud;
+const f16parts=plane.children.slice();
 while(plane.children.length)plane.remove(plane.children[0]);
 const hbg=new THREE.Group();hbg.visible=false;plane.add(hbg);
 {const EG=new THREE.EdgesGeometry(new THREE.BoxGeometry(2,2,2)),LM=[0x4dff88,0x4dffd0,0xffb347,0xff5a4b,0xb48cff,0xffe14d].map(c=>new THREE.LineBasicMaterial({color:c}));
@@ -3912,9 +3913,11 @@ function finishLoad(sc,key){
 function loadA7(){const b=atob($('a7').textContent.trim()),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);
  new THREE.GLTFLoader().parse(u.buffer,'',g=>finishLoad(g.scene,'a7'),e=>console.error(e))}
 function loadA10(){new THREE.GLTFLoader().load('https://raw.githubusercontent.com/macraggeprint/macraggeprint-eldoria/HEAD/a10_thunderbolt_ii.glb',g=>finishLoad(g.scene,'a10'),undefined,e=>{console.error(e);toast('Erreur chargement A-10')})}
+function loadF16(){f16parts.forEach(c=>plane.add(c))}
 const a7sh=new THREE.Mesh(new THREE.PlaneGeometry(14,17).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({map:(()=>{const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d');g.fillStyle='#000';g.beginPath();[[64,6],[70,50],[124,86],[124,92],[70,84],[68,112],[84,120],[84,124],[44,124],[44,120],[60,112],[58,84],[4,92],[4,86],[58,50]].forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.closePath();g.fill();return new THREE.CanvasTexture(c)})(),transparent:true,opacity:.4,depthWrite:false,fog:false}));a7sh.renderOrder=1;scene.add(a7sh);
 anim=function(dt){const a=P.y-Math.max(H(P.x,P.z),-20),sx=P.x-.75*a,sz=P.z-.5*a,gy=Math.max(H(sx,sz),-20);a7sh.position.set(sx,gy+.15,sz);a7sh.rotation.y=-M.hdg*D;a7sh.material.opacity=.42*cl((a-4)/6,0,1)*cl(1-a/350,0,1);a7sh.visible=gy>-19;
- if(!view)return;if(a7st)a7st.rotation.x=-M.de*.35;if(a7rud)a7rud.rotation.y=M.dr*.35;a7gr.visible=CUR.key!=='a10'&&S.gp>.02;a7gr.scale.y=Math.max(S.gp,.01)};
+ if(!view)return;if(a7st)a7st.rotation.x=-M.de*.35;if(a7rud)a7rud.rotation.y=M.dr*.35;a7gr.visible=CUR.key==='a7'&&S.gp>.02;a7gr.scale.y=Math.max(S.gp,.01);
+ if(CUR.key==='f16'){st.forEach((g,i)=>g.rotation.x=-M.de*.45+(i?-1:1)*M.da*.3);rud.rotation.y=M.dr*.35;fl.visible=E.ab>.02;fl.scale.z=.3+E.ab;gr.visible=S.gp>.02;gr.scale.y=S.gp;fa.forEach((g,i)=>g.rotation.x=(i?-1:1)*M.da*.35+S.fp*.35);strobe.visible=performance.now()%1200<80;glow.color.setRGB(.1+E.tf*.5+E.ab*.4,.05+E.tf*.15+E.ab*.25,.03+E.ab*.2);fl.scale.x=fl.scale.y=.9+Math.random()*.15}};
 /* aéroport et soleil */
 {const add=(g,m,x,y,z)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);scene.add(o);return o};
 for(let i=0;i<3;i++)add(new THREE.CylinderGeometry(15,15,34,20,1,false,0,Math.PI).rotateZ(Math.PI/2),mt(0x9aa2a8,{side:THREE.DoubleSide}),110,0,-150+i*55);
@@ -4213,6 +4216,7 @@ rs();
 {const menu=$('menu');menu.querySelectorAll('button').forEach(b=>b.onclick=()=>{
  const k=b.dataset.p;CUR.key=k;
  if(k==='a10'){CUR.mass=18000;camY=2.5;camZ=-4;Object.assign(AC,{S:47,b:17.5,T0:80e3});loadA10();toast('A-10 Thunderbolt II')}
+ else if(k==='f16'){CUR.mass=12000;camY=1.55;camZ=-2.6;Object.assign(AC,{S:28,b:10,T0:95e3});loadF16();toast('F-16 Fighting Falcon')}
  else{CUR.mass=10500;camY=1.68;camZ=-2.95;Object.assign(AC,{S:34.8,b:11.8,T0:66.7e3});loadA7();toast('A-7 Corsair II')}
  menu.style.display='none';reset();meas(.016);requestAnimationFrame(loop);})}
 </script></body></html>
