@@ -3896,19 +3896,21 @@ const fMat=new THREE.ShaderMaterial({uniforms:{map:{value:fireTex}},
  transparent:true,depthWrite:false,blending:THREE.AdditiveBlending});
 const firePoints=new THREE.Points(fGeo,fMat);firePoints.frustumCulled=false;scene.add(firePoints);
 let fireAcc=0,fCursor=0;
-const CUR={key:'a7',mass:10500,nozzles:[V3(0,0,7.8)]};
+const CUR={key:'a7',mass:10500,nozzles:[V3(0,0,7.8)],hb:null};
 const txTex=s=>{const i=new Image(),t=new THREE.Texture(i);i.onload=()=>{t.needsUpdate=true};i.src=s;t.flipY=false;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=8;return t};
 const MODEL_ROT={a10:Math.PI,f4:Math.PI/2,l39:Math.PI,f117:Math.PI};
 function finishLoad(sc,key){
  sc.traverse(o=>{if(!o.isMesh)return;o.castShadow=o.receiveShadow=true;const m=o.material;
-  if(key==='a7'){const t=TX[m.name]||{};if(t.b){m.map=txTex(t.b);m.color.set(0xffffff)}if(t.n)m.normalMap=txTex(t.n)}
-  a7fix(m);
-  if(key!=='a7'&&key!=='f16'){if(m.metalness!==undefined)m.metalness=Math.min(m.metalness,.5);if(m.roughness!==undefined)m.roughness=Math.max(m.roughness,.4);m.envMapIntensity=.7}
+  if(key==='a7'){const t=TX[m.name]||{};if(t.b){m.map=txTex(t.b);m.color.set(0xffffff)}if(t.n)m.normalMap=txTex(t.n);a7fix(m)}
+  else if(key!=='f16'){if(!m.envMap){m.envMap=envA7;m.envMapIntensity=.5}if(m.map)m.map.encoding=THREE.sRGBEncoding;m.needsUpdate=true}
   if(/glass|window/i.test(m.name)){m.transparent=true;m.opacity=.35;m.depthWrite=false;m.roughness=.05;m.metalness=.9}
   m.needsUpdate=true});
  if(key!=='a7'&&key!=='f16'){sc.rotation.y=MODEL_ROT[key]||Math.PI;sc.updateMatrixWorld(true);
-  const box=new THREE.Box3().setFromObject(sc),c=box.getCenter(V3(0,0,0));
-  sc.position.set(-c.x,-1.95-box.min.y,-c.z)}
+  const box=new THREE.Box3().setFromObject(sc),c=box.getCenter(V3(0,0,0)),sz=box.getSize(V3(0,0,0));
+  CUR.model=sc;CUR.baseY=-1.95-box.min.y;
+  sc.position.set(-c.x,CUR.baseY+(CUR.yOff||0),-c.z);
+  const cy=c.y+sc.position.y;
+  CUR.hb=[[0,cy,0,sz.x*.18,sz.y*.35,sz.z*.45,0],[0,cy,0,sz.x*.48,sz.y*.08,sz.z*.18,1],[0,cy+sz.y*.1,sz.z*.35,sz.x*.15,sz.y*.25,sz.z*.15,2]]}
  plane.add(sc);
  if(key==='a7'){const pv=(n,x,y,z)=>{let o;sc.traverse(c=>{if(!o&&(c.userData.name===n||c.name===n))o=c});if(!o)return;const k=new THREE.Group();k.position.set(x,y,z);plane.add(k);k.attach(o);return k};
   a7st=pv('stab',0,(MT.stab[0][1]+MT.stab[1][1])/2,MT.stab[0][2]+.4*(MT.stab[1][2]-MT.stab[0][2]));
@@ -4002,8 +4004,8 @@ function step(dt){
    vf=vp.dot(wf),vl=vp.dot(wl),ml=pist?.85:.55,Fw=V3(0,Fn,0).addScaledVector(wf,-Math.tanh(vf*6)*((pist?.02:.07)+(i?bk*(pist?1:.6):0))*Fn).addScaledVector(wl,-cl(vl*8e3,-ml*Fn,ml*Fn));
    F.add(Fw);GT.add(V3(0,0,0).crossVectors(rw,Fw).applyQuaternion(QI))})}
  Gnd=on;M.nz+=(F.dot(up)/(m*G)-M.nz)*.2;F.y-=m*G;
- if(agl<16&&CUR.key==='a7'){RM.makeRotationFromQuaternion(Q);const R_=RM.elements;
-  for(const b of HB){const lx=b[0]+(R_[1]>0?-1:1)*b[3],ly=b[1]+(R_[5]>0?-1:1)*b[4],lz=b[2]+(R_[9]>0?-1:1)*b[5],
+ if(agl<16&&(CUR.hb||CUR.key==='a7')){RM.makeRotationFromQuaternion(Q);const R_=RM.elements;
+  for(const b of (CUR.hb||HB)){const lx=b[0]+(R_[1]>0?-1:1)*b[3],ly=b[1]+(R_[5]>0?-1:1)*b[4],lz=b[2]+(R_[9]>0?-1:1)*b[5],
    ox=R_[0]*lx+R_[4]*ly+R_[8]*lz,oy=R_[1]*lx+R_[5]*ly+R_[9]*lz,oz=R_[2]*lx+R_[6]*ly+R_[10]*lz;if(P.y+oy>gnd+8)continue;
    const g=Math.max(H(P.x+ox,P.z+oz),-20),pen=g-(P.y+oy);if(pen<=0)continue;
    const rw=V3(ox,oy,oz),vp=V.clone().add(V3(0,0,0).crossVectors(wv,rw)),vnn=Math.max(0,-vp.y);
@@ -4169,7 +4171,7 @@ const pup=e=>{if(e.pointerId==dragId){drag=0;dragId=-1}if(lpH&&e.pointerId==lpId
 addEventListener('pointerup',pup);addEventListener('pointercancel',pup);
 addEventListener('dblclick',()=>{look.y=look.p=0});addEventListener('wheel',e=>{if(view)zoom=cl(zoom+e.deltaY*.02,12,90);else camZ=cl(camZ+e.deltaY*.002,-4.6,-1.8)});
 addEventListener('keydown',e=>{aud0();intro=0;const k=e.key.toLowerCase();K[k]=1;if(k.startsWith('arrow')||k==' '||k=='tab')e.preventDefault();if(e.repeat)return;
- if(k=='tab'||k=='t'){view^=1;look.y=look.p=0;rs()}if(k=='e')tgl('start');if(k=='g')tgl('gear');if(k=='v')S.fl=1;if(k=='c')S.fl=0;if(k=='b')S.sb^=1;if(k=='k')S.pb^=1;if(k=='h')S.hud^=1;if(k=='x')fast();if(k=='enter')reset();if(k=='escape')paused^=1;if(k=='i')inv^=1;if(k=='j')hbg.visible=!hbg.visible;if(k=='p')S.pc^=1;if(k=='n')S.night^=1;if(k=='f'){if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen().catch(()=>{})}});
+ if(k=='tab'||k=='t'){view^=1;look.y=look.p=0;rs()}if(k=='e')tgl('start');if(k=='g')tgl('gear');if(k=='v')S.fl=1;if(k=='c')S.fl=0;if(k=='b')S.sb^=1;if(k=='k')S.pb^=1;if(k=='h')S.hud^=1;if(k=='x')fast();if(k=='enter')reset();if(k=='escape')paused^=1;if(k=='i')inv^=1;if(k=='j')hbg.visible=!hbg.visible;if(k=='p')S.pc^=1;if(k=='n')S.night^=1;if(k=='f'){if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen().catch(()=>{})}if(k=='['||k==']'){if(CUR.model&&CUR.baseY!==undefined){CUR.yOff=(CUR.yOff||0)+(k=='['?.25:-.25);CUR.model.position.y=CUR.baseY+CUR.yOff;toast('Hauteur modèle : '+CUR.yOff.toFixed(2)+' m')}}});
 addEventListener('keyup',e=>{K[e.key.toLowerCase()]=0});
 const KEYS='↑↓ profondeur (↓ tire) · ←→ roulis · Q/D palonnier · Z/S gaz · G train · V/C volets · B aérofrein · Espace freins · K frein de parc · H HUD · J hitboxes · Tab ou T vue cockpit / 3e personne · molette zoom · glisser : regarder · Échap pause · Entrée recommencer';
 const TH='MANCHE : glisse sur le manche central (vers le bas = cabrer)\nGAZ : glisse la manette de gauche\nINTERRUPTEURS : touche-les (appui long DÉMAR. = en vol, HUD = hitboxes)\nVUE : touche le haut de l’écran';
@@ -4219,7 +4221,7 @@ function loop(t){requestAnimationFrame(loop);const dt=Math.min(.05,(t-last)/1000
 const air=()=>{reset();fast();Object.assign(S,{pb:0,gear:0,gp:0,fl:0,fp:0,thr:.77});E.rpm=98;P.set(0,1500,3000);V.set(0,0,-220);Gnd=0;toast('En vol : A-7 à 1 500 m')};
 rs();
 {const menu=$('menu');menu.querySelectorAll('button').forEach(b=>b.onclick=()=>{
- const k=b.dataset.p;CUR.key=k;
+ const k=b.dataset.p;CUR.key=k;CUR.hb=null;CUR.yOff=0;CUR.model=null;CUR.baseY=undefined;
  if(k==='a10'){CUR.mass=18000;CUR.nozzles=[V3(-1.8,.3,5.5),V3(1.8,.3,5.5)];camY=2.5;camZ=-4;Object.assign(AC,{S:47,b:17.5,T0:80e3});loadA10();toast('A-10 Thunderbolt II')}
  else if(k==='f16'){CUR.mass=12000;CUR.nozzles=[V3(0,0,7.8)];camY=1.55;camZ=-2.6;Object.assign(AC,{S:28,b:10,T0:95e3});loadF16();toast('F-16 Fighting Falcon')}
  else if(k==='f4'){CUR.mass=14000;CUR.nozzles=[V3(-.8,0,7),V3(.8,0,7)];camY=2;camZ=-4;Object.assign(AC,{S:49,b:11.7,T0:110e3});loadGLB('f4.glb','f4');toast('F-4 Phantom II')}
