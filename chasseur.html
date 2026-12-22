@@ -15,8 +15,14 @@ canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
 #jy{position:fixed;z-index:5;left:0;top:0;width:150px;height:150px;background:none;border:0}#jy #jk{display:none}
 #jk{position:absolute;left:42px;top:42px;width:46px;height:46px;border-radius:50%;background:#9fcc;pointer-events:none}
 @media(max-width:700px),(max-height:500px){#t{font-size:10px;max-width:210px}#m{font-size:13px;width:60%}}
+#menu{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:radial-gradient(circle at 50% 40%,#16202e,#05070a);font:600 15px system-ui,sans-serif;color:#e8eef7}
+#menu h1{font-size:26px;margin:0 0 8px;text-shadow:0 2px 8px #000}
+#menu button{background:#1c2733;color:#e8eef7;border:1px solid #7c9;border-radius:10px;padding:16px 34px;font:600 17px system-ui;cursor:pointer;min-width:280px;transition:background .15s}
+#menu button:hover{background:#2c4054}
+#menu button small{display:block;font-weight:400;font-size:12px;color:#9fb2c4;margin-top:4px}
 </style></head><body>
 <canvas id="w"></canvas><canvas id="c"></canvas><div id="g"></div><div id="t"></div><div id="m">Cliquez ici pour activer le clavier</div>
+<div id="menu"><h1>Choisissez votre avion</h1><button data-p="a7">A-7 Corsair II<small>Avion d’attaque monoréacteur — agile</small></button><button data-p="a10">A-10 Thunderbolt II<small>Avion d’attaque bimoteur — robuste</small></button></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>( function () {
 
@@ -3888,18 +3894,24 @@ const fMat=new THREE.ShaderMaterial({uniforms:{map:{value:fireTex}},
  transparent:true,depthWrite:false,blending:THREE.AdditiveBlending});
 const firePoints=new THREE.Points(fGeo,fMat);firePoints.frustumCulled=false;scene.add(firePoints);
 let fireAcc=0,fCursor=0;
-{const b=atob($('a7').textContent.trim()),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);
- const tx=s=>{const i=new Image(),t=new THREE.Texture(i);i.onload=()=>{t.needsUpdate=true};i.src=s;t.flipY=false;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=8;return t};
- new THREE.GLTFLoader().parse(u.buffer,'',g=>{const sc=g.scene;
-  sc.traverse(o=>{if(!o.isMesh)return;o.castShadow=o.receiveShadow=true;const m=o.material,t=TX[m.name]||{};
-   if(t.b){m.map=tx(t.b);m.color.set(0xffffff)}if(t.n)m.normalMap=tx(t.n);
-   a7fix(m);
-   if(/glass/i.test(m.name)){m.transparent=true;m.opacity=.3;m.depthWrite=false;m.roughness=.05;m.metalness=.9}
-   m.needsUpdate=true});
-  plane.add(sc);
-  const pv=(n,x,y,z)=>{let o;sc.traverse(c=>{if(!o&&(c.userData.name===n||c.name===n))o=c});if(!o)return;const k=new THREE.Group();k.position.set(x,y,z);plane.add(k);k.attach(o);return k};
+const CUR={key:'a7',mass:10500};
+const txTex=s=>{const i=new Image(),t=new THREE.Texture(i);i.onload=()=>{t.needsUpdate=true};i.src=s;t.flipY=false;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=8;return t};
+function finishLoad(sc,key){
+ sc.traverse(o=>{if(!o.isMesh)return;o.castShadow=o.receiveShadow=true;const m=o.material;
+  if(key==='a7'){const t=TX[m.name]||{};if(t.b){m.map=txTex(t.b);m.color.set(0xffffff)}if(t.n)m.normalMap=txTex(t.n)}
+  a7fix(m);
+  if(/glass|window/i.test(m.name)){m.transparent=true;m.opacity=.35;m.depthWrite=false;m.roughness=.05;m.metalness=.9}
+  m.needsUpdate=true});
+ if(key==='a10'){sc.rotation.y=Math.PI;sc.updateMatrixWorld(true);
+  const box=new THREE.Box3().setFromObject(sc),c=box.getCenter(V3(0,0,0));
+  sc.position.set(-c.x,-box.min.y,-c.z)}
+ plane.add(sc);
+ if(key==='a7'){const pv=(n,x,y,z)=>{let o;sc.traverse(c=>{if(!o&&(c.userData.name===n||c.name===n))o=c});if(!o)return;const k=new THREE.Group();k.position.set(x,y,z);plane.add(k);k.attach(o);return k};
   a7st=pv('stab',0,(MT.stab[0][1]+MT.stab[1][1])/2,MT.stab[0][2]+.4*(MT.stab[1][2]-MT.stab[0][2]));
-  a7rud=pv('rud',0,(MT.rud[0][1]+MT.rud[1][1])/2,MT.rud[0][2]+.15)},e=>console.error(e))}
+  a7rud=pv('rud',0,(MT.rud[0][1]+MT.rud[1][1])/2,MT.rud[0][2]+.15)}}
+function loadA7(){const b=atob($('a7').textContent.trim()),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);
+ new THREE.GLTFLoader().parse(u.buffer,'',g=>finishLoad(g.scene,'a7'),e=>console.error(e))}
+function loadA10(){new THREE.GLTFLoader().load('https://raw.githubusercontent.com/macraggeprint/macraggeprint-eldoria/HEAD/a10_thunderbolt_ii.glb',g=>finishLoad(g.scene,'a10'),undefined,e=>{console.error(e);toast('Erreur chargement A-10')})}
 const a7sh=new THREE.Mesh(new THREE.PlaneGeometry(14,17).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({map:(()=>{const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d');g.fillStyle='#000';g.beginPath();[[64,6],[70,50],[124,86],[124,92],[70,84],[68,112],[84,120],[84,124],[44,124],[44,120],[60,112],[58,84],[4,92],[4,86],[58,50]].forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.closePath();g.fill();return new THREE.CanvasTexture(c)})(),transparent:true,opacity:.4,depthWrite:false,fog:false}));a7sh.renderOrder=1;scene.add(a7sh);
 anim=function(dt){const a=P.y-Math.max(H(P.x,P.z),-20),sx=P.x-.75*a,sz=P.z-.5*a,gy=Math.max(H(sx,sz),-20);a7sh.position.set(sx,gy+.15,sz);a7sh.rotation.y=-M.hdg*D;a7sh.material.opacity=.42*cl((a-4)/6,0,1)*cl(1-a/350,0,1);a7sh.visible=gy>-19;
  if(!view)return;if(a7st)a7st.rotation.x=-M.de*.35;if(a7rud)a7rud.rotation.y=M.dr*.35;a7gr.visible=S.gp>.02;a7gr.scale.y=Math.max(S.gp,.01)};
@@ -3946,7 +3958,7 @@ function ctl(dt){if(S.thr>.4)S.pb=0;if(K.z&&!E.on&&E.fuel>0){fast();S.pb=0}
 /* ---------- physique de vol (6 degrés de liberté, A-7 Corsair II) ---------- */
 const LBL=['le fuselage','une aile','l’empennage','la dérive','une charge externe','la crosse ou la sonde'],QI=new THREE.Quaternion(),QW=new THREE.Quaternion(),RM=new THREE.Matrix4(),GU=V3(0,0,0);let dTr=0,sSide=1,scT=0;
 function step(dt){
- const ax=(x,y,z)=>V3(x,y,z).applyQuaternion(Q),fw=ax(0,0,-1),up=ax(0,1,0),rt=ax(1,0,0),m=10500+E.fuel,ik=m/13500,Ir=AC.Ir*ik,Ip=AC.Ip*ik,Iw=AC.Iw*ik,h=P.y+ELEV,
+ const ax=(x,y,z)=>V3(x,y,z).applyQuaternion(Q),fw=ax(0,0,-1),up=ax(0,1,0),rt=ax(1,0,0),m=CUR.mass+E.fuel,ik=m/13500,Ir=AC.Ir*ik,Ip=AC.Ip*ik,Iw=AC.Iw*ik,h=P.y+ELEV,
  gnd=Math.max(H(P.x,P.z),-20),agl=P.y-gnd,rho=1.225*Math.pow(Math.max(.05,1-2.2558e-5*h),4.2559),
  gn=()=>(R()+R()+R()-1.5)*.8,ag=Math.exp(-dt/2.5),kg=(.45+Math.exp(-agl/700))*.55*Math.sqrt(1-ag*ag)*2.4;
  const tf=t=>Math.sin(t*1.7)*Math.sin(t*.43+1.3)*Math.sin(t*2.9+.7),tg=(P.x*.001+P.z*.0007);
@@ -4197,5 +4209,10 @@ function loop(t){requestAnimationFrame(loop);const dt=Math.min(.05,(t-last)/1000
  jy.onpointermove=e=>{if(jy.hasPointerCapture(e.pointerId))go(e)};
  jy.onpointerup=jy.onpointercancel=()=>{o=null;TP.x=TP.y=0}}
 const air=()=>{reset();fast();Object.assign(S,{pb:0,gear:0,gp:0,fl:0,fp:0,thr:.77});E.rpm=98;P.set(0,1500,3000);V.set(0,0,-220);Gnd=0;toast('En vol : A-7 à 1 500 m')};
-rs();reset();meas(.016);requestAnimationFrame(loop);
+rs();
+{const menu=$('menu');menu.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+ const k=b.dataset.p;CUR.key=k;
+ if(k==='a10'){CUR.mass=18000;camY=2.5;camZ=-4;Object.assign(AC,{S:47,b:17.5,T0:80e3});loadA10();toast('A-10 Thunderbolt II')}
+ else{CUR.mass=10500;camY=1.68;camZ=-2.95;Object.assign(AC,{S:34.8,b:11.8,T0:66.7e3});loadA7();toast('A-7 Corsair II')}
+ menu.style.display='none';reset();meas(.016);requestAnimationFrame(loop);})}
 </script></body></html>
