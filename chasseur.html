@@ -3660,18 +3660,20 @@ const H=(x,z)=>{const f=sm((Math.hypot(x,z)-2600)/2800);if(!f)return 0;const a=f
 
 /* ---------- monde 3D ---------- */
 const C2=$('c'),X=C2.getContext('2d'),ren=new THREE.WebGLRenderer({canvas:$('w'),antialias:true}),scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(70,1,.3,70000);
-scene.fog=new THREE.FogExp2(HZ,.000075);scene.add(new THREE.HemisphereLight(0xd6e6ff,0x5a6a3c,.9));
+scene.fog=new THREE.FogExp2(HZ,.000075);const hemi=new THREE.HemisphereLight(0xd6e6ff,0x5a6a3c,.9);scene.add(hemi);
 const sun=new THREE.DirectionalLight(0xfff1d8,1.1);sun.position.set(3,4,2);scene.add(sun,sun.target);ren.shadowMap.enabled=true;sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-30,right:30,top:30,bottom:-30,near:1,far:500});sun.shadow.camera.updateProjectionMatrix();sun.shadow.bias=-.0004;sun.shadow.normalBias=.02;
 const dg=new THREE.SphereGeometry(40000,24,16),dpos=dg.attributes.position,dc=[],c1=new THREE.Color(HZ),c2=new THREE.Color(0x2f67c4),c3=new THREE.Color();
 for(let i=0;i<dpos.count;i++){c3.copy(c1).lerp(c2,Math.pow(cl(dpos.getY(i)/40000,0,1),.5));dc.push(c3.r,c3.g,c3.b)}
 dg.setAttribute('color',new THREE.Float32BufferAttribute(dc,3));
 const dome=new THREE.Mesh(dg,new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.BackSide,fog:false,depthWrite:false}));scene.add(dome);
-const U={t:{value:0}},GL=`float hh(vec2 p){vec3 q=fract(p.xyx*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
+const U={t:{value:0},night:{value:0}},GL=`uniform float night;
+float hh(vec2 p){vec3 q=fract(p.xyx*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
 float nz(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hh(i),hh(i+vec2(1,0)),f.x),mix(hh(i+vec2(0,1)),hh(i+1.),f.x),f.y);}
 float fb(vec2 p){float s=0.,a=.5;for(int i=0;i<4;i++){s+=a*nz(p);p=p*2.07+7.;a*=.5;}return s;}
 vec3 fog(vec3 c,vec3 w){float d=length(w-cameraPosition)*.00006*(1.+1.6*exp(-max(w.y,0.)*.0008));
 vec3 fc=mix(vec3(.65,.78,.92),vec3(.55,.65,.78),smoothstep(0.,2000.,w.y-cameraPosition.y));
 fc+=vec3(.15,.08,0.)*pow(max(dot(normalize(w-cameraPosition),normalize(vec3(3,4,2))),0.),5.);
+fc=mix(fc,vec3(.015,.025,.06),night);
 return mix(c,fc,1.-exp(-d*d));}
 varying vec3 w,n;`,
 VS=`varying vec3 w,n;void main(){vec4 q=modelMatrix*vec4(position,1.);w=q.xyz;n=normal;gl_Position=projectionMatrix*viewMatrix*q;}`,
@@ -3711,9 +3713,10 @@ if((p.x>22.&&p.x<135.&&p.y>-385.&&p.y<-270.)||(p.x>22.&&p.x<34.&&abs(p.y)<1150.)
 vec3 N=normalize(normalize(n)+(vec3(fb(p*.014),.5,fb(p*.014+7.))-.5)*1.8*smoothstep(2.,90.,h));
 float ndl=max(dot(N,normalize(vec3(3,4,2))),0.);
 float cloudLight=1.-.55*smoothstep(.5,.66,fb(p*.0005+t*.012));
-float l=ndl*cloudLight;
-vec3 ambient=vec3(.38,.46,.62)+vec3(.1,.12,.15)*N.y;
-vec3 lit=pow(col*(ambient+vec3(1.2,1.05,.82)*l*.95),vec3(1.1))*1.12;
+float l=ndl*cloudLight*mix(1.,.22,night);
+vec3 ambient=mix(vec3(.38,.46,.62)+vec3(.1,.12,.15)*N.y,vec3(.035,.05,.11)+vec3(.02,.03,.06)*N.y,night);
+vec3 sunCol=mix(vec3(1.2,1.05,.82),vec3(.3,.4,.65),night);
+vec3 lit=pow(col*(ambient+sunCol*l*.95),vec3(1.1))*1.12;
 gl_FragColor=vec4(fog(lit,w),1.);}`,
 WFS=`uniform float t;void main(){vec2 p=w.xz*.04;
 float w1=nz(p+vec2(t*.6,t*.3))-nz(p*1.7-vec2(t*.4,t*.2));
@@ -3722,12 +3725,13 @@ float w3=nz(p*9.-vec2(t*1.3,t*.8))-.5;
 float w4=nz(p*17.+vec2(t*2.1,t*1.1))-.5;
 vec3 N=normalize(vec3(w1+.5*w2+.25*w3+.12*w4,5.,nz(p*1.3-vec2(t*.5,5.))-nz(p*2.1+vec2(t*.3,5.))+.5*(nz(p*4.3-vec2(t,5.))-.5)+.25*w3+.12*w4));
 vec3 v=normalize(cameraPosition-w);float fr=pow(1.-max(dot(v,N),0.),3.);
-vec3 deep=vec3(.02,.12,.18),shal=vec3(.08,.28,.35),sky=vec3(.62,.74,.92);
-vec3 water=mix(deep,shal,.3+.4*N.y)+mix(sky,vec3(.8,.85,.95),fr)*.12+.8*fr*sky;
+vec3 deep=vec3(.02,.12,.18),shal=vec3(.08,.28,.35),sky=mix(vec3(.62,.74,.92),vec3(.03,.05,.12),night);
+vec3 water=(mix(deep,shal,.3+.4*N.y)+mix(sky,vec3(.8,.85,.95),fr)*.12+.8*fr*sky)*mix(1.,.35,night);
 float spec=pow(max(dot(reflect(-normalize(vec3(3,4,2)),N),v),0.),180.);
 float spec2=pow(max(dot(reflect(-normalize(vec3(3,4,2)),N),v),0.),20.)*.3;
-vec3 foam=smoothstep(.75,.95,N.y)*smoothstep(.3,.7,fb(p*3.+t*.2))*.15;
-gl_FragColor=vec4(fog(water+vec3(1.,.9,.65)*(spec+spec2)+foam,w),1.);}`;
+vec3 foam=smoothstep(.75,.95,N.y)*smoothstep(.3,.7,fb(p*3.+t*.2))*.15*mix(1.,.3,night);
+vec3 specCol=mix(vec3(1.,.9,.65),vec3(.55,.65,1.),night);
+gl_FragColor=vec4(fog(water+specCol*(spec+spec2)+foam,w),1.);}`;
 {const g=new THREE.PlaneGeometry(2,2,420,420).rotateX(-Math.PI/2),p=g.attributes.position,f=u=>60000*(.12*u+.88*u*u*u);
  for(let i=0;i<p.count;i++){const x=f(p.getX(i)),z=f(p.getZ(i));p.setXYZ(i,x,H(x,z),z)}g.computeVertexNormals();
  scene.add(new THREE.Mesh(g,new THREE.ShaderMaterial({uniforms:U,vertexShader:VS,fragmentShader:GL+TFS})))}
@@ -3773,6 +3777,15 @@ vec3 c=mix(horizon,zenith,pow(e,.45));
 c=mix(c,ground,smoothstep(0.,-.15,d.y));
 c+=vec3(.18,.1,.02)*pow(m,4.)*(1.-e);
 c+=vec3(1.,.92,.75)*sunDisc;
+vec3 nc=mix(vec3(.02,.03,.09),vec3(.004,.008,.03),pow(e,.45));
+nc=mix(nc,vec3(.03,.04,.06),smoothstep(0.,-.15,d.y));
+float moon=max(dot(d,normalize(vec3(-.45,.55,-.5))),0.);
+nc+=vec3(.75,.8,1.)*(pow(moon,2200.)*4.+pow(moon,90.)*.25+pow(moon,12.)*.04);
+vec2 sp=floor(d.xz/(e+.25)*260.);
+float sh=hh(sp);
+float star=smoothstep(.985,1.,sh)*smoothstep(.03,.2,e);
+nc+=vec3(.9,.95,1.)*star*(.6+.4*sin(t*3.+sh*100.))*2.2;
+c=mix(c,nc,night);
 float cl1=fb(d.xz/(e+.06)*vec2(.8,2.2)+vec2(t*.003,t*.001));
 float cl2=fb(d.xz/(e+.1)*vec2(1.8,4.5)-vec2(t*.005,t*.002));
 float cl3=fb(d.xz/(e+.15)*vec2(3.5,7.)+vec2(t*.008,t*.003));
@@ -3780,9 +3793,10 @@ float clouds=smoothstep(.5,.75,cl1*.5+cl2*.3+cl3*.2)*smoothstep(0.,.08,e);
 float cloudDark=smoothstep(.6,.85,cl1)*.3;
 vec3 cloudCol=mix(vec3(.85,.87,.92),vec3(1.,1.,1.),cl2);
 cloudCol*=1.-cloudDark;
+cloudCol=mix(cloudCol,cloudCol*vec3(.12,.14,.22),night);
 c=mix(c,cloudCol,clouds*.75);
 float haze=1.-smoothstep(0.,.25,e);
-c=mix(c,vec3(.7,.75,.8),haze*.3);
+c=mix(c,mix(vec3(.7,.75,.8),vec3(.03,.04,.08),night),haze*.3);
 gl_FragColor=vec4(c,1.);}`});
 /* ---------- chasseur F-16 ---------- */
 const plane=new THREE.Group(),pg=new THREE.PMREMGenerator(ren),es=new THREE.Scene();
@@ -3900,7 +3914,7 @@ function anim(dt){if(!view)return;st.forEach((g,i)=>g.rotation.x=-M.de*.45+(i?-1
 const S={},E={},IN={p:0,r:0,y:0},M={pit:0,bank:0,hdg:0,alt:0,cas:0,ma:0,nz:1,aoa:0,rr:0,vs:0,de:0,da:0,dr:0,ga:0,gb:0,ra:0,bd:0,br:0},K={},P=V3(0,0,0),V=V3(0,0,0),Wb=V3(0,0,0),Q=new THREE.Quaternion(),look={y:0,p:0};
 let crash='',paused=0,inv=0,Gnd=1,intro=1,drag=0,lk=0,DP=1,VT={s:1,tx:0,ty:0},view=0,zoom=22,cq=new THREE.Quaternion(),ht=0,last=0,ft=0;
 const HIT=[];
-function reset(){dTr=0;Object.assign(S,{gear:1,gp:1,fl:0,fp:0,sb:0,pb:1,hud:1,thr:0,start:0,ld:0,smoke:0,pc:0});Object.assign(E,{on:0,st:0,rpm:0,tf:0,ab:0,ftit:20,fuel:3800,ign:0});IN.p=IN.r=IN.y=0;P.set(0,1.82,1000);V.set(0,0,0);Wb.set(0,0,0);Q.identity();crash='';Gnd=1;ft=0}
+function reset(){dTr=0;Object.assign(S,{gear:1,gp:1,fl:0,fp:0,sb:0,pb:1,hud:1,thr:0,start:0,ld:0,smoke:0,pc:0,night:0});Object.assign(E,{on:0,st:0,rpm:0,tf:0,ab:0,ftit:20,fuel:3800,ign:0});IN.p=IN.r=IN.y=0;P.set(0,1.82,1000);V.set(0,0,0);Wb.set(0,0,0);Q.identity();crash='';Gnd=1;ft=0}
 function fast(){E.on=1;E.st=0;E.rpm=70;E.ftit=500;S.fl=1;S.fp=1}
 const tgl=k=>{if(k=='start'){if(!E.on&&E.fuel>0)E.st=1;return}if(k=='gear'&&Gnd)return;S[k]^=1};
 
@@ -4057,7 +4071,7 @@ function hudDraw(){
  X.restore()}
 function cons(){
  [['start','DÉMAR.',air],['gear','TRAIN'],['fl','VOLETS'],['sb','AÉROFREIN'],['pb','FREINS'],['hud','HUD',()=>{hbg.visible=!hbg.visible;toast('Hitbox : '+(hbg.visible?'visibles (vue externe)':'masquées'))}]].forEach(([k,l,g],i)=>sw(112+(i%3)*92,692+(i>2?88:0),k,l,g));
- sw(1460,612,'pc','POSTCOMB.');sw(1460,692,'ld','PHARES');sw(1460,780,'smoke','FUMÉE');
+ sw(1460,532,'night','JOUR/NUIT');sw(1460,612,'pc','POSTCOMB.');sw(1460,692,'ld','PHARES');sw(1460,780,'smoke','FUMÉE');
  box(1460,852,84,40,'#17191d');X.strokeStyle='#3d4046';X.lineWidth=1;X.strokeRect(1460,852,84,40);T('EN VOL',1502,872,11,'#e8eef7');HIT.push({x:1456,y:848,w:92,h:48,fn:()=>{air();toast('Démarrage en vol')}});
  // manette des gaz
  X.fillStyle='#050505';X.fillRect(56,690,12,190);T('GAZ',62,680,11);X.strokeStyle='#e8a33a';X.lineWidth=2;X.beginPath();X.moveTo(40,732);X.lineTo(84,732);X.stroke();T('PC',24,732,10,'#e8a33a');
@@ -4126,7 +4140,7 @@ const pup=e=>{if(e.pointerId==dragId){drag=0;dragId=-1}if(lpH&&e.pointerId==lpId
 addEventListener('pointerup',pup);addEventListener('pointercancel',pup);
 addEventListener('dblclick',()=>{look.y=look.p=0});addEventListener('wheel',e=>{zoom=cl(zoom+e.deltaY*.02,12,90)});
 addEventListener('keydown',e=>{aud0();intro=0;const k=e.key.toLowerCase();K[k]=1;if(k.startsWith('arrow')||k==' '||k=='tab')e.preventDefault();if(e.repeat)return;
- if(k=='tab'||k=='t'){view^=1;look.y=look.p=0;rs()}if(k=='e')tgl('start');if(k=='g')tgl('gear');if(k=='v')S.fl=1;if(k=='c')S.fl=0;if(k=='b')S.sb^=1;if(k=='k')S.pb^=1;if(k=='h')S.hud^=1;if(k=='x')fast();if(k=='enter')reset();if(k=='escape')paused^=1;if(k=='i')inv^=1;if(k=='j')hbg.visible=!hbg.visible;if(k=='p')S.pc^=1});
+ if(k=='tab'||k=='t'){view^=1;look.y=look.p=0;rs()}if(k=='e')tgl('start');if(k=='g')tgl('gear');if(k=='v')S.fl=1;if(k=='c')S.fl=0;if(k=='b')S.sb^=1;if(k=='k')S.pb^=1;if(k=='h')S.hud^=1;if(k=='x')fast();if(k=='enter')reset();if(k=='escape')paused^=1;if(k=='i')inv^=1;if(k=='j')hbg.visible=!hbg.visible;if(k=='p')S.pc^=1;if(k=='n')S.night^=1});
 addEventListener('keyup',e=>{K[e.key.toLowerCase()]=0});
 const KEYS='↑↓ profondeur (↓ tire) · ←→ roulis · Q/D palonnier · Z/S gaz · G train · V/C volets · B aérofrein · Espace freins · K frein de parc · H HUD · J hitboxes · Tab ou T vue cockpit / 3e personne · molette zoom · glisser : regarder · Échap pause · Entrée recommencer';
 const TH='MANCHE : glisse sur le manche central (vers le bas = cabrer)\nGAZ : glisse la manette de gauche\nINTERRUPTEURS : touche-les (appui long DÉMAR. = en vol, HUD = hitboxes)\nVUE : touche le haut de l’écran';
@@ -4142,7 +4156,12 @@ function trails(){const on=!Gnd&&(M.nz>4||M.aoa>15||M.alt>26000);trl.forEach(([k
 function loop(t){requestAnimationFrame(loop);const dt=Math.min(.05,(t-last)/1000||.016);last=t;const tt=t/1000;
  WIND.set(.9+1.2*Math.sin(tt*.31)+.6*Math.sin(tt*1.7),.6*Math.sin(tt*.9+1)*cl(1-P.y/600,.2,1),3.5+1.2*Math.sin(tt*.43+1)+.5*Math.sin(tt*2.1));sock.rotation.y=Math.atan2(-WIND.z,WIND.x);
  if(!paused){if(!crash){ctl(dt);sys(dt);for(let i=0;i<3;i++)step(dt/3);wrap()}else E.rpm*=.99;meas(dt)}
- U.t.value=tt;cam3(dt);trails();
+ U.t.value=tt;
+ U.night.value+=cl((S.night?1:0)-U.night.value,-dt*.6,dt*.6);
+ const nv=U.night.value;
+ sun.intensity=1.1*(1-nv*.88);sun.color.setRGB(1-.6*nv,.945-.55*nv,.847-.3*nv);
+ hemi.intensity=.9*(1-nv*.82);hemi.color.setRGB(.84-.72*nv,.9-.78*nv,1-.55*nv);
+ scene.fog.color.setRGB(.682-.667*nv,.796-.771*nv,.918-.858*nv);cam3(dt);trails();
  landingLights.forEach(o=>{o.s.intensity=S.ld?3:0;o.bulb.material.color.setHex(S.ld?0xfff2d0:0x333333)});
  if(S.smoke&&!paused){smokeAcc+=dt;while(smokeAcc>.04){smokeAcc-=.04;const o=smokePool[smokeIdx++%smokePool.length],back=V3(0,0,7).applyQuaternion(Q).add(P);o.sp.position.copy(back);o.sp.visible=true;o.life=1;o.vel.copy(V).multiplyScalar(.15).add(V3((R()-.5)*3,(R()-.5)*3+1,(R()-.5)*3));o.sp.material.rotation=R()*TAU;o.sp.scale.set(2,2,1)}}
  smokePool.forEach(o=>{if(o.life>0){o.life-=dt*.35;o.sp.position.addScaledVector(o.vel,dt);o.sp.scale.multiplyScalar(1+dt*.9);o.sp.material.opacity=Math.max(0,o.life)*.55;if(o.life<=0)o.sp.visible=false}});
