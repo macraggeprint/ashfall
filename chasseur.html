@@ -30,7 +30,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
 @media(max-width:520px){#menu{padding:16px;gap:16px}#menu h1{font-size:24px}#menu .menu-grid{grid-template-columns:1fr}}
 </style></head><body>
 <canvas id="w"></canvas><canvas id="c"></canvas><div id="g"></div><div id="t"></div><div id="m">Cliquez ici pour activer le clavier</div>
-<div id="menu"><div class="menu-head"><h1>Hangar de vol</h1><p>Choisissez votre avion ou changez-en sans recharger la simulation.</p></div><div class="menu-grid"><button data-p="a7"><strong>A-7 Corsair II</strong><small>Attaque monoréacteur · agile</small><em>1 400 km/h max</em></button><button data-p="a10"><strong>A-10 Thunderbolt II</strong><small>Attaque bimoteur · robuste</small><em>Attaque au sol</em></button><button data-p="f16"><strong>F-16 Fighting Falcon</strong><small>Chasseur multirôle · réactif</small><em>Chasseur polyvalent</em></button><button data-p="f4"><strong>F-4 Phantom II</strong><small>Chasseur bimoteur · légende</small><em>1 800 km/h max</em></button><button data-p="l39"><strong>L-39 Albatros</strong><small>Entraînement · léger</small><em>Avion école</em></button><button data-p="f117"><strong>F-117 Nighthawk</strong><small>Stealth · aile en losange</small><em>2 000 km/h max · postcombustion</em></button></div><button id="menuClose" type="button" hidden>Reprendre le vol</button></div>
+<div id="menu"><div class="menu-head"><h1>Hangar de vol</h1><p>Choisissez votre avion ou changez-en sans recharger la simulation.</p></div><div class="menu-grid"><button data-p="a7"><strong>A-7 Corsair II</strong><small>Attaque monoréacteur · agile</small><em>1 700 km/h max</em></button><button data-p="a10"><strong>A-10 Thunderbolt II</strong><small>Attaque bimoteur · robuste</small><em>Attaque au sol</em></button><button data-p="f16"><strong>F-16 Fighting Falcon</strong><small>Chasseur multirôle · réactif</small><em>Chasseur polyvalent</em></button><button data-p="f4"><strong>F-4 Phantom II</strong><small>Chasseur bimoteur · légende</small><em>2 100 km/h max</em></button><button data-p="l39"><strong>L-39 Albatros</strong><small>Entraînement · léger</small><em>Avion école</em></button><button data-p="f117"><strong>F-117 Nighthawk</strong><small>Stealth · aile en losange</small><em>2 400 km/h max · postcombustion</em></button></div><button id="menuClose" type="button" hidden>Reprendre le vol</button></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>( function () {
 
@@ -3695,6 +3695,9 @@ VS=`varying vec3 w,n;void main(){vec4 q=modelMatrix*vec4(position,1.);w=q.xyz;n=
 TFS=`uniform float t;void main(){vec2 p=w.xz;float h=w.y,big=fb(p*.0011),far=smoothstep(500.,3500.,length(w-cameraPosition));
 vec2 r=p+vec2(nz(p*.004),nz(p*.004+9.))*90.,c=floor(r/vec2(220.,160.)),f=fract(r/vec2(220.,160.));float k=hh(c);
 float crop=hh(c+7.3),crop2=hh(c+13.7);
+float ka=hh(c+21.7)*6.2832;
+vec2 rq=mat2(cos(ka),sin(ka),-sin(ka),cos(ka))*((f-.5)*vec2(220.,160.));
+float row=hh(c+3.)>.5?rq.x:rq.y;
 vec3 col;
 if(k<.2)col=mix(vec3(.58,.5,.24),vec3(.68,.6,.3),crop);
 else if(k<.42)col=mix(vec3(.24,.43,.15),vec3(.32,.52,.2),crop);
@@ -3702,11 +3705,13 @@ else if(k<.58)col=mix(vec3(.38,.28,.18),vec3(.48,.36,.24),crop);
 else if(k<.7)col=mix(vec3(.72,.65,.12),vec3(.8,.72,.18),crop);
 else if(k<.82)col=mix(vec3(.32,.48,.2),vec3(.4,.56,.26),crop);
 else col=mix(vec3(.5,.42,.28),vec3(.6,.5,.34),crop);
-col*=1.+.12*sin((hh(c+3.)>.5?r.x:r.y)*.9)*(1.-far);
-float furrow=sin((hh(c+3.)>.5?r.x:r.y)*2.1)*.06+.03;
+col=mix(col,col*vec3(1.1,.98,.8),crop2*.45);
+col*=1.+.12*sin(row*.9)*(1.-far);
+float furrow=sin(row*2.1)*.06+.03;
 col*=1.+furrow*(1.-far)*step(.3,k)*step(k,.8);
 col=mix(col,vec3(.12,.24,.08),1.-step(3.,min(min(f.x,1.-f.x)*220.,min(f.y,1.-f.y)*160.)));
-float forest=smoothstep(.52,.56,big+.1*nz(p*.02)+h*.0004);
+col*=1.+.07*(nz(p*.5)-.5)*(1.-far);
+float forest=smoothstep(.52,.56,big+.1*nz(p*.02)+h*.0004+.05*nz(p*.09));
 vec3 fcol=mix(vec3(.06,.18,.06),vec3(.12,.28,.1),nz(p*.09)*nz(p*.23+4.));
 fcol=mix(fcol,vec3(.08,.22,.08),far*.5);
 col=mix(col,fcol,forest);
@@ -3917,7 +3922,11 @@ const txTex=s=>{const i=new Image(),t=new THREE.Texture(i);i.onload=()=>{t.needs
 const MODEL_ROT={a10:Math.PI,f4:Math.PI/2,l39:Math.PI,f117:Math.PI};
 function finishLoad(sc,key){
  if(key!==CUR.key)return;sc.userData.planeModel=true;
- sc.traverse(o=>{if(!o.isMesh)return;o.castShadow=o.receiveShadow=true;const m=o.material;
+ sc.traverse(o=>{if(!o.isMesh)return;o.castShadow=o.receiveShadow=true;let m=o.material;
+  if(m.isGLTFSpecularGlossinessMaterial){const old=m,dark=!old.map&&old.color&&old.color.getHex()===0,op=old.opacity===undefined?1:old.opacity;
+   m=new THREE.MeshStandardMaterial({color:dark?0x46525f:0xffffff,map:old.map||null,normalMap:old.normalMap||null,roughness:dark?.16:.5,metalness:dark?.55:.28,envMap:envA7,envMapIntensity:dark?1.2:.6,side:old.side,transparent:op<1,opacity:op,depthWrite:op>=1});
+   if(old.normalScale)m.normalScale.copy(old.normalScale);
+   if(m.map)m.map.encoding=THREE.sRGBEncoding;if(!dark)m.color.setRGB(1.9,1.9,1.9);o.material=m}
   if(key==='a7'){const t=TX[m.name]||{};if(t.b){m.map=txTex(t.b);m.color.set(0xffffff)}if(t.n)m.normalMap=txTex(t.n);a7fix(m)}
   else if(key!=='f16'){if(!m.envMap){m.envMap=envA7;m.envMapIntensity=.5}if(m.map)m.map.encoding=THREE.sRGBEncoding;m.needsUpdate=true}
   if(/glass|window/i.test(m.name)){m.transparent=true;m.opacity=.35;m.depthWrite=false;m.roughness=.05;m.metalness=.9}
@@ -3934,7 +3943,7 @@ function finishLoad(sc,key){
   a7rud=pv('rud',0,(MT.rud[0][1]+MT.rud[1][1])/2,MT.rud[0][2]+.15)}}
 function loadA7(){const b=atob($('a7').textContent.trim()),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);
  new THREE.GLTFLoader().parse(u.buffer,'',g=>finishLoad(g.scene,'a7'),e=>console.error(e))}
-function loadA10(){new THREE.GLTFLoader().load('https://raw.githubusercontent.com/macraggeprint/macraggeprint-eldoria/HEAD/a10_thunderbolt_ii.glb',g=>finishLoad(g.scene,'a10'),undefined,e=>{console.error(e);toast('Erreur chargement A-10')})}
+function loadA10(){new THREE.GLTFLoader().load(GH+'a10.glb',g=>finishLoad(g.scene,'a10'),undefined,e=>{console.error(e);new THREE.GLTFLoader().load('https://raw.githubusercontent.com/macraggeprint/macraggeprint-eldoria/HEAD/a10_thunderbolt_ii.glb',g=>finishLoad(g.scene,'a10'),undefined,e2=>{console.error(e2);toast('Erreur chargement A-10')})})}
 function loadF16(){if(CUR.key!=='f16')return;f16parts.forEach(c=>{c.userData.planeModel=true;plane.add(c)})}
 const GH='https://raw.githubusercontent.com/macraggeprint/ashfall/vibe/chasseur-ameliore-d38d51/planes/';
 function loadGLB(file,key){new THREE.GLTFLoader().load(GH+file,g=>finishLoad(g.scene,key),undefined,e=>{console.error(e);toast('Erreur chargement '+key)})}
@@ -4260,12 +4269,12 @@ function selectPlane(k){
  plane.children.slice().forEach(c=>{if(c.userData.planeModel)plane.remove(c)});
  a7st=a7rud=null;
  CUR.key=k;CUR.theme=THEMES[k]||THEMES.a7;CUR.layout=LAYOUTS[PLANE_LAYOUT[k]]||LAYOUTS.analog;CUR.hb=null;CUR.yOff=0;CUR.model=null;CUR.baseY=undefined;CUR.scale=1;CUR.vmax=0;CUR.maMax=1.25;CUR.cdScale=1;CUR.waveScale=1;CUR.fireBoost=1;
- if(k==='a10'){CUR.mass=18000;CUR.nozzles=[V3(-1.8,.3,5.5),V3(1.8,.3,5.5)];camY=2.5;camZ=-4;Object.assign(AC,{S:47,b:17.5,T0:80e3});loadA10();toast('A-10 Thunderbolt II')}
- else if(k==='f16'){CUR.mass=12000;CUR.nozzles=[V3(0,0,7.8)];camY=1.55;camZ=-2.6;Object.assign(AC,{S:28,b:10,T0:150e3});loadF16();toast('F-16 Fighting Falcon')}
- else if(k==='f4'){CUR.mass=14000;CUR.nozzles=[V3(-.8,0,7),V3(.8,0,7)];camY=2;camZ=-4;CUR.vmax=1800/3.6;CUR.maMax=3.2;CUR.cdScale=.2;CUR.waveScale=.08;Object.assign(AC,{S:49,b:11.7,T0:170e3});loadGLB('f4.glb','f4');toast('F-4 Phantom II')}
- else if(k==='l39'){CUR.mass=6000;CUR.nozzles=[V3(0,0,6)];camY=1.6;camZ=-3;Object.assign(AC,{S:21,b:9.3,T0:55e3});loadGLB('l39.glb','l39');toast('L-39 Albatros')}
- else if(k==='f117'){CUR.mass=14000;CUR.nozzles=[V3(-1.6,.1,11),V3(1.6,.1,11)];camY=1.8;camZ=-4;CUR.fireBoost=1.55;CUR.vmax=2000/3.6;CUR.maMax=3.5;CUR.cdScale=.12;CUR.waveScale=.06;Object.assign(AC,{S:73,b:13.2,T0:190e3});loadGLB('f117.glb','f117');toast('F-117 Nighthawk')}
- else{CUR.mass=10500;CUR.nozzles=[V3(0,0,7.8)];camY=1.68;camZ=-2.95;CUR.vmax=1400/3.6;CUR.maMax=2.5;CUR.cdScale=.3;CUR.waveScale=.1;Object.assign(AC,{S:34.8,b:11.8,T0:110e3});loadA7();toast('A-7 Corsair II')}
+ if(k==='a10'){CUR.mass=18000;CUR.nozzles=[V3(-1.8,.3,5.5),V3(1.8,.3,5.5)];camY=2.5;camZ=-4;Object.assign(AC,{S:47,b:17.5,T0:120e3});loadA10();toast('A-10 Thunderbolt II')}
+ else if(k==='f16'){CUR.mass=12000;CUR.nozzles=[V3(0,0,7.8)];camY=1.55;camZ=-2.6;CUR.maMax=2;Object.assign(AC,{S:28,b:10,T0:200e3});loadF16();toast('F-16 Fighting Falcon')}
+ else if(k==='f4'){CUR.mass=14000;CUR.nozzles=[V3(-.8,0,7),V3(.8,0,7)];camY=2;camZ=-4;CUR.vmax=2100/3.6;CUR.maMax=3.2;CUR.cdScale=.2;CUR.waveScale=.08;Object.assign(AC,{S:49,b:11.7,T0:220e3});loadGLB('f4.glb','f4');toast('F-4 Phantom II')}
+ else if(k==='l39'){CUR.mass=6000;CUR.nozzles=[V3(0,0,6)];camY=1.6;camZ=-3;Object.assign(AC,{S:21,b:9.3,T0:80e3});loadGLB('l39.glb','l39');toast('L-39 Albatros')}
+ else if(k==='f117'){CUR.mass=14000;CUR.nozzles=[V3(-1.6,.1,11),V3(1.6,.1,11)];camY=1.8;camZ=-4;CUR.fireBoost=1.55;CUR.vmax=2400/3.6;CUR.maMax=3.5;CUR.cdScale=.12;CUR.waveScale=.06;Object.assign(AC,{S:73,b:13.2,T0:250e3});loadGLB('f117.glb','f117');toast('F-117 Nighthawk')}
+ else{CUR.mass=10500;CUR.nozzles=[V3(0,0,7.8)];camY=1.68;camZ=-2.95;CUR.vmax=1700/3.6;CUR.maMax=2.5;CUR.cdScale=.3;CUR.waveScale=.1;Object.assign(AC,{S:34.8,b:11.8,T0:150e3});loadA7();toast('A-7 Corsair II')}
  $('menu').style.display='none';menuOpen=false;paused=0;$('menuClose').hidden=true;
  if(inFlight)air();else reset();
  meas(.016);startLoop();
