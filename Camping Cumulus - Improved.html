@@ -138,12 +138,12 @@ button.chip:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--line)
 .destroy-tab canvas { filter: none; }
 #cards { display: flex; gap: 8px; overflow-x: auto; overscroll-behavior-x: contain; padding: 3px 3px 9px; scroll-snap-type: x proximity; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
 #cards:focus-visible { outline: 3px solid var(--info); outline-offset: -2px; border-radius: 10px; }
-.card { all: unset; box-sizing: border-box; flex: 0 0 auto; width: 94px; min-width: 0; scroll-snap-align: start; position: relative; display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 6px 4px 7px; border: 3px solid var(--line); border-radius: 16px; background: var(--btn); color: var(--ink); cursor: pointer; box-shadow: 0 3px 0 var(--line); transition: transform .1s; }
+.card { all: unset; box-sizing: border-box; flex: 0 0 auto; width: 76px; min-width: 0; scroll-snap-align: start; position: relative; display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 4px 3px 5px; border: 3px solid var(--line); border-radius: 14px; background: var(--btn); color: var(--ink); cursor: pointer; box-shadow: 0 3px 0 var(--line); transition: transform .1s; }
 .card:hover { transform: translateY(-2px); }
 .card:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--line); }
-.card canvas { display: block; width: 52px; height: 52px; }
-.card .nm { max-width: 100%; font: 600 12px/1.2 var(--f-display); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: center; }
-.card .pr { display: inline-flex; align-items: center; gap: 3px; font: 600 14px/1.2 var(--f-display); }
+.card canvas { display: block; width: 42px; height: 42px; }
+.card .nm { max-width: 100%; font: 600 11px/1.2 var(--f-display); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: center; }
+.card .pr { display: inline-flex; align-items: center; gap: 3px; font: 600 12px/1.2 var(--f-display); }
 .card .pr .ic { width: 15px; height: 15px; }
 .card.poor .pr { color: var(--bad); }
 .card .lk { display: none; align-items: center; gap: 2px; font: 600 13px/1.2 var(--f-display); color: var(--muted); }
@@ -1584,7 +1584,7 @@ ART.cabane_arbre = b => {
   // Échelle
   const [ex1, ey1] = P(x + 1.7, y + 1.0, 0), [ex2, ey2] = P(x + 1.7, y + 1.0, 55);
   seg(ex1 - 3, ey1, ex2 - 3, ey2, 2, '#8a5530'); seg(ex1 + 3, ey1, ex2 + 3, ey2, 2, '#8a5530');
-  for (let i = 1; i < 8; i++) { const t = i / 8; seg(ex1 - 3 + (ex2 - ex1) * t * 0, ey1 + (ey2 - ey1) * t, ex1 + 3, ey1 + (ey2 - ey1) * t, 1.5, '#8a5530'); }
+  for (let i = 1; i < 8; i++) { const t = i / 8; const ry = ey1 + (ey2 - ey1) * t; seg(ex1 - 3, ry, ex1 + 3, ry, 1.5, '#8a5530'); }
   if (NIGHT > .3) light(tx, ty - 65, 90, '#ffd37a', .4);
   if (b.sleepers) zzz(tx + 15, ty - 95, 3);
 };
@@ -1670,7 +1670,9 @@ ART.serre_carnivore = b => {
   poly(fL(x + .1, x + 1.9, y + 1.9, 5, 55), 'rgba(200,240,255,.25)', 2);
   poly(fR(x + 1.9, y + .1, y + 1.9, 5, 55), 'rgba(200,240,255,.2)', 2);
   // Toit en verre pentu
-  poly([P(x + .1, y + .1, 55), P(x + 1.9, y + .1, 55), P(x + 1.0, y + 1.0, 75), P(x + 1.0, y + 1.0, 75)], 'rgba(200,240,255,.3)', 2);
+  poly([P(x + .1, y + .1, 55), P(x + 1.9, y + .1, 55), P(x + 1.9, y + 1.9, 55), P(x + .1, y + 1.9, 55)], 'rgba(200,240,255,.2)', 2);
+  poly([P(x + .1, y + .1, 55), P(x + 1.9, y + .1, 55), P(x + 1.0, y + 1.0, 72)], 'rgba(200,240,255,.3)', 2);
+  poly([P(x + 1.9, y + .1, 55), P(x + 1.9, y + 1.9, 55), P(x + 1.0, y + 1.0, 72)], 'rgba(200,240,255,.25)', 2);
   // Poutres
   seg(...P(x + .1, y + .1, 5).concat(P(x + .1, y + .1, 55)), 2.5, '#6a5a4a');
   seg(...P(x + 1.9, y + .1, 5).concat(P(x + 1.9, y + .1, 55)), 2.5, '#6a5a4a');
@@ -1713,6 +1715,9 @@ ART.observatoire = b => {
   ctx.beginPath(); ctx.arc(dx, dy, 40, Math.PI, 0); ctx.closePath();
   ctx.fillStyle = lg(dx - 40, dy - 40, dx + 40, dy, ['#c8c0e0', '#a8a0c8']); ctx.fill();
   ctx.lineWidth = 2.8; ctx.strokeStyle = OUT; ctx.stroke();
+  // Bande horizontale du dôme
+  ctx.beginPath(); ctx.moveTo(dx - 40, dy); ctx.lineTo(dx + 40, dy);
+  ctx.lineWidth = 2; ctx.strokeStyle = OUT; ctx.stroke();
   // Ouverture du dôme
   const openAngle = Math.sin(T * .3) * .3;
   ctx.save(); ctx.translate(dx, dy); ctx.rotate(openAngle);
@@ -1801,6 +1806,9 @@ function renderIcon(type, size, dpr) {
     c.scale(dpr, dpr);
     if (type === '@canard') { c.translate(size / 2, size * .92); const s = size / 56; c.scale(s, s); drawStaffAt('canard', 0, 0, { t: 0, phase: 0, facing: 1, mood: 90, blink: 0 }); return; }
     if (type === '@marmotte') { c.translate(size / 2, size * .92); const s = size / 56; c.scale(s, s); drawStaffAt('marmotte', 0, 0, { t: 0, phase: 0, facing: 1, mood: 90, blink: 0 }); return; }
+    if (type === '@gardien') { c.translate(size / 2, size * .92); const s = size / 56; c.scale(s, s); drawStaffAt('gardien', 0, 0, { t: 0, phase: 0, facing: 1, mood: 90, blink: 0 }); return; }
+    if (type === '@chef') { c.translate(size / 2, size * .92); const s = size / 56; c.scale(s, s); drawStaffAt('chef', 0, 0, { t: 0, phase: 0, facing: 1, mood: 90, blink: 0 }); return; }
+    if (type === '@animateur') { c.translate(size / 2, size * .92); const s = size / 56; c.scale(s, s); drawStaffAt('animateur', 0, 0, { t: 0, phase: 0, facing: 1, mood: 90, blink: 0 }); return; }
     const zmax = d.zmax, w = d.w, h = d.h;
     const wpx = (w + h) * HW + 14, hpx = (w + h) * HH + zmax + 14;
     const s = Math.min(size / wpx, size / hpx) * .98;
@@ -3429,13 +3437,13 @@ function buildCards() {
   if (UI.cat === 'equipe') {
     Object.keys(STAFF).forEach(k => {
       const d = STAFF[k], cost = h('b', {}, d.cost), badge = h('span', { class: 'cnt' });
-      const el = h('button', { class: 'card staff', type: 'button', role: 'listitem', title: `${d.name} : ${d.desc} Salaire : ${d.salary} noisettes par jour.`, onclick: () => { hireStaff(k); refreshHUD(true); } }, iconEl('@' + k, 52), h('span', { class: 'nm' }, d.name.split(' ')[0]), h('span', { class: 'pr' }, icEl('nut'), cost), badge);
+      const el = h('button', { class: 'card staff', type: 'button', role: 'listitem', title: `${d.name} : ${d.desc} Salaire : ${d.salary} noisettes par jour.`, onclick: () => { hireStaff(k); refreshHUD(true); } }, iconEl('@' + k, 42), h('span', { class: 'nm' }, d.name.split(' ')[0]), h('span', { class: 'pr' }, icEl('nut'), cost), badge);
       UI.cardEls.push({ staff: k, el, cost, badge }); UI.cards.appendChild(el);
     });
   } else {
     BKEYS.filter(k => BD[k].cat === UI.cat).forEach(k => {
       const d = BD[k], cost = h('b', {}, costOf(k)), tier = h('span', { class: 'lk' }, icEl('lock'), h('b', {}, fmtR(d.tier).replace(',0', '')), icEl('star', 'inl'));
-      const el = h('button', { class: 'card', type: 'button', role: 'listitem', 'aria-pressed': 'false', 'data-id': k, title: `${d.name} : ${d.desc}`, onclick: () => onCardClick(k) }, iconEl(k, 52), h('span', { class: 'nm' }, d.short || d.name), h('span', { class: 'pr' }, icEl('nut'), cost), tier);
+      const el = h('button', { class: 'card', type: 'button', role: 'listitem', 'aria-pressed': 'false', 'data-id': k, title: `${d.name} : ${d.desc}`, onclick: () => onCardClick(k) }, iconEl(k, 42), h('span', { class: 'nm' }, d.short || d.name), h('span', { class: 'pr' }, icEl('nut'), cost), tier);
       UI.cardEls.push({ id: k, el, cost }); UI.cards.appendChild(el);
     });
   }
