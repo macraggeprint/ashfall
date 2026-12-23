@@ -3753,7 +3753,7 @@ vec3 deep=vec3(.02,.12,.18),shal=vec3(.08,.28,.35),sky=mix(vec3(.62,.74,.92),vec
 vec3 water=(mix(deep,shal,.3+.4*N.y)+mix(sky,vec3(.8,.85,.95),fr)*.12+.8*fr*sky)*mix(1.,.35,night);
 float spec=pow(max(dot(reflect(-normalize(vec3(3,4,2)),N),v),0.),180.);
 float spec2=pow(max(dot(reflect(-normalize(vec3(3,4,2)),N),v),0.),20.)*.3;
-vec3 foam=smoothstep(.75,.95,N.y)*smoothstep(.3,.7,fb(p*3.+t*.2))*.15*mix(1.,.3,night);
+float foam=smoothstep(.75,.95,N.y)*smoothstep(.3,.7,fb(p*3.+t*.2))*.15*mix(1.,.3,night);
 vec3 specCol=mix(vec3(1.,.9,.65),vec3(.55,.65,1.),night);
 gl_FragColor=vec4(fog(water+specCol*(spec+spec2)+foam,w),1.);}`;
 {const g=new THREE.PlaneGeometry(2,2,420,420).rotateX(-Math.PI/2),p=g.attributes.position,f=u=>60000*(.12*u+.88*u*u*u);
@@ -4223,7 +4223,7 @@ function rs(){const w=innerWidth,h=innerHeight;DP=Math.min(devicePixelRatio||1,2
 addEventListener('resize',rs);
 const trl=[-1,1].map(k=>{const l=new THREE.Line(new THREE.BufferGeometry().setFromPoints(Array.from({length:60},()=>V3(0,0,0))),new THREE.LineBasicMaterial({color:0xffffff,transparent:true,opacity:.55}));l.frustumCulled=false;scene.add(l);return[k,l]});
 function trails(){const on=!Gnd&&(M.nz>4||M.aoa>15||M.alt>26000);trl.forEach(([k,l])=>{const a=l.geometry.attributes.position,q=V3(k*6.2,.3,1.6).applyQuaternion(Q).add(P);a.array.copyWithin(3,0);for(let i=0;i<(on?1:60);i++)q.toArray(a.array,i*3);a.needsUpdate=true})}
-function loop(t){requestAnimationFrame(loop);const dt=Math.min(.05,(t-last)/1000||.016);last=t;const tt=t/1000;
+function loop(t){requestAnimationFrame(loop);const dt=cl((t-last)/1000,.0001,.05)||.016;last=t;const tt=t/1000;
  WIND.set(.9+1.2*Math.sin(tt*.31)+.6*Math.sin(tt*1.7),.6*Math.sin(tt*.9+1)*cl(1-P.y/600,.2,1),3.5+1.2*Math.sin(tt*.43+1)+.5*Math.sin(tt*2.1));sock.rotation.y=Math.atan2(-WIND.z,WIND.x);
  if(!paused){if(!crash){ctl(dt);sys(dt);for(let i=0;i<3;i++)step(dt/3);wrap()}else E.rpm*=.99;meas(dt)}
  U.t.value=tt;
