@@ -133,6 +133,9 @@ button.chip:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--line)
 .tab canvas { width: 30px; height: 30px; display: block; }
 .tab span { max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .tab[aria-selected="true"] { background: var(--panel2); border-color: var(--line); color: var(--ink); }
+.destroy-tab { color: var(--bad); }
+.destroy-tab[aria-pressed="true"] { background: var(--bad); color: #fff; border-color: var(--line); }
+.destroy-tab canvas { filter: none; }
 #cards { display: flex; gap: 8px; overflow-x: auto; overscroll-behavior-x: contain; padding: 3px 3px 9px; scroll-snap-type: x proximity; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
 #cards:focus-visible { outline: 3px solid var(--info); outline-offset: -2px; border-radius: 10px; }
 .card { all: unset; box-sizing: border-box; flex: 0 0 auto; width: 94px; min-width: 0; scroll-snap-align: start; position: relative; display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 6px 4px 7px; border: 3px solid var(--line); border-radius: 16px; background: var(--btn); color: var(--ink); cursor: pointer; box-shadow: 0 3px 0 var(--line); transition: transform .1s; }
@@ -489,8 +492,8 @@ function curlyText(txt, x, y, size, fill, w) { // texte avec contour
 //  DONNÉES : bâtiments, espèces, répliques, objectifs
 // ═════════════════════════════════════════════════════════════
 const DAY_LEN = 120;            // secondes réelles (à vitesse x1) pour un jour complet
-const MAXN = 20;                // taille maximale de l'île
-const START_N = 12;
+const MAXN = 24;                // taille maximale de l'île
+const START_N = 14;
 
 const CATS = [
   { id: 'dormir', name: 'Dormir', icon: 'tente' },
@@ -594,6 +597,12 @@ const STAFF = {
     desc: 'Ramasse tout ce qui traîne. Chaussettes comprises. Il ne juge pas (beaucoup).' },
   marmotte: { id: 'marmotte', name: 'Marmotte Animatrice', cost: 200, salary: 12, max: 3,
     desc: 'Mégaphone, sifflet et énergie suspecte. Remonte le moral de tout le monde.' },
+  gardien: { id: 'gardien', name: 'Gardien de Nuit', cost: 180, salary: 10, max: 2,
+    desc: 'Veille sur le camping la nuit. Chasse les créatures qui traînent après 22h. Arnache les draps.' },
+  chef: { id: 'chef', name: 'Chef Cuisinier', cost: 250, salary: 15, max: 2,
+    desc: 'Améliore la qualité des repas de +20%. Cueille les herbes folles derrière le resto.' },
+  animateur: { id: 'animateur', name: 'Animateur Aquatique', cost: 220, salary: 13, max: 2,
+    desc: 'Encadre les activités nautiques. Gonfle les bouées et chante faux dans les piscines.' },
 };
 
 // ── espèces ──
@@ -692,10 +701,11 @@ const UPGRADES = [
   { id: 'build', name: 'Mère Poule du Chantier', desc: '-10 % sur toutes les constructions par niveau. Elle couve les briques.', costs: [6, 10] },
 ];
 const EXPANSIONS = [
-  { n: 14, cost: 800, stars: 2, name: 'Rallonge de nuage S' },
-  { n: 16, cost: 2000, stars: 4, name: 'Rallonge de nuage L' },
-  { n: 18, cost: 4500, stars: 7, name: 'Rallonge de nuage XL' },
-  { n: 20, cost: 8000, stars: 10, name: 'Rallonge de nuage XXL' },
+  { n: 16, cost: 1000, stars: 2, name: 'Rallonge de nuage S' },
+  { n: 18, cost: 2500, stars: 4, name: 'Rallonge de nuage L' },
+  { n: 20, cost: 5000, stars: 7, name: 'Rallonge de nuage XL' },
+  { n: 22, cost: 9000, stars: 10, name: 'Rallonge de nuage XXL' },
+  { n: 24, cost: 15000, stars: 15, name: 'Rallonge de nuage XXXL' },
 ];
 
 // ── 03-art-buildings.js ──
@@ -1745,6 +1755,86 @@ SPART.marmotte = (o, bob) => {
   poly([[4, -3], [15, -8], [15, 4], [4, 2]], '#ff5d73', 2.2); poly([[15, -9], [18, -9], [18, 5], [15, 5]], '#fff', 2); ctx.restore();
 };
 
+SPART.gardien = (o, bob) => {
+  const w = o.moving ? Math.sin(o.phase) * 2.4 : 0;
+  // Jambières
+  blob(-4 + w, -2.2, 4.8, 3, '#2a3a5a', 2.2); blob(5 - w, -2.2, 4.8, 3, '#2a3a5a', 2.2);
+  ctx.translate(0, -bob);
+  // Corps avec uniforme de gardien
+  blob(0, -13, 11.6, 12.6, lg(-9, -26, 9, 0, ['#4a6a9a', '#3a5a8a', '#2a4a7a']), 2.7);
+  // Ceinture
+  seg(-10, -8, 10, -8, 3, '#1a2a4a');
+  blob(0, -8, 3, 2.5, '#ffd23f', 1.5);
+  // Tête avec béret de gardien
+  circ(2, -27.4, 9.8, lg(-6, -37, 12, -18, ['#f6dfc6', '#e8c9a8']), 2.7);
+  // Béret
+  poly([[-6, -34], [10, -34], [8, -40], [-4, -40]], '#2a3a5a', 2.2);
+  circ(2, -40, 2, '#ffd23f', 1.2);
+  // Yeux attentifs
+  eye(0, -28.4, 2.7, o); eye(6, -28.4, 2.7, o);
+  // Moustache de gardien
+  seg(-2, -24, 8, -24, 2, '#5a4a3a');
+  // Lanterne torche
+  const sw = o.moving ? 0 : Math.sin(o.t * 3) * .1;
+  ctx.save(); ctx.translate(10, -14); ctx.rotate(-.3 + sw);
+  seg(0, 0, 0, -18, 2.5, '#5a4a3a');
+  circ(0, -22, 5, NIGHT > .3 ? '#ffe08a' : '#d7f1ff', 2);
+  if (NIGHT > .3) light(0, -22, 50, '#ffcf6b', .5);
+  ctx.restore();
+};
+
+SPART.chef = (o, bob) => {
+  const w = o.moving ? Math.sin(o.phase) * 2.2 : 0;
+  blob(-4 + w, -2, 4.5, 2.8, '#fff', 2); blob(5 - w, -2, 4.5, 2.8, '#fff', 2);
+  ctx.translate(0, -bob);
+  // Corps avec tablier de chef
+  blob(0, -13, 12, 13, lg(-9, -26, 9, 0, ['#fff', '#f4f1ff', '#e8e4f8']), 2.7);
+  // Tablier
+  poly([[-6, -18], [6, -18], [8, -4], [-8, -4]], '#fff', 2);
+  seg(-6, -12, 6, -12, 1.5, '#e0d8f0');
+  // Tête
+  circ(2, -28, 10, lg(-6, -38, 12, -18, ['#f6dfc6', '#e8c9a8']), 2.7);
+  // Toque de chef haute
+  circ(-2, -40, 6, '#fff', 2.2); circ(6, -40, 6, '#fff', 2.2); circ(2, -44, 7, '#fff', 2.2);
+  poly([[-6, -36], [10, -36], [9, -32], [-5, -32]], '#f4f1ff', 2);
+  // Yeux
+  eye(0, -28, 2.5, o); eye(6, -28, 2.5, o);
+  // Moustache de chef
+  blob(2, -23, 5, 2, '#8a6a4a', 0);
+  // Cuillère en main
+  const sw = o.moving ? 0 : Math.sin(o.t * 4) * .15;
+  ctx.save(); ctx.translate(11, -14); ctx.rotate(-.5 + sw);
+  seg(0, 0, 0, -14, 2, '#c0c0d0');
+  blob(0, -16, 3, 4, '#d0d0e0', 1.5);
+  ctx.restore();
+};
+
+SPART.animateur = (o, bob) => {
+  const w = o.moving ? Math.sin(o.phase) * 2.6 : 0;
+  blob(-4 + w, -2, 4.8, 3, '#ff9a3c', 2.2); blob(5 - w, -2, 4.8, 3, '#ff9a3c', 2.2);
+  ctx.translate(0, -bob);
+  // Corps avec short de baudroie
+  blob(0, -13, 11.6, 12.6, lg(-9, -26, 9, 0, ['#35c4bb', '#2aa8a0', '#1a8a82']), 2.7);
+  // Short rayé
+  for (let i = 0; i < 3; i++) seg(-10 + i * 7, -8, -10 + i * 7, -2, 3, i % 2 ? '#fff' : '#ff6b6b');
+  // Tête avec lunettes de soleil
+  circ(2, -27.4, 9.8, lg(-6, -37, 12, -18, ['#f6dfc6', '#e8c9a8']), 2.7);
+  // Lunettes de soleil
+  poly([[-4, -30], [2, -30], [2, -26], [-4, -26]], '#1a1a2a', 1.8);
+  poly([[4, -30], [10, -30], [10, -26], [4, -26]], '#1a1a2a', 1.8);
+  seg(-4, -28, 10, -28, 1.5, '#1a1a2a');
+  // Sourire large
+  smile(2, -22, 4, 90, true);
+  // Bouée en main
+  const sw = o.moving ? Math.sin(o.phase) * .2 : Math.sin(o.t * 2) * .1;
+  ctx.save(); ctx.translate(-11, -14); ctx.rotate(sw);
+  ctx.beginPath(); ctx.ellipse(0, 0, 7, 4, 0, 0, TAU);
+  ctx.lineWidth = 4; ctx.strokeStyle = OUT; ctx.stroke();
+  ctx.lineWidth = 2.5; ctx.strokeStyle = '#ff6b6b'; ctx.stroke();
+  ctx.setLineDash([3, 3]); ctx.strokeStyle = '#fff'; ctx.stroke(); ctx.setLineDash([]);
+  ctx.restore();
+};
+
 // ── enveloppe commune ──
 function drawSpeciesAt(sp, x, y, o) {
   ctx.save(); ctx.translate(x, y); ctx.scale(o.facing, 1);
@@ -1888,6 +1978,16 @@ function sellBuilding(b) {
   const [px, py] = P(bcx(b), bcy(b), 0); FX.puff(px, py, 10); earn(sellValue(b), 'revente'); sfx('pop');
   S.fin.cur.in['revente'] = (S.fin.cur.in['revente'] || 0); invalidatePaths();
   if (SEL && SEL.ref === b) SEL = null;
+}
+function destroyBuilding(b) {
+  if (b.def.fixed && !b.type.startsWith('sc_')) return false;
+  S.buildings.splice(S.buildings.indexOf(b), 1); markGrid(b, 0);
+  b.users.slice().forEach(c => releaseUse(c, true)); b.queue.slice().forEach(c => { c.st = 'idle'; c.stT = .5; c.useB = null; });
+  b.guests.slice().forEach(c => { c.lodging = null; if (c.st === 'sleep') { c.st = 'idle'; c.vis = true; c.stT = .3; } });
+  const [px, py] = P(bcx(b), bcy(b), 0); FX.puff(px, py, 12); sfx('pop');
+  invalidatePaths();
+  if (SEL && SEL.ref === b) SEL = null;
+  return true;
 }
 const upgradeCost = b => Math.round(b.def.cost * .65 * b.lvl);
 const canUpgrade = b => !b.def.fixed && (b.def.serve || b.def.sleep) && b.lvl < 3;
@@ -2336,7 +2436,7 @@ function advice() {
 }
 
 // ───────── jours ─────────
-const RENT = [10, 18, 28, 40, 55];
+const RENT = [12, 20, 30, 42, 58, 75];
 function newDay() {
   S.day++;
   const up = S.buildings.reduce((n, b) => n + (b.def.upkeep || 0) * (1 + .5 * (b.lvl - 1)), 0);
@@ -2444,7 +2544,7 @@ function checkQuests() {
 }
 
 // ───────── sauvegarde ─────────
-const SAVE_KEY = 'camping-cumulus-v2';
+const SAVE_KEY = 'camping-cumulus-v3';
 function serialize() {
   return { v: 1, money: S.money, stars: S.stars, rep: S.rep, day: S.day, tod: S.tod, fee: S.fee, N: S.N, speed: S.speed, up: S.up, unlocked: S.unlocked, discovered: S.discovered, quests: S.quests, stats: S.stats,
     hist: S.fin.hist, buildings: S.buildings.filter(b => !b.def.fixed).map(b => [b.type, b.x, b.y, b.lvl, b.var]), staff: S.staff.map(s => s.sp), strike: S.strike, satHist: S.satHist };
@@ -2496,7 +2596,7 @@ function unlockWithStars(id) {
 const view = { x: 0, y: 0, zoom: 1, w: 800, h: 600, dpr: 1, fitted: false };
 let skyC, worldC, darkC, ghostC, skyX, worldX, darkX, ghostX;
 let bobY = 0;
-let TOOL = null;                // {kind:'build', id}
+let TOOL = null;                // {kind:'build', id} ou {kind:'destroy'}
 let HOVER = null;               // tuile survolée {x,y}
 let GHOSTPOS = null;            // origine du fantôme de construction
 const lerpHex = (a, b, t) => { const A = hex(a), B = hex(b); return `rgb(${A[0] + (B[0] - A[0]) * t | 0},${A[1] + (B[1] - A[1]) * t | 0},${A[2] + (B[2] - A[2]) * t | 0})`; };
@@ -3057,6 +3157,15 @@ function buildDock() {
 
   UI.tabEls = CATS.map(c => h('button', { class: 'tab', type: 'button', role: 'tab', 'aria-selected': c.id === UI.cat ? 'true' : 'false', 'data-cat': c.id, onclick: () => setCat(c.id) }, iconEl(c.icon, 30), h('span', {}, c.name)));
   UI.tabs = h('div', { id: 'tabs', role: 'tablist', 'aria-label': 'Catégories' }, UI.tabEls);
+  // Bouton mode détruire
+  UI.destroyBtn = h('button', { class: 'tab destroy-tab', type: 'button', 'aria-pressed': 'false', title: 'Mode détruire : clique sur un bâtiment ou décor pour le supprimer', onclick: () => setTool(TOOL && TOOL.kind === 'destroy' ? null : 'destroy') },
+    h('canvas', { width: 30, height: 30 }), h('span', {}, 'Détruire'));
+  // Dessiner l'icône destroy (X rouge)
+  const destroyCv = UI.destroyBtn.querySelector('canvas');
+  const dctx = destroyCv.getContext('2d');
+  dctx.strokeStyle = '#d62a47'; dctx.lineWidth = 4; dctx.lineCap = 'round';
+  dctx.beginPath(); dctx.moveTo(8, 8); dctx.lineTo(22, 22); dctx.moveTo(22, 8); dctx.lineTo(8, 22); dctx.stroke();
+  UI.tabs.appendChild(UI.destroyBtn);
   UI.cards = h('div', { id: 'cards', role: 'list', tabindex: '0', 'aria-label': 'Bâtiments disponibles' });
   UI.cards.addEventListener('wheel', e => { if (Math.abs(e.deltaY) > Math.abs(e.deltaX) && UI.cards.scrollWidth > UI.cards.clientWidth) { UI.cards.scrollLeft += e.deltaY; e.preventDefault(); } }, { passive: false });
   UI.cards.addEventListener('keydown', e => { if (e.key === 'ArrowRight') UI.cards.scrollBy({ left: 200, behavior: 'smooth' }); else if (e.key === 'ArrowLeft') UI.cards.scrollBy({ left: -200, behavior: 'smooth' }); });
@@ -3123,9 +3232,12 @@ function suggestSpot(id) {
   return best;
 }
 function setTool(id) {
-  if (!id || (TOOL && TOOL.id === id)) { TOOL = null; GHOSTPOS = null; }
+  if (!id || (TOOL && (TOOL.id === id || TOOL.kind === id))) { TOOL = null; GHOSTPOS = null; }
+  else if (id === 'destroy') { TOOL = { kind: 'destroy' }; SEL = null; GHOSTPOS = null; refreshInspector(); }
   else { TOOL = { kind: 'build', id }; SEL = null; GHOSTPOS = suggestSpot(id); refreshInspector(); }
   updatePlacebar(); updateDock(true); syncModes();
+  // Mettre à jour l'apparence du bouton destroy
+  if (UI.destroyBtn) UI.destroyBtn.setAttribute('aria-pressed', TOOL && TOOL.kind === 'destroy' ? 'true' : 'false');
 }
 function syncModes() { const a = $('app'); a.classList.toggle('mode-tool', !!TOOL); a.classList.toggle('mode-insp', !!SEL && !!UI.ins && !UI.ins.hidden); }
 function tryPlace() {
@@ -3382,10 +3494,33 @@ function helpBody() {
 function openHelp() { showModal({ title: 'Comment jouer', kicker: 'Le mode d\'emploi (très court)', body: helpBody(), actions: [{ label: 'Compris !', kind: 'primary' }] }, true); }
 function showWelcome() {
   const li = t => h('li', {}, iconize(t));
-  const body = h('div', { class: 'welcome' }, h('p', { class: 'lead' }, 'Un nuage, une réception tenue par un canard qui dort, et zéro client. Ça ne peut que s\'améliorer.'),
-    h('ol', {}, li('Choisis une tente dans le menu du bas, puis touche l\'île pour la poser.'), li('Les montgolfières déposent des créatures. Elles paient la nuit, mangent, s\'amusent… et salissent.'), li('Gagne des noisettes 🌰, relève des objectifs pour récolter des étoiles filantes ⭐ et agrandis ton nuage.')),
-    h('p', { class: 'dim' }, 'Glisse pour déplacer la vue, molette ou pincement pour zoomer.'));
-  showModal({ title: 'Bienvenue au Camping Cumulus !', kicker: 'Direction : le ciel', cls: 'welcome-modal', body, actions: [{ label: 'C\'est parti !', kind: 'primary', focus: true }] }, true);
+  // Icônes animées pour le welcome
+  const duckCv = document.createElement('canvas'); duckCv.width = 80; duckCv.height = 80;
+  const dctx = duckCv.getContext('2d');
+  dctx.fillStyle = '#ffd83a'; dctx.beginPath(); dctx.ellipse(40, 50, 22, 16, 0, 0, Math.PI * 2); dctx.fill();
+  dctx.beginPath(); dctx.arc(28, 32, 12, 0, Math.PI * 2); dctx.fill();
+  dctx.fillStyle = '#ff9a3c'; dctx.beginPath(); dctx.ellipse(16, 34, 6, 3, 0, 0, Math.PI * 2); dctx.fill();
+  dctx.fillStyle = '#2b1a3d'; dctx.beginPath(); dctx.arc(26, 30, 2, 0, Math.PI * 2); dctx.fill();
+  dctx.strokeStyle = '#2b1a3d'; dctx.lineWidth = 2; dctx.beginPath(); dctx.arc(28, 32, 12, 0, Math.PI * 2); dctx.stroke();
+  dctx.beginPath(); dctx.ellipse(40, 50, 22, 16, 0, 0, Math.PI * 2); dctx.stroke();
+  // Zzz animés
+  const ztxt = h('span', { style: 'font-size:24px;font-weight:700;color:#fff;text-shadow:0 2px 4px rgba(0,0,0,.3);animation:hopy 2s infinite' }, 'z Z z');
+
+  const body = h('div', { class: 'welcome' },
+    h('div', { style: 'display:flex;align-items:center;gap:16px;margin-bottom:16px' },
+      duckCv, h('div', {}, h('p', { class: 'lead', style: 'margin:0' }, 'Un nuage, une réception tenue par un canard qui dort, et zéro client.'), ztxt)),
+    h('div', { style: 'display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0' },
+      h('div', { class: 'panel', style: 'padding:12px;text-align:center' }, h('div', { style: 'font-size:32px' }, '🏕️'), h('b', {}, 'Construis'), h('p', { class: 'dim', style: 'font-size:12px;margin:4px 0 0' }, 'Tentes, bars, suites de luxe…')),
+      h('div', { class: 'panel', style: 'padding:12px;text-align:center' }, h('div', { style: 'font-size:32px' }, '🎈'), h('b', {}, 'Accueille'), h('p', { class: 'dim', style: 'font-size:12px;margin:4px 0 0' }, 'Des créatures en montgolfière'))),
+    h('div', { class: 'panel', style: 'padding:12px;text-align:center;margin-bottom:12px' }, h('div', { style: 'font-size:32px' }, '🌰'), h('b', {}, 'Prosper'), h('p', { class: 'dim', style: 'font-size:12px;margin:4px 0 0' }, 'Gagne des noisettes et des étoiles filantes')),
+    h('ol', { style: 'font-size:14px' }, li('Choisis un bâtiment dans le menu du bas, touche l\'île pour le poser.'),
+      li('Utilise le bouton 🗑️ Détruire pour retirer arbres et décor.'),
+      li('Engage du personnel (onglet Équipe) pour automatiser.'),
+      li('Agrandis ton nuage au Bazar des étoiles ⭐.'));
+  showModal({ title: 'Bienvenue au Camping Cumulus !', kicker: 'Direction : le ciel', cls: 'welcome-modal', body, actions: [
+    { label: 'Comment jouer', run: () => openHelp() },
+    { label: 'C\'est parti !', kind: 'primary', focus: true }
+  ] }, true);
 }
 function resetGame() {
   closeModal(); wipeLocal(); TOOL = null; GHOSTPOS = null; modalQ.length = 0; startNew(); UI.moneyShown = null; afterStateReady(); fitView(); showWelcome();
@@ -3501,9 +3636,9 @@ function openEvent(ev) {
 const SFXF = (() => {
   let ac = null, master = null, musicGain = null, muted = false, lastCoin = 0, lastPop = 0;
   let musicTimer = null, musicStep = 0, musicPlaying = false;
-  try { muted = localStorage.getItem('camping-cumulus-mute-v2') === '1'; } catch (e) { }
+  try { muted = localStorage.getItem('camping-cumulus-mute-v3') === '1'; } catch (e) { }
   function ensure() {
-    if (!ac) { try { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null; ac = new AC(); master = ac.createGain(); master.gain.value = .3; master.connect(ac.destination); musicGain = ac.createGain(); musicGain.gain.value = .12; musicGain.connect(master); } catch (e) { ac = null; return null; } }
+    if (!ac) { try { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null; ac = new AC(); master = ac.createGain(); master.gain.value = .3; master.connect(ac.destination); musicGain = ac.createGain(); musicGain.gain.value = .25; musicGain.connect(master); } catch (e) { ac = null; return null; } }
     if (ac.state === 'suspended') { try { ac.resume(); } catch (e) { } }
     return ac;
   }
@@ -3523,10 +3658,10 @@ const SFXF = (() => {
     if (muted || !ac || !musicPlaying) return;
     const note = MUSIC_NOTES[MUSIC_PATTERN[musicStep % MUSIC_PATTERN.length]];
     const octave = musicStep % 8 < 4 ? 1 : 2;
-    tone(note * octave, note * octave, .4, 'sine', .08, 0, musicGain);
+    tone(note * octave, note * octave, .5, 'sine', .15, 0, musicGain);
     // Accord harmonieux toutes les 4 notes
     if (musicStep % 4 === 0) {
-      tone(note * 1.5, note * 1.5, .6, 'triangle', .04, 0, musicGain);
+      tone(note * 1.5, note * 1.5, .7, 'triangle', .08, 0, musicGain);
     }
     musicStep++;
   }
@@ -3534,7 +3669,7 @@ const SFXF = (() => {
     if (musicPlaying || muted) return;
     ensure(); if (!ac) return;
     musicPlaying = true; musicStep = 0;
-    musicTimer = setInterval(playMusicNote, 320);
+    musicTimer = setInterval(playMusicNote, 280);
   }
   function stopMusic() {
     musicPlaying = false;
@@ -3546,7 +3681,7 @@ const SFXF = (() => {
       if (!muted && !musicPlaying) startMusic();
     },
     isMuted: () => muted,
-    setMuted(m) { muted = !!m; try { localStorage.setItem('camping-cumulus-mute-v2', muted ? '1' : '0'); } catch (e) { } if (muted) stopMusic(); else { ensure(); startMusic(); } },
+    setMuted(m) { muted = !!m; try { localStorage.setItem('camping-cumulus-mute-v3', muted ? '1' : '0'); } catch (e) { } if (muted) stopMusic(); else { ensure(); startMusic(); } },
     coin() { const n = performance.now(); if (n - lastCoin < 90) return; lastCoin = n; tone(988, 988, .08, 'square', .1); tone(1319, 1319, .16, 'square', .1, .07); },
     pop() { const n = performance.now(); if (n - lastPop < 60) return; lastPop = n; tone(520, 140, .14, 'sine', .5); },
     bad() { tone(190, 120, .18, 'sawtooth', .2); tone(150, 90, .2, 'sawtooth', .18, .09); },
@@ -3591,6 +3726,17 @@ function initInput() {
     else cv.style.cursor = pickAt(x, y) ? 'pointer' : 'grab';
   }
   function tap(x, y, type) {
+    if (TOOL && TOOL.kind === 'destroy') {
+      const hit = pickAt(x, y);
+      if (hit && hit.kind === 'building') {
+        if (destroyBuilding(hit.ref)) { sfx('pop'); refreshHUD(true); }
+        else { toast('Impossible de supprimer cet élément.', 'bad'); sfx('bad'); }
+      } else if (hit && hit.kind === 'litter') {
+        const i = S.litter.indexOf(hit.ref);
+        if (i >= 0) { S.litter.splice(i, 1); sfx('pop'); }
+      }
+      return;
+    }
     if (TOOL) {
       const t = tileAt(x, y), o = originFor(TOOL.id, t.fx, t.fy);
       if (type === 'mouse') { GHOSTPOS = o; tryPlace(); }
