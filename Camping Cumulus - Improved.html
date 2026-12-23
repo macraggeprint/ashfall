@@ -129,8 +129,8 @@ button.chip:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--line)
 .fee-word.good { background: #b8efce; color: #12482b; } .fee-word.warn { background: #ffe08a; color: #4a3300; } .fee-word.bad { background: #ffb3bf; color: #5a0f1e; } .fee-word.info { background: #bfe0ff; color: #0f3a66; }
 
 #tabs { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
-.tab { all: unset; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 4px 2px 3px; border: 2px solid transparent; border-radius: 12px; cursor: pointer; color: var(--muted); font: 600 11px/1.2 var(--f-display); min-width: 0; }
-.tab canvas { width: 30px; height: 30px; display: block; }
+.tab { all: unset; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 3px 2px 2px; border: 2px solid transparent; border-radius: 12px; cursor: pointer; color: var(--muted); font: 600 10px/1.2 var(--f-display); min-width: 0; }
+.tab canvas { width: 24px; height: 24px; display: block; }
 .tab span { max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .tab[aria-selected="true"] { background: var(--panel2); border-color: var(--line); color: var(--ink); }
 .destroy-tab { color: var(--bad); }
@@ -138,12 +138,12 @@ button.chip:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--line)
 .destroy-tab canvas { filter: none; }
 #cards { display: flex; gap: 8px; overflow-x: auto; overscroll-behavior-x: contain; padding: 3px 3px 9px; scroll-snap-type: x proximity; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
 #cards:focus-visible { outline: 3px solid var(--info); outline-offset: -2px; border-radius: 10px; }
-.card { all: unset; box-sizing: border-box; flex: 0 0 auto; width: 76px; min-width: 0; scroll-snap-align: start; position: relative; display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 4px 3px 5px; border: 3px solid var(--line); border-radius: 14px; background: var(--btn); color: var(--ink); cursor: pointer; box-shadow: 0 3px 0 var(--line); transition: transform .1s; }
+.card { all: unset; box-sizing: border-box; flex: 0 0 auto; width: 62px; min-width: 0; scroll-snap-align: start; position: relative; display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 3px 2px 4px; border: 2.5px solid var(--line); border-radius: 12px; background: var(--btn); color: var(--ink); cursor: pointer; box-shadow: 0 3px 0 var(--line); transition: transform .1s; }
 .card:hover { transform: translateY(-2px); }
 .card:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--line); }
-.card canvas { display: block; width: 42px; height: 42px; }
-.card .nm { max-width: 100%; font: 600 11px/1.2 var(--f-display); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: center; }
-.card .pr { display: inline-flex; align-items: center; gap: 3px; font: 600 12px/1.2 var(--f-display); }
+.card canvas { display: block; width: 34px; height: 34px; }
+.card .nm { max-width: 100%; font: 600 10px/1.2 var(--f-display); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: center; }
+.card .pr { display: inline-flex; align-items: center; gap: 3px; font: 600 11px/1.2 var(--f-display); }
 .card .pr .ic { width: 15px; height: 15px; }
 .card.poor .pr { color: var(--bad); }
 .card .lk { display: none; align-items: center; gap: 2px; font: 600 13px/1.2 var(--f-display); color: var(--muted); }
@@ -356,7 +356,7 @@ button.chip:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--line)
 // ═════════════════════════════════════════════════════════════
 //  CAMPING CUMULUS — noyau : utilitaires, couleurs, outils de dessin isométrique
 // ═════════════════════════════════════════════════════════════
-const TAU = Math.PI * 2, HW = 32, HH = 16;
+const TAU = Math.PI * 2, HW = 27, HH = 13.5;
 const OUT = '#2b1a3d';
 const FONT = '"Fredoka","Baloo 2","Trebuchet MS",system-ui,sans-serif';
 const $ = id => document.getElementById(id);
@@ -3404,12 +3404,12 @@ function buildDock() {
   UI.tabs = h('div', { id: 'tabs', role: 'tablist', 'aria-label': 'Catégories' }, UI.tabEls);
   // Bouton mode détruire
   UI.destroyBtn = h('button', { class: 'tab destroy-tab', type: 'button', 'aria-pressed': 'false', title: 'Mode détruire : clique sur un bâtiment ou décor pour le supprimer', onclick: () => setTool(TOOL && TOOL.kind === 'destroy' ? null : 'destroy') },
-    h('canvas', { width: 30, height: 30 }), h('span', {}, 'Détruire'));
+    h('canvas', { width: 24, height: 24 }), h('span', {}, 'Détruire'));
   // Dessiner l'icône destroy (X rouge)
   const destroyCv = UI.destroyBtn.querySelector('canvas');
   const dctx = destroyCv.getContext('2d');
   dctx.strokeStyle = '#d62a47'; dctx.lineWidth = 4; dctx.lineCap = 'round';
-  dctx.beginPath(); dctx.moveTo(8, 8); dctx.lineTo(22, 22); dctx.moveTo(22, 8); dctx.lineTo(8, 22); dctx.stroke();
+  dctx.beginPath(); dctx.moveTo(6, 6); dctx.lineTo(18, 18); dctx.moveTo(18, 6); dctx.lineTo(6, 18); dctx.stroke();
   UI.tabs.appendChild(UI.destroyBtn);
   UI.cards = h('div', { id: 'cards', role: 'list', tabindex: '0', 'aria-label': 'Bâtiments disponibles' });
   UI.cards.addEventListener('wheel', e => { if (Math.abs(e.deltaY) > Math.abs(e.deltaX) && UI.cards.scrollWidth > UI.cards.clientWidth) { UI.cards.scrollLeft += e.deltaY; e.preventDefault(); } }, { passive: false });
@@ -3437,13 +3437,13 @@ function buildCards() {
   if (UI.cat === 'equipe') {
     Object.keys(STAFF).forEach(k => {
       const d = STAFF[k], cost = h('b', {}, d.cost), badge = h('span', { class: 'cnt' });
-      const el = h('button', { class: 'card staff', type: 'button', role: 'listitem', title: `${d.name} : ${d.desc} Salaire : ${d.salary} noisettes par jour.`, onclick: () => { hireStaff(k); refreshHUD(true); } }, iconEl('@' + k, 42), h('span', { class: 'nm' }, d.name.split(' ')[0]), h('span', { class: 'pr' }, icEl('nut'), cost), badge);
+      const el = h('button', { class: 'card staff', type: 'button', role: 'listitem', title: `${d.name} : ${d.desc} Salaire : ${d.salary} noisettes par jour.`, onclick: () => { hireStaff(k); refreshHUD(true); } }, iconEl('@' + k, 34), h('span', { class: 'nm' }, d.name.split(' ')[0]), h('span', { class: 'pr' }, icEl('nut'), cost), badge);
       UI.cardEls.push({ staff: k, el, cost, badge }); UI.cards.appendChild(el);
     });
   } else {
     BKEYS.filter(k => BD[k].cat === UI.cat).forEach(k => {
       const d = BD[k], cost = h('b', {}, costOf(k)), tier = h('span', { class: 'lk' }, icEl('lock'), h('b', {}, fmtR(d.tier).replace(',0', '')), icEl('star', 'inl'));
-      const el = h('button', { class: 'card', type: 'button', role: 'listitem', 'aria-pressed': 'false', 'data-id': k, title: `${d.name} : ${d.desc}`, onclick: () => onCardClick(k) }, iconEl(k, 42), h('span', { class: 'nm' }, d.short || d.name), h('span', { class: 'pr' }, icEl('nut'), cost), tier);
+      const el = h('button', { class: 'card', type: 'button', role: 'listitem', 'aria-pressed': 'false', 'data-id': k, title: `${d.name} : ${d.desc}`, onclick: () => onCardClick(k) }, iconEl(k, 34), h('span', { class: 'nm' }, d.short || d.name), h('span', { class: 'pr' }, icEl('nut'), cost), tier);
       UI.cardEls.push({ id: k, el, cost }); UI.cards.appendChild(el);
     });
   }
