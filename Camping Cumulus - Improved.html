@@ -138,12 +138,12 @@ button.chip:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--line)
 .destroy-tab canvas { filter: none; }
 #cards { display: flex; gap: 8px; overflow-x: auto; overscroll-behavior-x: contain; padding: 3px 3px 9px; scroll-snap-type: x proximity; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
 #cards:focus-visible { outline: 3px solid var(--info); outline-offset: -2px; border-radius: 10px; }
-.card { all: unset; box-sizing: border-box; flex: 0 0 auto; width: 54px; min-width: 0; scroll-snap-align: start; position: relative; display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 3px 2px 4px; border: 2.5px solid var(--line); border-radius: 12px; background: var(--btn); color: var(--ink); cursor: pointer; box-shadow: 0 3px 0 var(--line); transition: transform .1s; }
+.card { all: unset; box-sizing: border-box; flex: 0 0 auto; width: 62px; min-width: 0; scroll-snap-align: start; position: relative; display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 3px 2px 4px; border: 2.5px solid var(--line); border-radius: 12px; background: var(--btn); color: var(--ink); cursor: pointer; box-shadow: 0 3px 0 var(--line); transition: transform .1s; }
 .card:hover { transform: translateY(-2px); }
 .card:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--line); }
-.card canvas { display: block; width: 30px; height: 30px; }
-.card .nm { max-width: 100%; font: 600 9.5px/1.2 var(--f-display); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: center; }
-.card .pr { display: inline-flex; align-items: center; gap: 2px; font: 600 10.5px/1.2 var(--f-display); }
+.card canvas { display: block; width: 34px; height: 34px; }
+.card .nm { max-width: 100%; font: 600 10px/1.2 var(--f-display); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: center; }
+.card .pr { display: inline-flex; align-items: center; gap: 3px; font: 600 11px/1.2 var(--f-display); }
 .card .pr .ic { width: 15px; height: 15px; }
 .card.poor .pr { color: var(--bad); }
 .card .lk { display: none; align-items: center; gap: 2px; font: 600 13px/1.2 var(--f-display); color: var(--muted); }
@@ -300,26 +300,11 @@ button.chip:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--line)
 }
 @media (max-width: 640px) {
   .hide-sm { display: none !important; }
-  #dock { padding: 6px 4px 6px; border-radius: 18px 18px 0 0; }
-  #tabs { gap: 2px; }
-  .tab { font-size: 9.5px; letter-spacing: -.01em; padding: 2px 1px; min-height: 40px; }
-  .tab canvas { width: 22px; height: 22px; }
-  .card { width: 54px; padding: 2px 2px 3px; border-width: 2.5px; border-radius: 10px; }
-  .card canvas { width: 30px; height: 30px; }
-  .card .nm { font-size: 9px; }
-  .card .pr { font-size: 10px; }
-  #cards { gap: 5px; padding: 2px 2px 6px; }
-  /* Zones tactileplus grandes pour les boutons */
-  .btn { min-height: 44px; }
-  .ibtn { width: 44px; height: 42px; }
-  .chip { height: 40px; }
-  .fee-b { width: 36px; height: 36px; }
-  #fee-range { height: 18px; }
-  #fee-range::-webkit-slider-thumb { width: 28px; height: 28px; }
-  #fee-range::-moz-range-thumb { width: 24px; height: 24px; }
-  .toast { font-size: 12.5px; padding: 5px 8px 5px 6px; }
-  .hide-sm { display: none !important; }
-  #inspector { padding: 8px 10px 10px; gap: 5px; }
+  #dock { padding: 8px 6px 8px; }
+  #tabs { gap: 3px; }
+  .tab { font-size: 10.5px; letter-spacing: -.01em; }
+  .toast { font-size: 13px; padding: 6px 10px 6px 8px; }
+  #inspector { padding: 10px 12px 12px; gap: 6px; }
   #inspector .i-head canvas, #inspector .i-ph { width: 52px; height: 52px; }
   #inspector .i-title h3 { font-size: 17px; }
   .needs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 14px; }
@@ -341,17 +326,6 @@ button.chip:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--line)
   .pb-txt { flex-basis: calc(100% - 56px); }
   .pb-btns { width: 100%; } .pb-btns .btn { flex: 1; }
   .bz-row { flex-wrap: wrap; } .bz-row .btn { min-width: 0; }
-}
-@media (max-width: 400px) {
-  .card { width: 48px; }
-  .card canvas { width: 26px; height: 26px; }
-  .card .nm { font-size: 8.5px; }
-  .tab span { display: none; }
-  .tab { min-height: 36px; padding: 4px; }
-  #tabs { grid-template-columns: repeat(7, 1fr); }
-  .chip { font-size: 14px; height: 36px; padding: 0 8px 0 6px; }
-  .chip .num { font-size: 14px; }
-  .brand-name { display: none !important; }
 }
 @media (max-height: 560px) {
   .brand-name { display: none !important; }
@@ -3620,13 +3594,13 @@ function buildCards() {
   if (UI.cat === 'equipe') {
     Object.keys(STAFF).forEach(k => {
       const d = STAFF[k], cost = h('b', {}, d.cost), badge = h('span', { class: 'cnt' });
-      const el = h('button', { class: 'card staff', type: 'button', role: 'listitem', title: `${d.name} : ${d.desc} Salaire : ${d.salary} noisettes par jour.`, onclick: () => { hireStaff(k); refreshHUD(true); } }, iconEl('@' + k, 30), h('span', { class: 'nm' }, d.name.split(' ')[0]), h('span', { class: 'pr' }, icEl('nut'), cost), badge);
+      const el = h('button', { class: 'card staff', type: 'button', role: 'listitem', title: `${d.name} : ${d.desc} Salaire : ${d.salary} noisettes par jour.`, onclick: () => { hireStaff(k); refreshHUD(true); } }, iconEl('@' + k, 34), h('span', { class: 'nm' }, d.name.split(' ')[0]), h('span', { class: 'pr' }, icEl('nut'), cost), badge);
       UI.cardEls.push({ staff: k, el, cost, badge }); UI.cards.appendChild(el);
     });
   } else {
     BKEYS.filter(k => BD[k].cat === UI.cat).forEach(k => {
       const d = BD[k], cost = h('b', {}, costOf(k)), tier = h('span', { class: 'lk' }, icEl('lock'), h('b', {}, fmtR(d.tier).replace(',0', '')), icEl('star', 'inl'));
-      const el = h('button', { class: 'card', type: 'button', role: 'listitem', 'aria-pressed': 'false', 'data-id': k, title: `${d.name} : ${d.desc}`, onclick: () => onCardClick(k) }, iconEl(k, 30), h('span', { class: 'nm' }, d.short || d.name), h('span', { class: 'pr' }, icEl('nut'), cost), tier);
+      const el = h('button', { class: 'card', type: 'button', role: 'listitem', 'aria-pressed': 'false', 'data-id': k, title: `${d.name} : ${d.desc}`, onclick: () => onCardClick(k) }, iconEl(k, 34), h('span', { class: 'nm' }, d.short || d.name), h('span', { class: 'pr' }, icEl('nut'), cost), tier);
       UI.cardEls.push({ id: k, el, cost }); UI.cards.appendChild(el);
     });
   }
