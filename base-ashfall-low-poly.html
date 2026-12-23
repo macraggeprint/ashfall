@@ -4088,8 +4088,10 @@ function lpSimplify(geometry, target) {
   const counts = [];
   const skinIndex = geometry.attributes.skinIndex;
   const skinWeight = geometry.attributes.skinWeight;
+  const uv = geometry.attributes.uv;
   const attributeNames = Object.keys(geometry.attributes).filter(name => name !== 'position' && name !== 'normal');
   const firstValues = {};
+  const uvSums = [];
   for (const name of attributeNames) firstValues[name] = [];
   for (let i = 0; i < position.count; i++) {
     const x = position.getX(i), y = position.getY(i), z = position.getZ(i);
@@ -4108,17 +4110,26 @@ function lpSimplify(geometry, target) {
         const attribute = geometry.attributes[name];
         for (let component = 0; component < attribute.itemSize; component++) firstValues[name].push(lpComponent(attribute, i, component));
       }
+      if (uv) uvSums.push(uv.getX(i), uv.getY(i));
     } else {
       sums[next * 3] += x;
       sums[next * 3 + 1] += y;
       sums[next * 3 + 2] += z;
       counts[next]++;
+      if (uv) {
+        uvSums[next * 2] += uv.getX(i);
+        uvSums[next * 2 + 1] += uv.getY(i);
+      }
     }
     oldToNew[i] = next;
   }
   const positions = [];
   for (let i = 0; i < counts.length; i++) {
     positions.push(sums[i * 3] / counts[i], sums[i * 3 + 1] / counts[i], sums[i * 3 + 2] / counts[i]);
+  }
+  if (uv) {
+    firstValues.uv = [];
+    for (let i = 0; i < counts.length; i++) firstValues.uv.push(uvSums[i * 2] / counts[i], uvSums[i * 2 + 1] / counts[i]);
   }
   const simplified = new wt();
   simplified.setAttribute('position', new et(positions, 3));
@@ -4145,26 +4156,13 @@ function lpColor(material, mesh) {
   return color;
 }
 function lpMaterial(material, mesh) {
-  const fog = pt.fog;
-  const result = new pi({
-    uniforms: {
-      lpBase: { value: lpColor(material, mesh) },
-      lpRim: { value: new Ee(0x9fc5ff) },
-      lpOpacity: { value: material.opacity === undefined ? 1 : material.opacity },
-      fogColor: { value: fog ? new Ee(fog.color) : new Ee(0x736f68) },
-      fogNear: { value: fog ? fog.near : 60 },
-      fogFar: { value: fog ? fog.far : 230 }
-    },
-    vertexShader: lpVertexShader,
-    fragmentShader: lpFragmentShader,
-    side: material.side === undefined ? Sn : material.side,
-    transparent: !!material.transparent,
-    depthWrite: material.depthWrite !== false,
-    depthTest: material.depthTest !== false,
-    blending: material.blending,
-    fog: true
-  });
-  result.name = material.name || '';
+  const result = material.clone();
+  result.flatShading = true;
+  if ('roughness' in result) result.roughness = 1;
+  if ('metalness' in result) result.metalness = 0;
+  if ('envMapIntensity' in result) result.envMapIntensity = 0;
+  if ('clearcoat' in result) result.clearcoat = 0;
+  result.needsUpdate = true;
   return result;
 }
 function lpConvert(root) {
@@ -4193,23 +4191,6 @@ function lpConvert(root) {
 function lpSky() {
   pt.background = new Ee(0x6f7f95);
   pt.environment = null;
-  const material = new pi({
-    uniforms: {
-      lpTop: { value: new Ee(0x34465f) },
-      lpBottom: { value: new Ee(0xd59a72) },
-      lpSun: { value: new Ee(0xffd29a) }
-    },
-    vertexShader: lpSkyVertexShader,
-    fragmentShader: lpSkyFragmentShader,
-    side: Gt,
-    depthWrite: false,
-    fog: false
-  });
-  const sky = new He(new mi(420, 16, 8), material);
-  sky.frustumCulled = false;
-  sky.renderOrder = -1000;
-  sky.userData.lpSkip = true;
-  pt.add(sky);
 }
 const lpOriginalHS = HS;
 HS = async function() {
