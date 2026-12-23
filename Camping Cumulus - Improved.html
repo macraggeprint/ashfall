@@ -578,6 +578,24 @@ const BD = {
 
   bar_nuit: { name: 'Bar Lunaire', short: 'Bar Lunaire', cat: 'manger', w: 2, h: 2, cost: 420, upkeep: 6, tier: 3.2, zmax: 100,
     desc: 'Cocktails au clair de lune, DJ sets ambient et guinguette les nuits d\'été. Ouvert jusqu\'à ce que la lune se couche.', serve: { food: 45, fun: 38, energy: -5 }, dur: 5, price: 14, cap: 4, mode: 'stand', light: { r: 160, c: '#b48cff', a: .7 }, appeal: { r: 3, v: 2 } },
+
+  foodtruck: { name: 'Food Truck Comète', short: 'Food Truck', cat: 'manger', w: 2, h: 1, cost: 280, upkeep: 4, tier: 2.2, zmax: 75,
+    desc: 'Des tacos volante et des burgers fusée. Le menus change selon la direction du vent.', serve: { food: 52, fun: 10 }, dur: 4, price: 11, cap: 3, mode: 'stand', appeal: { r: 2, v: 1 } },
+
+  cabane_arbre: { name: 'Cabane dans les Nuages', short: 'Cabane arbre', cat: 'dormir', w: 2, h: 2, cost: 380, upkeep: 5, tier: 2.4, zmax: 130,
+    desc: 'Perchée entre deux nuages avec pont de singe. Les écureuils paient loyer en glands.', sleep: { beds: 2, comfort: 3 }, appeal: { r: 3, v: 2.5 } },
+
+  karaoke: { name: 'Karaoké Stratosphérique', short: 'Karaoké', cat: 'jouer', w: 2, h: 2, cost: 390, upkeep: 5, tier: 2.7, zmax: 95,
+    desc: 'Micro en lévitation et écran géant. Les fausses notes font léviter les chandelles.', serve: { fun: 48 }, dur: 6, price: 6, cap: 4, mode: 'stand', appeal: { r: 3, v: 2 }, light: { r: 100, c: '#ff6bd6', a: .5 } },
+
+  sauna_glace: { name: 'Sauna Glacé Arctique', short: 'Sauna Glacé', cat: 'jouer', w: 2, h: 2, cost: 480, upkeep: 6, tier: 3.0, zmax: 85,
+    desc: 'Chaud dehors, glacial dedans. Contraste garanti pour les creatures qui aiment le shock thermique.', serve: { fun: 40, energy: 20 }, dur: 8, price: 9, cap: 2, mode: 'sit', light: { r: 90, c: '#7fd0ff', a: .5 } },
+
+  serre_carnivore: { name: 'Serre Carnivore', short: 'Serre carnivore', cat: 'deco', w: 2, h: 2, cost: 320, upkeep: 3, tier: 2.5, zmax: 80,
+    desc: 'Des plantes qui mangent les mauvaises herbes… et parfois les doigts. Arrosage automatique.', appeal: { r: 4, v: 3 }, light: { r: 60, c: '#9ad36a', a: .3 } },
+
+  observatoire: { name: 'Observatoire Stellaire', short: 'Observatoire', cat: 'deco', w: 2, h: 2, cost: 550, upkeep: 5, tier: 3.5, zmax: 140,
+    desc: 'Télescope géant pointé sur les étoiles filantes. Parfait pour les romantiques et les hiboux.', appeal: { r: 5, v: 4 }, light: { r: 120, c: '#a8c8ff', a: .5 } },
 };
 const BKEYS = Object.keys(BD);
 BKEYS.forEach(k => { BD[k].id = k; });
@@ -1506,6 +1524,225 @@ ART.bar_nuit = b => {
     ctx.globalAlpha = 1;
   }
   if (NIGHT > .3) light(tx, ty - 30, 170, '#b48cff', .65);
+};
+
+// ───────── Nouveaux bâtiments (suite) ─────────
+ART.foodtruck = b => {
+  const x = b.x, y = b.y, cx = x + 1, cy = y + .5, [tx, ty] = P(cx, cy, 0);
+  shadowAt(cx, cy, 1.0, .6);
+  // Carrosserie du camion
+  box(x + .1, y + .1, 1.8, .8, 8, 38, '#ff6b6b', 2.6);
+  // Cabine avant
+  box(x + 1.3, y + .15, .5, .7, 8, 32, '#ff8a8a', 2.4);
+  // Pare-brise
+  poly(fR(x + 1.8, y + .2, y + .8, 20, 30), '#bff2ff', 2);
+  // Roues
+  [[x + .4, y + .1], [x + 1.4, y + .1]].forEach(([wx, wy]) => {
+    const [rx, ry] = P(wx, wy, 8);
+    circ(rx, ry, 7, '#2a2d3f', 2.4); circ(rx, ry, 3, '#8b7aa8', 1.5);
+  });
+  // Fenêtre de service sur le côté
+  poly(fL(x + .3, x + 1.1, y + .9, 18, 34), NIGHT > .3 ? '#ffe08a' : '#fff6e0', 2.2);
+  // Auvent rayé
+  for (let i = 0; i < 5; i++) {
+    const xa = lerp(x + .2, x + 1.2, i / 5), xb = lerp(x + .2, x + 1.2, (i + 1) / 5);
+    poly([P(xa, y + 1.1, 36), P(xb, y + 1.1, 36), P(xb, y + 1.3, 42), P(xa, y + 1.3, 42)], i % 2 ? '#fff' : '#ffd23f', 1.4);
+  }
+  // Enseigne comète
+  const [sx, sy] = P(x + .7, y + .5, 44);
+  seg(sx, sy, sx, sy - 10, 2);
+  star5(sx, sy - 16, 7, 3, '#ffd23f', 2, T * .5);
+  // Fumée d'échappement
+  smoke(tx + 30, ty - 10, 3, '#e8e0f0', 25, 4);
+  if (NIGHT > .3) light(tx, ty - 20, 90, '#ffd37a', .4);
+};
+
+ART.cabane_arbre = b => {
+  const x = b.x, y = b.y, cx = x + 1, cy = y + 1, [tx, ty] = P(cx, cy, 0);
+  shadowAt(cx, cy, 1.0, .95);
+  // Tronc principal
+  cyl(cx, cy, .35, 0, 70, '#8a5a3a', 2.8, '#a8704a');
+  // Branches
+  seg(tx, ty - 50, tx - 35, ty - 70, 6, '#8a5a3a');
+  seg(tx, ty - 50, tx + 35, ty - 70, 6, '#8a5a3a');
+  // Feuillage
+  cluster([[tx - 40, ty - 75, 22], [tx + 40, ty - 75, 22], [tx, ty - 95, 28], [tx - 20, ty - 85, 20], [tx + 20, ty - 85, 20]], '#3a9a4d', 2.6);
+  // Cabane perchée
+  box(x + .4, y + .4, 1.2, 1.2, 55, 80, '#d99a5b', 2.6);
+  const Yf = y + 1.6, Xf = x + 1.6;
+  planksL(x + .4, x + 1.6, Yf, 55, 80, 4, 'rgba(120,80,40,.4)');
+  // Porte et fenêtre
+  poly([P(x + .7, Yf, 55), P(x + 1.0, Yf, 55), P(x + 1.0, Yf, 72), P(x + .85, Yf, 78), P(x + .7, Yf, 72)], '#6b4a2c', 2.2);
+  poly(fL(x + 1.1, x + 1.5, Yf, 60, 74), NIGHT > .3 ? '#ffe08a' : '#bff2ff', 2.2);
+  // Toit
+  gable(x + .4, y + .4, 1.2, 1.2, 82, 100, '#5a9a4a', '#3a7a3a', .2, shade('#d99a5b', -.3));
+  // Pont de singe
+  const [px1, py1] = P(x + .2, y + 1.0, 55), [px2, py2] = P(x - .3, y + 1.0, 30);
+  ctx.beginPath(); ctx.moveTo(px1, py1); ctx.quadraticCurveTo((px1 + px2) / 2, (py1 + py2) / 2 + 10, px2, py2);
+  ctx.lineWidth = 4; ctx.strokeStyle = OUT; ctx.stroke();
+  ctx.lineWidth = 2; ctx.strokeStyle = '#c98a55'; ctx.stroke();
+  // Échelle
+  const [ex1, ey1] = P(x + 1.7, y + 1.0, 0), [ex2, ey2] = P(x + 1.7, y + 1.0, 55);
+  seg(ex1 - 3, ey1, ex2 - 3, ey2, 2, '#8a5530'); seg(ex1 + 3, ey1, ex2 + 3, ey2, 2, '#8a5530');
+  for (let i = 1; i < 8; i++) { const t = i / 8; seg(ex1 - 3 + (ex2 - ex1) * t * 0, ey1 + (ey2 - ey1) * t, ex1 + 3, ey1 + (ey2 - ey1) * t, 1.5, '#8a5530'); }
+  if (NIGHT > .3) light(tx, ty - 65, 90, '#ffd37a', .4);
+  if (b.sleepers) zzz(tx + 15, ty - 95, 3);
+};
+
+ART.karaoke = b => {
+  const x = b.x, y = b.y, cx = x + 1, cy = y + 1, [tx, ty] = P(cx, cy, 0);
+  shadowAt(cx, cy, 1.1, 1.0);
+  // Scène
+  box(x + .1, y + .1, 1.8, 1.8, 0, 8, '#4a2d6c', 2.6);
+  // Écran géant
+  box(x + .3, y + .2, 1.4, .2, 8, 55, '#2a1d4a', 2.4);
+  poly(fL(x + .35, x + 1.65, y + .4, 12, 52), NIGHT > .3 ? '#6a4a9a' : '#d4c4f0', 2.4);
+  // Contenu de l'écran (notes animées)
+  for (let i = 0; i < 4; i++) {
+    const nx = tx - 20 + i * 14, ny = ty - 35 + Math.sin(T * 3 + i) * 8;
+    ctx.globalAlpha = .6;
+    curlyText(['♪', '♫', '♬', '♩'][i], nx, ny, 12, ['#ff6bd6', '#ffd23f', '#35c4bb', '#a77bff'][i], 2);
+    ctx.globalAlpha = 1;
+  }
+  // Micro lévitant
+  const mx = tx + Math.sin(T * 2) * 15, my = ty - 20 + Math.cos(T * 2.5) * 8;
+  seg(mx, my + 8, mx, my - 4, 3, '#2a2d3f');
+  circ(mx, my - 8, 5, '#8b7aa8', 2);
+  // Guirlandes LED
+  for (let i = 0; i < 10; i++) {
+    const a = i / 10 * TAU;
+    const lx = tx + Math.cos(a) * 45, ly = ty - 10 + Math.sin(a) * 22;
+    const cols = ['#ff6bd6', '#ffd23f', '#35c4bb', '#a77bff'];
+    circ(lx, ly + Math.sin(T * 4 + i) * 2, 2.5, NIGHT > .3 ? cols[i % 4] : '#d4c4f0', 1.2);
+    if (NIGHT > .3) light(lx, ly, 20, cols[i % 4], .4);
+  }
+  if (NIGHT > .3) light(tx, ty - 30, 130, '#ff6bd6', .5);
+};
+
+ART.sauna_glace = b => {
+  const x = b.x, y = b.y, cx = x + 1, cy = y + 1, [tx, ty] = P(cx, cy, 0);
+  shadowAt(cx, cy, 1.1, 1.05);
+  // Cabine en bois gelé
+  box(x + .2, y + .2, 1.6, 1.6, 0, 45, '#cdeeff', 2.6);
+  const Yf = y + 1.8, Xf = x + 1.8;
+  planksL(x + .2, x + 1.8, Yf, 0, 45, 6, 'rgba(100,180,220,.4)');
+  planksR(Xf, y + .2, y + 1.8, 0, 45, 6, 'rgba(100,180,220,.45)');
+  // Givre sur les bords
+  for (let i = 0; i < 8; i++) {
+    const gx = x + .2 + hash2(i, b.id, 1) * 1.6, gz = hash2(i, b.id, 2) * 45;
+    const [sx, sy] = P(gx, Yf, gz);
+    circ(sx, sy, 2 + hash2(i, b.id, 3) * 2, '#fff', 0);
+  }
+  // Porte avec window
+  poly([P(x + .6, Yf, 0), P(x + 1.0, Yf, 0), P(x + 1.0, Yf, 30), P(x + .8, Yf, 36), P(x + .6, Yf, 30)], '#8a6a4a', 2.4);
+  poly(fL(x + 1.1, x + 1.6, Yf, 12, 35), NIGHT > .3 ? '#ffe08a' : '#e8f8ff', 2.2);
+  // Fumée froide qui descend
+  for (let i = 0; i < 4; i++) {
+    const ph = (T * .4 + i * .25) % 1;
+    const fx = tx - 20 + i * 14 + Math.sin(T + i) * 5;
+    const fy = ty - 50 + ph * 30;
+    ctx.globalAlpha = (1 - ph) * .5;
+    circ(fx, fy, 4 + ph * 6, '#e8f8ff', 0);
+    ctx.globalAlpha = 1;
+  }
+  // Thermomètre géant
+  const [thx, thy] = P(x + 1.7, y + .3, 0);
+  seg(thx, thy, thx, thy - 30, 4, '#fff');
+  circ(thx, thy - 35, 5, '#7fd0ff', 2);
+  // Flocons de neige animés
+  for (let i = 0; i < 6; i++) {
+    const ph = (T * .3 + i * .17) % 1;
+    const snx = tx - 30 + hash2(i, b.id, 4) * 60 + Math.sin(T * 2 + i) * 10;
+    const sny = ty - 60 + ph * 50;
+    ctx.globalAlpha = Math.sin(ph * Math.PI) * .8;
+    curlyText('❄', snx, sny, 8, '#fff', 2);
+    ctx.globalAlpha = 1;
+  }
+  if (NIGHT > .3) light(tx, ty - 25, 100, '#7fd0ff', .45);
+};
+
+ART.serre_carnivore = b => {
+  const x = b.x, y = b.y, cx = x + 1, cy = y + 1, [tx, ty] = P(cx, cy, 0);
+  shadowAt(cx, cy, 1.1, 1.05);
+  // Structure de serre en verre
+  box(x + .1, y + .1, 1.8, 1.8, 0, 5, '#8a7a6a', 2.4);
+  // Murs en verre
+  poly(fL(x + .1, x + 1.9, y + 1.9, 5, 55), 'rgba(200,240,255,.25)', 2);
+  poly(fR(x + 1.9, y + .1, y + 1.9, 5, 55), 'rgba(200,240,255,.2)', 2);
+  // Toit en verre pentu
+  poly([P(x + .1, y + .1, 55), P(x + 1.9, y + .1, 55), P(x + 1.0, y + 1.0, 75), P(x + 1.0, y + 1.0, 75)], 'rgba(200,240,255,.3)', 2);
+  // Poutres
+  seg(...P(x + .1, y + .1, 5).concat(P(x + .1, y + .1, 55)), 2.5, '#6a5a4a');
+  seg(...P(x + 1.9, y + .1, 5).concat(P(x + 1.9, y + .1, 55)), 2.5, '#6a5a4a');
+  seg(...P(x + .1, y + 1.9, 5).concat(P(x + .1, y + 1.9, 55)), 2.5, '#6a5a4a');
+  seg(...P(x + 1.9, y + 1.9, 5).concat(P(x + 1.9, y + 1.9, 55)), 2.5, '#6a5a4a');
+  // Plantes carnivores géantes
+  const plants = [[.4, .4], [1.4, .4], [.4, 1.4], [1.4, 1.4], [1.0, 1.0]];
+  plants.forEach(([px, py], i) => {
+    const [sx, sy] = P(x + px, y + py, 5);
+    const sway = Math.sin(T * 1.5 + i) * 3;
+    // Tige
+    seg(sx, sy, sx + sway, sy - 25, 3, '#2a6a2a');
+    // Tête de plante carnivore
+    const hx = sx + sway, hy = sy - 28;
+    blob(hx, hy, 8, 6, i % 2 ? '#c44a4a' : '#a83a3a', 2);
+    // Mâchoire
+    poly([[hx - 6, hy], [hx + 6, hy], [hx + 4, hy + 4], [hx - 4, hy + 4]], '#8a2a2a', 1.5);
+    // Dents
+    for (let k = 0; k < 4; k++) poly([[hx - 5 + k * 3, hy + 3], [hx - 4 + k * 3, hy + 6], [hx - 3 + k * 3, hy + 3]], '#fff', .8);
+    // Yeux
+    circ(hx - 3, hy - 2, 1.5, '#ffd23f', 0); circ(hx + 3, hy - 2, 1.5, '#ffd23f', 0);
+  });
+  // Brume verte
+  for (let i = 0; i < 3; i++) {
+    const ph = (T * .2 + i * .33) % 1;
+    ctx.globalAlpha = Math.sin(ph * Math.PI) * .3;
+    circ(tx - 20 + i * 20, ty - 30 - ph * 20, 15 + ph * 10, '#9ad36a', 0);
+    ctx.globalAlpha = 1;
+  }
+  if (NIGHT > .3) light(tx, ty - 30, 70, '#9ad36a', .35);
+};
+
+ART.observatoire = b => {
+  const x = b.x, y = b.y, cx = x + 1, cy = y + 1, [tx, ty] = P(cx, cy, 0);
+  shadowAt(cx, cy, 1.15, 1.1);
+  // Base cylindrique
+  cyl(cx, cy, .8, 0, 35, '#e8e0f0', 2.8, '#d8d0e8');
+  // Dôme observatoire
+  const [dx, dy] = P(cx, cy, 35);
+  ctx.beginPath(); ctx.arc(dx, dy, 40, Math.PI, 0); ctx.closePath();
+  ctx.fillStyle = lg(dx - 40, dy - 40, dx + 40, dy, ['#c8c0e0', '#a8a0c8']); ctx.fill();
+  ctx.lineWidth = 2.8; ctx.strokeStyle = OUT; ctx.stroke();
+  // Ouverture du dôme
+  const openAngle = Math.sin(T * .3) * .3;
+  ctx.save(); ctx.translate(dx, dy); ctx.rotate(openAngle);
+  poly([[-8, -38], [8, -38], [5, -5], [-5, -5]], '#1a1a2a', 2);
+  ctx.restore();
+  // Télescope géant sortant
+  const scopeAngle = -.5 + Math.sin(T * .2) * .2;
+  ctx.save(); ctx.translate(dx, dy - 10); ctx.rotate(scopeAngle);
+  poly([[-6, 0], [6, 0], [4, -50], [-4, -50]], '#8a8aa8', 2.4);
+  circ(0, -52, 7, '#4a4a6a', 2.2);
+  circ(0, -52, 4, NIGHT > .3 ? '#a8c8ff' : '#d7f1ff', 1.5);
+  ctx.restore();
+  // Porte
+  const [px, py] = P(cx, cy + .8, 0);
+  poly([[px - 8, py], [px + 8, py], [px + 6, py - 22], [px - 6, py - 22]], '#6a5a8a', 2.2);
+  // Étoiles qui tournent autour
+  for (let i = 0; i < 5; i++) {
+    const t = (T * .3 + i * .2) % 1;
+    const angle = i / 5 * TAU + T * .4;
+    const sx = tx + Math.cos(angle) * (50 + t * 30);
+    const sy = ty - 50 - t * 40 + Math.sin(angle) * 20;
+    ctx.globalAlpha = Math.sin(t * Math.PI) * .9;
+    star5(sx, sy, 4, 2, '#fff6a8', 1.2, T * 2);
+    ctx.globalAlpha = 1;
+  }
+  // Lunette d'observation
+  const [lx, ly] = P(x + 1.6, y + .4, 0);
+  seg(lx, ly, lx, ly - 15, 3, '#8a8aa8');
+  poly([[lx - 5, ly - 15], [lx + 5, ly - 15], [lx + 3, ly - 25], [lx - 3, ly - 25]], '#4a4a6a', 2);
+  if (NIGHT > .3) light(tx, ty - 40, 150, '#a8c8ff', .55);
 };
 
 // ───────── Bâtiments fixes ─────────
@@ -3493,33 +3730,31 @@ function helpBody() {
 }
 function openHelp() { showModal({ title: 'Comment jouer', kicker: 'Le mode d\'emploi (très court)', body: helpBody(), actions: [{ label: 'Compris !', kind: 'primary' }] }, true); }
 function showWelcome() {
-  const li = t => h('li', {}, iconize(t));
-  // Icônes animées pour le welcome
-  const duckCv = document.createElement('canvas'); duckCv.width = 80; duckCv.height = 80;
-  const dctx = duckCv.getContext('2d');
-  dctx.fillStyle = '#ffd83a'; dctx.beginPath(); dctx.ellipse(40, 50, 22, 16, 0, 0, Math.PI * 2); dctx.fill();
+  const li = t => h("li", {}, iconize(t));
+  const duckCv = document.createElement("canvas"); duckCv.width = 80; duckCv.height = 80;
+  const dctx = duckCv.getContext("2d");
+  dctx.fillStyle = "#ffd83a"; dctx.beginPath(); dctx.ellipse(40, 50, 22, 16, 0, 0, Math.PI * 2); dctx.fill();
   dctx.beginPath(); dctx.arc(28, 32, 12, 0, Math.PI * 2); dctx.fill();
-  dctx.fillStyle = '#ff9a3c'; dctx.beginPath(); dctx.ellipse(16, 34, 6, 3, 0, 0, Math.PI * 2); dctx.fill();
-  dctx.fillStyle = '#2b1a3d'; dctx.beginPath(); dctx.arc(26, 30, 2, 0, Math.PI * 2); dctx.fill();
-  dctx.strokeStyle = '#2b1a3d'; dctx.lineWidth = 2; dctx.beginPath(); dctx.arc(28, 32, 12, 0, Math.PI * 2); dctx.stroke();
+  dctx.fillStyle = "#ff9a3c"; dctx.beginPath(); dctx.ellipse(16, 34, 6, 3, 0, 0, Math.PI * 2); dctx.fill();
+  dctx.fillStyle = "#2b1a3d"; dctx.beginPath(); dctx.arc(26, 30, 2, 0, Math.PI * 2); dctx.fill();
+  dctx.strokeStyle = "#2b1a3d"; dctx.lineWidth = 2; dctx.beginPath(); dctx.arc(28, 32, 12, 0, Math.PI * 2); dctx.stroke();
   dctx.beginPath(); dctx.ellipse(40, 50, 22, 16, 0, 0, Math.PI * 2); dctx.stroke();
-  // Zzz animés
-  const ztxt = h('span', { style: 'font-size:24px;font-weight:700;color:#fff;text-shadow:0 2px 4px rgba(0,0,0,.3);animation:hopy 2s infinite' }, 'z Z z');
+  const ztxt = h("span", { style: "font-size:24px;font-weight:700;color:#fff;text-shadow:0 2px 4px rgba(0,0,0,.3);animation:hopy 2s infinite" }, "z Z z");
 
-  const body = h('div', { class: 'welcome' },
-    h('div', { style: 'display:flex;align-items:center;gap:16px;margin-bottom:16px' },
-      duckCv, h('div', {}, h('p', { class: 'lead', style: 'margin:0' }, 'Un nuage, une réception tenue par un canard qui dort, et zéro client.'), ztxt)),
-    h('div', { style: 'display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0' },
-      h('div', { class: 'panel', style: 'padding:12px;text-align:center' }, h('div', { style: 'font-size:32px' }, '🏕️'), h('b', {}, 'Construis'), h('p', { class: 'dim', style: 'font-size:12px;margin:4px 0 0' }, 'Tentes, bars, suites de luxe…')),
-      h('div', { class: 'panel', style: 'padding:12px;text-align:center' }, h('div', { style: 'font-size:32px' }, '🎈'), h('b', {}, 'Accueille'), h('p', { class: 'dim', style: 'font-size:12px;margin:4px 0 0' }, 'Des créatures en montgolfière'))),
-    h('div', { class: 'panel', style: 'padding:12px;text-align:center;margin-bottom:12px' }, h('div', { style: 'font-size:32px' }, '🌰'), h('b', {}, 'Prosper'), h('p', { class: 'dim', style: 'font-size:12px;margin:4px 0 0' }, 'Gagne des noisettes et des étoiles filantes')),
-    h('ol', { style: 'font-size:14px' }, li('Choisis un bâtiment dans le menu du bas, touche l\'île pour le poser.'),
-      li('Utilise le bouton 🗑️ Détruire pour retirer arbres et décor.'),
-      li('Engage du personnel (onglet Équipe) pour automatiser.'),
-      li('Agrandis ton nuage au Bazar des étoiles ⭐.'));
-  showModal({ title: 'Bienvenue au Camping Cumulus !', kicker: 'Direction : le ciel', cls: 'welcome-modal', body, actions: [
-    { label: 'Comment jouer', run: () => openHelp() },
-    { label: 'C\'est parti !', kind: 'primary', focus: true }
+  const body = h("div", { class: "welcome" },
+    h("div", { style: "display:flex;align-items:center;gap:16px;margin-bottom:16px" },
+      duckCv, h("div", {}, h("p", { class: "lead", style: "margin:0" }, "Un nuage, une réception tenue par un canard qui dort, et zéro client."), ztxt)),
+    h("div", { style: "display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0" },
+      h("div", { class: "panel", style: "padding:12px;text-align:center" }, h("div", { style: "font-size:32px" }, "🏕️"), h("b", {}, "Construis"), h("p", { class: "dim", style: "font-size:12px;margin:4px 0 0" }, "Tentes, bars, suites de luxe…")),
+      h("div", { class: "panel", style: "padding:12px;text-align:center" }, h("div", { style: "font-size:32px" }, "🎈"), h("b", {}, "Accueille"), h("p", { class: "dim", style: "font-size:12px;margin:4px 0 0" }, "Des créatures en montgolfière"))),
+    h("div", { class: "panel", style: "padding:12px;text-align:center;margin-bottom:12px" }, h("div", { style: "font-size:32px" }, "🌰"), h("b", {}, "Prosper"), h("p", { class: "dim", style: "font-size:12px;margin:4px 0 0" }, "Gagne des noisettes et des étoiles filantes")),
+    h("ol", { style: "font-size:14px" }, li("Choisis un bâtiment dans le menu du bas, touche l\u2019île pour le poser."),
+      li("Utilise le bouton Détruire pour retirer arbres et décor."),
+      li("Engage du personnel (onglet Équipe) pour automatiser."),
+      li("Agrandis ton nuage au Bazar des étoiles ⭐.")));
+  showModal({ title: "Bienvenue au Camping Cumulus !", kicker: "Direction : le ciel", cls: "welcome-modal", body, actions: [
+    { label: "Comment jouer", run: () => openHelp() },
+    { label: "C\u2019est parti !", kind: "primary", focus: true }
   ] }, true);
 }
 function resetGame() {
