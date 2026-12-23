@@ -3896,7 +3896,7 @@ const fMat=new THREE.ShaderMaterial({uniforms:{map:{value:fireTex}},
  transparent:true,depthWrite:false,blending:THREE.AdditiveBlending});
 const firePoints=new THREE.Points(fGeo,fMat);firePoints.frustumCulled=false;scene.add(firePoints);
 let fireAcc=0,fCursor=0;
-const CUR={key:'a7',mass:10500,nozzles:[V3(0,0,7.8)],hb:null,theme:{accent:'#5dff8f',name:'A-7 Corsair II'}};
+const CUR={key:'a7',mass:10500,nozzles:[V3(0,0,7.8)],hb:null,vmax:0,maMax:1.25,cdScale:1,waveScale:1,theme:{accent:'#5dff8f',name:'A-7 Corsair II'}};
 const THEMES={a7:{accent:'#5dff8f',name:'A-7 Corsair II',stick:'center',seats:1,canopy:'bubble'},a10:{accent:'#ffb347',name:'A-10 Thunderbolt II',stick:'center',seats:1,canopy:'wide'},f16:{accent:'#4db8ff',name:'F-16 Fighting Falcon',stick:'side',seats:1,canopy:'bubble'},f4:{accent:'#ffaa00',name:'F-4 Phantom II',stick:'center',seats:2,canopy:'long'},l39:{accent:'#7dff9a',name:'L-39 Albatros',stick:'center',seats:2,canopy:'long'},f117:{accent:'#ff5a4b',name:'F-117 Nighthawk',stick:'side',seats:1,canopy:'faceted'}};
 const LAYOUTS={
  analog:{ano:[690,735,46],hor:[800,735,52],alt:[910,735,46],hsi:[1091,788,66],g:[1290,735,46],aoa:[1400,735,46],n1:[668,842,30],carb:[748,842,26],chrono:[880,842,30],ftit:[1290,842,30],pouss:[1400,842,30]},
@@ -3983,13 +3983,13 @@ function step(dt){
  GU.set(GU.x*ag+(gn()*kg+tf(performance.now()*.001+tg)*kg*.6),GU.y*ag+(gn()*kg*.5+tf(performance.now()*.0013+tg*1.7)*kg*.3),GU.z*ag+(gn()*kg+tf(performance.now()*.0011+tg*2.3)*kg*.6));
  const vr=V.clone().sub(WIND).sub(GU),sp=vr.length(),Ma=sp/(20.05*Math.sqrt(Math.max(216.65,288.15-.0065*h))),
  qb=.5*rho*sp*sp,qS=qb*AC.S,al=sp>8?Math.atan2(-vr.dot(up),vr.dot(fw)):0,be=sp>8?Math.asin(cl(vr.dot(rt)/sp,-1,1)):0,aa=Math.abs(al),
- fp=S.fp,cm=Ma<.8?1/Math.sqrt(1-Ma*Ma):1.67*(1-Math.min(.5,(Ma-.8)*1.4)),as_=.28+.12*fp,CLm=1.7+.9*fp,ln=3.7*cm*(al+.03+.15*fp),
+ fp=S.fp,cds=CUR.cdScale||1,wvs=CUR.waveScale||1,cm=Ma<.8?1/Math.sqrt(1-Ma*Ma):1.67*(1-Math.min(.5,(Ma-.8)*1.4)),as_=.28+.12*fp,CLm=1.7+.9*fp,ln=3.7*cm*(al+.03+.15*fp),
  sx=sm((aa-as_)/.18),bf=sm((aa-as_*.85)/(as_*.2)),ge=1-.5*Math.exp(-agl/6),
  ge2=Math.exp(-agl/12)*cl(1-Math.abs(al)/.5,0,1),
  stall=sm((aa-.42)/.25),post=sm((aa-.55)/.3),
  CL=ln/Math.pow(1+Math.pow(Math.abs(ln)/CLm,6),1/6)*(1-.45*sx)*(1+.1*(1-ge)+.25*ge2)*(1-.55*stall)*(1-.3*post*Math.sin(aa*2)),
- CD=.0225+.022*S.gp+.034*fp+.045*S.sb+.115*ge*CL*CL*(1-.3*ge2)+.035*sm((Ma-.85)/.2)+.5*sx*Math.sin(aa)+.9*be*be
- +.08*sm((Ma-.95)/.15)*sm((Ma-1.05)/.2)+1.2*stall*Math.sin(aa)+.6*post*(1-Math.cos(aa*2))*.5,
+ CD=.0225*cds+.022*S.gp+.034*fp+.045*S.sb+.115*ge*CL*CL*(1-.3*ge2)+.035*sm((Ma-.85)/.2)*wvs+.5*sx*Math.sin(aa)+.9*be*be
+ +.08*sm((Ma-.95)/.15)*sm((Ma-1.05)/.2)*wvs+1.2*stall*Math.sin(aa)+.6*post*(1-Math.cos(aa*2))*.5,
  Th=E.on?AC.T0*E.tf*(1+E.ab*.55)*Math.pow(rho/1.225,.9)*(1-.18*Math.min(Ma,1)):0,
  vn=sp>1?vr.clone().divideScalar(sp):fw.clone();
  if(sx<.02)sSide=R()<.5?-1:1;
@@ -4020,13 +4020,15 @@ function step(dt){
    if(g<=-20||S.gp<.9||vnn>3.5||pen>.7){crash=g<=-20?'Amerrissage':S.gp<.9?'Impact au sol, train rentré':V.y<-4?'Atterrissage trop dur':'Collision avec le sol ('+LBL[b[6]]+')';return}
    const Fn=cl(1.2e6*pen+8e4*vnn,0,2.5e6),vh=Math.hypot(vp.x,vp.z)||1,fk=Math.min(1,vh)*.55*Fn/vh,Fw=V3(-vp.x*fk,Fn,-vp.z*fk);
    F.add(Fw);GT.add(V3(0,0,0).crossVectors(rw,Fw).applyQuaternion(QI));if(performance.now()>scT){scT=performance.now()+1500;toast('Contact avec le sol : '+LBL[b[6]])}}}
- if(Ma>1.25||Math.abs(M.nz)>11){crash='Rupture structurale'+(Ma>1.25?' (survitesse)':' (surcharge)');return}
+ if(Ma>(CUR.maMax||1.25)||Math.abs(M.nz)>11){crash='Rupture structurale'+(Ma>(CUR.maMax||1.25)?' (survitesse)':' (surcharge)');return}
  p+=(Lm-GT.z+(Ip-Iw)*q*r)/Ir*dt;q+=(Mm+GT.x+(Iw-Ir)*r*p)/Ip*dt;r+=(Nm-GT.y+(Ir-Ip)*p*q)/Iw*dt;
  const sas=cl(qb/2e4,.15,1);
  p-=p*1.1*sas*dt;q-=q*.9*sas*dt;r-=r*.9*sas*dt;
  p=cl(p,-2.2,2.2);q=cl(q,-1.5,1.5);r=cl(r,-1.5,1.5);
  if(agl<3&&sp<45){const gd=cl(dt*4,0,1);p-=p*gd;q-=q*gd;r-=r*gd*2.5}
- Wb.set(q,-r,-p);V.addScaledVector(F,dt/m);P.addScaledVector(V,dt);
+ Wb.set(q,-r,-p);V.addScaledVector(F,dt/m);
+ if(CUR.vmax){const av=V.clone().sub(WIND),avs=av.length(),vmaxTas=CUR.vmax/Math.pow(Math.max(.05,1-2.2558e-5*h),2.128);if(avs>vmaxTas){const limited=vmaxTas+(avs-vmaxTas)*Math.exp(-dt*10);V.copy(WIND).add(av.multiplyScalar(limited/avs))}}
+ P.addScaledVector(V,dt);
  const w=Wb.length();if(w>1e-6)Q.multiply(QW.setFromAxisAngle(Wb.clone().divideScalar(w),w*dt)).normalize()}
 function meas(dt){
  const fw=V3(0,0,-1).applyQuaternion(Q),up=V3(0,1,0).applyQuaternion(Q),rt=V3(1,0,0).applyQuaternion(Q),h=P.y+ELEV,vr=V.clone().sub(WIND),fast_=V.length()>15;
@@ -4240,12 +4242,12 @@ function loop(t){requestAnimationFrame(loop);const dt=Math.min(.05,(t-last)/1000
 const air=()=>{reset();fast();Object.assign(S,{pb:0,gear:0,gp:0,fl:0,fp:0,thr:.77});E.rpm=98;P.set(0,1500,3000);V.set(0,0,-220);Gnd=0;toast('En vol : A-7 à 1 500 m')};
 rs();
 {const menu=$('menu');menu.querySelectorAll('button').forEach(b=>b.onclick=()=>{
- const k=b.dataset.p;CUR.key=k;CUR.theme=THEMES[k]||THEMES.a7;CUR.layout=LAYOUTS[PLANE_LAYOUT[k]]||LAYOUTS.analog;CUR.hb=null;CUR.yOff=0;CUR.model=null;CUR.baseY=undefined;CUR.scale=1;
+ const k=b.dataset.p;CUR.key=k;CUR.theme=THEMES[k]||THEMES.a7;CUR.layout=LAYOUTS[PLANE_LAYOUT[k]]||LAYOUTS.analog;CUR.hb=null;CUR.yOff=0;CUR.model=null;CUR.baseY=undefined;CUR.scale=1;CUR.vmax=0;CUR.maMax=1.25;CUR.cdScale=1;CUR.waveScale=1;
  if(k==='a10'){CUR.mass=18000;CUR.nozzles=[V3(-1.8,.3,5.5),V3(1.8,.3,5.5)];camY=2.5;camZ=-4;Object.assign(AC,{S:47,b:17.5,T0:80e3});loadA10();toast('A-10 Thunderbolt II')}
  else if(k==='f16'){CUR.mass=12000;CUR.nozzles=[V3(0,0,7.8)];camY=1.55;camZ=-2.6;Object.assign(AC,{S:28,b:10,T0:150e3});loadF16();toast('F-16 Fighting Falcon')}
- else if(k==='f4'){CUR.mass=14000;CUR.nozzles=[V3(-.8,0,7),V3(.8,0,7)];camY=2;camZ=-4;Object.assign(AC,{S:49,b:11.7,T0:170e3});loadGLB('f4.glb','f4');toast('F-4 Phantom II')}
+ else if(k==='f4'){CUR.mass=14000;CUR.nozzles=[V3(-.8,0,7),V3(.8,0,7)];camY=2;camZ=-4;CUR.vmax=1800/3.6;CUR.maMax=3.2;CUR.cdScale=.2;CUR.waveScale=.08;Object.assign(AC,{S:49,b:11.7,T0:170e3});loadGLB('f4.glb','f4');toast('F-4 Phantom II')}
  else if(k==='l39'){CUR.mass=6000;CUR.nozzles=[V3(0,0,6)];camY=1.6;camZ=-3;Object.assign(AC,{S:21,b:9.3,T0:55e3});loadGLB('l39.glb','l39');toast('L-39 Albatros')}
- else if(k==='f117'){CUR.mass=14000;CUR.nozzles=[V3(-1.5,0,5),V3(1.5,0,5)];camY=1.8;camZ=-4;Object.assign(AC,{S:73,b:13.2,T0:95e3});loadGLB('f117.glb','f117');toast('F-117 Nighthawk')}
- else{CUR.mass=10500;CUR.nozzles=[V3(0,0,7.8)];camY=1.68;camZ=-2.95;Object.assign(AC,{S:34.8,b:11.8,T0:110e3});loadA7();toast('A-7 Corsair II')}
+ else if(k==='f117'){CUR.mass=14000;CUR.nozzles=[V3(-1.5,0,5),V3(1.5,0,5)];camY=1.8;camZ=-4;CUR.vmax=2000/3.6;CUR.maMax=3.5;CUR.cdScale=.12;CUR.waveScale=.06;Object.assign(AC,{S:73,b:13.2,T0:190e3});loadGLB('f117.glb','f117');toast('F-117 Nighthawk')}
+ else{CUR.mass=10500;CUR.nozzles=[V3(0,0,7.8)];camY=1.68;camZ=-2.95;CUR.vmax=1400/3.6;CUR.maMax=2.5;CUR.cdScale=.3;CUR.waveScale=.1;Object.assign(AC,{S:34.8,b:11.8,T0:110e3});loadA7();toast('A-7 Corsair II')}
  menu.style.display='none';reset();meas(.016);requestAnimationFrame(loop);})}
 </script></body></html>
