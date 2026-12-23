@@ -356,7 +356,7 @@ button.chip:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--line)
 // ═════════════════════════════════════════════════════════════
 //  CAMPING CUMULUS — noyau : utilitaires, couleurs, outils de dessin isométrique
 // ═════════════════════════════════════════════════════════════
-const TAU = Math.PI * 2, HW = 27, HH = 13.5;
+const TAU = Math.PI * 2, HW = 32, HH = 16;
 const OUT = '#2b1a3d';
 const FONT = '"Fredoka","Baloo 2","Trebuchet MS",system-ui,sans-serif';
 const $ = id => document.getElementById(id);
@@ -3034,6 +3034,9 @@ function drawBuildingEntity(b) {
   const fn = ART[b.type]; if (!fn) return;
   const a = S.anim - b.born;
   ctx.save();
+  // Réduire les bâtiments de 20% autour de leur centre (la grille reste normale)
+  const [pvx, pvy] = P(bcx(b), bcy(b), (b.def.zmax || 40) * .35);
+  ctx.translate(pvx, pvy); ctx.scale(.8, .8); ctx.translate(-pvx, -pvy);
   if (a < .55 && a >= 0) { const [ax, ay] = P(bcx(b), bcy(b), 0), e = Math.max(.05, outBack(clamp(a / .55, 0, 1))); ctx.translate(ax, ay); ctx.scale(1 + (1 - e) * .22, e); ctx.translate(-ax, -ay); }
   fn(b);
   ctx.restore();
