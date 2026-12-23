@@ -660,6 +660,24 @@ const SP = {
     desc: 'Critique gastronomique et escargot. Avance à 0,3 km/h, note à la vitesse de l\'éclair. Une bonne critique vaut de l\'or.',
     names: ['Gaston Lenteur', 'Escargot Michelin', 'Chef Bave', 'Le Baveux', 'Monsieur Coquille'],
     say: ['Je note. Je note TOUT.', 'Hmm. Texture… intéressante.', 'Le gras, c\'est la vie.', '*gribouille sur un carnet*'] },
+
+  axolotl: { name: 'Axolotl', color: '#ffb3d9', budget: [150, 210], tip: 16, stay: [1, 3], speed: .9, hunger: 1, fun: 1.1, w: 2,
+    likes: ['piscine', 'boue'], hates: ['sauna_glace'], req: () => hasB('piscine'), minComfort: 1,
+    desc: 'Salamandre rose qui ne grandit jamais. Régénère ses membres en dormant. Adore l\'eau tiède.',
+    names: ['Axel', 'Rosalinde', 'Pattes', 'Bavaroise', 'Moustache', 'Gonflante'],
+    say: ['Blub blub…', 'Je régénère, donc je suis.', 'Mon queue repousse tout seul !', 'L\'eau, c\'est ma peau.'] },
+
+  pingouin: { name: 'Pingouin Polaire', color: '#2a2d3f', budget: [140, 200], tip: 14, stay: [1, 2], speed: 1.05, hunger: 1.1, fun: .9, w: 2.2,
+    likes: ['sauna_glace', 'glace'], hates: ['feu', 'bbq'], req: () => hasB('glace') || hasB('sauna_glace'), minComfort: 1,
+    desc: 'Pingouin qui a raté son vol vers le sud. Glisse sur le ventre pour se déplacer. Déteste la chaleur.',
+    names: ['Ping', 'Banquise', 'Frimas', 'Manchot', 'Glacial', 'Plumette'],
+    say: ['Brrr…', 'Je glisse, je glisse…', 'Il fait chaud ici…', 'Mon plumage est trop épais.'] },
+
+  licorne: { name: 'Licorne Nuage', color: '#e0b3ff', budget: [300, 450], tip: 30, stay: [1, 2], speed: 1.1, hunger: .8, fun: 1.3, w: 1.2,
+    likes: ['fontaine', 'jardinzen', 'observatoire'], hates: ['poubelle'], req: () => rating() >= 2.5 && (hasB('fontaine') || hasB('observatoire')), minComfort: 2,
+    desc: 'Cheval magical à corne arc-en-ciel. Crée des arcs-en-ciel en trottinant. Très rare et très snob.',
+    names: ['Arc-en-Ciel', 'Étoile', 'Corne d\'Or', 'Nébuleuse', 'Prisme', 'Aurore'],
+    say: ['Je crée un arc-en-ciel…', 'Ma corne brille ce matin.', 'Tu sens ma magie ?', 'Quel beau nuage.'] },
 };
 const SPKEYS = Object.keys(SP);
 SPKEYS.forEach(k => { SP[k].id = k; });
@@ -2080,6 +2098,121 @@ SPART.animateur = (o, bob) => {
   ctx.restore();
 };
 
+SPART.axolotl = (o, bob) => {
+  const w = o.moving ? Math.sin(o.phase) * 2.2 : 0;
+  const s = o.moving ? Math.sin(o.phase * 2) * .08 : Math.sin(o.t * 2) * .03;
+  // Queue qui ondule
+  ctx.beginPath(); ctx.moveTo(-8, -8);
+  ctx.quadraticCurveTo(-20 + w, -6 + Math.sin(o.t * 4) * 3, -26 + w, -12 + Math.sin(o.t * 4) * 4);
+  ctx.quadraticCurveTo(-20 + w, -2, -8, -2); ctx.closePath();
+  fs('#ffb3d9', 2.4);
+  // Pattes
+  blob(-5 + w, -1.5, 4, 2.2, '#ff9ec8', 2); blob(5 - w, -1.5, 4, 2.2, '#ff9ec8', 2);
+  ctx.translate(0, -bob);
+  // Corps
+  const bw = 13 * (1 + s), bh = 18 * (1 - s);
+  ctx.beginPath(); ctx.moveTo(-bw, 0); ctx.bezierCurveTo(-bw * 1.1, -bh * 1.2, bw * 1.1, -bh * 1.2, bw, 0);
+  ctx.quadraticCurveTo(0, 3, -bw, 0); ctx.closePath();
+  ctx.fillStyle = lg(0, -bh, 0, 4, ['#ffd6ec', '#ffb3d9', '#ff9ec8']); ctx.fill();
+  ctx.lineWidth = 2.6; ctx.strokeStyle = OUT; ctx.lineJoin = 'round'; ctx.stroke();
+  // Branchies (3 de chaque côté de la tête)
+  for (let side = -1; side <= 1; side += 2) {
+    for (let i = 0; i < 3; i++) {
+      const bx = side * (bw * .7), by = -bh * .7 + i * 4;
+      ctx.beginPath(); ctx.moveTo(bx, by);
+      ctx.quadraticCurveTo(bx + side * 8, by - 4 + Math.sin(o.t * 3 + i) * 2, bx + side * 10, by - 8);
+      ctx.lineWidth = 2.5; ctx.strokeStyle = '#ff6b9d'; ctx.lineCap = 'round'; ctx.stroke();
+    }
+  }
+  // Yeux
+  eye(-5, -bh * .6, 4, o); eye(5.5, -bh * .6, 4, o);
+  // Joues roses
+  blob(-9, -bh * .6 + 4, 2.5, 1.5, 'rgba(255,90,140,.5)', 0);
+  blob(9.5, -bh * .6 + 4, 2.5, 1.5, 'rgba(255,90,140,.5)', 0);
+  // Sourire
+  smile(.2, -bh * .6 + 5, 3, o.mood, true);
+  // Taches
+  circ(-6, -bh * .3, 1.2, 'rgba(255,255,255,.6)', 0);
+  circ(4, -bh * .4, 1, 'rgba(255,255,255,.6)', 0);
+};
+
+SPART.pingouin = (o, bob) => {
+  const w = o.moving ? Math.sin(o.phase) * 2 : 0;
+  // Pattes palmées
+  blob(-4 + w, -1, 4.5, 1.8, '#ff9a3c', 2); blob(5 - w, -1, 4.5, 1.8, '#ff9a3c', 2);
+  ctx.translate(0, -bob);
+  // Corps noir
+  blob(0, -14, 12, 14, lg(-10, -28, 10, 0, ['#4a4d5f', '#2a2d3f', '#1a1d2f']), 2.8);
+  // Ventre blanc
+  blob(1, -12, 8, 10, '#fff', 1.8);
+  // Ailes
+  const flap = o.moving ? Math.sin(o.phase) * .3 : Math.sin(o.t * 2) * .1;
+  ctx.save(); ctx.translate(-11, -16); ctx.rotate(.2 + flap);
+  blob(0, 0, 3.5, 8, '#2a2d3f', 2.2); ctx.restore();
+  ctx.save(); ctx.translate(11, -16); ctx.rotate(-.2 - flap);
+  blob(0, 0, 3.5, 8, '#2a2d3f', 2.2); ctx.restore();
+  // Tête
+  circ(2, -28, 9, '#2a2d3f', 2.6);
+  // Face blanche
+  blob(4, -26, 6, 5, '#fff', 1.5);
+  // Bec orange
+  poly([[8, -27], [15, -25], [8, -23]], '#ff9a3c', 2);
+  // Yeux
+  eye(0, -29, 2.5, o); eye(6, -29, 2.5, o);
+  // Joues roses
+  blob(-4, -25, 2, 1.2, 'rgba(255,90,140,.4)', 0);
+};
+
+SPART.licorne = (o, bob) => {
+  const w = o.moving ? Math.sin(o.phase) * 3 : 0;
+  // Pattes
+  [[-10, 0], [-4, Math.PI], [6, 0], [12, Math.PI]].forEach(([lx, ph]) => {
+    const lift = o.moving ? Math.max(0, Math.sin(o.phase + ph)) * 3 : 0;
+    seg(lx + w * .3, -10, lx + w * .3, -1 - lift, 3.5, OUT);
+    seg(lx + w * .3, -10, lx + w * .3, -1 - lift, 1.8, '#e0b3ff');
+  });
+  ctx.translate(0, -bob);
+  // Queue avec crinière arc-en-ciel
+  const qw = Math.sin(o.t * 3) * 3;
+  for (let i = 0; i < 4; i++) {
+    ctx.beginPath(); ctx.moveTo(-12, -18 + i * 2);
+    ctx.quadraticCurveTo(-22 + qw, -22 + i * 3, -26 + qw, -14 + i * 4);
+    ctx.lineWidth = 2.5; ctx.strokeStyle = ['#ff6b8b', '#ffd23f', '#35c4bb', '#a77bff'][i]; ctx.stroke();
+  }
+  // Corps
+  blob(0, -16, 15, 11, lg(-12, -28, 12, 0, ['#f0d6ff', '#e0b3ff', '#c99aff']), 2.8);
+  // Crinière arc-en-ciel
+  for (let i = 0; i < 5; i++) {
+    const cx0 = -6 + i * 3;
+    ctx.beginPath(); ctx.moveTo(cx0, -26);
+    ctx.quadraticCurveTo(cx0 - 2, -34, cx0 + 2, -38 + Math.sin(o.t * 4 + i) * 2);
+    ctx.lineWidth = 3; ctx.strokeStyle = ['#ff6b8b', '#ff9a3c', '#ffd23f', '#35c4bb', '#a77bff'][i]; ctx.stroke();
+  }
+  // Tête
+  blob(14, -24, 8, 7, '#e0b3ff', 2.5);
+  blob(19, -22, 5, 4, '#d4a3ff', 2);
+  // Corne arc-en-ciel
+  for (let i = 0; i < 4; i++) {
+    const t = i / 4;
+    seg(16 + t * 2, -30 - t * 8, 17 + t * 2, -32 - t * 8, 2.5, ['#ff6b8b', '#ffd23f', '#35c4bb', '#a77bff'][i]);
+  }
+  star5(18, -42, 3, 1.5, '#fff6a8', 1, o.t);
+  // Yeux
+  eye(15, -26, 2.2, o);
+  eye(20, -25, 2, o);
+  // Narek
+  blob(22, -21, 2, 1.2, '#c99aff', 0);
+  // Arc-en-ciel qui suit (si content)
+  if (o.mood > 70 && Math.sin(o.t * 1.5) > .7) {
+    ctx.globalAlpha = .4;
+    for (let i = 0; i < 5; i++) {
+      ctx.beginPath(); ctx.arc(-30, -20, 15 + i * 3, Math.PI * 1.1, Math.PI * 1.9);
+      ctx.lineWidth = 2; ctx.strokeStyle = ['#ff6b8b', '#ff9a3c', '#ffd23f', '#35c4bb', '#a77bff'][i]; ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+  }
+};
+
 // ── enveloppe commune ──
 function drawSpeciesAt(sp, x, y, o) {
   ctx.save(); ctx.translate(x, y); ctx.scale(o.facing, 1);
@@ -2591,6 +2724,19 @@ function step(dt) {
   S.t += dt; S.tod += dt / DAY_LEN;
   if (S.tod >= 1) { S.tod -= 1; newDay(); }
   S.advT -= dt; if (S.advT <= 0) { S.advT = 34; advice(); }
+  // Vols nightly: si pas de gardien et assez d'argent, des voleurs volent progressivement
+  S.theftT = (S.theftT || 0) - dt;
+  if (S.theftT <= 0) {
+    S.theftT = 75;
+    const hr = hourOf();
+    if ((hr >= 22 || hr < 5) && S.money > 150 && staffCount('gardien') === 0 && S.day >= 3) {
+      const stolen = Math.max(5, Math.round(S.money * .08));
+      spend(stolen, 'vol');
+      toast(`Des voleurs ont dérobé ${stolen} noisettes pendant la nuit ! Engage un Gardien de Nuit pour les repousser.`, 'bad');
+      sfx('bad');
+      const [x, y] = P(2.5, 2.5, 20); FX.text(x, y, `-${stolen} 🌰`, '#ff5d5d', 14);
+    }
+  }
   // arrivées
   S.arrT -= dt; if (S.arrT <= 0) { S.arrT = arrivalInterval() * rnd(.75, 1.3); trySpawnGroup(); }
   updateBalloon(dt);
@@ -2768,6 +2914,14 @@ const EVENTS = [
     choices: [
       { label: 'Offrir un gâteau', hint: '−45 🌰', can: () => S.money >= 45, run: () => { spend(45, 'événements'); allNeeds('fun', 22); allNeeds('food', 28); allG().forEach(c => { const [x, y] = wpos(c); FX.heart(x, y - 34); }); return 'Le gâteau est énorme. Quelqu\'un a mis le doigt dedans. Tout le monde a mis le doigt dedans.'; } },
       { label: 'Chanter (faux)', hint: 'Gratuit', run: () => { allNeeds('fun', 8); return 'Ça sonne faux, mais ça compte. Un hibou grimace dans un coin.'; } },
+    ] },
+
+  { id: 'voleurs', title: 'Les Voleurs de Nuages !', cond: () => S.money >= 100 && S.day >= 3,
+    text: 'Des créatures masquées ont repéré ta caisse ! Ils glissent sur les nuages et foncent vers l\'accueil. Sans garde pour les repousser, ils emporteront une partie de tes noisettes.',
+    choices: [
+      { label: 'Engager un Gardien de Nuit', hint: '180 🌰 + salaire', can: () => S.money >= 180 && staffCount('gardien') < 2, run: () => { spend(180, 'construction'); S.staff.push(makeStaff('gardien')); const [x, y] = P(1.6, 1.6, 10); FX.puff(x, y, 8); sfx('pop'); return 'Le Gardien de Nuit arrive en torche allumée ! Les voleurs prennent la fuite en glissant. Qu\'est-ce que c\'est que ce boulot ?'; } },
+      { label: 'Payer le tribut', hint: '−25% de la caisse', run: () => { const stolen = Math.round(S.money * .25); spend(stolen, 'vol'); return `Les voleurs empochent ${stolen} noisettes et disparaissent dans le ciel. « Plus facile l\'année prochaine. »`; } },
+      { label: 'Les affronter soi-même', hint: 'Risqué', run: () => { if (Math.random() < .4) { const stolen = Math.round(S.money * .15); spend(stolen, 'vol'); S.rep = Math.max(0, S.rep - 3); return `Tu tiens tête aux voleurs… mais ils repartent avec ${stolen} noisettes et ta réputation en prend un coup.`; } return 'Tu repousses les voleurs à coups de balai ! Ils fuient en gémissant. Le canard comptable applaudit (dans son sommeil).'; } },
     ] },
 ];
 function pickEvent() {
@@ -3664,6 +3818,9 @@ const SP_HINT = {
   grognon: 'Attiré par l\'odeur de saucisse : construis un barbecue.', plouf: 'Cherche de l\'eau : construis une piscine à bulles.',
   frimas: 'Rêve de glace : construis un glacier.', chouchou: 'Exige du luxe : une note de 3 étoiles et un spa, une suite ou un restaurant.',
   gaston: 'Très lent, très exigeant : une note de 3,5 étoiles et un restaurant.',
+  axolotl: 'Amoureux de l\'eau : construis une piscine à bulles ou une mare de boue.',
+  pingouin: 'Sensible au froid : un glacier ou un sauna glacé le fera venir.',
+  licorne: 'Rare et snob : une note de 2,5 étoiles et une fontaine ou un observatoire.',
 };
 
 function svgEl(tag, attrs, ...kids) {
