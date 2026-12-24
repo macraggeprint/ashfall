@@ -3052,27 +3052,126 @@ function drawSky() {
   const [top, bot] = skyColors(hr), g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, top); g.addColorStop(1, bot); c.fillStyle = g; c.fillRect(0, 0, W, H);
   const px = view.x * .06, py = view.y * .04;
   if (na > .03) STARS.forEach(s => { c.globalAlpha = na * (.35 + .65 * Math.abs(Math.sin(T * 1.6 + s.p))); c.fillStyle = '#fff'; c.beginPath(); c.arc(s.x * W + px * .5, s.y * H + py * .5, s.s, 0, TAU); c.fill(); }); c.globalAlpha = 1;
-  // soleil
+  // soleil (amélioré : rayons ondulants, halo pulsant, expression changeante)
   const sc = clamp(W / 900, .75, 1.25);
   if (hr > 5.6 && hr < 18.6) {
-    const p = (hr - 6) / 12, sx = W * (.1 + .8 * p), sy = H * (.58 - .46 * Math.sin(Math.PI * clamp(p, 0, 1))), R = 34 * sc, low = 1 - Math.sin(Math.PI * clamp(p, 0, 1));
-    const gl = c.createRadialGradient(sx, sy, R * .5, sx, sy, R * 3.4); gl.addColorStop(0, `rgba(255,${230 - low * 70 | 0},150,.55)`); gl.addColorStop(1, 'rgba(255,220,150,0)'); c.fillStyle = gl; c.fillRect(sx - R * 4, sy - R * 4, R * 8, R * 8);
-    c.save(); c.translate(sx, sy); c.rotate(T * .12); c.fillStyle = `rgba(255,${215 - low * 60 | 0},90,.9)`; for (let i = 0; i < 12; i++) { c.rotate(TAU / 12); c.beginPath(); c.moveTo(R * 1.15, -R * .16); c.lineTo(R * 1.62 + Math.sin(T * 2 + i) * 3, 0); c.lineTo(R * 1.15, R * .16); c.fill(); } c.restore();
-    c.beginPath(); c.arc(sx, sy, R, 0, TAU); c.fillStyle = lerpHex('#ffe45a', '#ff9a4a', low); c.fill(); c.lineWidth = 3; c.strokeStyle = OUT; c.stroke();
-    c.fillStyle = OUT; c.beginPath(); c.arc(sx - R * .32, sy - R * .1, R * .09, 0, TAU); c.arc(sx + R * .32, sy - R * .1, R * .09, 0, TAU); c.fill();
-    c.beginPath(); c.arc(sx, sy + R * .06, R * .36, .15 * Math.PI, .85 * Math.PI); c.lineWidth = 2.4; c.stroke();
-    c.fillStyle = 'rgba(255,100,120,.45)'; c.beginPath(); c.ellipse(sx - R * .55, sy + R * .22, R * .16, R * .09, 0, 0, TAU); c.ellipse(sx + R * .55, sy + R * .22, R * .16, R * .09, 0, 0, TAU); c.fill();
-    if (low < .22) { c.fillStyle = '#1d1730'; c.fillRect(sx - R * .6, sy - R * .24, R * 1.2, R * .2); c.fillRect(sx - R * .6, sy - R * .24, R * .06, R * .4); }
+    const p = (hr - 6) / 12, sx = W * (.1 + .8 * p), sy = H * (.58 - .46 * Math.sin(Math.PI * clamp(p, 0, 1))), R = 36 * sc, low = 1 - Math.sin(Math.PI * clamp(p, 0, 1));
+    // Halo pulsant
+    const pulse = .5 + .5 * Math.sin(T * 1.5);
+    const gl = c.createRadialGradient(sx, sy, R * .4, sx, sy, R * (3 + pulse * .6));
+    gl.addColorStop(0, `rgba(255,${235 - low * 60 | 0},160,${.5 + pulse * .15})`);
+    gl.addColorStop(.5, `rgba(255,${210 - low * 60 | 0},120,.2)`);
+    gl.addColorStop(1, 'rgba(255,220,150,0)');
+    c.fillStyle = gl; c.fillRect(sx - R * 5, sy - R * 5, R * 10, R * 10);
+    // Rayons ondulants (16 rayons avec vague sinusoïdale)
+    c.save(); c.translate(sx, sy); c.rotate(T * .08);
+    for (let i = 0; i < 16; i++) {
+      c.rotate(TAU / 16);
+      const wob = Math.sin(T * 2.5 + i * .8) * R * .12;
+      const len = R * (1.55 + .2 * Math.sin(T * 1.8 + i));
+      c.fillStyle = `rgba(255,${215 - low * 50 | 0},${90 + low * 40 | 0},.85)`;
+      c.beginPath();
+      c.moveTo(R * 1.12, -R * .13);
+      c.quadraticCurveTo(R * 1.35 + wob, -R * .06, len + wob, 0);
+      c.quadraticCurveTo(R * 1.35 + wob, R * .06, R * 1.12, R * .13);
+      c.closePath(); c.fill();
+    }
+    c.restore();
+    // Corps du soleil avec dégradé
+    const sg = c.createRadialGradient(sx - R * .3, sy - R * .3, R * .2, sx, sy, R);
+    sg.addColorStop(0, lerpHex('#fff3a0', '#ffc46b', low));
+    sg.addColorStop(.7, lerpHex('#ffe45a', '#ff9a4a', low));
+    sg.addColorStop(1, lerpHex('#ffd23f', '#ff7a3c', low));
+    c.beginPath(); c.arc(sx, sy, R, 0, TAU); c.fillStyle = sg; c.fill();
+    c.lineWidth = 3; c.strokeStyle = OUT; c.stroke();
+    // Reflet brillant
+    c.beginPath(); c.ellipse(sx - R * .35, sy - R * .4, R * .28, R * .16, -.5, 0, TAU);
+    c.fillStyle = 'rgba(255,255,255,.5)'; c.fill();
+    // Yeux : ouverts le jour, fatigués au couchant
+    c.fillStyle = OUT;
+    if (low < .3) {
+      // Lunettes de soleil au coucher
+      c.fillRect(sx - R * .62, sy - R * .22, R * 1.24, R * .18);
+      c.fillRect(sx - R * .62, sy - R * .22, R * .07, R * .38);
+      c.fillRect(sx + R * .55, sy - R * .22, R * .07, R * .38);
+    } else {
+      c.beginPath(); c.arc(sx - R * .32, sy - R * .08, R * .1, 0, TAU); c.arc(sx + R * .32, sy - R * .08, R * .1, 0, TAU); c.fill();
+      c.fillStyle = '#fff';
+      c.beginPath(); c.arc(sx - R * .35, sy - R * .12, R * .03, 0, TAU); c.arc(sx + R * .29, sy - R * .12, R * .03, 0, TAU); c.fill();
+    }
+    // Sourire large
+    c.strokeStyle = OUT; c.lineWidth = 2.6; c.lineCap = 'round';
+    c.beginPath(); c.arc(sx, sy + R * .02, R * .38, .12 * Math.PI, .88 * Math.PI); c.stroke();
+    // Joues roses
+    c.fillStyle = 'rgba(255,100,120,.4)';
+    c.beginPath(); c.ellipse(sx - R * .58, sy + R * .2, R * .17, R * .1, 0, 0, TAU); c.ellipse(sx + R * .58, sy + R * .2, R * .17, R * .10, 0, 0, TAU); c.fill();
+    // Étincelles autour du soleil
+    for (let i = 0; i < 4; i++) {
+      const a = T * .5 + i * TAU / 4, d = R * (1.9 + .3 * Math.sin(T * 2 + i));
+      const ex = sx + Math.cos(a) * d, ey = sy + Math.sin(a) * d * .6;
+      const tw = Math.sin(T * 4 + i * 2) * .5 + .5;
+      c.globalAlpha = tw * .8;
+      star5(ex, ey, 4, 1.8, '#fff6c8', 1, T);
+      c.globalAlpha = 1;
+    }
   }
-  // lune
+  // lune (améliorée : phases, cratères detailed, étoiles scintillantes)
   if (hr >= 18.4 || hr < 6.2) {
-    const hh = hr >= 18.4 ? hr - 18.4 : hr + 5.6, p = hh / 11.8, mx = W * (.12 + .76 * p), my = H * (.5 - .38 * Math.sin(Math.PI * clamp(p, 0, 1))), R = 28 * sc;
-    const gl = c.createRadialGradient(mx, my, R * .4, mx, my, R * 3); gl.addColorStop(0, 'rgba(200,215,255,.4)'); gl.addColorStop(1, 'rgba(200,215,255,0)'); c.fillStyle = gl; c.fillRect(mx - R * 3, my - R * 3, R * 6, R * 6);
-    c.beginPath(); c.arc(mx, my, R, 0, TAU); c.fillStyle = '#f6f1d2'; c.fill(); c.lineWidth = 3; c.strokeStyle = OUT; c.stroke();
-    c.fillStyle = 'rgba(190,180,140,.5)'; [[-.4, -.35, .2], [.3, .25, .25], [.35, -.4, .12]].forEach(k => { c.beginPath(); c.arc(mx + k[0] * R, my + k[1] * R, k[2] * R, 0, TAU); c.fill(); });
-    c.strokeStyle = OUT; c.lineWidth = 2.2; c.beginPath(); c.arc(mx - R * .3, my - R * .05, R * .14, .1 * Math.PI, .9 * Math.PI); c.arc(mx + R * .3, my - R * .05, R * .14, .1 * Math.PI, .9 * Math.PI); c.stroke();
-    c.beginPath(); c.arc(mx, my + R * .22, R * .12, 0, TAU); c.fillStyle = '#c98ea0'; c.fill(); c.stroke();
-    ctx = skyX; curlyText('z', mx + R * 1.1, my - R * .9 - Math.sin(T * 2) * 3, 12, '#fff', 3);
+    const hh = hr >= 18.4 ? hr - 18.4 : hr + 5.6, p = hh / 11.8, mx = W * (.12 + .76 * p), my = H * (.5 - .38 * Math.sin(Math.PI * clamp(p, 0, 1))), R = 30 * sc;
+    // Halo doux pulsant
+    const mpulse = .5 + .5 * Math.sin(T * 1.2);
+    const gl = c.createRadialGradient(mx, my, R * .3, mx, my, R * (2.8 + mpulse * .5));
+    gl.addColorStop(0, `rgba(200,215,255,${.35 + mpulse * .1})`);
+    gl.addColorStop(1, 'rgba(200,215,255,0)');
+    c.fillStyle = gl; c.fillRect(mx - R * 4, my - R * 4, R * 8, R * 8);
+    // Étoiles scintillantes autour de la lune
+    for (let i = 0; i < 6; i++) {
+      const a = i / 6 * TAU + T * .15, d = R * (1.6 + .4 * Math.sin(T + i * 1.7));
+      const ex = mx + Math.cos(a) * d, ey = my + Math.sin(a) * d * .7;
+      const tw = Math.abs(Math.sin(T * 3 + i * 2.3));
+      c.globalAlpha = tw * .9;
+      star5(ex, ey, 3 + tw * 2, 1.4, '#fff', 1, T * .5);
+      c.globalAlpha = 1;
+    }
+    // Corps de la lune avec dégradé
+const mg = c.createRadialGradient(mx - R * .3, my - R * .3, R * .2, mx, my, R);
+    mg.addColorStop(0, '#fffbe8'); mg.addColorStop(.7, '#f6f1d2'); mg.addColorStop(1, '#e8e0b8');
+    c.beginPath(); c.arc(mx, my, R, 0, TAU); c.fillStyle = mg; c.fill();
+    c.lineWidth = 3; c.strokeStyle = OUT; c.stroke();
+    // Cratères avec ombre et lumière (effet relief)
+    [[-.4, -.35, .18], [.3, .25, .22], [.35, -.42, .1], [-.15, .4, .13], [.05, -.1, .08]].forEach(k => {
+      const cx0 = mx + k[0] * R, cy0 = my + k[1] * R, cr = k[2] * R;
+      c.beginPath(); c.arc(cx0 + cr * .15, cy0 + cr * .15, cr, 0, TAU);
+      c.fillStyle = 'rgba(255,255,255,.35)'; c.fill();
+      c.beginPath(); c.arc(cx0, cy0, cr, 0, TAU);
+      c.fillStyle = 'rgba(180,170,130,.45)'; c.fill();
+      c.beginPath(); c.arc(cx0 - cr * .2, cy0 - cr * .2, cr * .6, 0, TAU);
+      c.fillStyle = 'rgba(160,150,110,.3)'; c.fill();
+    });
+    // Yeux qui clignent des deux yeux (fermés, endormis)
+    const blink = (T % 4) < .15;
+    c.strokeStyle = OUT; c.lineWidth = 2.4; c.lineCap = 'round';
+    if (blink) {
+      c.beginPath(); c.moveTo(mx - R * .42, my - R * .05); c.lineTo(mx - R * .18, my - R * .05);
+      c.moveTo(mx + R * .18, my - R * .05); c.lineTo(mx + R * .42, my - R * .05); c.stroke();
+    } else {
+      c.beginPath(); c.arc(mx - R * .3, my - R * .08, R * .15, .1 * Math.PI, .9 * Math.PI);
+      c.arc(mx + R * .3, my - R * .08, R * .15, .1 * Math.PI, .9 * Math.PI); c.stroke();
+    }
+    // Petit sourire
+    c.beginPath(); c.arc(mx, my + R * .15, R * .14, .15 * Math.PI, .85 * Math.PI); c.stroke();
+    // Joues rosées
+    c.fillStyle = 'rgba(201,142,160,.35)';
+    c.beginPath(); c.ellipse(mx - R * .5, my + R * .12, R * .1, R * .06, 0, 0, TAU);
+    c.ellipse(mx + R * .5, my + R * .12, R * .1, R * .06, 0, 0, TAU); c.fill();
+    // Zzz flottants animés
+    for (let i = 0; i < 3; i++) {
+      const ph = (T * .4 + i / 3) % 1;
+      ctx = skyX;
+      ctx.globalAlpha = Math.sin(ph * Math.PI) * .9;
+      curlyText('z', mx + R * (1 + ph * .5), my - R * (.8 + ph * .8), 10 + ph * 6, '#fff', 3);
+      ctx.globalAlpha = 1;
+    }
   }
   // îlots lointains
   [[.16, .56, .8], [.84, .46, .6], [.62, .66, .5]].forEach((k, i) => {
@@ -3641,7 +3740,7 @@ function setTool(id) {
   // Mettre à jour l'apparence du bouton destroy
   if (UI.destroyBtn) UI.destroyBtn.setAttribute('aria-pressed', TOOL && TOOL.kind === 'destroy' ? 'true' : 'false');
 }
-function syncModes() { const a = $('app'); a.classList.toggle('mode-tool', !!TOOL); a.classList.toggle('mode-insp', !!SEL && !!UI.ins && !UI.ins.hidden); }
+function syncModes() { const a = $('app'); a.classList.toggle('mode-tool', !!TOOL && TOOL.kind !== 'destroy'); a.classList.toggle('mode-destroy', !!TOOL && TOOL.kind === 'destroy'); a.classList.toggle('mode-insp', !!SEL && !!UI.ins && !UI.ins.hidden); }
 function tryPlace() {
   if (!TOOL || !GHOSTPOS) { if (TOOL) toast('Touche l\'île pour choisir où poser.', 'info'); return; }
   const id = TOOL.id, b = placeBuilding(id, GHOSTPOS.x, GHOSTPOS.y);
