@@ -347,6 +347,37 @@ button.chip:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--line)
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
 
+
+.text-input, .select-input { box-sizing: border-box; width: 100%; min-height: 40px; padding: 7px 10px; border: 3px solid var(--line); border-radius: 11px; background: var(--btn); color: var(--ink); font: 600 15px var(--f-body); }
+.text-input:focus-visible, .select-input:focus-visible, .swatch:focus-visible, .setting-row input:focus-visible { outline: 3px solid var(--info); outline-offset: 3px; }
+.customizer { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 18px; align-items: start; }
+.custom-preview { display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 10px; border: 3px solid var(--line); border-radius: 16px; background: var(--panel2); text-align: center; }
+.custom-preview canvas { width: 120px; height: 120px; }
+.custom-fields, .field { display: flex; flex-direction: column; gap: 6px; }
+.field > span { font: 700 13px var(--f-display); color: var(--muted); }
+.palette { display: flex; flex-wrap: wrap; gap: 7px; }
+.swatch { all: unset; box-sizing: border-box; display: block; width: 29px; height: 29px; border: 3px solid var(--line); border-radius: 50%; cursor: pointer; box-shadow: 0 2px 0 var(--line); }
+.swatch.selected { outline: 3px solid var(--info); outline-offset: 2px; transform: scale(1.08); }
+.custom-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 9px; }
+.custom-person { justify-content: flex-start; text-align: left; }
+.custom-person canvas { flex: none; width: 48px; height: 48px; }
+.trade h3 { margin: 14px 0 7px; font: 600 17px var(--f-display); }
+.trade-inventory, .trade-offers { display: flex; flex-direction: column; gap: 7px; }
+.trade-good, .trade-offer { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 10px; border: 2px solid var(--line); border-radius: 12px; background: var(--btn); }
+.trade-good { justify-content: flex-start; }
+.trade-offer .btn { flex: none; min-width: 74px; min-height: 36px; padding: 4px 10px; font-size: 14px; }
+.settings { display: flex; flex-direction: column; gap: 9px; }
+.setting-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 10px 12px; border: 2px solid var(--line); border-radius: 13px; background: var(--btn); cursor: pointer; }
+.setting-copy { display: flex; flex-direction: column; gap: 2px; }
+.setting-copy small { color: var(--muted); font: 600 12px/1.35 var(--f-body); }
+.setting-row input { flex: none; width: 25px; height: 25px; accent-color: var(--accent); cursor: pointer; }
+body.large-text .m-body, body.large-text .quest-list, body.large-text .i-desc, body.large-text .setting-copy small { font-size: 17px; }
+body.large-text .btn, body.large-text .q-text, body.large-text .qb b { font-size: 18px; }
+body.high-contrast { --ink: #160b26; --line: #000; --muted: #3d2a52; --panel: #fff; --panel2: #eee2ff; --btn: #fff; --track: #d8c8ec; --good: #075f46; --bad: #a40032; --warn: #714b00; --info: #184b9b; }
+body.high-contrast #world { filter: contrast(1.18) saturate(1.1); }
+body.reduce-motion *, body.reduce-motion *::before, body.reduce-motion *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+@media (prefers-color-scheme: dark) { body.high-contrast { --ink: #fff; --line: #000; --muted: #e2d5f5; --panel: #21163a; --panel2: #3b2858; --btn: #2d1e47; --track: #171027; --good: #8ff0c8; --bad: #ff9fc0; --warn: #ffe08a; --info: #b7ccff; } }
+@media (max-width: 640px) { .customizer { grid-template-columns: 1fr; } .custom-preview { flex-direction: row; justify-content: center; } .custom-preview canvas { width: 90px; height: 90px; } .trade-offer { align-items: flex-start; flex-direction: column; } .trade-offer .btn { width: 100%; } }
 </style>
 <div id="app"><canvas id="sky"></canvas><canvas id="world"></canvas></div>
 <script>
@@ -793,6 +824,30 @@ const Q = {
   staffMarm: ['Allez, tous ensemble ! HEY !', 'Qui veut de la bonne humeur ?!', 'Un, deux, trois… sourire !', 'Plus fort ! Je n\'ai rien entendu !'],
 };
 
+const DEFAULT_SETTINGS = { reducedMotion: false, highContrast: false, largeText: false, fewerParticles: false };
+const CUSTOM_COLORS = ['#ff6b8b', '#ffd23f', '#35c4bb', '#a77bff', '#5ea8ff', '#ff9a3c', '#ff9ec8', '#79e06a'];
+const CUSTOM_EYE_COLORS = ['#49305f', '#8a4a2a', '#7a5aa0', '#225a9a', '#278b72', '#a84a22'];
+const CUSTOM_ACCESSORIES = [
+  { id: 'none', name: 'Aucun accessoire' },
+  { id: 'crown', name: 'Couronne céleste' },
+  { id: 'flower', name: 'Fleur de nuage' },
+  { id: 'glasses', name: 'Lunettes magiques' },
+  { id: 'scarf', name: 'Écharpe féerique' },
+  { id: 'star', name: 'Étoile sur le front' },
+];
+const TRADE_GOODS = {
+  fleurs: { name: 'Fleur de nuage' },
+  guimauves: { name: 'Guimauve étoilée' },
+  chaussettes: { name: 'Chaussette mystérieuse' },
+};
+const TRADE_OFFERS = [
+  { id: 'fleurs_etoile', label: '2 fleurs de nuage → 1 ⭐', give: { items: { fleurs: 2 } }, get: { stars: 1 } },
+  { id: 'guimauve_noisettes', label: '1 guimauve étoilée → 90 🌰', give: { items: { guimauves: 1 } }, get: { money: 90 } },
+  { id: 'chaussette_fleurs', label: '1 chaussette mystérieuse → 2 fleurs', give: { items: { chaussettes: 1 } }, get: { items: { fleurs: 2 } } },
+  { id: 'etoile_noisettes', label: '1 ⭐ → 180 🌰', give: { stars: 1 }, get: { money: 180 } },
+  { id: 'noisettes_guimauve', label: '140 🌰 → 1 guimauve étoilée', give: { money: 140 }, get: { items: { guimauves: 1 } } },
+];
+
 // ── objectifs ──
 const QUESTS = [
   { id: 'q_tente', text: 'Pose ta première tente', quip: 'Même un nuage a besoin d\'un toit.', rew: { n: 40 }, chk: () => built('tente') >= 1, prog: () => [Math.min(1, built('tente')), 1] },
@@ -811,6 +866,13 @@ const QUESTS = [
   { id: 'q_3', text: 'Atteins 3 étoiles de réputation', quip: 'Un critique pourrait bien montrer le bout de sa coquille.', rew: { n: 200, s: 2 }, chk: () => rating() >= 3, prog: () => [Math.min(3, +rating().toFixed(1)), 3] },
   { id: 'q_statue', text: 'Érige une Statue de Canard Géant', quip: 'Personne ne l\'a demandée. Tout le monde la voulait.', rew: { s: 3 }, chk: () => built('canard') >= 1, prog: () => [Math.min(1, built('canard')), 1] },
   { id: 'q_4', text: 'Atteins 4 étoiles de réputation', quip: 'Les hiboux snobs commencent à te regarder. Avec condescendance.', rew: { n: 400, s: 4 }, chk: () => rating() >= 4, prog: () => [Math.min(4, +rating().toFixed(1)), 4] },
+  { id: 'q_foodtruck', text: 'Fais rouler le Food Truck Comète', quip: 'Un vrai camion, des burgers fusée et un klaxon mélodieux.', rew: { n: 90, s: 1 }, chk: () => built('foodtruck') >= 1, prog: () => [Math.min(1, built('foodtruck')), 1] },
+  { id: 'q_style', text: 'Personnalise un personnage', quip: 'Un nom, une couleur et une touche de magie : voilà un vrai style.', rew: { n: 50, s: 1 }, chk: () => S.stats.customized >= 1, prog: () => [Math.min(1, S.stats.customized), 1] },
+  { id: 'q_troc', text: 'Réalise un troc à la Bourse aux nuages', quip: 'Une chaussette peut valoir plus qu’un trésor, paraît-il.', rew: { n: 70, s: 1 }, chk: () => S.stats.trades >= 1, prog: () => [Math.min(1, S.stats.trades), 1] },
+  { id: 'q_access', text: 'Règle une option d’accessibilité', quip: 'Jouer confortablement, c’est aussi bien jouer.', rew: { n: 40 }, chk: () => S.stats.accessibility >= 1, prog: () => [Math.min(1, S.stats.accessibility), 1] },
+  { id: 'q_incident', text: 'Résous un incident du camping', quip: 'Un feu, une tempête ou une fuite : à toi de choisir.', rew: { n: 80, s: 1 }, chk: () => S.stats.incidents >= 1, prog: () => [Math.min(1, S.stats.incidents), 1] },
+  { id: 'q_team', text: 'Embauche trois membres d’équipe', quip: 'Un balai, une baguette et un plateau : l’équipe est complète.', rew: { n: 100, s: 1 }, chk: () => S.staff.length >= 3, prog: () => [Math.min(3, S.staff.length), 3] },
+  { id: 'q_map30', text: 'Agrandis le nuage jusqu’à 30×30', quip: 'Encore de la place pour les rêves et les food trucks.', rew: { n: 180, s: 2 }, chk: () => S.N >= 30, prog: () => [Math.min(30, S.N), 30] },
   { id: 'q_all', text: 'Rencontre toutes les espèces', quip: 'Collection complète. Il ne manque que les cartes à collectionner.', rew: { s: 6 }, chk: () => discoveredCount() >= SPKEYS.length, prog: () => [discoveredCount(), SPKEYS.length] },
 ];
 
@@ -1654,32 +1716,39 @@ ART.bar_nuit = b => {
 // ───────── Nouveaux bâtiments (suite) ─────────
 ART.foodtruck = b => {
   const x = b.x, y = b.y, cx = x + 1, cy = y + .5, [tx, ty] = P(cx, cy, 0);
-  shadowAt(cx, cy, 1.0, .6);
-  // Carrosserie du camion
-  box(x + .1, y + .1, 1.8, .8, 8, 38, '#ff6b6b', 2.6);
-  // Cabine avant
-  box(x + 1.3, y + .15, .5, .7, 8, 32, '#ff8a8a', 2.4);
-  // Pare-brise
-  poly(fR(x + 1.8, y + .2, y + .8, 20, 30), '#bff2ff', 2);
-  // Roues
-  [[x + .4, y + .1], [x + 1.4, y + .1]].forEach(([wx, wy]) => {
-    const [rx, ry] = P(wx, wy, 8);
-    circ(rx, ry, 7, '#2a2d3f', 2.4); circ(rx, ry, 3, '#8b7aa8', 1.5);
-  });
-  // Fenêtre de service sur le côté
-  poly(fL(x + .3, x + 1.1, y + .9, 18, 34), NIGHT > .3 ? '#ffe08a' : '#fff6e0', 2.2);
-  // Auvent rayé
+  shadowAt(cx, cy, 1.08, .64);
+  box(x + .06, y + .12, 1.88, .76, 5, 12, '#4b3678', 2.4);
+  const wheel = (wx, wy, back) => {
+    const [rx, ry] = P(wx, wy, 9);
+    blob(rx, ry, back ? 8 : 10, back ? 5 : 7, '#2a2d3f', 2.2);
+    blob(rx, ry, 4, 3, '#b8a8d0', 1.2); circ(rx, ry, 1.5, '#fff0d8', 0);
+  };
+  wheel(x + .35, y + .14, true); wheel(x + 1.55, y + .14, true);
+  wheel(x + .35, y + .86, false); wheel(x + 1.55, y + .86, false);
+  box(x + .1, y + .12, 1.28, .76, 12, 48, '#fff0d8', 2.6);
+  box(x + 1.34, y + .14, .5, .72, 12, 38, '#ff6b6b', 2.5);
+  box(x + 1.72, y + .18, .16, .64, 10, 23, '#ff8a8a', 2.2);
+  poly(fL(x + .2, x + 1.25, y + .89, 17, 44), '#fffaf0', 2);
+  poly(fL(x + .3, x + 1.08, y + .91, 25, 40), NIGHT > .3 ? '#ffe08a' : '#bff2ff', 2.2);
+  poly(fL(x + 1.4, x + 1.7, y + .87, 22, 34), '#bff2ff', 2);
+  poly(fR(x + 1.86, y + .2, y + .82, 23, 35), '#bff2ff', 2);
+  seg(P(x + 1.53, y + .88, 13)[0], P(x + 1.53, y + .88, 13)[1], P(x + 1.53, y + .88, 36)[0], P(x + 1.53, y + .88, 36)[1], 1.4, OUT);
+  box(x + 1.82, y + .16, .12, .72, 7, 12, '#d9c6ff', 1.8);
+  box(x + .02, y + .16, .1, .72, 7, 12, '#d9c6ff', 1.8);
+  [[y + .28], [y + .72]].forEach(([wy]) => { const [hx, hy] = P(x + 1.95, wy, 19); circ(hx, hy, 3, '#fff2a8', 1.4); });
   for (let i = 0; i < 5; i++) {
-    const xa = lerp(x + .2, x + 1.2, i / 5), xb = lerp(x + .2, x + 1.2, (i + 1) / 5);
-    poly([P(xa, y + 1.1, 36), P(xb, y + 1.1, 36), P(xb, y + 1.3, 42), P(xa, y + 1.3, 42)], i % 2 ? '#fff' : '#ffd23f', 1.4);
+    const xa = lerp(x + .22, x + 1.18, i / 5), xb = lerp(x + .22, x + 1.18, (i + 1) / 5);
+    poly([P(xa, y + .9, 43), P(xb, y + .9, 43), P(xb, y + 1.18, 38), P(xa, y + 1.18, 38)], i % 2 ? '#fff' : '#ffd23f', 1.2);
   }
-  // Enseigne comète
-  const [sx, sy] = P(x + .7, y + .5, 44);
-  seg(sx, sy, sx, sy - 10, 2);
-  star5(sx, sy - 16, 7, 3, '#ffd23f', 2, T * .5);
-  // Fumée d'échappement
-  smoke(tx + 30, ty - 10, 3, '#e8e0f0', 25, 4);
-  if (NIGHT > .3) light(tx, ty - 20, 90, '#ffd37a', .4);
+  seg(P(x + .25, y + 1.16, 38)[0], P(x + .25, y + 1.16, 38)[1], P(x + .25, y + 1.16, 20)[0], P(x + .25, y + 1.16, 20)[1], 1.5, OUT);
+  seg(P(x + 1.15, y + 1.16, 38)[0], P(x + 1.15, y + 1.16, 38)[1], P(x + 1.15, y + 1.16, 20)[0], P(x + 1.15, y + 1.16, 20)[1], 1.5, OUT);
+  faceText('L', y + .94, x + .72, 47, 'COMÈTE', 9, '#a84a22');
+  const [sx, sy] = P(x + .72, y + .5, 59);
+  star5(sx, sy, 7, 3, '#ffd23f', 1.8, T * .5);
+  const [wx, wy] = P(x + .68, y + .94, 31);
+  circ(wx, wy, 4, '#f6dfc6', 1.2); blob(wx, wy - 5, 5, 2, '#fff', 1);
+  const [ex, ey] = P(x + .02, y + .2, 18); smoke(ex, ey, 3, '#e8e0f0', 25, 4);
+  if (NIGHT > .3) light(tx, ty - 20, 100, '#ffd37a', .45);
 };
 
 ART.cabane_arbre = b => {
@@ -2422,16 +2491,51 @@ function drawSpeciesFinish(sp, o, bob) {
   ctx.restore();
 }
 
+function defaultCustom(color, iris) {
+  return { color: color || '#ff9ec8', iris: iris || '#49305f', accessory: 'none', customized: false };
+}
+function normalizeCustom(c) {
+  const base = defaultCustom();
+  return {
+    color: c && /^#[0-9a-f]{6}$/i.test(c.color) ? c.color : base.color,
+    iris: c && /^#[0-9a-f]{6}$/i.test(c.iris) ? c.iris : base.iris,
+    accessory: c && CUSTOM_ACCESSORIES.some(a => a.id === c.accessory) ? c.accessory : 'none',
+    customized: !!(c && c.customized),
+  };
+}
+function drawCustomization(o) {
+  const c = o.custom;
+  if (!c || c.accessory === 'none') return;
+  const col = c.color || '#ff9ec8';
+  ctx.save();
+  if (c.accessory === 'crown') {
+    poly([[-10, -38], [-12, -49], [-5, -44], [1, -52], [7, -44], [14, -49], [11, -37]], col, 2);
+    circ(-5, -45, 1.5, '#fff2a8', 0); circ(7, -45, 1.5, '#fff2a8', 0);
+  } else if (c.accessory === 'flower') {
+    for (let i = 0; i < 5; i++) { const a = i / 5 * TAU; circ(13 + Math.cos(a) * 4, -38 + Math.sin(a) * 4, 3, col, 1.1); }
+    circ(13, -38, 2, '#fff2a8', 1);
+  } else if (c.accessory === 'glasses') {
+    ctx.strokeStyle = col; ctx.lineWidth = 2.2;
+    ctx.beginPath(); ctx.arc(-5, -28, 4.5, 0, TAU); ctx.arc(7, -28, 4.5, 0, TAU); ctx.moveTo(-1, -28); ctx.lineTo(3, -28); ctx.stroke();
+    seg(-10, -29, -15, -31, 1.8, col); seg(12, -29, 16, -31, 1.8, col);
+  } else if (c.accessory === 'scarf') {
+    seg(-10, -16, 10, -16, 5, col); poly([[5, -16], [12, -12], [8, -5], [3, -13]], col, 1.5);
+  } else if (c.accessory === 'star') star5(13, -39, 5, 2.2, col, 1.4, o.t);
+  ctx.restore();
+}
+
 // ── enveloppe commune ──
 function drawSpeciesAt(sp, x, y, o) {
   ctx.save(); ctx.translate(x, y); ctx.scale(o.facing, 1);
-  const bob = o.moving ? Math.abs(Math.sin(o.phase)) * 2.6 : (Math.sin(o.t * 2.4) * .5 + .5), opts = Object.assign({ iris: CR_IRIS[sp] || '#49305f' }, o);
+  const bob = o.moving ? Math.abs(Math.sin(o.phase)) * 2.6 : (Math.sin(o.t * 2.4) * .5 + .5), opts = Object.assign({ iris: (o.custom && o.custom.iris) || CR_IRIS[sp] || '#49305f' }, o);
+  if (opts.custom && opts.custom.customized) { ctx.save(); ctx.globalAlpha = .13; blob(0, -16, 19, 23, opts.custom.color, 0); ctx.restore(); }
   ctx.save(); SPART[sp](opts, bob); ctx.restore();
+  drawCustomization(opts);
   drawSpeciesFinish(sp, opts, bob);
   ctx.restore();
 }
 function creatureO(c) {
-  return { t: T, phase: c.phase || 0, facing: c.face || 1, mood: c.mood === undefined ? 70 : c.mood, blink: ((T * 1000 + (c.id || 0) * 397) % 3400) < 130 ? 1 : 0, moving: !!c.moving, sleep: c.act === 'nap' || c.st === 'sleep', act: c.act, seed: c.id || 0 };
+  return { t: T, phase: c.phase || 0, facing: c.face || 1, mood: c.mood === undefined ? 70 : c.mood, blink: ((T * 1000 + (c.id || 0) * 397) % 3400) < 130 ? 1 : 0, moving: !!c.moving, sleep: c.act === 'nap' || c.st === 'sleep', act: c.act, seed: c.id || 0, custom: c.custom || null, iris: (c.custom && c.custom.iris) || CR_IRIS[c.sp] || '#49305f' };
 }
 function drawCreatureAt(c, x, y) {
   const o = creatureO(c);
@@ -2487,8 +2591,9 @@ function newState() {
     money: 650, stars: 0, rep: 32, fee: 20, N: START_N,
     buildings: [], creatures: [], staff: [], litter: [], balloon: null, nextId: 1,
     grid: new Int16Array(MAXN * MAXN), wear: new Float32Array(MAXN * MAXN),
-    stats: { checkins: 0, checkouts: 0, meals: 0, earned: 0, maxGuests: 0, tips: 0, built: 0 },
+    stats: { checkins: 0, checkouts: 0, meals: 0, earned: 0, maxGuests: 0, tips: 0, built: 0, customized: 0, trades: 0, incidents: 0, accessibility: 0 },
     quests: {}, discovered: {}, up: {}, unlocked: {},
+    settings: Object.assign({}, DEFAULT_SETTINGS), inventory: { fleurs: 2, guimauves: 1, chaussettes: 1 }, tradeDay: 1, tradesToday: 0,
     fin: { cur: { in: {}, out: {} }, hist: [] },
     buff: { mood: 0, until: 0 }, arrT: 6, eventT: 0, lastEvent: '', strike: 0, advT: 20, qT: 0, moodAvg: 70, satHist: [], noroomT: 0,
   };
@@ -2504,11 +2609,12 @@ function spend(amt, cat) { amt = Math.round(amt); S.money = Math.max(0, S.money 
 function giveStars(n, why) { S.stars += n; if (why) toast(`+${n} ⭐ ${why}`, 'star'); sfx('star'); }
 
 // ───────── effets visuels ─────────
+const fxCount = n => S && S.settings && S.settings.fewerParticles ? Math.max(1, Math.ceil(n * .35)) : n;
 const FX = {
   text(x, y, s, c, size) { parts.push({ k: 'text', x, y, vy: -28, life: 1.6, max: 1.6, s, c: c || '#fff', size: size || 13 }); },
   coin(x, y, amt) { parts.push({ k: 'coin', x: x + rnd(-6, 6), y, vy: -34, life: 1.5, max: 1.5, s: '+' + fmt(amt) }); },
-  puff(x, y, n) { for (let i = 0; i < (n || 7); i++) parts.push({ k: 'puff', x: x + rnd(-10, 10), y: y + rnd(-3, 3), vx: rnd(-22, 22), vy: rnd(-30, -6), life: .7, max: .7, r: rnd(4, 9) }); },
-  confetti(x, y, n) { const cols = ['#ff6b8b', '#ffd23f', '#35c4bb', '#a77bff', '#5ea8ff', '#ff9a3c']; for (let i = 0; i < (n || 30); i++) parts.push({ k: 'conf', x, y, vx: rnd(-90, 90), vy: rnd(-170, -40), g: 260, life: 1.9, max: 1.9, c: pick(cols), rot: rnd(TAU), vr: rnd(-8, 8) }); },
+  puff(x, y, n) { for (let i = 0; i < fxCount(n || 7); i++) parts.push({ k: 'puff', x: x + rnd(-10, 10), y: y + rnd(-3, 3), vx: rnd(-22, 22), vy: rnd(-30, -6), life: .7, max: .7, r: rnd(4, 9) }); },
+  confetti(x, y, n) { const cols = ['#ff6b8b', '#ffd23f', '#35c4bb', '#a77bff', '#5ea8ff', '#ff9a3c']; for (let i = 0; i < fxCount(n || 30); i++) parts.push({ k: 'conf', x, y, vx: rnd(-90, 90), vy: rnd(-170, -40), g: 260, life: 1.9, max: 1.9, c: pick(cols), rot: rnd(TAU), vr: rnd(-8, 8) }); },
   heart(x, y) { parts.push({ k: 'heart', x: x + rnd(-6, 6), y, vy: -26, life: 1.3, max: 1.3 }); },
   note(x, y) { parts.push({ k: 'note', x: x + rnd(-6, 6), y, vy: -22, vx: rnd(-8, 8), life: 1.4, max: 1.4, s: pick(['♪', '♫']) }); },
   star(x, y) { parts.push({ k: 'star', x: x + rnd(-8, 8), y: y + rnd(-8, 8), vy: -14, life: .9, max: .9 }); },
@@ -2640,13 +2746,13 @@ function invalidatePaths() { S.creatures.concat(S.staff).forEach(c => { if (c.st
 function makeGuest(spId) {
   const sp = SP[spId], needs = { food: rnd(62, 92), fun: rnd(60, 90), energy: rnd(70, 100), bladder: rnd(65, 95) };
   EXTRA_NEEDS.forEach(k => { needs[k] = (sp.extraNeeds || []).includes(k) ? rnd(62, 90) : 100; });
-  return { id: S.nextId++, kind: 'guest', sp: spId, name: pick(sp.names), x: 1, y: 1, z: 16, face: 1, phase: 0, moving: false, st: 'hop', stT: 0, path: [], pi: 0, onArrive: null,
+  return { id: S.nextId++, kind: 'guest', sp: spId, name: pick(sp.names), custom: defaultCustom(sp.color, CR_IRIS[spId]), x: 1, y: 1, z: 16, face: 1, phase: 0, moving: false, st: 'hop', stT: 0, path: [], pi: 0, onArrive: null,
     needs, mood: 70, sat: 72, hit: 0, moodT: 0,
     budget: rint(sp.budget[0], sp.budget[1]), nights: rint(sp.stay[0], sp.stay[1]), lodging: null, sleepAt: null, sleepCounted: false, leaving: false, useB: null, vis: true, act: '', bubble: null, cool: rnd(1, 4),
     ox: rnd(-.17, .17), oy: rnd(-.17, .17), priceMood: 0, comfort: 0, spent: 0, tipped: false, born: S.t, unmetT: 0, cheerT: -99 };
 }
 function makeStaff(kind) {
-  return { id: S.nextId++, kind: 'staff', sp: kind, name: (STAFF[kind] && STAFF[kind].name) || kind, x: 1.6, y: 1.6, z: 5, face: 1, phase: 0, moving: false, st: 'idle', stT: 1, path: [], pi: 0, onArrive: null,
+  return { id: S.nextId++, kind: 'staff', sp: kind, name: (STAFF[kind] && STAFF[kind].name) || kind, custom: defaultCustom('#a98be8'), x: 1.6, y: 1.6, z: 5, face: 1, phase: 0, moving: false, st: 'idle', stT: 1, path: [], pi: 0, onArrive: null,
     vis: true, act: '', bubble: null, cool: rnd(2, 6), ox: rnd(-.12, .12), oy: rnd(-.12, .12), mood: 90, target: null, cheerT: 0 };
 }
 function say(c, text, dur, force) {
@@ -2956,7 +3062,7 @@ function settle(c) {
   c.tipped = true; const sp = SP[c.sp], sat = c.sat;
   let tip = sat >= 35 ? sp.tip * (sat / 100) * (sat / 100 + .4) * rnd(.8, 1.25) * (1 + .25 * (S.up.tips || 0)) * (1 + .12 * staffCount('serveuse')) : 0; if (sat >= 80) tip *= 1.4; tip = Math.round(tip);
   if (tip > 0) { S.stats.tips += tip; const acc = S.buildings.find(x => x.type === 'accueil'); earn(tip, 'pourboires', acc); }
-  S.rep = clamp(S.rep + (sat - S.rep) * (sp.vip ? .3 : .13), 0, 100); S.stats.checkouts++; S.satHist.push(sat); if (S.satHist.length > 24) S.satHist.shift();
+  S.rep = clamp(S.rep + (sat - S.rep) * (sp.vip ? .3 : .13), 0, 100); S.stats.checkouts++; grantTradeGood(); S.satHist.push(sat); if (S.satHist.length > 24) S.satHist.shift();
   say(c, sat >= 70 ? pick(Q.happy) : sat < 38 ? pick(Q.angry) : pick(Q.bye), 3.6, true);
   const [x, y] = wpos(c); if (sat >= 70) { FX.heart(x, y - 34); FX.heart(x + 10, y - 40); } else if (sat < 38) FX.sweat(x, y - 24);
   if (sp.vip) {
@@ -3117,7 +3223,7 @@ function advice() {
 // ───────── jours ─────────
 const RENT = [12, 20, 30, 42, 58, 75, 95, 120, 150, 180, 215, 255, 300, 350];
 function newDay() {
-  S.day++;
+  S.day++; S.tradeDay = S.day; S.tradesToday = 0;
   const up = S.buildings.reduce((n, b) => n + (b.def.upkeep || 0) * (1 + .5 * (b.lvl - 1)), 0);
   const sal = S.staff.reduce((n, s) => n + STAFF[s.sp].salary, 0), rent = RENT[((S.N - 14) / 2) | 0] || 38;
   const before = S.money;
@@ -3257,14 +3363,13 @@ function pickEvent() {
 
 // ───────── objectifs ─────────
 function checkQuests() {
-  let shown = 0;
+  let awarded = 0;
   for (const q of QUESTS) {
-    if (S.quests[q.id]) continue; if (++shown > 3) break;
-    if (q.chk()) {
-      S.quests[q.id] = true; if (q.rew.n) earn(q.rew.n, 'objectifs'); if (q.rew.s) giveStars(q.rew.s);
-      const rw = [q.rew.n ? `+${q.rew.n} 🌰` : '', q.rew.s ? `+${q.rew.s} ⭐` : ''].filter(Boolean).join('  ');
-      toast(`Objectif réussi : ${q.text}. ${q.quip}  ${rw}`, 'good'); celebrate(); sfx('star'); refreshQuests();
-    }
+    if (awarded >= 3) break;
+    if (S.quests[q.id] || !q.chk()) continue;
+    awarded++; S.quests[q.id] = true; if (q.rew.n) earn(q.rew.n, 'objectifs'); if (q.rew.s) giveStars(q.rew.s);
+    const rw = [q.rew.n ? `+${q.rew.n} 🌰` : '', q.rew.s ? `+${q.rew.s} ⭐` : ''].filter(Boolean).join('  ');
+    toast(`Quête réussie : ${q.text}. ${q.quip}  ${rw}`, 'good'); celebrate(); sfx('star'); refreshQuests();
   }
 }
 
@@ -3272,7 +3377,8 @@ function checkQuests() {
 const SAVE_KEY = 'camping-cumulus-v3';
 function serialize() {
   return { v: 1, money: S.money, stars: S.stars, rep: S.rep, day: S.day, tod: S.tod, fee: S.fee, N: S.N, speed: S.speed, up: S.up, unlocked: S.unlocked, discovered: S.discovered, quests: S.quests, stats: S.stats,
-    hist: S.fin.hist, buildings: S.buildings.filter(b => !b.def.fixed).map(b => [b.type, b.x, b.y, b.lvl, b.var]), staff: S.staff.map(s => s.sp), strike: S.strike, satHist: S.satHist };
+    settings: S.settings, inventory: S.inventory, tradeDay: S.tradeDay, tradesToday: S.tradesToday,
+    hist: S.fin.hist, buildings: S.buildings.filter(b => !b.def.fixed).map(b => [b.type, b.x, b.y, b.lvl, b.var]), staff: S.staff.map(s => ({ kind: s.sp, name: s.name, custom: s.custom })), strike: S.strike, satHist: S.satHist };
 }
 function saveLocal() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(serialize())); } catch (e) { /* stockage indisponible : on joue quand même */ } }
 function loadLocal() { try { const r = localStorage.getItem(SAVE_KEY); return r ? JSON.parse(r) : null; } catch (e) { return null; } }
@@ -3288,8 +3394,9 @@ function startFrom(d) {
   ['money', 'stars', 'rep', 'day', 'tod', 'fee', 'N', 'speed', 'strike'].forEach(k => { if (typeof d[k] === 'number' && isFinite(d[k])) S[k] = d[k]; });
   S.N = clamp(Math.round(S.N), START_N, MAXN); S.speed = clamp(Math.round(S.speed) || 1, 1, 3);
   S.up = d.up || {}; S.unlocked = d.unlocked || {}; S.discovered = d.discovered || {}; S.quests = d.quests || {}; Object.assign(S.stats, d.stats || {}); S.fin.hist = d.hist || []; S.satHist = d.satHist || [];
+  S.settings = Object.assign({}, DEFAULT_SETTINGS, d.settings || {}); S.inventory = Object.assign({ fleurs: 0, guimauves: 0, chaussettes: 0 }, d.inventory || {}); S.tradeDay = d.tradeDay || S.day; S.tradesToday = d.tradesToday || 0;
   d.buildings.forEach(([t, x, y, l, v]) => { if (!BD[t] || canPlace(t, x, y) !== true) return; const b = addBuilding(t, x, y); b.lvl = clamp(l | 0, 1, 3); b.var = v | 0; b.born = -9; });
-  (d.staff || []).forEach(k => { if (STAFF[k]) S.staff.push(makeStaff(k)); });
+  (d.staff || []).forEach(entry => { const kind = typeof entry === 'string' ? entry : entry && entry.kind; if (!STAFF[kind]) return; const member = makeStaff(kind); if (entry && typeof entry === 'object') { if (entry.name) member.name = String(entry.name).slice(0, 24); member.custom = normalizeCustom(entry.custom); member.custom.customized = !!(entry.custom && entry.custom.customized); } S.staff.push(member); });
   S.arrT = 4; SEL = null; parts.length = 0;
 }
 function hireStaff(kind) {
@@ -3709,7 +3816,7 @@ function drawBuildingEntity(b) {
 }
 function drawCreatureMagic(c, x, y) {
   if (c.kind !== 'guest' || c.st === 'sleep' || c.act === 'nap') return;
-  const sp = SP[c.sp] || {}, col = sp.color || '#f4c7ff', pulse = .5 + .5 * Math.sin(T * 3 + c.id), happy = clamp((c.mood || 0) / 100, 0, 1);
+  const sp = SP[c.sp] || {}, col = (c.custom && c.custom.color) || sp.color || '#f4c7ff', pulse = .5 + .5 * Math.sin(T * 3 + c.id), happy = clamp((c.mood || 0) / 100, 0, 1);
   ctx.save();
   const glow = ctx.createRadialGradient(x, y - 24, 2, x, y - 24, 34);
   glow.addColorStop(0, rgba(col, .08 + happy * .08)); glow.addColorStop(1, rgba(col, 0)); ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(x, y - 24, 34, 0, TAU); ctx.fill();
@@ -3781,7 +3888,8 @@ function drawNameTag(c) {
 
 // ───────── particules ─────────
 function updateParts(dt) {
-  for (let i = parts.length - 1; i >= 0; i--) { const p = parts[i]; p.life -= dt; if (p.life <= 0) { parts.splice(i, 1); continue; } p.x += (p.vx || 0) * dt; p.y += (p.vy || 0) * dt; if (p.g) p.vy += p.g * dt; if (p.vr) p.rot += p.vr * dt; }
+  const movement = reducedMotion() ? 0 : 1;
+  for (let i = parts.length - 1; i >= 0; i--) { const p = parts[i]; p.life -= dt; if (p.life <= 0) { parts.splice(i, 1); continue; } p.x += (p.vx || 0) * dt * movement; p.y += (p.vy || 0) * dt * movement; if (p.g) p.vy += p.g * dt * movement; if (p.vr) p.rot += p.vr * dt * movement; }
 }
 function drawParts() {
   const k = Math.max(1, .85 / view.zoom);
@@ -3817,6 +3925,7 @@ function drawGhost() {
 function drawFairyMotes(front) {
   const N = S.N;
   FAIRY_MOTES.forEach((m, i) => {
+    if (S.settings.fewerParticles && (i % 4 === 1 || i % 4 === 2)) return;
     if ((i % 2 === 0) !== front) return;
     const t = T * m.speed + m.phase;
     const x = clamp(m.x * N + Math.sin(t) * .35, .1, N - .1), y = clamp(m.y * N + Math.cos(t * .8) * .25, .1, N - .1);
@@ -3857,6 +3966,7 @@ function drawWaterMagic() {
 function drawFloatingLanterns() {
   const N = S.N;
   SKY_LANTERNS.forEach((l, i) => {
+    if (S.settings.fewerParticles && i % 2) return;
     const x = (l.x * N + Math.sin(T * l.speed + l.phase) * .7 + N) % N, y = clamp(l.y * N + Math.cos(T * l.speed * .8 + l.phase) * .5, .2, N - .2), z = 42 + Math.sin(T * l.speed + i) * 12, [sx, sy] = P(x, y, z);
     ctx.save(); ctx.translate(sx, sy + Math.sin(T * 1.8 + i) * 3); ctx.globalAlpha = (.25 + NIGHT * .45) * (.7 + .3 * Math.sin(T * 2 + i));
     blob(0, 0, 4, 6, l.color, 1); poly([[-3, 4], [3, 4], [2, 8], [-2, 8]], '#ffd37a', .8); seg(0, 8, 0, 12, 1, '#fff2a8'); ctx.restore();
@@ -3966,7 +4076,7 @@ function applyNight(c) {
 }
 
 function render(dt) {
-  T += dt; S.anim += dt; bobY = REDUCED ? 0 : Math.sin(T * .85) * 4; NIGHT = nightAmt(hourOf());
+  T += reducedMotion() ? 0 : dt; S.anim += dt; bobY = reducedMotion() ? 0 : Math.sin(T * .85) * 4; NIGHT = nightAmt(hourOf());
   updateParts(dt);
   S.buildings.forEach(b => { if (b.bubble && (b.bubble.t += dt) > b.bubble.max) b.bubble = null; });
   drawSky(); drawWorld();
@@ -4094,13 +4204,13 @@ function buildHUD() {
     ({ n, el: h('button', { type: 'button', 'aria-label': aria, title: aria, 'aria-pressed': 'false', onclick: () => setSpeed(n) }, lab) }));
   UI.muteBtn = ibtn('vol', 'Couper le son', () => toggleMute(), 'hide-sm');
   const rowB = h('div', { class: 'tb-row' }, clock, h('span', { class: 'sp' }), h('div', { class: 'seg', role: 'group', 'aria-label': 'Vitesse du jeu' }, UI.speedBtns.map(s => s.el)),
-    ibtn('flag', 'Objectifs', () => openQuests(), 'hide-sm'), ibtn('book', 'Créaturopédie', () => openBook(), 'hide-sm'), ibtn('chart', 'Comptabilité', () => openFinance(), 'hide-sm'), UI.muteBtn, ibtn('menu', 'Menu', () => openMenu()));
+    ibtn('flag', 'Quêtes', () => openQuests(), 'hide-sm'), ibtn('book', 'Créaturopédie', () => openBook(), 'hide-sm'), ibtn('chart', 'Comptabilité', () => openFinance(), 'hide-sm'), UI.muteBtn, ibtn('menu', 'Menu', () => openMenu()));
   UI.topbar = h('header', { id: 'topbar' }, rowA, rowB);
 
   // objectif en cours
   UI.qText = h('span', { class: 'q-text' }); UI.qProg = h('span', { class: 'q-prog' }); UI.qBar = h('i'); UI.qRew = h('span', { class: 'q-rew' });
-  UI.quest = h('button', { id: 'quests', class: 'panel', type: 'button', 'aria-label': 'Voir tous les objectifs', onclick: () => openQuests() },
-    h('span', { class: 'q-top' }, h('span', { class: 'q-lab' }, icEl('flag'), 'Objectif'), UI.qRew), UI.qText, h('span', { class: 'q-line' }, h('span', { class: 'q-bar' }, UI.qBar), UI.qProg));
+  UI.quest = h('button', { id: 'quests', class: 'panel', type: 'button', 'aria-label': 'Voir toutes les quêtes', onclick: () => openQuests() },
+    h('span', { class: 'q-top' }, h('span', { class: 'q-lab' }, icEl('flag'), 'Quête'), UI.qRew), UI.qText, h('span', { class: 'q-line' }, h('span', { class: 'q-bar' }, UI.qBar), UI.qProg));
 
   UI.toasts = h('div', { id: 'toasts', 'aria-live': 'polite' });
   app.append(h('div', { id: 'hud' }, UI.topbar, UI.quest, UI.toasts));
@@ -4263,13 +4373,13 @@ function updateQuestProgress() {
 }
 
 // ───────── mise à jour périodique du HUD ─────────
-function bump(el) { if (REDUCED) return; el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); }
+function bump(el) { if (reducedMotion()) return; el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); }
 function tickMoney(dt) {
   if (!S || !UI.money) return; const target = Math.round(S.money);
   if (UI.moneyShown == null) { UI.moneyShown = target; UI._mt = target - 1; UI._mt2 = target; }
   if (target > UI._mt2) bump(UI.chipMoney); UI._mt2 = target;
   const diff = target - UI.moneyShown;
-  if (diff) UI.moneyShown = (Math.abs(diff) < 1.5 || REDUCED) ? target : UI.moneyShown + diff * Math.min(1, dt * 9);
+  if (diff) UI.moneyShown = (Math.abs(diff) < 1.5 || reducedMotion()) ? target : UI.moneyShown + diff * Math.min(1, dt * 9);
   const shown = Math.round(UI.moneyShown); if (shown !== UI._mt) { UI._mt = shown; UI.money.textContent = fmt(shown); }
 }
 function refreshHUD(force) {
@@ -4316,15 +4426,16 @@ function buildInspector() {
     const needs = needKeys(c).map(k => { const bar = h('i'); INS[k] = bar; return h('div', { class: 'need' }, h('span', { class: 'nl' }, NEED_NAME[k]), h('span', { class: 'nb' }, bar)); });
     INS.mood = h('i'); INS.moodW = h('b', { class: 'mw' }); INS.budget = h('b'); INS.nights = h('span', { class: 'dim' });
     const likes = (arr, ic) => h('span', { class: 'lk-l' }, icEl(ic), arr.map(id => { const w = iconEl(id, 30); w.title = BD[id].short; w.setAttribute('role', 'img'); w.setAttribute('aria-label', (ic === 'heart' ? 'Aime : ' : 'Déteste : ') + BD[id].short); w.removeAttribute('aria-hidden'); return w; }));
-    box.append(close, h('div', { class: 'i-head' }, speciesEl(c.sp, 64), h('div', { class: 'i-title' }, h('h3', {}, c.name), h('div', { class: 'i-sub' }, sp.name + (sp.vip ? ' · critique VIP' : '')), INS.act)),
+    box.append(close, h('div', { class: 'i-head' }, customSpeciesEl(c, 64), h('div', { class: 'i-title' }, h('h3', {}, c.name), h('div', { class: 'i-sub' }, sp.name + (sp.vip ? ' · critique VIP' : '')), INS.act)),
       h('div', { class: 'need mood' }, h('span', { class: 'nl' }, 'Humeur'), h('span', { class: 'nb' }, INS.mood), INS.moodW), h('div', { class: 'needs' }, needs),
       h('div', { class: 'i-row' }, icEl('nut'), INS.budget, h('span', { class: 'dim' }, 'en poche'), INS.nights),
-      h('div', { class: 'i-likes' }, likes(sp.likes, 'heart'), likes(sp.hates, 'ban')));
+      h('div', { class: 'i-likes' }, likes(sp.likes, 'heart'), likes(sp.hates, 'ban')),
+      h('div', { class: 'i-acts' }, h('button', { class: 'btn', type: 'button', onclick: () => openCustomization(c) }, 'Personnaliser')));
   } else if (SEL.kind === 'staff') {
     const s = SEL.ref, d = STAFF[s.sp];
     INS.act = h('div', { class: 'i-act' });
-    box.append(close, h('div', { class: 'i-head' }, iconEl('@' + s.sp, 64), h('div', { class: 'i-title' }, h('h3', {}, d.name), h('div', { class: 'i-sub' }, 'Employé(e) du camping'), INS.act)),
-      h('p', { class: 'i-desc' }, d.desc), h('div', { class: 'i-row' }, icEl('nut'), h('b', {}, d.salary), h('span', { class: 'dim' }, 'de salaire par jour')), fireBtn(s));
+    box.append(close, h('div', { class: 'i-head' }, customSpeciesEl(s, 64), h('div', { class: 'i-title' }, h('h3', {}, d.name), h('div', { class: 'i-sub' }, 'Employé(e) du camping'), INS.act)),
+      h('p', { class: 'i-desc' }, d.desc), h('div', { class: 'i-row' }, icEl('nut'), h('b', {}, d.salary), h('span', { class: 'dim' }, 'de salaire par jour')), h('div', { class: 'i-acts' }, h('button', { class: 'btn', type: 'button', onclick: () => openCustomization(s) }, 'Personnaliser'), fireBtn(s)));
   } else if (SEL.kind === 'building') {
     const b = SEL.ref, d = b.def, e = eff(b);
     const pips = h('span', { class: 'pips', 'aria-label': 'Niveau ' + b.lvl }, [1, 2, 3].map(i => icEl(i <= b.lvl ? 'star' : 'starOff', 'pip')));
@@ -4449,7 +4560,7 @@ function showModal(o, replace) {
     h('header', { class: 'm-head' }, h('div', {}, o.kicker ? h('div', { class: 'kicker' }, o.kicker) : null, h('h2', { id: 'm-title' }, o.title)), closeBtn), body, foot);
   const back = h('div', { class: 'backdrop', onpointerdown: e => { if (e.target === back && o.dismissable !== false) closeModal(); } }, box);
   back.addEventListener('keydown', e => {
-    if (e.key !== 'Tab') return; const f = [...box.querySelectorAll('button:not([disabled]),input,[tabindex="0"]')]; if (!f.length) return;
+    if (e.key !== 'Tab') return; const f = [...box.querySelectorAll('button:not([disabled]),input,select,textarea,[tabindex="0"]')]; if (!f.length) return;
     const first = f[0], last = f[f.length - 1]; if (e.shiftKey && (document.activeElement === first || document.activeElement === box)) { e.preventDefault(); last.focus(); } else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
   });
   UI.modalHost.appendChild(back);
@@ -4466,12 +4577,118 @@ function closeModal() {
 }
 const modalDismissable = () => !!curModal && curModal.opts.dismissable !== false;
 
+function customSpeciesEl(c, size) {
+  const dpr = udpr(), cv = document.createElement('canvas');
+  cv.width = size * dpr; cv.height = size * dpr; cv.style.width = size + 'px'; cv.style.height = size + 'px';
+  withCtx(cv.getContext('2d'), () => {
+    ctx.scale(dpr, dpr); const k = size / 56; ctx.translate(size / 2, size * .93); ctx.scale(k, k);
+    ctx.beginPath(); ctx.ellipse(0, 2, 18, 5, 0, 0, TAU); ctx.fillStyle = 'rgba(48,24,90,.2)'; ctx.fill();
+    const opts = { t: .3, phase: 0, facing: 1, mood: 90, blink: 0, moving: false, sleep: false };
+    if (c.custom) { opts.custom = c.custom; opts.iris = c.custom.iris; }
+    drawSpeciesAt(c.sp, 0, 0, opts);
+  });
+  cv.setAttribute('aria-hidden', 'true'); return cv;
+}
+function openCustomization(c, draft) {
+  if (!c) {
+    const people = S.creatures.filter(p => !p.dead).concat(S.staff);
+    const body = h('div', { class: 'custom-list' }, people.length ? people.map(person => h('button', { class: 'btn custom-person', type: 'button', onclick: () => openCustomization(person) }, customSpeciesEl(person, 48), h('span', {}, person.name))) : h('p', { class: 'dim' }, 'Accueille d’abord une créature ou embauche un membre d’équipe pour le personnaliser.'));
+    showModal({ title: 'Personnaliser', kicker: 'Choisis un personnage', body, actions: [{ label: 'Fermer', kind: 'primary' }] }, true); return;
+  }
+  draft = draft || { name: c.name, custom: normalizeCustom(c.custom) };
+  const person = () => Object.assign({}, c, { name: draft.name, custom: draft.custom });
+  const nameInput = h('input', { class: 'text-input', type: 'text', maxlength: '24', 'aria-label': 'Nom du personnage', oninput: e => { draft.name = e.target.value.slice(0, 24); } });
+  nameInput.value = draft.name;
+  const swatches = (colors, key) => h('div', { class: 'palette' }, colors.map(col => h('button', { class: 'swatch' + (draft.custom[key] === col ? ' selected' : ''), type: 'button', style: 'background:' + col, 'aria-label': key === 'color' ? 'Couleur magique ' + col : 'Couleur des yeux ' + col, 'aria-pressed': draft.custom[key] === col ? 'true' : 'false', onclick: () => { draft.custom[key] = col; draft.custom.customized = true; openCustomization(c, draft); } }, h('span', { class: 'sr' }, col))));
+  const accessory = h('select', { class: 'select-input', 'aria-label': 'Accessoire', onchange: e => { draft.custom.accessory = e.target.value; draft.custom.customized = true; openCustomization(c, draft); } }, CUSTOM_ACCESSORIES.map(a => h('option', { value: a.id }, a.name)));
+  accessory.value = draft.custom.accessory;
+  const body = h('div', { class: 'customizer' },
+    h('div', { class: 'custom-preview' }, customSpeciesEl(person(), 120), h('b', {}, draft.name || 'Sans nom')),
+    h('div', { class: 'custom-fields' },
+      h('label', { class: 'field' }, h('span', {}, 'Nom'), nameInput),
+      h('div', { class: 'field' }, h('span', {}, 'Couleur magique'), swatches(CUSTOM_COLORS, 'color')),
+      h('div', { class: 'field' }, h('span', {}, 'Couleur des yeux'), swatches(CUSTOM_EYE_COLORS, 'iris')),
+      h('label', { class: 'field' }, h('span', {}, 'Accessoire'), accessory)));
+  showModal({ title: 'Personnaliser ' + (draft.name || 'ce personnage'), kicker: 'Un style rien qu’à toi', cls: 'wide', body, actions: [
+    { label: 'Annuler' },
+    { label: 'Enregistrer', kind: 'primary', run: () => {
+      const oldStyle = JSON.stringify({ name: c.name, custom: normalizeCustom(c.custom) });
+      const newStyle = JSON.stringify({ name: draft.name.trim().slice(0, 24), custom: normalizeCustom(draft.custom) });
+      c.name = draft.name.trim().slice(0, 24) || (SP[c.sp] && SP[c.sp].name) || 'Personnage';
+      c.custom = normalizeCustom(draft.custom); c.custom.customized = true;
+      if (oldStyle !== newStyle) S.stats.customized = (S.stats.customized || 0) + 1;
+      saveLocal(); insKey = ''; refreshHUD(true); toast('Personnalisation enregistrée !', 'good');
+    } },
+  ] }, true);
+}
+function grantTradeGood() {
+  if (!S.inventory) S.inventory = { fleurs: 0, guimauves: 0, chaussettes: 0 };
+  const id = pick(Object.keys(TRADE_GOODS)); S.inventory[id] = (S.inventory[id] || 0) + 1; return id;
+}
+function ensureTradeDay() { if (!S.inventory) S.inventory = { fleurs: 0, guimauves: 0, chaussettes: 0 }; if (S.tradeDay !== S.day) { S.tradeDay = S.day; S.tradesToday = 0; } }
+function tradeAfford(offer) {
+  if ((offer.give.money || 0) > S.money || (offer.give.stars || 0) > S.stars) return false;
+  return Object.entries(offer.give.items || {}).every(([id, n]) => (S.inventory[id] || 0) >= n);
+}
+function canTrade(offer) { ensureTradeDay(); return S.tradesToday < 3 && tradeAfford(offer); }
+function executeTrade(id) {
+  ensureTradeDay(); const offer = TRADE_OFFERS.find(o => o.id === id);
+  if (!offer || !canTrade(offer)) { toast('Cette offre n’est pas disponible pour le moment.', 'bad'); return false; }
+  if (offer.give.money) spend(offer.give.money, 'troc');
+  if (offer.give.stars) S.stars -= offer.give.stars;
+  Object.entries(offer.give.items || {}).forEach(([good, n]) => { S.inventory[good] -= n; });
+  if (offer.get.money) earn(offer.get.money, 'troc');
+  if (offer.get.stars) S.stars += offer.get.stars;
+  Object.entries(offer.get.items || {}).forEach(([good, n]) => { S.inventory[good] = (S.inventory[good] || 0) + n; });
+  S.tradesToday++; S.stats.trades = (S.stats.trades || 0) + 1; S.rep = clamp(S.rep + 1, 0, 100);
+  saveLocal(); refreshHUD(true); sfx('coin'); toast('Troc réussi : ' + offer.label + ' !', 'good'); return true;
+}
+function tradingBody() {
+  ensureTradeDay();
+  const inventory = h('div', { class: 'trade-inventory' }, Object.keys(TRADE_GOODS).map(id => h('span', { class: 'trade-good' }, h('b', {}, S.inventory[id] || 0), ' ' + TRADE_GOODS[id].name)));
+  const offers = h('div', { class: 'trade-offers' }, TRADE_OFFERS.map(offer => h('div', { class: 'trade-offer' }, h('span', {}, offer.label), h('button', { class: 'btn primary', type: 'button', disabled: !canTrade(offer), onclick: () => { if (executeTrade(offer.id)) openTrading(); } }, 'Troc'))));
+  return h('div', { class: 'trade' },
+    h('p', { class: 'dim' }, `Trocs restants aujourd’hui : ${Math.max(0, 3 - S.tradesToday)} / 3. Accueille des clients pour gagner des objets.`),
+    h('p', {}, iconize(`Caisse : ${fmt(S.money)} 🌰  •  Étoiles : ${fmt(S.stars)} ⭐`)),
+    h('h3', {}, 'Ton inventaire'), inventory, h('h3', {}, 'Offres du voyageur'), offers);
+}
+function openTrading() { showModal({ title: 'Bourse aux nuages', kicker: 'Troc entre voyageurs', cls: 'wide', body: tradingBody(), actions: [{ label: 'Fermer', kind: 'primary' }] }, true); }
+function reducedMotion() { return REDUCED || !!(S && S.settings && S.settings.reducedMotion); }
+function applyAccessibility() {
+  const settings = (S && S.settings) || DEFAULT_SETTINGS, app = $('app');
+  [app, document.body].forEach(el => {
+    if (!el || !el.classList) return;
+    el.classList.toggle('reduce-motion', !!settings.reducedMotion);
+    el.classList.toggle('high-contrast', !!settings.highContrast);
+    el.classList.toggle('large-text', !!settings.largeText);
+  });
+}
+function setAccessibility(key, value) {
+  if (!S || !Object.prototype.hasOwnProperty.call(DEFAULT_SETTINGS, key)) return;
+  S.settings = Object.assign({}, DEFAULT_SETTINGS, S.settings || {});
+  S.settings[key] = !!value; S.stats.accessibility = (S.stats.accessibility || 0) + 1;
+  applyAccessibility(); saveLocal(); refreshHUD(true); checkQuests();
+}
+function openAccessibility() {
+  const row = (key, title, description) => {
+    const input = h('input', { type: 'checkbox', 'aria-label': title, onchange: e => setAccessibility(key, e.target.checked) }); input.checked = !!S.settings[key];
+    return h('label', { class: 'setting-row' }, h('span', { class: 'setting-copy' }, h('b', {}, title), h('small', {}, description)), input);
+  };
+  const body = h('div', { class: 'settings' },
+    row('reducedMotion', 'Réduire les animations', 'Supprime les oscillations et les transitions pour une lecture plus calme.'),
+    row('highContrast', 'Contraste renforcé', 'Renforce les textes, les bordures et les contrastes de l’interface.'),
+    row('largeText', 'Texte plus grand', 'Agrandit les textes des fenêtres et des informations.'),
+    row('fewerParticles', 'Moins d’effets visuels', 'Réduit les confettis, la fumée et les particules décoratives.'),
+    h('p', { class: 'dim' }, 'Le son se règle avec le bouton audio ou dans le menu. Les réglages sont sauvegardés automatiquement.'));
+  showModal({ title: 'Accessibilité', kicker: 'À ton rythme', body, actions: [{ label: 'Fermer', kind: 'primary' }] }, true);
+}
+
 // ───────── menu, aide, accueil ─────────
 function mbtn(icon, label, fn) { return h('button', { class: 'btn mbtn', type: 'button', onclick: fn }, typeof icon === 'string' ? icEl(icon) : icon, h('span', {}, label)); }
 function openMenu() {
   const soundBtn = h('button', { class: 'btn mbtn', type: 'button' }); const paintSound = () => { soundBtn.textContent = ''; soundBtn.append(icEl(SFXF.isMuted() ? 'mute' : 'vol'), h('span', {}, SFXF.isMuted() ? 'Son : coupé' : 'Son : activé')); };
   soundBtn.addEventListener('click', () => { toggleMute(); paintSound(); }); paintSound();
-  const body = h('div', { class: 'm-grid' }, mbtn('flag', 'Objectifs', () => openQuests()), mbtn('book', 'Créaturopédie', () => openBook()), mbtn('chart', 'Comptabilité', () => openFinance()), mbtn('bag', 'Bazar des étoiles', () => openBazar()),
+  const body = h('div', { class: 'm-grid' }, mbtn('flag', 'Objectifs', () => openQuests()), mbtn('book', 'Créaturopédie', () => openBook()), mbtn('star', 'Personnaliser', () => openCustomization()), mbtn('bag', 'Troc', () => openTrading()), mbtn('menu', 'Accessibilité', () => openAccessibility()), mbtn('chart', 'Comptabilité', () => openFinance()), mbtn('bag', 'Bazar des étoiles', () => openBazar()),
     mbtn('star', 'Réputation', () => openReputation()), mbtn(h('span', { class: 'qm' }, '?'), 'Comment jouer', () => openHelp()), soundBtn,
     twoStep('Recommencer', 'Sûr ? Tout effacer', () => resetGame(), 'mbtn wide-b'));
   body.append(h('p', { class: 'dim', style: 'grid-column:1/-1;font-size:11px;margin:4px 0 0' }, 'Musique principale : “The Enchanted Forest” by Laurastanley'));
@@ -4489,7 +4706,7 @@ function helpBody() {
     h('h3', {}, 'Pour bien démarrer'), h('ul', {}, li('Pose quelques tentes, des toilettes et un barbecue. Ajoute un feu de camp : les créatures adorent s\'y asseoir.'),
       li('Le prix de la nuit se règle en bas. Trop cher : elles râlent et viennent moins. Trop bas : tu perds de l\'argent. Le petit repère montre le prix « juste ».'),
       li('Les poubelles et un Canard Cantonnier (onglet Équipe) gardent le camping propre. Tu peux aussi toucher les déchets pour les ramasser.')),
-    h('h3', {}, 'Étoiles et réputation'), h('ul', {}, li('Les objectifs, les nouvelles espèces et les clients ravis rapportent des étoiles filantes ⭐ à dépenser au Bazar.'),
+    h('h3', {}, 'Étoiles et réputation'), h('ul', {}, li('Les quêtes, les nouvelles espèces et les clients ravis rapportent des étoiles filantes ⭐ à dépenser au Bazar.'),
       li('Ta note dépend de la satisfaction des clients, mais aussi de la variété de tes bâtiments. Les notes élevées débloquent de nouveaux bâtiments et attirent les hiboux snobs.')),
     h('h3', {}, 'Commandes'), h('ul', {}, li('Glisser : déplacer la vue. Molette ou pincement : zoomer. Toucher : sélectionner une créature, un bâtiment ou un déchet.'),
       li('En construction : toucher l\'île déplace le fantôme, « Poser ici » (ou un clic à la souris) valide. Échap annule.'),
@@ -4550,10 +4767,10 @@ function openQuests() {
   const body = h('ol', { class: 'quest-list' }, QUESTS.map(q => {
     const ok = !!S.quests[q.id], now = q === cur, p = ok ? null : q.prog();
     return h('li', { class: (ok ? 'done ' : '') + (now ? 'now' : '') }, h('span', { class: 'qc', 'aria-hidden': 'true' }, ok ? icEl('check') : null),
-      h('div', { class: 'qb' }, h('b', {}, q.text, ok ? h('span', { class: 'sr' }, ' (accompli)') : null), h('small', {}, q.quip), now ? h('span', { class: 'q-bar' }, h('i', { style: `width:${clamp(p[0] / p[1] * 100, 0, 100)}%` })) : null),
+      h('div', { class: 'qb' }, h('b', {}, q.text, ok ? h('span', { class: 'sr' }, ' (accompli)') : null), h('small', {}, q.quip), !ok ? h('span', { class: 'q-bar' }, h('i', { style: `width:${clamp(p[0] / p[1] * 100, 0, 100)}%` })) : null),
       h('span', { class: 'qr' }, q.rew.n ? iconize(`${q.rew.n} 🌰`) : null, q.rew.s ? iconize(`${q.rew.s} ⭐`) : null));
   }));
-  showModal({ title: 'Objectifs', kicker: `${done} sur ${QUESTS.length} accomplis`, body, actions: [{ label: 'Fermer', kind: 'primary' }] }, true);
+  showModal({ title: 'Quêtes', kicker: `${done} sur ${QUESTS.length} accomplis`, body, actions: [{ label: 'Fermer', kind: 'primary' }] }, true);
 }
 function openReputation() {
   const r = rating(), cap = starCap(), repS = S.rep / 20, v = variety();
@@ -4568,7 +4785,7 @@ function openReputation() {
 }
 
 // ───────── comptabilité ─────────
-const FIN_NAMES = { 'entrées': 'Nuitées', repas: 'Repas', loisirs: 'Loisirs', boutique: 'Boutique', pourboires: 'Pourboires', objectifs: 'Objectifs', 'événements': 'Événements', revente: 'Reventes', construction: 'Travaux', entretien: 'Entretien', salaires: 'Salaires', loyer: 'Loyer du nuage' };
+const FIN_NAMES = { 'entrées': 'Nuitées', repas: 'Repas', loisirs: 'Loisirs', boutique: 'Boutique', pourboires: 'Pourboires', objectifs: 'Quêtes', 'événements': 'Événements', revente: 'Reventes', construction: 'Travaux', entretien: 'Entretien', salaires: 'Salaires', loyer: 'Loyer du nuage', troc: 'Troc' };
 function finRows(o) { const ks = Object.keys(o).filter(k => o[k] > 0).sort((a, b) => o[b] - o[a]); return ks.length ? ks.map(k => h('div', { class: 'fin-row' }, h('span', {}, FIN_NAMES[k] || k), h('b', {}, iconize(fmt(o[k]) + ' 🌰')))) : [h('div', { class: 'fin-row dim' }, 'Rien pour l\'instant.')]; }
 function finChart(hist) {
   const W = 320, H = 124, pad = 20, n = hist.length, max = Math.max(60, ...hist.map(d => Math.max(d.inn, d.out))), gw = (W - 16) / Math.max(n, 6), bw = Math.min(14, gw * .38);
@@ -4622,12 +4839,12 @@ function showUnlock(id) {
 // ───────── événements ─────────
 function openEvent(ev) {
   const resolve = ch => {
-    let res = ''; try { res = ch.run() || ''; } catch (e) { res = 'Il ne se passe rien. Mais alors, vraiment rien.'; }
+    let res = ''; try { res = ch.run() || ''; S.stats.incidents = (S.stats.incidents || 0) + 1; } catch (e) { res = 'Il ne se passe rien. Mais alors, vraiment rien.'; }
     refreshHUD(true); sfx('pop');
     modalSet(h('p', { class: 'ev-res' }, iconize(res)), [{ label: 'OK', kind: 'primary', focus: true }]);
   };
   const acts = ev.choices.map(ch => ({ label: h('span', { class: 'ch' }, h('span', {}, ch.label), ch.hint ? h('small', {}, iconize(ch.hint)) : null), disabled: ch.can ? !ch.can() : false, close: false, run: () => resolve(ch) }));
-  showModal({ title: ev.title, kicker: 'Événement', cls: 'event-modal', dismissable: false, body: h('p', { class: 'ev-text' }, ev.text), actions: acts });
+  showModal({ title: ev.title, kicker: 'Incident', cls: 'event-modal', dismissable: false, body: h('p', { class: 'ev-text' }, ev.text), actions: acts });
   sfx('bell');
 }
 
@@ -4873,7 +5090,7 @@ window.addEventListener('unhandledrejection', e => { window.__errors.push('promi
 let lastN = 0, errCount = 0, lastT = 0, hudT = 0, booted = false;
 
 function afterStateReady() {
-  UI.moneyShown = null; setTool(null); SEL = null; lastN = S.N; modalQ.length = 0;
+  UI.moneyShown = null; setTool(null); SEL = null; lastN = S.N; modalQ.length = 0; applyAccessibility();
   buildCards(); refreshQuests(); refreshHUD(true); syncFee(); refreshInspector();
 }
 
@@ -4910,7 +5127,7 @@ function start(data) {
   document.addEventListener('visibilitychange', () => { if (document.hidden && S) saveLocal(); });
   window.addEventListener('pagehide', () => { if (S) saveLocal(); });
   if (window.claude && window.claude.hot && window.claude.hot.snapshot) window.claude.hot.snapshot(() => ({ save: serialize() }));
-  window.__game = { get S() { return S; }, step, render, setTool, placeBuilding, canPlace, hireStaff, buyUpgrade, buyExpansion, serialize, startFrom, startNew, view, pickAt, tileAt, openEvent, EVENTS, closeModal, get modalOpen() { return modalOpen; }, afterStateReady, refreshHUD, UI };
+  window.__game = { get S() { return S; }, step, render, setTool, placeBuilding, canPlace, hireStaff, buyUpgrade, buyExpansion, serialize, startFrom, startNew, view, pickAt, tileAt, openEvent, EVENTS, openCustomization, openTrading, openAccessibility, executeTrade, closeModal, get modalOpen() { return modalOpen; }, afterStateReady, refreshHUD, UI };
 }
 
 // polices : on attend un court instant pour que les icônes (mises en cache) utilisent Fredoka
