@@ -1,6 +1,14 @@
 # Crédits
 
-## Musique
+## Musique principale
+
+- **The Enchanted Forest** by **Laurastanley**
+- Piste fournie avec la demande.
+- Fichier local : `assets/laurastanley-the-enchanted-forest-184533.mp3`.
+- Intégrée directement dans le HTML pour fonctionner lorsque le fichier est ouvert seul.
+- Lecture en boucle au volume principal.
+
+## Accompagnement
 
 - **Enchanted Forest Open** by **Eric Matyas**
 - Source : https://soundimage.org/fantasy-7/
@@ -9,4 +17,5 @@
 - Conditions d'utilisation : https://soundimage.org/attribution-info/
 - Attribution demandée : Music by Eric Matyas — www.soundimage.org
 - Fichier local : `assets/enchanted-forest-open.mp3`.
-- La piste est également intégrée directement dans le HTML pour fonctionner lorsque le fichier est ouvert seul.
+- Également intégrée directement dans le HTML.
+- Lecture en boucle en accompagnement, à volume réduit.
