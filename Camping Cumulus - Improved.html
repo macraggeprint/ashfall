@@ -58,22 +58,25 @@ button { font-family: inherit; }
 .x .ic { width: 16px; height: 16px; }
 
 /* ── haut de l'écran ── */
-#hud { position: absolute; z-index: 5; top: 8px; left: var(--gl); right: var(--gr); display: flex; flex-direction: column; gap: 8px; pointer-events: none; }
-#topbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
-.tb-row { display: flex; align-items: center; gap: 8px; flex: 1 1 auto; min-width: 0; }
+#hud { position: absolute; z-index: 5; top: 6px; left: var(--gl); right: var(--gr); display: flex; flex-direction: column; gap: 6px; pointer-events: none; }
+#topbar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+.tb-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; flex: 1 1 auto; min-width: 0; }
 .tb-row > * { pointer-events: auto; }
 .tb-row > .sp { flex: 1 1 0; min-width: 0; pointer-events: none; }
 .brand { display: flex; align-items: center; gap: 6px; pointer-events: none !important; }
 .brand .logo { width: 30px; height: 30px; filter: drop-shadow(0 2px 0 rgba(43, 26, 61, .5)); }
 .brand-name { display: none; font: 600 22px/1 var(--f-display); color: #fff; text-shadow: var(--halo); letter-spacing: .01em; margin-right: 6px; }
-.chip { all: unset; pointer-events: auto; box-sizing: border-box; display: inline-flex; align-items: center; gap: 5px; height: 32px; padding: 0 10px 0 7px; border: 2.5px solid var(--line); border-radius: 999px; background: var(--panel); color: var(--ink); box-shadow: 0 2px 0 var(--line); font: 600 14px/1 var(--f-display); white-space: nowrap; }
+.chip { all: unset; pointer-events: auto; box-sizing: border-box; display: inline-flex; align-items: center; gap: 5px; height: 30px; padding: 0 9px 0 6px; border: 2px solid var(--line); border-radius: 999px; background: var(--panel); color: var(--ink); box-shadow: 0 2px 0 var(--line); font: 600 13px/1 var(--f-display); white-space: nowrap; }
 button.chip { cursor: pointer; }
 button.chip:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--line); }
-.chip .ic { width: 18px; height: 18px; }
+.chip .ic { width: 17px; height: 17px; }
+.chip-label { display: none; color: var(--muted); font-size: 11px; }
+.chip.clock, .chip.guests { background: var(--panel2); }
+.chip.rating .num { margin-left: 2px; }
 .chip .num { font-variant-numeric: tabular-nums; }
 .chip.bump { animation: bump .35s; }
-.chip.rating { gap: 7px; }
-.chip .day { color: var(--muted); font-size: 14px; }
+.chip.rating { gap: 5px; }
+.chip .day { color: var(--muted); font-size: 12px; }
 .d-short { display: none; }
 .stars { display: inline-flex; gap: 1px; }
 .st { position: relative; display: block; width: 14px; height: 14px; }
@@ -90,12 +93,12 @@ button.chip:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--line)
 .ibtn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--line); }
 .ibtn .ic { width: 18px; height: 18px; }
 
-#quests { all: unset; box-sizing: border-box; pointer-events: auto; align-self: flex-start; display: flex; flex-direction: column; gap: 2px; width: min(260px, 60vw); padding: 5px 10px 7px; cursor: pointer; text-align: left; background: var(--panel); border: 3px solid var(--line); border-radius: 16px; box-shadow: 0 3px 0 var(--line), 0 10px 20px var(--shadow); color: var(--ink); }
+#quests { all: unset; box-sizing: border-box; pointer-events: auto; align-self: flex-start; display: flex; flex-direction: column; gap: 2px; width: min(240px, 58vw); padding: 4px 9px 6px; cursor: pointer; text-align: left; background: var(--panel); border: 2.5px solid var(--line); border-radius: 14px; box-shadow: 0 3px 0 var(--line), 0 8px 16px var(--shadow); color: var(--ink); }
 .q-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; font: 600 11px var(--f-display); text-transform: uppercase; letter-spacing: .09em; color: var(--muted); }
 .q-lab { display: inline-flex; align-items: center; gap: 5px; }
 .q-lab .ic { width: 14px; height: 14px; }
 .q-rew { color: var(--ink); font-size: 13px; letter-spacing: 0; text-transform: none; }
-.q-text { font: 600 13px/1.2 var(--f-display); }
+.q-text { font: 600 12px/1.2 var(--f-display); }
 .q-line { display: flex; align-items: center; gap: 8px; }
 .q-bar { flex: 1; display: block; height: 10px; border: 2px solid var(--line); border-radius: 99px; background: var(--track); overflow: hidden; }
 .q-bar i { display: block; height: 100%; width: 0; background: linear-gradient(var(--gold), #ffb020); border-radius: 99px; transition: width .4s; }
@@ -286,6 +289,7 @@ button.chip:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--line)
 @keyframes bump { 40% { transform: scale(1.12); } }
 
 @media (min-width: 720px) { .brand-name { display: block; } }
+@media (min-width: 1100px) { .chip-label { display: inline; } }
 @media (min-width: 900px) {
   #dock { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "tabs fee" "cards cards"; align-items: center; gap: 6px 16px; }
   #tabs { grid-area: tabs; } #fee { grid-area: fee; } #cards { grid-area: cards; }
@@ -311,7 +315,12 @@ button.chip:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--line)
   .needs .need { grid-template-columns: 1fr; gap: 1px; }
   .needs .need .nb { grid-column: 1; }
   .need.mood { grid-template-columns: 70px 1fr auto; }
-  .chip { height: 36px; padding: 0 10px 0 7px; font-size: 16px; }
+  #topbar { gap: 5px; }
+  .tb-row { gap: 5px; }
+  .chip { height: 32px; padding: 0 8px 0 6px; font-size: 14px; }
+  .chip .ic { width: 17px; height: 17px; }
+  .chip-label, .chip.guests { display: none !important; }
+  .ibtn { width: 32px; height: 30px; }
   .st, .st .ic { width: 15px; height: 15px; }
   .d-long { display: none; } .d-short { display: inline; }
   .fee-l .long { display: none; } .fee-l .short { display: inline; }
@@ -329,6 +338,7 @@ button.chip:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--line)
 }
 @media (max-height: 560px) {
   .brand-name { display: none !important; }
+  .chip-label, .chip.guests { display: none !important; }
   #quests { display: none; }
   #dock { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "tabs fee" "cards cards"; align-items: center; gap: 4px 12px; padding: 6px 10px 6px; }
   #tabs { grid-area: tabs; } #fee { grid-area: fee; } #cards { grid-area: cards; }
@@ -2194,7 +2204,7 @@ ART.sc_arbre = ART.arbre; ART.sc_fleurs = ART.fleurs;
 
 const BUILDING_STYLES = {
   tente: { kind: 'tent', wall: '#ff8fa3', roof: '#ff5d73', accent: '#ffd23f', trim: '#fff0d8' },
-  cabane: { kind: 'cottage', wall: '#d99a5b', roof: '#ff6b6b', accent: '#ffd23f', trim: '#fff0d8', awning: true },
+  cabane: { kind: 'treecabin', wall: '#d99a5b', roof: '#ff6b6b', accent: '#ffd23f', trim: '#fff0d8', awning: true },
   suite: { kind: 'cottage', wall: '#ffe3f1', roof: '#cdb6ff', accent: '#f6c344', trim: '#fff6e0', roofStyle: 'dome', awning: true },
   bbq: { kind: 'grill', wall: '#5a5373', roof: '#ff6b3c', accent: '#ffd23f', trim: '#fff0d8' },
   smoothie: { kind: 'stand', wall: '#7fe0d0', roof: '#ff6fa0', accent: '#ff8fb8', trim: '#fffaf0', awning: true },
@@ -2284,29 +2294,212 @@ function v2Level(b, st) {
   }
   if (NIGHT > .3) light(sx, sy - 8, 62, st.accent || '#ffd37a', .24);
 }
+function v2RoofSeams(x, y, w, h, body, roof) {
+  for (let i = 1; i < 5; i++) {
+    const t = i / 5, a = P(lerp(x, x + w, t), y + h, body), c = P(lerp(x, x + w, t), y + h / 2, body + roof);
+    seg(a[0], a[1], c[0], c[1], .75, 'rgba(43,26,61,.24)');
+  }
+  const a = P(x, y + h, body + roof * .48), c = P(x + w, y + h, body + roof * .48);
+  seg(a[0], a[1], c[0], c[1], .8, 'rgba(255,246,224,.28)');
+}
+function v2Chimney(x, y, z, st) {
+  box(x, y, .16, .16, z, z + 17, shade(st.wall, -.28), 1.8);
+  const [sx, sy] = P(x + .08, y + .08, z + 19);
+  blob(sx, sy, 7, 3, st.trim, 1.3); smoke(sx, sy - 3, 3, '#eee8f5', 25, 3);
+}
+function v2WindowBox(x, y, z, st) {
+  const [sx, sy] = P(x, y, z);
+  blob(sx, sy, 12, 4, shade(st.wall, -.38), 1.2);
+  for (let i = 0; i < 4; i++) circ(sx - 8 + i * 5, sy - 4 - (i % 2) * 2, 2.2, [st.roof, st.accent, '#ff8fb8', '#fff0a8'][i], .8);
+}
+function v2Dome(cx, cy, z, r, st, open) {
+  const [dx, dy] = P(cx, cy, z);
+  blob(dx, dy, r, r * .25, shade(st.roof, -.28), 2.2);
+  ctx.beginPath(); ctx.moveTo(dx - r, dy); ctx.arc(dx, dy, r, Math.PI, 0); ctx.closePath();
+  ctx.fillStyle = lg(dx - r, dy - r, dx + r, dy, [shade(st.roof, .28), st.roof, shade(st.roof, -.22)]); ctx.fill();
+  ctx.lineWidth = 2.4 * (buildingDetail ? .62 : 1); ctx.strokeStyle = OUT; ctx.stroke();
+  for (let i = 1; i < 5; i++) {
+    const rr = r * i / 5; ctx.beginPath(); ctx.arc(dx, dy, rr, Math.PI, 0); ctx.lineWidth = .8; ctx.strokeStyle = 'rgba(43,26,61,.22)'; ctx.stroke();
+  }
+  for (let i = 1; i < 6; i++) {
+    const a = Math.PI + i * Math.PI / 6;
+    seg(dx, dy - r, dx + Math.cos(a) * r, dy + Math.sin(a) * r, .75, 'rgba(43,26,61,.2)');
+  }
+  if (open) poly([[dx + 3, dy - r + 5], [dx + 14, dy - r + 10], [dx + 10, dy - 4], [dx + 2, dy - 4]], '#26334f', 1.8);
+}
+function v2Lantern(x, y, col) {
+  seg(x, y, x, y - 10, 1.4, OUT); blob(x, y - 13, 4, 5, col, 1.1); circ(x - 1, y - 14, 1.2, '#fff6c8', 0);
+  if (NIGHT > .3) light(x, y - 13, 28, col, .28);
+}
+function v2Bottle(x, y, col) {
+  poly([[x - 2, y], [x + 2, y], [x + 2, y - 7], [x + 1, y - 10], [x - 1, y - 10], [x - 2, y - 7]], col, 1);
+}
+function v2Cloud(x, y, s, col) {
+  cluster([[x - s * .65, y, s * .55], [x, y - s * .25, s * .7], [x + s * .65, y, s * .55], [x, y + s * .18, s * .6]], col, 1.4);
+}
+function v2CottageDetails(b, st, g) {
+  const { x, y, w, h, body, roof, roofTop, Y, X } = g, type = b.type || '';
+  const [cx, cy] = P(x + w / 2, y + h / 2, roofTop + 5), lit = NIGHT > .3;
+  const [dx, dy] = P(x + w * .32, Y, 2);
+  seg(dx - 9, dy + 2, dx + 9, dy + 2, 2, st.trim);
+  for (let i = 0; i < 4; i++) blob(dx - 24 + i * 15, dy + 1, 6, 2.5, i % 2 ? shade(st.trim, -.12) : st.trim, 1);
+  if (!['wc', 'laverie', 'garage', 'secours', 'accueil'].includes(type)) v2WindowBox(x + w * .74, Y, body * .27, st);
+  if (type === 'cabane') {
+    const [lx, ly] = P(x + .22, Y + .08, 0);
+    seg(lx - 4, ly, lx - 4, ly - body * .95, 2, OUT); seg(lx + 4, ly, lx + 4, ly - body * .95, 2, OUT);
+    for (let i = 1; i < 5; i++) seg(lx - 4, ly - body * .95 * i / 5, lx + 4, ly - body * .95 * i / 5, 1.4, st.accent);
+  } else if (type === 'suite' || type === 'suite_royale') {
+    v2Cloud(cx - 22, cy - 4, 12, '#f6f2ff'); v2Cloud(cx + 22, cy - 4, 12, '#fff0f8');
+    star5(cx, cy - 28, type === 'suite_royale' ? 9 : 7, type === 'suite_royale' ? 4 : 3, st.accent, 1.5, T * .2);
+    const a = P(x + w * .16, Y + .12, body * .62), c = P(x + w * .84, Y + .12, body * .62);
+    seg(a[0], a[1], c[0], c[1], 2, st.trim);
+    for (let i = 0; i <= 5; i++) { const p = P(lerp(x + w * .16, x + w * .84, i / 5), Y + .12, body * .62), q = P(lerp(x + w * .16, x + w * .84, i / 5), Y + .12, body * .42); seg(p[0], p[1], q[0], q[1], 1.2, st.trim); }
+  } else if (type === 'loft_stellaire') {
+    for (let i = 0; i < 6; i++) star5(cx - 30 + i * 12, cy - 10 - (i % 2) * 8, 2.5, 1.1, i % 2 ? '#fff6a8' : '#d8f6ff', .7, T * .3 + i);
+    const a = P(x + w * .58, Y, body * .3), c = P(x + w * .9, Y, body * .72); seg(a[0], a[1], c[0], c[1], 1.2, st.accent);
+  } else if (type === 'bar_nuit') {
+    for (let i = 0; i < 7; i++) { const p = P(x + .18 + i * (w - .36) / 6, Y + .1, body + roof * .45), col = [st.accent, '#ff6b8b', '#7fe0d0', '#ffd23f'][i % 4]; circ(p[0], p[1] + Math.sin(T * 2 + i) * 2, 2.4, lit ? col : st.trim, 1); if (lit) light(p[0], p[1], 22, col, .25); }
+    for (let i = 0; i < 4; i++) { const p = P(x + .35 + i * .32, Y + .12, body * .55); v2Bottle(p[0], p[1], [st.accent, '#ff6b8b', '#7fe0d0', '#ffd23f'][i]); }
+  } else if (type === 'sauna_glace') {
+    for (let i = 0; i < 5; i++) { const p = P(x + .25 + i * .3, Y + .03, body * (.35 + (i % 2) * .35)); seg(p[0] - 3, p[1], p[0] + 3, p[1], 1, '#fff'); seg(p[0], p[1] - 3, p[0], p[1] + 3, 1, '#fff'); }
+    const [tx, ty] = P(X, y + .25, body * .55); seg(tx, ty, tx, ty - 18, 2, '#fff'); circ(tx, ty - 21, 4, '#7fd0ff', 1.4);
+  } else if (type === 'atelier_elixirs') {
+    for (let i = 0; i < 3; i++) { const p = P(x + .35 + i * .42, Y + .08, body * .5); v2Bottle(p[0], p[1], [st.accent, '#9de8d0', '#ffd0f0'][i]); if (lit) bubble(p[0], p[1] - 15 - Math.sin(T * 2 + i) * 3, 2.5, .65); }
+    star5(cx, cy - 12, 6, 2.5, st.accent, 1.2, T * .4);
+  } else if (type === 'gite_elfique') {
+    blob(cx, cy - 8, 29, 11, st.roof, 2.2); blob(cx - 8, cy - 12, 10, 4, '#ffe0f5', 0); circ(cx + 12, cy - 7, 3, '#fff0f8', 0); circ(cx - 17, cy - 5, 2.5, '#fff0f8', 0);
+  } else if (type === 'garage') {
+    const [bx, by] = P(x + w * .78, y + .2, roofTop + 15); blob(bx, by, 10, 12, st.roof, 2); poly([[bx - 4, by + 11], [bx + 4, by + 11], [bx, by + 16]], st.accent, 1.2); seg(bx, by + 16, bx - 8, by + 28, 1, OUT);
+  } else if (type === 'biblio') {
+    for (let i = 0; i < 3; i++) { const p = P(x + w * .64 + i * .1, Y, body * .48 + i * 5); poly([[p[0] - 4, p[1]], [p[0] + 4, p[1]], [p[0] + 4, p[1] - 6], [p[0] - 4, p[1] - 6]], ['#ff6b6b', '#5ea8ff', '#79e06a'][i], 1); }
+  } else if (type === 'boutique') {
+    for (let i = 0; i < 3; i++) { const [bx, by] = P(x + w * .82, y + .25, roofTop + 8), col = [st.roof, st.accent, '#5ea8ff'][i], ex = bx + (i - 1) * 15 + Math.sin(T + i) * 2, ey = by - 25 - i * 5; seg(bx, by, ex, ey + 8, 1, OUT); blob(ex, ey, 6, 8, col, 1.5); }
+  } else if (type === 'laverie') {
+    for (let i = 0; i < 3; i++) { const p = P(x + .25 + i * .22, Y, body * .5); bubble(p[0], p[1] - 12 - Math.sin(T * 2 + i) * 4, 2.5 + i * .4, .7); }
+  } else if (type === 'secours') {
+    const [px, py] = P(x + w * .72, Y, body * .52); seg(px - 7, py, px + 7, py, 4, '#ff6b6b'); seg(px, py - 7, px, py + 7, 4, '#ff6b6b');
+  } else if (type === 'wc') {
+    const [px, py] = P(x + w * .5, Y, body + 8), busy = (b.users || []).length > 0; circ(px, py, 4, busy ? '#ff6b6b' : '#58d68d', 1.4); if (lit) light(px, py, 25, busy ? '#ff6b6b' : '#58d68d', .3);
+  } else if (type === 'creperie') {
+    const [px, py] = P(x + w * .72, Y, body * .55); blob(px, py, 8, 4, '#ffd37a', 1.4); poly([[px - 7, py - 2], [px + 7, py - 2], [px, py - 10]], st.accent, 1.2); star5(cx, cy - 12, 6, 2.5, st.accent, 1.2, T * .4);
+  }
+  if (st.roofStyle !== 'flat' && st.roofStyle !== 'glass' && st.roofStyle !== 'dome' && !['cabane_arbre', 'treecabin'].includes(type)) v2Chimney(x + w * .72, y + h * .18, body + roof * .55, st);
+  if (lit) light(cx, cy + 12, 70, st.accent, .22);
+}
 function v2Cottage(b, st) {
   const d = b.def || {}, x = b.x + .12, y = b.y + .12, w = (b.w || 1) - .24, h = (b.h || 1) - .24, zmax = d.zmax || 80;
   const body = Math.min(46, zmax * .43), roof = Math.min(30, zmax * .27), Y = y + h, X = x + w, lit = NIGHT > .3;
+  const domeR = Math.min(38, w * 20), roofTop = st.roofStyle === 'dome' ? body + domeR : st.roofStyle === 'flat' || st.roofStyle === 'glass' ? body + 8 : body + roof;
   v2Base(b, st.trim); box(x, y, w, h, 0, body, st.wall, 2.6);
   planksL(x, x + w, Y, 0, body, 5, 'rgba(80,45,70,.22)'); planksR(X, y, y + h, 0, body, 5, 'rgba(80,45,70,.28)');
+  for (let i = 0; i < 4; i++) { const a = P(x + .08 + i * (w - .16) / 3, Y, 2), c = P(x + .08 + i * (w - .16) / 3, Y, body * .18); seg(a[0], a[1], c[0], c[1], 1, 'rgba(43,26,61,.18)'); }
   const doorX = x + w * .18, doorW = Math.min(.42, w * .28);
+  poly([P(doorX - .025, Y, 0), P(doorX + doorW + .025, Y, 0), P(doorX + doorW + .025, Y, body * .57), P(doorX + doorW / 2, Y, body * .72), P(doorX - .025, Y, body * .57)], st.trim, 1.8);
   poly([P(doorX, Y, 0), P(doorX + doorW, Y, 0), P(doorX + doorW, Y, body * .55), P(doorX + doorW / 2, Y, body * .68), P(doorX, Y, body * .55)], shade(st.wall, -.48), 2.1);
   const [kx, ky] = P(doorX + doorW * .78, Y, body * .3); circ(kx, ky, 1.5, st.accent, 1);
-  if (w > .65) { v2WindowL(x + w * .58, x + w * .9, Y, body * .3, body * .72, lit); v2WindowR(X, y + h * .2, y + h * .58, body * .3, body * .72, lit); }
-  if (st.roofStyle === 'flat') box(x - .03, y - .03, w + .06, h + .06, body, body + 8, st.roof, 2.4);
-  else if (st.roofStyle === 'glass') {
+  if (w > .65) {
+    v2WindowL(x + w * .58, x + w * .9, Y, body * .3, body * .72, lit); v2WindowR(X, y + h * .2, y + h * .58, body * .3, body * .72, lit);
+    poly(fL(x + w * .54, x + w * .58, Y, body * .27, body * .75), shade(st.roof, -.12), 1.2); poly(fL(x + w * .9, x + w * .94, Y, body * .27, body * .75), shade(st.roof, -.12), 1.2);
+  }
+  if (st.roofStyle === 'flat') {
+    box(x - .03, y - .03, w + .06, h + .06, body, body + 8, st.roof, 2.4);
+    const [vx, vy] = P(x + w * .72, y + h * .3, body + 10); blob(vx, vy, 7, 3, st.trim, 1.2); seg(vx, vy, vx, vy - 8, 1.5, st.trim);
+  } else if (st.roofStyle === 'glass') {
     poly([P(x - .04, y - .04, body), P(x + w + .04, y - .04, body), P(x + w + .04, y + h + .04, body), P(x - .04, y + h + .04, body)], 'rgba(190,230,255,.48)', 2.2);
     seg(...P(x, y, body).concat(P(x + w, y + h, body)), 2, st.accent); seg(...P(x + w, y, body).concat(P(x, y + h, body)), 2, st.accent);
-  } else if (st.roofStyle === 'dome') {
-    const [dx, dy] = P(x + w / 2, y + h / 2, body + roof * .35);
-    circ(dx, dy, Math.min(34, w * 25), st.roof, 2.4); circ(dx - 8, dy - 9, Math.min(23, w * 17), shade(st.roof, .22), 1.5); star5(dx, dy - 28, 7, 3, st.accent, 1.6, T * .2);
-  } else gable(x, y, w, h, body, body + roof, st.roof, shade(st.roof, -.25), .05, shade(st.wall, -.25));
+    for (let i = 1; i < 4; i++) { const a = P(lerp(x, x + w, i / 4), y, body), c = P(lerp(x, x + w, i / 4), y + h, body); seg(a[0], a[1], c[0], c[1], .8, 'rgba(43,26,61,.25)'); }
+  } else if (st.roofStyle === 'dome') v2Dome(x + w / 2, y + h / 2, body + roof * .25, domeR, st, false);
+  else { gable(x, y, w, h, body, body + roof, st.roof, shade(st.roof, -.25), .05, shade(st.wall, -.25)); v2RoofSeams(x, y, w, h, body, roof); }
   if (st.awning) v2Awning(b, st, body * .72);
-  if (st.sign || (b.w || 1) >= 2) v2Sign(st.sign || d.short || d.name, x + w / 2, y + h / 2, body + roof + 10, st.trim, st.accent, 8);
-  if (b.type === 'biblio') for (let i = 0; i < 4; i++) { const a = T * .5 + i * TAU / 4, [lx, ly] = P(x + w / 2 + Math.cos(a) * .8, y + h / 2 + Math.sin(a) * .8, body + roof + 12); ctx.save(); ctx.translate(lx, ly); ctx.rotate(a); poly([[-5, 0], [5, 0], [5, -7], [-5, -7]], ['#ff6b6b', '#5ea8ff', '#79e06a', '#ffd23f'][i], 1.2); ctx.restore(); }
-  if (b.type === 'observatoire') { const [tx, ty] = P(x + w / 2, y + h / 2, body + roof + 12); seg(tx, ty, tx + 24, ty - 24, 5, OUT); seg(tx, ty, tx + 24, ty - 24, 3, st.accent); circ(tx + 25, ty - 25, 5, '#d8f6ff', 1.5); }
+  if (st.sign || (b.w || 1) >= 2) v2Sign(st.sign || d.short || d.name, x + w / 2, y + h / 2, roofTop + 10, st.trim, st.accent, 8);
+  if (b.type === 'biblio') for (let i = 0; i < 4; i++) { const a = T * .5 + i * TAU / 4, [lx, ly] = P(x + w / 2 + Math.cos(a) * .8, y + h / 2 + Math.sin(a) * .8, roofTop + 12); ctx.save(); ctx.translate(lx, ly); ctx.rotate(a); poly([[-5, 0], [5, 0], [5, -7], [-5, -7]], ['#ff6b6b', '#5ea8ff', '#79e06a', '#ffd23f'][i], 1.2); ctx.restore(); }
   if (b.type === 'garage') { poly(fL(x + w * .2, x + w * .8, Y, 0, body * .7), shade(st.wall, -.35), 2.2); for (let i = 1; i < 4; i++) { const a = P(x + w * .2, Y, body * .7 * i / 4), c = P(x + w * .8, Y, body * .7 * i / 4); seg(a[0], a[1], c[0], c[1], 1.2, st.accent); } }
-  if (lit) light(...P(x + w / 2, Y, body * .55), 90, st.accent, .38);
+  v2CottageDetails(b, st, { x, y, w, h, body, roof, roofTop, Y, X });
+}
+function v2Observatory(b, st) {
+  const d = b.def || {}, w = b.w || 2, h = b.h || 2, cx = b.x + w / 2, cy = b.y + h / 2;
+  const body = Math.min(42, (d.zmax || 140) * .3), r = Math.min(43, w * 21), lit = NIGHT > .3;
+  v2Base(b, st.trim); cyl(cx, cy, .78, 0, body, st.wall, 2.6, shade(st.wall, .18));
+  for (let i = 1; i < 4; i++) {
+    const z = body * i / 4, [bx, by] = P(cx, cy, z); ctx.beginPath(); ctx.ellipse(bx, by, .78 * HW * 1.414, .78 * HH * 1.414, 0, 0, Math.PI); ctx.lineWidth = 1.1; ctx.strokeStyle = 'rgba(43,26,61,.25)'; ctx.stroke();
+  }
+  const [dx, dy] = P(cx, cy + .72, 0);
+  poly([[dx - 10, dy], [dx + 10, dy], [dx + 8, dy - body * .52], [dx, dy - body * .66], [dx - 8, dy - body * .52]], '#4a3c68', 2.2);
+  poly([[dx - 5, dy - 5], [dx + 5, dy - 5], [dx + 4, dy - body * .35], [dx - 4, dy - body * .35]], lit ? '#ffe08a' : '#bff2ff', 1.4);
+  circ(dx + 6, dy - body * .25, 1.5, st.accent, 1);
+  for (let i = 0; i < 3; i++) { const [wx, wy] = P(cx - .48 + i * .48, cy + .58, body * .42); circ(wx, wy, 4, lit ? '#ffe08a' : '#bff2ff', 1.4); seg(wx - 4, wy, wx + 4, wy, .8, OUT); }
+  v2Dome(cx, cy, body, r, st, true);
+  const [ox, oy] = P(cx, cy, body), mountY = oy - r * .42, angle = -.62 + Math.sin(T * .35) * .12;
+  seg(ox, mountY, ox - 15, oy + 7, 3, OUT); seg(ox, mountY, ox + 15, oy + 7, 3, OUT); seg(ox, mountY, ox, oy + 10, 3, OUT);
+  ctx.save(); ctx.translate(ox, mountY); ctx.rotate(angle);
+  seg(0, 0, 0, -r * .95, 9, OUT); seg(0, 0, 0, -r * .95, 5, st.accent); circ(0, -r * .95, 7, '#d8f6ff', 1.8); circ(0, -r * .95, 3.5, lit ? '#a8c8ff' : '#5ea8ff', 1.2); ctx.restore();
+  const stars = [[-34, -r - 18], [-18, -r - 29], [2, -r - 20], [19, -r - 34], [35, -r - 22]];
+  ctx.save(); ctx.globalAlpha = lit ? .9 : .45;
+  for (let i = 0; i < stars.length - 1; i++) seg(ox + stars[i][0], oy + stars[i][1], ox + stars[i + 1][0], oy + stars[i + 1][1], .8, st.accent);
+  stars.forEach((p, i) => star5(ox + p[0], oy + p[1], i === 2 ? 4 : 2.5, 1.1, '#fff6a8', .7, T * .3 + i)); ctx.restore();
+  v2Sign('STELLAIRE', cx, cy + .72, body * .78, st.trim, st.accent, 7);
+  if (lit) { light(ox, oy - r * .5, 130, '#a8c8ff', .5); light(dx, dy - body * .3, 55, '#ffd37a', .3); }
+  if ((b.lvl || 1) >= 3) { ctx.save(); ctx.globalAlpha = .65; star5(ox - 42, oy - r - 8, 4, 1.8, st.accent, 1, T); star5(ox + 43, oy - r - 4, 3, 1.4, '#d8f6ff', .8, -T); ctx.restore(); }
+}
+function v2DetailPass(b, st) {
+  if (['cottage', 'observatory', 'reception'].includes(st.kind)) return;
+  const type = b.type || '', w = b.w || 1, h = b.h || 1, [cx, cy] = P(b.x + w / 2, b.y + h / 2, 0), [fx, fy] = P(b.x + w / 2, b.y + h, 0), lit = NIGHT > .3;
+  switch (st.kind) {
+    case 'stand':
+      v2Lantern(fx - 20, fy - 5, st.accent); v2Lantern(fx + 20, fy - 5, st.roof);
+      for (let i = 0; i < 3; i++) { const [px, py] = P(b.x + .25 + i * .25, b.y + h * .72, 25); circ(px, py - 4, 3, [st.accent, st.roof, st.wall][i], 1.1); }
+      poly([[fx - 12, fy + 3], [fx + 12, fy + 3], [fx + 10, fy - 12], [fx - 10, fy - 12]], st.trim, 1.2); break;
+    case 'tent':
+      seg(fx, fy - 30, fx - 25, fy + 3, 1.2, st.trim); seg(fx, fy - 30, fx + 25, fy + 3, 1.2, st.trim); v2Lantern(fx + 17, fy - 2, st.accent); break;
+    case 'grill':
+      for (let i = -1; i <= 1; i++) { seg(cx + i * 7, cy - 31, cx + i * 7 + 8, cy - 42, 1.2, OUT); circ(cx + i * 7 + 8, cy - 43, 2.5, '#ff8da1', 1); } break;
+    case 'pool': {
+      const [lx, ly] = P(b.x + w - .12, b.y + h * .65, 4); seg(lx, ly, lx, ly - 22, 2, st.trim); seg(lx + 7, ly, lx + 7, ly - 22, 2, st.trim); for (let i = 1; i < 4; i++) seg(lx, ly - i * 5, lx + 7, ly - i * 5, 1.2, st.trim);
+      const [tx, ty] = P(b.x + .2, b.y + h - .15, 5); blob(tx, ty, 8, 4, st.accent, 1.2); break;
+    }
+    case 'fire':
+      for (let i = -1; i <= 1; i += 2) { seg(cx + i * 12, cy - 2, cx + i * 22, cy - 25, 1.5, OUT); blob(cx + i * 22, cy - 27, 3, 4, '#fff0d8', 1); } break;
+    case 'trampoline':
+      for (let i = 0; i < 3; i++) star5(cx - 18 + i * 18, cy - 42 - Math.sin(T * 3 + i) * 5, 3, 1.3, st.accent, .8, T + i); break;
+    case 'carousel':
+      for (let i = 0; i < 6; i++) { const a = i / 6 * TAU + T * .2; circ(cx + Math.cos(a) * 38, cy - 55 + Math.sin(a) * 16, 2, lit ? st.accent : st.trim, .8); } break;
+    case 'slide': {
+      const [ex, ey] = P(b.x + .3, b.y + 1.7, 8); v2Cloud(ex, ey + 3, 10, '#fff'); break;
+    }
+    case 'climbing': {
+      const [rx, ry] = P(b.x + .5, b.y + h, 8); seg(rx, ry, rx + 12, ry - 55, 1.5, st.trim); for (let i = 0; i < 4; i++) circ(rx + 2 + i * 3, ry - 10 - i * 12, 2, st.accent, .8); break;
+    }
+    case 'karaoke':
+      for (let i = 0; i < 7; i++) { const a = i / 7 * TAU; circ(cx + Math.cos(a) * 35, cy - 28 + Math.sin(a) * 18, 2, lit ? [st.accent, '#ffd23f', '#7fe0d0'][i % 3] : st.trim, .8); } break;
+    case 'tree':
+      for (let i = 0; i < 3; i++) circ(cx - 15 + i * 15, cy - 48 - (i % 2) * 12, 3, st.accent, 1); break;
+    case 'treecabin': {
+      const [lx, ly] = P(b.x + 1.7, b.y + 1, 0); seg(lx - 4, ly, lx - 4, ly - 52, 2, OUT); seg(lx + 4, ly, lx + 4, ly - 52, 2, OUT); for (let i = 1; i < 7; i++) seg(lx - 4, ly - i * 7, lx + 4, ly - i * 7, 1.2, st.accent); break;
+    }
+    case 'flowers':
+    case 'garden':
+      for (let i = 0; i < 3; i++) { const a = T * .8 + i * 2; circ(cx + Math.cos(a) * 20, cy - 18 + Math.sin(a) * 8, 2, ['#ff9ec8', '#ffd23f', '#c9f7ff'][i], .7); } break;
+    case 'fountain':
+      for (let i = 0; i < 4; i++) star5(cx - 24 + i * 16, cy - 48 - Math.sin(T * 2 + i) * 5, 2.5, 1.1, st.accent, .7, T + i); break;
+    case 'statue':
+      poly([[cx - 12, cy + 4], [cx + 12, cy + 4], [cx + 10, cy - 5], [cx - 10, cy - 5]], st.trim, 1.2); star5(cx + 25, cy - 65, 5, 2, st.accent, 1, T * .3); break;
+    case 'bench': {
+      const [bx, by] = P(b.x + .5, b.y + .55, 28); blob(bx, by, 13, 4, st.accent, 1.2); break;
+    }
+    case 'bin': {
+      const [bx, by] = P(b.x + .5, b.y + .5, 23); seg(bx - 5, by - 5, bx + 5, by - 5, 2, st.trim); break;
+    }
+    case 'lamp':
+      for (let i = 0; i < 4; i++) { const a = T * (.9 + i * .17) + i * 1.9; circ(cx + Math.cos(a) * 12, cy - 65 + Math.sin(a * 1.4) * 8, 1.5, lit ? '#fff' : st.accent, 0); } break;
+    case 'yurt':
+      for (let i = 0; i < 3; i++) { const [bx, by] = P(b.x + 1, b.y + 1, 15 + i * 12); ctx.beginPath(); ctx.ellipse(bx, by, .9 * HW * 1.414, .9 * HH * 1.414, 0, 0, Math.PI); ctx.lineWidth = 2; ctx.strokeStyle = i % 2 ? st.roof : st.accent; ctx.stroke(); } star5(cx, cy - 82, 6, 2.5, st.accent, 1.2, T * .3); break;
+    case 'greenhouse':
+      for (let i = 1; i < 4; i++) { const a = P(b.x + .15 + i * (w - .3) / 4, b.y + h - .15, 5), c = P(b.x + .15 + i * (w - .3) / 4, b.y + .15, 43); seg(a[0], a[1], c[0], c[1], .8, 'rgba(43,26,61,.25)'); }
+      for (let i = 0; i < 3; i++) { const [px, py] = P(b.x + .4 + i * .5, b.y + h - .1, 28); blob(px, py, 6, 4, i % 2 ? '#ff8fb8' : '#9ad36a', 1.2); } break;
+    case 'quay': {
+      const [px, py] = P(b.x + .1, b.y + .1, 5); seg(px, py, px, py - 34, 2, OUT); poly([[px, py - 34], [px + 18, py - 29], [px, py - 24]], st.accent, 1.2); break;
+    }
+  }
 }
 function v2Stand(b, st) {
   const d = b.def || {}, x = b.x + .08, y = b.y + .08, w = (b.w || 1) - .16, h = (b.h || 1) - .16, zmax = d.zmax || 70;
@@ -2391,7 +2584,7 @@ function v2Tree(b, st) {
   for (let i = 0; i < 3; i++) { const a = T * .5 + i * TAU / 3; star5(sx + Math.cos(a) * 28 + sw, sy - 48 + Math.sin(a) * 18, 2.5, 1.1, st.accent, .7, a); }
 }
 function v2TreeCabin(b, st) {
-  v2Tree(b, st); const x = b.x + .4, y = b.y + .4, w = 1.2, h = 1.2; box(x, y, w, h, 48, 72, st.wall, 2.4); gable(x, y, w, h, 74, 94, st.roof, shade(st.roof, -.25), .08, shade(st.wall, -.25)); v2WindowL(x + .65, x + 1.05, y + h, 54, 67, NIGHT > .3); v2Sign('NID', x + w / 2, y + h / 2, 102, st.trim, st.accent, 7);
+  v2Tree(b, st); const x = b.x + .4, y = b.y + .4, w = 1.2, h = 1.2; box(x, y, w, h, 48, 72, st.wall, 2.4); planksL(x, x + w, y + h, 48, 72, 4, 'rgba(80,45,70,.25)'); gable(x, y, w, h, 74, 94, st.roof, shade(st.roof, -.25), .08, shade(st.wall, -.25)); v2RoofSeams(x, y, w, h, 74, 20); v2WindowL(x + .65, x + 1.05, y + h, 54, 67, NIGHT > .3); v2Sign(st.sign || (b.type === 'cabane' ? 'PERCHÉE' : 'NID'), x + w / 2, y + h / 2, 102, st.trim, st.accent, 7);
 }
 function v2Flowers(b, st) {
   const cx = b.x + .5, cy = b.y + .5, [sx, sy] = P(cx, cy, 0); v2Base(b, st.wall); blob(sx, sy - 2, 24, 11, st.wall, 2); blob(sx - 6, sy - 5, 9, 3, shade(st.wall, .25), 0);
@@ -2442,7 +2635,6 @@ function v2Greenhouse(b, st) {
   v2Sign('SERRE', x + w / 2, y + h / 2, body + 22, st.trim, st.wall, 8);
   if (NIGHT > .3) light(...P(x + w / 2, y + h, 20), 90, st.roof, .35);
 }
-function v2Observatory(b, st) { v2Cottage(b, st); }
 function v2FoodTruck(b, st) {
   const x = b.x + .06, y = b.y + .12, w = 1.88, h = .76; v2Base(b, st.trim); box(x, y, w, h, 5, 12, '#4b3678', 2.2);
   const wheel = (wx, wy, back) => { const [rx, ry] = P(wx, wy, 9); blob(rx, ry, back ? 8 : 10, back ? 5 : 7, '#2a2d3f', 2); blob(rx, ry, 4, 3, '#b8a8d0', 1.1); circ(rx, ry, 1.4, '#fff0d8', 0); };
@@ -2466,7 +2658,7 @@ function v2Quay(b) {
 const V2_RENDERERS = { cottage: v2Cottage, stand: v2Stand, tent: v2Tent, grill: v2Grill, pool: v2Pool, fire: v2Fire, trampoline: v2Trampoline, carousel: v2Carousel, slide: v2Slide, climbing: v2Climbing, karaoke: v2Karaoke, tree: v2Tree, treecabin: v2TreeCabin, flowers: v2Flowers, garden: v2Garden, fountain: v2Fountain, statue: v2Statue, bench: v2Bench, bin: v2Bin, lamp: v2Lamp, yurt: v2Yurt, greenhouse: v2Greenhouse, observatory: v2Observatory, foodtruck: v2FoodTruck, reception: v2Reception, quay: v2Quay };
 function drawBuildingV2(b, id) {
   const def = b.def || BD[id] || FIXED[id] || BD.arbre, st = BUILDING_STYLES[id] || V2_DEFAULT_STYLE, view = Object.assign({}, b, { type: id, def });
-  v2Shadow(view); const renderer = V2_RENDERERS[st.kind] || v2Cottage; renderer(view, st); v2Level(view, st);
+  v2Shadow(view); const renderer = V2_RENDERERS[st.kind] || v2Cottage; renderer(view, st); v2DetailPass(view, st); v2Level(view, st);
 }
 const V2_LEGACY_ART = { foodtruck: ART.foodtruck, resto: ART.resto };
 Object.keys(BD).forEach(id => {
@@ -4745,15 +4937,16 @@ function buildHUD() {
   UI.stars = [0, 1, 2, 3, 4].map(() => { const f = h('span', { class: 'fill' }, icEl('star')); return { el: h('span', { class: 'st' }, icEl('starOff'), f), f }; });
   UI.ratingNum = h('b', { class: 'num' }, '–');
   UI.chipRating = h('button', { class: 'chip rating', type: 'button', 'aria-label': 'Réputation du camping', onclick: () => openReputation() }, h('span', { class: 'stars' }, UI.stars.map(s => s.el)), UI.ratingNum);
-  UI.money = h('b', { class: 'num' }, '0'); UI.starsN = h('b', { class: 'num' }, '0'); UI.crystals = h('b', { class: 'num' }, '0');
-  UI.chipMoney = h('button', { class: 'chip money', type: 'button', 'aria-label': 'Noisettes : ouvrir la comptabilité', onclick: () => openFinance() }, icEl('nut'), UI.money);
-  UI.chipStars = h('button', { class: 'chip starc', type: 'button', 'aria-label': 'Étoiles filantes : ouvrir le bazar', onclick: () => openBazar() }, icEl('star'), UI.starsN);
-  UI.chipCrystals = h('button', { class: 'chip crystalc', type: 'button', 'aria-label': 'Cristaux de troc : ouvrir la Bourse aux cristaux', onclick: () => openTrading() }, icEl('crystal'), UI.crystals);
-  const rowA = h('div', { class: 'tb-row' }, h('div', { class: 'brand' }, icEl('logo', 'logo'), h('span', { class: 'brand-name' }, 'Camping Cumulus')), UI.chipRating, h('span', { class: 'sp' }), UI.chipMoney, UI.chipCrystals, UI.chipStars);
+  UI.money = h('b', { class: 'num' }, '0'); UI.starsN = h('b', { class: 'num' }, '0'); UI.crystals = h('b', { class: 'num' }, '0'); UI.guests = h('b', { class: 'num' }, '0');
+  UI.chipMoney = h('button', { class: 'chip money', type: 'button', 'aria-label': 'Noisettes : ouvrir la comptabilité', title: 'Noisettes', onclick: () => openFinance() }, icEl('nut'), h('span', { class: 'chip-label' }, 'Noisettes'), UI.money);
+  UI.chipStars = h('button', { class: 'chip starc', type: 'button', 'aria-label': 'Étoiles filantes : ouvrir le bazar', title: 'Étoiles filantes', onclick: () => openBazar() }, icEl('star'), h('span', { class: 'chip-label' }, 'Étoiles'), UI.starsN);
+  UI.chipCrystals = h('button', { class: 'chip crystalc', type: 'button', 'aria-label': 'Cristaux de troc : ouvrir la Bourse aux cristaux', title: 'Cristaux de troc', onclick: () => openTrading() }, icEl('crystal'), h('span', { class: 'chip-label' }, 'Cristaux'), UI.crystals);
+  UI.chipGuests = h('div', { class: 'chip guests', role: 'status', 'aria-label': 'Visiteurs hébergés', title: 'Visiteurs hébergés' }, icEl('heart'), h('span', { class: 'chip-label' }, 'Visiteurs'), UI.guests);
+  const rowA = h('div', { class: 'tb-row' }, h('div', { class: 'brand' }, icEl('logo', 'logo'), h('span', { class: 'brand-name' }, 'Camping Cumulus')), UI.chipRating, UI.chipGuests, h('span', { class: 'sp' }), UI.chipMoney, UI.chipCrystals, UI.chipStars);
 
   // rangée B : heure, vitesse, boutons
   UI.clockIcon = icEl('sun'); UI.clockTxt = h('b', { class: 'num' }, '06:00'); UI.dayTxt = h('span', { class: 'day' });
-  const clock = h('div', { class: 'chip clock', role: 'timer', 'aria-label': 'Jour et heure' }, UI.clockIcon, UI.dayTxt, UI.clockTxt);
+  const clock = h('div', { class: 'chip clock', role: 'timer', 'aria-label': 'Jour et heure', title: 'Jour et heure' }, UI.clockIcon, UI.dayTxt, UI.clockTxt);
   UI.speedBtns = [[0, h('span', {}, icEl('pause')), 'Pause (espace)'], [1, '×1', 'Vitesse normale (1)'], [2, '×2', 'Vitesse double (2)'], [3, '×3', 'Vitesse triple (3)']].map(([n, lab, aria]) =>
     ({ n, el: h('button', { type: 'button', 'aria-label': aria, title: aria, 'aria-pressed': 'false', onclick: () => setSpeed(n) }, lab) }));
   UI.muteBtn = ibtn('vol', 'Couper le son', () => toggleMute(), 'hide-sm');
@@ -4944,6 +5137,8 @@ function refreshHUD(force) {
   if (UI._day !== S.day) { UI._day = S.day; UI.dayTxt.textContent = ''; UI.dayTxt.append(h('span', { class: 'd-long' }, 'Jour ' + S.day), h('span', { class: 'd-short' }, 'J' + S.day)); }
   if (UI._stars !== S.stars) { if (UI._stars != null && S.stars > UI._stars) bump(UI.chipStars); UI._stars = S.stars; UI.starsN.textContent = fmt(S.stars); }
   if (UI._crystals !== S.tradeCrystals) { if (UI._crystals != null && S.tradeCrystals > UI._crystals) bump(UI.chipCrystals); UI._crystals = S.tradeCrystals; UI.crystals.textContent = fmt(S.tradeCrystals); }
+  const guestCount = S.creatures.filter(c => c.lodging && !c.dead).length;
+  if (UI._guests !== guestCount) { UI._guests = guestCount; UI.guests.textContent = fmt(guestCount); UI.chipGuests.setAttribute('aria-label', `${guestCount} visiteur${guestCount > 1 ? 's' : ''} hébergé${guestCount > 1 ? 's' : ''}`); }
   const r = rating(), rs = r.toFixed(2);
   if (UI._rat !== rs) { UI._rat = rs; UI.ratingNum.textContent = fmtR(r); UI.stars.forEach((s, i) => s.f.style.width = clamp(r - i, 0, 1) * 100 + '%'); UI.chipRating.setAttribute('aria-label', `Réputation : ${fmtR(r)} étoiles sur 5`); }
   UI.speedBtns.forEach(s => { const on = s.n === 0 ? S.paused : (!S.paused && S.speed === s.n); if (s.on !== on) { s.on = on; s.el.setAttribute('aria-pressed', on ? 'true' : 'false'); } });
