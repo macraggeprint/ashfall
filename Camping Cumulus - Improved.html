@@ -596,6 +596,18 @@ const BD = {
 
   observatoire: { name: 'Observatoire Stellaire', short: 'Observatoire', cat: 'deco', w: 2, h: 2, cost: 550, upkeep: 5, tier: 3.5, zmax: 140,
     desc: 'Télescope géant pointé sur les étoiles filantes. Parfait pour les romantiques et les hiboux.', appeal: { r: 5, v: 4 }, light: { r: 120, c: '#a8c8ff', a: .5 } },
+  creperie: { name: "Crêperie des Étoiles", short: "Crêperie", cat: "manger", w: 2, h: 2, cost: 460, upkeep: 6, tier: 2.9, zmax: 88,
+    desc: "Des crêpes pliées en montgolfière et une pâte qui ne tombe jamais. Parfaite pour les ventres affamés.", serve: { food: 72, fun: 16 }, dur: 6, price: 16, cap: 4, mode: "enter", light: { r: 100, c: "#ffd37a", a: .4 } },
+  escalade: { name: "Mur d'Escalade Céleste", short: "Escalade", cat: "jouer", w: 2, h: 2, cost: 560, upkeep: 6, tier: 3.1, zmax: 105,
+    desc: "Des prises colorées et une vue vertigineuse. À descendre, c'est facultatif mais fortement recommandé.", serve: { fun: 62, energy: -4 }, dur: 7, price: 8, cap: 2, mode: "sit", appeal: { r: 3, v: 2 } },
+  laverie: { name: "Laverie des Nuages", short: "Laverie", cat: "services", w: 1, h: 1, cost: 140, upkeep: 2, tier: 1.4, zmax: 62,
+    desc: "Lave les chaussettes orphelines et sèche les peignoirs de dragon. Tambour inclus.", serve: { energy: 22, fun: 8 }, dur: 5, price: 5, cap: 2, mode: "enter" },
+  coiffeur: { name: "Coiffeur des Cieux", short: "Coiffeur", cat: "services", w: 1, h: 1, cost: 170, upkeep: 2, tier: 1.8, zmax: 68,
+    desc: "Coupe, brushing et petite mèche anti-gravité. Les poils flottants sont offerts.", serve: { fun: 24, energy: 8 }, dur: 4, price: 8, cap: 2, mode: "sit", appeal: { r: 2, v: 1 } },
+  secours: { name: "Poste de Secours Céleste", short: "Secours", cat: "services", w: 2, h: 2, cost: 300, upkeep: 3, tier: 2.1, zmax: 72,
+    desc: "Des pansements en nuage et un thermomètre qui indique toujours vingt-deux degrés. Rassurant.", serve: { energy: 38 }, dur: 4, price: 0, cap: 2, mode: "enter", light: { r: 70, c: "#ff8a8a", a: .35 } },
+  garage: { name: "Garage des Montgolfières", short: "Garage", cat: "services", w: 2, h: 2, cost: 360, upkeep: 4, tier: 2.4, zmax: 82,
+    desc: "Répare les voiles, gonfle les réservoirs et range les parachutes un peu trop colorés.", serve: { energy: 20, fun: 12 }, dur: 5, price: 7, cap: 2, mode: "enter", light: { r: 80, c: "#a8c8ff", a: .35 } },
 };
 const BKEYS = Object.keys(BD);
 BKEYS.forEach(k => { BD[k].id = k; });
@@ -1766,6 +1778,114 @@ ART.observatoire = b => {
   seg(lx, ly, lx, ly - 15, 3, '#8a8aa8');
   poly([[lx - 5, ly - 15], [lx + 5, ly - 15], [lx + 3, ly - 25], [lx - 3, ly - 25]], '#4a4a6a', 2);
   if (NIGHT > .3) light(tx, ty - 40, 150, '#a8c8ff', .55);
+};
+
+ART.creperie = b => {
+  const x = b.x, y = b.y, [tx, ty] = P(x + 1, y + 1, 0);
+  shadowAt(x + 1, y + 1, 1.08, 1);
+  box(x + .18, y + .18, 1.64, 1.35, 0, 38, "#ffe0b2");
+  const Yf = y + 1.53, Xf = x + 1.82;
+  planksL(x + .18, x + 1.82, Yf, 0, 38, 5, "rgba(160,100,50,.25)");
+  planksR(Xf, y + .18, y + 1.53, 0, 38, 5, "rgba(160,100,50,.3)");
+  poly([P(x + .35, Yf, 0), P(x + .8, Yf, 0), P(x + .8, Yf, 24), P(x + .58, Yf, 30), P(x + .35, Yf, 24)], "#8a5530", 2.2);
+  poly(fL(x + 1.05, x + 1.6, Yf, 12, 30), NIGHT > .3 ? "#ffe08a" : "#bff2ff", 2.2);
+  gable(x + .18, y + .18, 1.64, 1.35, 40, 62, "#ff8a5c", "#d85f4a", .2, shade("#ffe0b2", -.3));
+  for (let i = 0; i < 6; i++) {
+    const xa = lerp(x + .1, x + 1.9, i / 6), xb = lerp(x + .1, x + 1.9, (i + 1) / 6);
+    poly([P(xa, Yf + .2, 34), P(xb, Yf + .2, 34), P(xb, Yf, 40), P(xa, Yf, 40)], i % 2 ? "#fff" : "#ff6b6b", 1.4);
+  }
+  const [sx, sy] = P(x + 1, y + 1, 66);
+  seg(sx, sy, sx, sy - 10, 2.2);
+  star5(sx, sy - 16, 7, 3, "#ffd23f", 2, T * .5);
+  if (NIGHT > .3) light(tx, ty - 25, 100, "#ffd37a", .4);
+};
+
+ART.escalade = b => {
+  const x = b.x, y = b.y, [tx, ty] = P(x + 1, y + 1, 0);
+  shadowAt(x + 1, y + 1, 1.08, 1);
+  poly(fL(x + .2, x + 1.8, y + 1.8, 0, 72), "#8b7aa8", 2.6);
+  poly(fR(x + 1.8, y + .2, y + 1.8, 0, 72), shade("#8b7aa8", -.25), 2.6);
+  for (let i = 0; i < 12; i++) {
+    const hx = x + .35 + (i % 4) * .4, hz = 10 + Math.floor(i / 4) * 18;
+    fcircL(y + 1.8, hx, hz, 4, ["#ff6b6b", "#ffd23f", "#35c4bb", "#a77bff"][i % 4], 1.4);
+  }
+  seg(...P(x + .5, y + 1.82, 70).concat(P(x + .5, y + 1.82, 5)), 1.5, "#fff6e0");
+  seg(...P(x + 1.5, y + 1.82, 70).concat(P(x + 1.5, y + 1.82, 5)), 1.5, "#fff6e0");
+  box(x + .25, y + .25, 1.5, .3, 72, 78, "#ffd23f", 2.2);
+  const [sx, sy] = P(x + 1, y + 1, 84);
+  star5(sx, sy, 7, 3, "#fff6a8", 1.8, T);
+  if (NIGHT > .3) light(tx, ty - 35, 90, "#a8c8ff", .35);
+};
+
+ART.laverie = b => {
+  const x = b.x, y = b.y;
+  shadowAt(x + .5, y + .5, .6, .5);
+  box(x + .12, y + .12, .76, .76, 0, 30, "#7fe0d0");
+  const Yf = y + .88;
+  poly(fL(x + .12, x + .88, Yf, 0, 30), "#b8f4ec", 2.2);
+  fcircL(Yf, x + .34, 15, 7, "#d8f6ff", 2);
+  fcircL(Yf, x + .66, 15, 7, "#d8f6ff", 2);
+  fcircL(Yf, x + .34, 15, 3, "#7fd0ff", 1.2);
+  fcircL(Yf, x + .66, 15, 3, "#7fd0ff", 1.2);
+  for (let i = 0; i < 4; i++) {
+    const ph = (T * .35 + i * .25) % 1;
+    const [bx, by] = P(x + .25 + i * .16, y + .5, 32);
+    bubble(bx, by - ph * 24, 2 + ph * 2, .7);
+  }
+  if (NIGHT > .3) {
+    const [lx, ly] = P(x + .5, y + .5, 28);
+    light(lx, ly, 55, "#7fe0d0", .35);
+  }
+};
+
+ART.coiffeur = b => {
+  const x = b.x, y = b.y, [tx, ty] = P(x + .5, y + .5, 0);
+  shadowAt(x + .5, y + .5, .58, .5);
+  box(x + .15, y + .15, .7, .7, 0, 30, "#ffb3d9");
+  const Yf = y + .85;
+  poly(fL(x + .15, x + .85, Yf, 0, 30), "#ffd6ec", 2.2);
+  cyl(x + .18, y + .82, .06, 0, 46, "#8b7aa8", 2, "#fff");
+  for (let i = 0; i < 5; i++) {
+    const [px, py] = P(x + .18, y + .82, 8 + i * 7);
+    seg(px - 4, py, px + 4, py, 2, i % 2 ? "#ff6b6b" : "#fff");
+  }
+  box(x + .35, y + .35, .3, .3, 0, 12, "#8a5530", 1.8);
+  const [sx, sy] = P(x + .65, y + .65, 34);
+  seg(sx - 5, sy - 5, sx + 5, sy + 5, 2, "#d8d0ea");
+  seg(sx - 5, sy + 5, sx + 5, sy - 5, 2, "#d8d0ea");
+  circ(sx - 6, sy - 6, 2, "#ff6b6b", 1.2); circ(sx + 6, sy + 6, 2, "#ff6b6b", 1.2);
+  if (NIGHT > .3) light(tx, ty - 25, 55, "#ffb3d9", .35);
+};
+
+ART.secours = b => {
+  const x = b.x, y = b.y, [tx, ty] = P(x + 1, y + 1, 0);
+  shadowAt(x + 1, y + 1, 1.08, 1);
+  box(x + .2, y + .2, 1.6, 1.6, 0, 40, "#f4f1ff");
+  const Yf = y + 1.8;
+  poly(fL(x + .2, x + 1.8, Yf, 0, 40), "#ffffff", 2.4);
+  gable(x + .2, y + .2, 1.6, 1.6, 42, 58, "#ff8a8a", "#d85f6a", .18, shade("#f4f1ff", -.25));
+  const [sx, sy] = P(x + 1, Yf, 22);
+  seg(sx, sy - 13, sx, sy + 13, 7, "#ff5d73");
+  seg(sx - 13, sy, sx + 13, sy, 7, "#ff5d73");
+  poly(fL(x + 1.15, x + 1.65, Yf, 8, 18), NIGHT > .3 ? "#ffe08a" : "#bff2ff", 2);
+  if (NIGHT > .3) light(tx, ty - 25, 80, "#ff8a8a", .4);
+};
+
+ART.garage = b => {
+  const x = b.x, y = b.y, [tx, ty] = P(x + 1, y + 1, 0);
+  shadowAt(x + 1, y + 1, 1.08, 1);
+  box(x + .15, y + .15, 1.7, 1.7, 0, 42, "#8b7aa8");
+  const Yf = y + 1.85;
+  poly(fL(x + .35, x + 1.65, Yf, 0, 34), "#5a5373", 2.4);
+  for (let i = 1; i < 5; i++) {
+    const xx = lerp(x + .35, x + 1.65, i / 5);
+    seg(...P(xx, Yf, 0).concat(P(xx, Yf, 34)), 1.2, "rgba(255,255,255,.25)");
+  }
+  gable(x + .15, y + .15, 1.7, 1.7, 44, 60, "#b48cff", "#8a6aba", .18, shade("#8b7aa8", -.25));
+  const [bx, by] = P(x + 1, y + 1, 68);
+  blob(bx, by, 13, 16, "#ff6b6b", 2.2);
+  poly([[bx - 5, by + 13], [bx + 5, by + 13], [bx + 4, by + 20], [bx - 4, by + 20]], "#d99a5b", 1.8);
+  if (NIGHT > .3) light(tx, ty - 25, 90, "#a8c8ff", .4);
 };
 
 // ───────── Bâtiments fixes ─────────
@@ -4140,7 +4260,7 @@ const SFXF = (() => {
   let musicTimer = null, musicStep = 0, musicPlaying = false;
   try { muted = localStorage.getItem('camping-cumulus-mute-v3') === '1'; } catch (e) { }
   function ensure() {
-    if (!ac) { try { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null; ac = new AC(); master = ac.createGain(); master.gain.value = .3; master.connect(ac.destination); musicGain = ac.createGain(); musicGain.gain.value = .25; musicGain.connect(master); } catch (e) { ac = null; return null; } }
+    if (!ac) { try { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null; ac = new AC(); master = ac.createGain(); master.gain.value = .3; master.connect(ac.destination); musicGain = ac.createGain(); musicGain.gain.value = .18; musicGain.connect(master); } catch (e) { ac = null; return null; } }
     if (ac.state === 'suspended') { try { ac.resume(); } catch (e) { } }
     return ac;
   }
@@ -4153,25 +4273,119 @@ const SFXF = (() => {
       o.connect(g); g.connect(dest || master); o.start(t0); o.stop(t0 + dur + .03);
     } catch (e) { }
   }
-  // Mélodie de fond joyeuse (gamme pentatonique)
-  const MUSIC_NOTES = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25, 587.33, 659.25]; // C D E G A C D E
-  const MUSIC_PATTERN = [0, 2, 4, 2, 5, 4, 2, 0, 1, 3, 5, 3, 4, 2, 0, 2];
-  function playMusicNote() {
-    if (muted || !ac || !musicPlaying) return;
-    const note = MUSIC_NOTES[MUSIC_PATTERN[musicStep % MUSIC_PATTERN.length]];
-    const octave = musicStep % 8 < 4 ? 1 : 2;
-    tone(note * octave, note * octave, .5, 'sine', .15, 0, musicGain);
-    // Accord harmonieux toutes les 4 notes
-    if (musicStep % 4 === 0) {
-      tone(note * 1.5, note * 1.5, .7, 'triangle', .08, 0, musicGain);
+  const MUSIC_BPM = 104;
+  const MUSIC_STEP_DUR = 60 / MUSIC_BPM / 4;
+  const MUSIC_CHORDS = [
+    { root: 48, notes: [60, 64, 67, 71] },
+    { root: 45, notes: [57, 60, 64, 67] },
+    { root: 41, notes: [53, 57, 60, 64] },
+    { root: 43, notes: [55, 59, 62, 65] },
+    { root: 40, notes: [52, 55, 59, 62] },
+  ];
+  const MUSIC_PROGRESSION = [0, 1, 2, 3, 0, 4, 2, 3];
+  const MUSIC_MELODY_A = [
+    [76, null, 79, null, 81, null, 79, null, 76, null, 74, null, 72, null, null, null],
+    [72, null, 76, null, 79, null, 76, null, 74, null, 72, null, 69, null, null, null],
+    [77, null, 81, null, 84, null, 81, null, 79, null, 77, null, 76, null, null, null],
+    [74, null, 79, null, 83, null, 79, null, 77, null, 74, null, 71, null, null, null],
+    [76, null, 79, null, 84, null, 81, null, 79, null, 76, null, 72, null, 74, null],
+    [71, null, 74, null, 79, null, 76, null, 74, null, 71, null, 67, null, null, null],
+    [77, null, 81, null, 86, null, 84, null, 81, null, 79, null, 77, null, null, null],
+    [74, null, 79, null, 83, null, 86, null, 83, null, 79, null, 74, null, null, null],
+  ];
+  const MUSIC_MELODY_B = [
+    [72, 76, 79, 76, 81, 79, 76, 74, 72, null, 74, 76, 79, null, 76, null],
+    [69, 72, 76, 72, 79, 76, 72, 71, 69, null, 71, 72, 76, null, 72, null],
+    [77, 81, 84, 81, 86, 84, 81, 79, 77, null, 79, 81, 84, null, 81, null],
+    [74, 79, 83, 79, 86, 83, 79, 77, 74, null, 77, 79, 83, null, 79, null],
+    [76, null, 81, null, 84, null, 81, null, 79, null, 76, null, 72, null, 76, null],
+    [71, null, 76, null, 79, null, 76, null, 74, null, 71, null, 67, null, 71, null],
+    [77, null, 84, null, 81, null, 79, null, 77, null, 76, null, 74, null, 77, null],
+    [74, null, 83, null, 86, null, 83, null, 79, null, 74, null, 71, null, 74, null],
+  ];
+  let nextNoteTime = 0;
+  let musicNoiseBuffer = null;
+  const midiFreq = note => 440 * Math.pow(2, (note - 69) / 12);
+  function musicNote(note, at, dur, type, vol) {
+    const o = ac.createOscillator();
+    const g = ac.createGain();
+    o.type = type;
+    o.frequency.setValueAtTime(midiFreq(note), at);
+    g.gain.setValueAtTime(.0001, at);
+    g.gain.exponentialRampToValueAtTime(vol, at + .025);
+    g.gain.exponentialRampToValueAtTime(.0001, at + dur);
+    o.connect(g);
+    g.connect(musicGain);
+    o.start(at);
+    o.stop(at + dur + .04);
+  }
+  function musicNoise(at, dur, vol, cutoff) {
+    if (!musicNoiseBuffer) {
+      const length = Math.floor(ac.sampleRate * .25);
+      musicNoiseBuffer = ac.createBuffer(1, length, ac.sampleRate);
+      const data = musicNoiseBuffer.getChannelData(0);
+      for (let i = 0; i < length; i++) data[i] = Math.random() * 2 - 1;
     }
-    musicStep++;
+    const src = ac.createBufferSource();
+    const g = ac.createGain();
+    src.buffer = musicNoiseBuffer;
+    g.gain.setValueAtTime(vol, at);
+    g.gain.exponentialRampToValueAtTime(.0001, at + dur);
+    if (cutoff) {
+      const filter = ac.createBiquadFilter();
+      filter.type = 'highpass';
+      filter.frequency.value = cutoff;
+      src.connect(filter);
+      filter.connect(g);
+    } else src.connect(g);
+    g.connect(musicGain);
+    src.start(at);
+    src.stop(at + dur + .02);
+  }
+  function musicKick(at) {
+    const o = ac.createOscillator();
+    const g = ac.createGain();
+    o.type = 'sine';
+    o.frequency.setValueAtTime(130, at);
+    o.frequency.exponentialRampToValueAtTime(45, at + .12);
+    g.gain.setValueAtTime(.11, at);
+    g.gain.exponentialRampToValueAtTime(.0001, at + .16);
+    o.connect(g);
+    g.connect(musicGain);
+    o.start(at);
+    o.stop(at + .18);
+  }
+  function scheduleMusicStep(step, at) {
+    const bar = Math.floor(step / 16) % 16;
+    const local = step % 16;
+    const chord = MUSIC_CHORDS[MUSIC_PROGRESSION[bar % 8]];
+    const melody = bar < 8 ? MUSIC_MELODY_A[bar] : MUSIC_MELODY_B[bar - 8];
+    if (local === 0) chord.notes.forEach((note, i) => musicNote(note, at, MUSIC_STEP_DUR * 15, 'sine', .018 + i * .002));
+    if (local % 4 === 0) musicNote(chord.root + (local === 8 ? 7 : 0), at, MUSIC_STEP_DUR * 3.2, 'triangle', .07);
+    if (melody[local] !== null) musicNote(melody[local], at, MUSIC_STEP_DUR * 1.65, 'triangle', .075);
+    if (local % 4 === 0) musicNote(chord.notes[2] + 12, at, MUSIC_STEP_DUR * 2.4, 'sine', .022);
+    if (local === 0 || local === 8) musicKick(at);
+    if (local === 4 || local === 12) musicNoise(at, .09, .035, 500);
+    if (local % 2 === 0) musicNoise(at, .035, local % 4 === 0 ? .018 : .012, 6000);
+  }
+  function scheduleMusic() {
+    if (!ac || !musicPlaying || muted) return;
+    if (nextNoteTime < ac.currentTime) nextNoteTime = ac.currentTime + .05;
+    while (nextNoteTime < ac.currentTime + .3) {
+      scheduleMusicStep(musicStep, nextNoteTime);
+      nextNoteTime += MUSIC_STEP_DUR;
+      musicStep = (musicStep + 1) % 256;
+    }
   }
   function startMusic() {
     if (musicPlaying || muted) return;
-    ensure(); if (!ac) return;
-    musicPlaying = true; musicStep = 0;
-    musicTimer = setInterval(playMusicNote, 280);
+    ensure();
+    if (!ac) return;
+    musicPlaying = true;
+    musicStep = 0;
+    nextNoteTime = ac.currentTime + .08;
+    scheduleMusic();
+    musicTimer = setInterval(scheduleMusic, 100);
   }
   function stopMusic() {
     musicPlaying = false;
