@@ -575,7 +575,7 @@ const BD = {
     desc: "Saucisses d'origine inconnue. Allumage par dragon.", serve: { food: 46, fun: 4 }, dur: 4.5, price: 10, cap: 2, mode: 'stand', light: { r: 80, c: '#ff9a3c', a: .45 } },
   smoothie: { name: 'Bar à Smoothies', short: 'Smoothies', cat: 'manger', w: 1, h: 1, cost: 150, upkeep: 3, tier: 1.5, zmax: 92,
     desc: 'Fruits mixés, secrets bien gardés. Pas de questions sur les noyaux.', serve: { food: 28, fun: 12 }, dur: 3.5, price: 7, cap: 2, mode: 'stand' },
-  glace: { name: 'Glacier Givré', short: 'Glacier', cat: 'manger', w: 1, h: 1, cost: 190, upkeep: 3, tier: 2.2, zmax: 104,
+  glace: { name: 'Glacier Givré', short: 'Glacier', cat: 'manger', w: 2, h: 1, cost: 190, upkeep: 3, tier: 2.2, zmax: 104,
     desc: 'Le camion à boules glacées et cornets fondants. Le yéti adore. Le soleil, moins.', serve: { food: 22, fun: 16 }, dur: 3.5, price: 6, cap: 2, mode: 'stand' },
   resto: { name: 'Resto du Chef Poulpe', short: 'Restaurant', cat: 'manger', w: 2, h: 2, cost: 640, upkeep: 9, tier: 3.5, zmax: 96,
     desc: 'Huit bras, zéro pause. Tous les plats arrivent en même temps.', serve: { food: 92, fun: 12 }, dur: 7, price: 26, cap: 4, mode: 'enter', light: { r: 110, c: '#ffd37a', a: .4 } },
@@ -664,9 +664,9 @@ const BD = {
     desc: "Coupe, brushing et petite mèche anti-gravité. Les poils flottants sont offerts.", serve: { fun: 24, energy: 8 }, dur: 4, price: 8, cap: 2, mode: "sit", appeal: { r: 2, v: 1 } },
   secours: { name: "Centre de Soins Céleste", short: "Soins", cat: "services", w: 2, h: 2, cost: 300, upkeep: 3, tier: 2.1, zmax: 72,
     desc: "Soigne les incidents, réduit les coups et redonne le moral. Des pansements en nuage et un thermomètre toujours rassurant.", serve: { energy: 38, fun: 8 }, care: { hit: 30 }, dur: 4, price: 0, cap: 2, mode: "enter", light: { r: 70, c: "#ff8a8a", a: .35 } },
-  recharge: { name: 'Borne de Recharge Céleste', short: 'Recharge', cat: 'services', w: 1, h: 1, cost: 220, upkeep: 2, tier: 1.8, zmax: 76,
+  recharge: { name: 'Borne de Recharge Céleste', short: 'Recharge', cat: 'services', w: 1, h: 1, cost: 220, upkeep: 2, tier: 1, zmax: 76,
     desc: "Une borne céleste qui rend de l’énergie et recharge la magie des créatures fatiguées.", serve: { energy: 58, magic: 30 }, recharge: true, dur: 4, price: 0, cap: 2, mode: 'stand', light: { r: 80, c: '#bff2ff', a: .4 } },
-  jardin_medicinal: { name: 'Jardin Médicinal Céleste', short: 'Jardin médical', cat: 'services', w: 2, h: 2, cost: 340, upkeep: 3, tier: 2.3, zmax: 64,
+  jardin_medicinal: { name: 'Jardin Médicinal Céleste', short: 'Jardin médical', cat: 'services', w: 2, h: 2, cost: 340, upkeep: 3, tier: 1, zmax: 64,
     desc: "Des plantes soignantes qui apaisent les incidents et soignent doucement les créatures proches.", serve: { magic: 26, fun: 12 }, care: { hit: 18 }, heal: { radius: 3.4, rate: .8 }, dur: 5, price: 0, cap: 3, mode: 'stand', appeal: { r: 3, v: 2 }, light: { r: 90, c: '#9de8d0', a: .4 } },
   jardin_magique: { name: 'Jardin des Fées', short: 'Jardin féerique', cat: 'deco', w: 2, h: 2, cost: 420, upkeep: 3, tier: 2.2, zmax: 64,
     desc: 'Un jardin de fleurs lumineuses qui recharge la magie et apaise les âmes fatiguées.', serve: { magic: 38, fun: 20, hydration: 12 }, dur: 5, price: 3, cap: 3, mode: 'stand', appeal: { r: 4, v: 3 }, light: { r: 100, c: '#f4c7ff', a: .45 } },
@@ -2501,18 +2501,13 @@ function v2DetailPass(b, st) {
     case 'flowers':
     case 'garden':
       for (let i = 0; i < 3; i++) { const a = T * .8 + i * 2; circ(cx + Math.cos(a) * 20, cy - 18 + Math.sin(a) * 8, 2, ['#ff9ec8', '#ffd23f', '#c9f7ff'][i], .7); } break;
-    case 'fountain':
-      for (let i = 0; i < 4; i++) star5(cx - 24 + i * 16, cy - 48 - Math.sin(T * 2 + i) * 5, 2.5, 1.1, st.accent, .7, T + i); break;
-    case 'statue':
-      poly([[cx - 12, cy + 4], [cx + 12, cy + 4], [cx + 10, cy - 5], [cx - 10, cy - 5]], st.trim, 1.2); star5(cx + 25, cy - 65, 5, 2, st.accent, 1, T * .3); break;
-    case 'bench': {
-      const [bx, by] = P(b.x + .5, b.y + .55, 28); blob(bx, by, 13, 4, st.accent, 1.2); break;
-    }
+    case 'fountain': break;
+    case 'statue': break;
+    case 'bench': break;
     case 'bin': {
       const [bx, by] = P(b.x + .5, b.y + .5, 23); seg(bx - 5, by - 5, bx + 5, by - 5, 2, st.trim); break;
     }
-    case 'lamp':
-      for (let i = 0; i < 4; i++) { const a = T * (.9 + i * .17) + i * 1.9; circ(cx + Math.cos(a) * 12, cy - 65 + Math.sin(a * 1.4) * 8, 1.5, lit ? '#fff' : st.accent, 0); } break;
+    case 'lamp': break;
     case 'yurt':
       for (let i = 0; i < 3; i++) { const [bx, by] = P(b.x + 1, b.y + 1, 15 + i * 12); ctx.beginPath(); ctx.ellipse(bx, by, .9 * HW * 1.414, .9 * HH * 1.414, 0, 0, Math.PI); ctx.lineWidth = 2; ctx.strokeStyle = i % 2 ? st.roof : st.accent; ctx.stroke(); } star5(cx, cy - 82, 6, 2.5, st.accent, 1.2, T * .3); break;
     case 'greenhouse':
@@ -2621,20 +2616,88 @@ function v2Garden(b, st) {
   v2Flowers(b, st); const x = b.x, y = b.y; for (let i = 0; i < 5; i++) { const [rx, ry] = P(x + .3 + i * .3, y + 1.65, 3); blob(rx, ry, 5, 3, i % 2 ? st.accent : '#c9c0dc', 1.4); } const [bx, by] = P(x + .3, y + 1.7, 0); seg(bx, by, bx, by - 30, 3, st.roof); seg(bx, by - 15, bx + 8, by - 18, 2.5, st.roof);
 }
 function v2Fountain(b, st) {
-  const cx = b.x + 1, cy = b.y + 1, [sx, sy] = P(cx, cy, 0); v2Base(b, st.trim); cyl(cx, cy, .9, 0, 12, st.wall, 2.4, shade(st.wall, .2)); const [wx, wy] = P(cx, cy, 11); blob(wx, wy, 47, 23, lg(wx - 40, wy - 18, wx + 40, wy + 20, [st.roof, '#4fc0f0']), 2); cyl(cx, cy, .2, 11, 36, st.wall, 2.2, st.trim); cyl(cx, cy, .5, 30, 38, st.wall, 2.2, st.roof); cyl(cx, cy, .14, 38, 56, st.wall, 2, st.trim);
-  const [ax, ay] = P(cx, cy, 56); for (let k = 0; k < 9; k++) { const th = k / 9 * TAU + .3, ph = (T * .85 + k * .111) % 1, d = .78 * ph, z = 56 + 34 * ph - 78 * ph * ph, [px, py] = P(cx + Math.cos(th) * d, cy + Math.sin(th) * d, z); circ(px, py, 2, st.accent, 1); } light(ax, ay, 60, st.roof, .25);
+  const cx = b.x + 1, cy = b.y + 1, [wx, wy] = P(cx, cy, 9), lit = NIGHT > .3;
+  v2Base(b, st.trim);
+  cyl(cx, cy, .92, 0, 9, '#b8b0c8', 2.5, '#e8e0f0');
+  blob(wx, wy, 60, 29, st.wall, 2.4);
+  blob(wx, wy - 2, 51, 23, lg(wx - 45, wy - 20, wx + 45, wy + 20, [st.roof, '#4fc0f0', '#d8f6ff']), 1.8);
+  for (let i = 0; i < 4; i++) { const a = i / 4 * TAU + .4; blob(wx + Math.cos(a) * 31, wy + Math.sin(a) * 13, 8, 2.5, 'rgba(255,255,255,.45)', 0); }
+  cyl(cx, cy, .18, 9, 29, st.wall, 2, '#e8e0f0');
+  cyl(cx, cy, .48, 27, 33, st.wall, 2.2, st.roof);
+  const [mx, my] = P(cx, cy, 33); blob(mx, my, 25, 11, lg(mx - 22, my - 8, mx + 22, my + 8, [st.roof, '#d8f6ff']), 1.5);
+  cyl(cx, cy, .1, 33, 43, st.wall, 1.8, st.trim);
+  cyl(cx, cy, .28, 41, 45, st.wall, 1.8, st.roof);
+  const [tx, ty] = P(cx, cy, 45); blob(tx, ty, 15, 7, st.roof, 1.5);
+  seg(tx, ty, tx, ty - 12, 2, st.wall); star5(tx, ty - 17, 5, 2, st.accent, 1.2, T * .25);
+  for (let k = 0; k < 4; k++) {
+    const a = k / 4 * TAU + .3, ex = wx + Math.cos(a) * 45, ey = wy + Math.sin(a) * 20, sx = mx + Math.cos(a) * 12, sy = my - 3, qx = (sx + ex) / 2, qy = Math.min(sy, ey) - 25;
+    ctx.beginPath(); ctx.moveTo(sx, sy); ctx.quadraticCurveTo(qx, qy, ex, ey); ctx.lineWidth = 1.5; ctx.strokeStyle = 'rgba(191,242,255,.8)'; ctx.stroke();
+    for (let j = 0; j < 3; j++) {
+      const ph = (T * .7 + k * .17 + j * .33) % 1, u = 1 - ph, px = u * u * sx + 2 * u * ph * qx + ph * ph * ex, py = u * u * sy + 2 * u * ph * qy + ph * ph * ey;
+      circ(px, py, 1.8, st.accent, 0);
+    }
+  }
+  blob(wx - 28, wy + 5, 8, 3, '#79e06a', 1); circ(wx - 28, wy + 2, 2.2, '#ff8fb8', .8);
+  blob(wx + 27, wy - 4, 7, 3, '#9ad36a', 1); circ(wx + 27, wy - 7, 2, '#fff6a8', .8);
+  if (lit) light(wx, wy - 5, 90, st.roof, .35);
 }
 function v2Statue(b, st) {
-  const cx = b.x + 1, cy = b.y + 1, [bx, by] = P(cx, cy, 12); v2Base(b, st.wall); box(b.x + .28, b.y + .28, 1.44, 1.44, 0, 12, st.wall, 2.4); blob(bx - 2, by - 28, 42, 28, lg(bx - 30, by - 60, bx + 20, by, [st.trim, st.roof, '#ffb81f']), 2.8); circ(bx - 28, by - 64, 20, st.roof, 2.6); blob(bx - 48, by - 58, 14, 7, st.accent, 2.2); circ(bx - 28, by - 69, 6, '#fff', 1.8); circ(bx - 30, by - 69, 3, OUT, 0); poly([[bx - 42, by - 80], [bx - 38, by - 94], [bx - 33, by - 84], [bx - 28, by - 98], [bx - 23, by - 84], [bx - 18, by - 94], [bx - 14, by - 80]], st.accent, 2); star5(bx + 24, by - 72, 6, 2.5, st.accent, 1.4, T * .3);
+  const cx = b.x + 1, cy = b.y + 1, [bx, by] = P(cx, cy, 18), lit = NIGHT > .3, Y = b.y + 1.82;
+  v2Base(b, st.trim);
+  box(b.x + .25, b.y + .25, 1.5, 1.5, 0, 10, '#b8b0c8', 2.5);
+  box(b.x + .18, b.y + .18, 1.64, 1.64, 10, 15, st.wall, 2.5);
+  box(b.x + .32, b.y + .32, 1.36, 1.36, 15, 18, shade(st.wall, .18), 2);
+  poly(fL(b.x + .55, b.x + 1.45, Y, 4, 12), st.trim, 1.5);
+  const [px, py] = P(cx, Y, 8); ctx.font = `700 8px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = st.accent; ctx.fillText('CANARD', px, py);
+  const foot = ox => { const [fx, fy] = P(cx, cy + .12, 18); blob(fx + ox, fy, 9, 3.5, st.accent, 1.4); for (let i = -1; i <= 1; i++) seg(fx + ox + i * 4, fy + 1, fx + ox + i * 5, fy + 5, 1.2, st.accent); };
+  foot(-14); foot(14);
+  poly([[bx + 25, by - 42], [bx + 52, by - 54], [bx + 43, by - 30], [bx + 25, by - 28]], st.roof, 2.4);
+  blob(bx, by - 38, 43, 27, lg(bx - 35, by - 62, bx + 30, by - 15, [st.trim, st.roof, '#ffb81f']), 2.8);
+  poly([[bx - 30, by - 48], [bx - 12, by - 52], [bx - 8, by - 78], [bx - 28, by - 82]], st.roof, 2.4);
+  blob(bx + 7, by - 38, 25, 16, shade(st.roof, -.12), 2);
+  for (let i = 0; i < 3; i++) seg(bx - 5 + i * 7, by - 45 + i * 5, bx + 20 + i * 3, by - 34 + i * 4, 1.2, shade(st.roof, -.3));
+  circ(bx - 25, by - 80, 21, st.roof, 2.6);
+  blob(bx - 48, by - 76, 17, 7, st.accent, 2);
+  poly([[bx - 64, by - 76], [bx - 43, by - 83], [bx - 43, by - 69]], st.accent, 1.8);
+  circ(bx - 30, by - 86, 5, '#fff', 1.4); circ(bx - 31, by - 86, 2.2, OUT, 0); circ(bx - 32, by - 88, 1.2, '#fff', 0);
+  circ(bx - 31, by - 89, 6, 'rgba(255,255,255,.35)', 0);
+  star5(px + 28, py, 3, 1.3, st.accent, .8, T * .2);
+  if (lit) light(bx, by - 50, 80, st.roof, .25);
 }
 function v2Bench(b, st) {
-  const x = b.x, y = b.y; v2Base(b, st.trim); box(x + .14, y + .4, .09, .24, 0, 9, st.accent, 1.8); box(x + .77, y + .4, .09, .24, 0, 9, st.accent, 1.8); box(x + .1, y + .38, .8, .08, 11, 27, st.roof, 2); box(x + .1, y + .38, .8, .3, 8, 12, st.wall, 2.2); planksL(x + .1, x + .9, y + .68, 8, 12, 2);
+  const x = b.x + .08, y = b.y + .12, w = .84, h = .72;
+  v2Base(b, st.trim);
+  [[x + .16, y + .22], [x + w - .16, y + .22], [x + .16, y + .58], [x + w - .16, y + .58]].forEach(([px, py]) => { const [lx, ly] = P(px, py, 0); seg(lx, ly, lx, ly - 11, 3, OUT); seg(lx, ly, lx, ly - 11, 1.4, st.accent); });
+  box(x + .08, y + .16, w - .16, .09, 14, 31, st.roof, 2);
+  for (let i = 0; i < 3; i++) { const z = 18 + i * 5, a = P(x + .12, y + .25, z), c = P(x + w - .12, y + .25, z); seg(a[0], a[1], c[0], c[1], 1.4, st.wall); }
+  box(x + .06, y + .28, w - .12, h - .36, 10, 15, st.wall, 2.2);
+  planksL(x + .06, x + w - .06, y + .64, 10, 15, 3, 'rgba(80,45,70,.25)');
+  [x + .06, x + w - .06].forEach(px => { const a = P(px, y + .25, 15), c = P(px, y + .25, 23), d = P(px, y + .62, 22); seg(a[0], a[1], c[0], c[1], 2, OUT); seg(a[0], a[1], c[0], c[1], 1, st.accent); seg(c[0], c[1], d[0], d[1], 2, OUT); seg(c[0], c[1], d[0], d[1], 1, st.accent); });
+  const [cx, cy] = P(x + w / 2, y + .48, 16); blob(cx, cy, 18, 5, st.accent, 1.2);
+  const [hx, hy] = P(x + w / 2, y + .25, 26); heart(hx, hy, 3, st.trim, .8);
 }
 function v2Bin(b, st) {
   const cx = b.x + .5, cy = b.y + .5, [sx, sy] = P(cx, cy, 0); v2Base(b, st.trim); cyl(cx, cy, .3, 0, 21, st.wall, 2.4, st.roof); blob(sx, sy - 22, 13, 6, st.roof, 2); [[-6, -30], [6, -30]].forEach(([ex, ey]) => { circ(sx + ex, sy + ey, 5, '#fff', 1.8); circ(sx + ex, sy + ey + 1, 2.2, OUT, 0); }); poly([[sx - 10, sy - 37], [sx - 1, sy - 34], [sx - 10, sy - 33]], st.wall, 0); circ(sx + 13, sy - 20, 5, st.accent, 1.4);
 }
 function v2Lamp(b, st) {
-  const cx = b.x + .5, cy = b.y + .5, [sx, sy] = P(cx, cy, 0); v2Base(b, st.trim); blob(sx, sy, 9, 4, st.wall, 2); poly([[sx - 3, sy - 1], [sx + 3, sy - 1], [sx + 2, sy - 56], [sx - 2, sy - 56]], st.wall, 2); poly([[sx - 7, sy - 56], [sx + 7, sy - 56], [sx + 9, sy - 74], [sx - 9, sy - 74]], NIGHT > .3 ? '#fff0a8' : st.trim, 2.2); poly([[sx - 11, sy - 74], [sx + 11, sy - 74], [sx, sy - 83]], st.wall, 2); for (let i = 0; i < 5; i++) { const a = T * (.9 + i * .17) + i * 1.9; circ(sx + Math.cos(a) * 5, sy - 65 + Math.sin(a * 1.4) * 6, 1.3, st.accent, 0); } light(sx, sy - 65, 150, st.roof, .72);
+  const cx = b.x + .5, cy = b.y + .5, [sx, sy] = P(cx, cy, 0), lit = NIGHT > .3;
+  v2Base(b, st.trim);
+  cyl(cx, cy, .16, 0, 5, st.wall, 2, st.trim);
+  poly([[sx - 4, sy - 4], [sx + 4, sy - 4], [sx + 2, sy - 58], [sx - 2, sy - 58]], st.wall, 2);
+  seg(sx, sy - 8, sx, sy - 56, 1, st.trim);
+  [18, 42].forEach(z => { const [bx, by] = P(cx, cy, z); seg(bx - 4, by, bx + 4, by, 2, st.roof); });
+  seg(sx - 20, sy - 58, sx + 20, sy - 58, 3, OUT); seg(sx - 20, sy - 58, sx + 20, sy - 58, 1.4, st.roof);
+  seg(sx, sy - 58, sx, sy - 68, 2, OUT); circ(sx, sy - 70, 4, st.roof, 1.5);
+  [-18, 18].forEach((ox, i) => {
+    const lx = sx + ox, top = sy - 58, bottom = sy - 34;
+    seg(lx, top, lx, bottom - 10, 1.5, OUT);
+    poly([[lx - 7, bottom - 10], [lx + 7, bottom - 10], [lx + 5, bottom - 5], [lx - 5, bottom - 5]], st.wall, 1.5);
+    poly([[lx - 6, bottom - 5], [lx + 6, bottom - 5], [lx + 8, bottom + 12], [lx - 8, bottom + 12]], lit ? '#fff0a8' : st.trim, 1.8);
+    seg(lx, bottom - 5, lx, bottom + 12, 1, OUT); poly([[lx - 9, bottom + 12], [lx + 9, bottom + 12], [lx + 6, bottom + 16], [lx - 6, bottom + 16]], st.wall, 1.4);
+    circ(lx, bottom + 3, 2, lit ? '#fff' : '#d7f1ff', 0);
+    if (lit) light(lx, bottom + 3, 100, st.roof, .55);
+    for (let k = 0; k < 3; k++) { const a = T * (.9 + k * .17) + i * 1.9 + k * 2; circ(lx + Math.cos(a) * 12, bottom + Math.sin(a * 1.4) * 7, 1.2, st.accent, 0); }
+  });
 }
 function v2Yurt(b, st) {
   const cx = b.x + 1, cy = b.y + 1, [tx, ty] = P(cx, cy, 0); v2Base(b, st.trim); cyl(cx, cy, .9, 0, 48, st.wall, 2.6, shade(st.wall, .2)); const [bx, by] = P(cx, cy, 48); for (let i = 0; i < 8; i++) { const a0 = i / 8 * TAU, a1 = (i + 1) / 8 * TAU, r = .95 * HW * 1.414, ry = .95 * HH * 1.414; ctx.beginPath(); ctx.moveTo(bx, by - 25); ctx.lineTo(bx + Math.cos(a0) * r, by + Math.sin(a0) * ry); ctx.lineTo(bx + Math.cos(a1) * r, by + Math.sin(a1) * ry); ctx.closePath(); ctx.fillStyle = i % 2 ? st.roof : shade(st.roof, .18); ctx.fill(); ctx.lineWidth = 1.4; ctx.strokeStyle = OUT; ctx.stroke(); } const [dx, dy] = P(cx, cy + .85, 0); poly([[dx - 10, dy], [dx + 10, dy], [dx + 8, dy - 25], [dx - 8, dy - 25]], '#5a3a1a', 2); smoke(tx + 10, ty - 75, 4, '#e8e0f0', 35, 5); light(tx, ty - 25, 130, st.accent, .5);
@@ -2717,35 +2780,44 @@ function v2Treehouse(b, st) {
   if (b.sleepers) zzz(tx + 6, ty - 116, 3);
 }
 function v2RoyalSuite(b, st) {
-  const x = b.x + .12, y = b.y + .12, w = (b.w || 2) - .24, h = (b.h || 2) - .24;
-  const cx = x + w / 2, cy = y + h / 2, [tx, ty] = P(cx, cy, 0), body = 42, lit = NIGHT > .3, Y = y + h - .08, X = x + w - .08;
+  const x = b.x + .1, y = b.y + .1, w = (b.w || 2) - .2, h = (b.h || 2) - .2, cx = x + w / 2, cy = y + h / 2;
+  const [tx, ty] = P(cx, cy, 0), body = 44, lit = NIGHT > .3, Y = y + h - .06, X = x + w - .06;
   v2Base(b, st.trim);
-  v2Cloud(tx - 42, ty + 4, 15, '#f6f2ff'); v2Cloud(tx + 42, ty + 4, 15, '#fff0f8');
-  box(x + .08, y + .08, w - .16, h - .16, 0, body, st.wall, 2.7);
-  box(x + .04, y + .04, w - .08, h - .08, 0, 5, st.accent, 2);
-  poly([P(x + .25, Y, 5), P(x + .57, Y, 5), P(x + .57, Y, 31), P(x + .41, Y, 38), P(x + .25, Y, 31)], st.accent, 2.4);
-  fcircL(Y, x + .51, 17, 1.8, '#fff6c8', 0);
-  star5(...P(x + .41, Y, 23), 4, 2, '#fff', 1.1);
-  v2WindowL(x + w * .53, x + w - .22, Y, 15, 35, lit);
-  v2WindowR(X, y + .22, y + h * .58, 15, 35, lit);
+  v2Cloud(tx - 48, ty + 8, 15, '#f6f2ff'); v2Cloud(tx + 48, ty + 8, 15, '#fff0f8'); v2Cloud(tx, ty + 17, 18, '#fff');
+  const tower = (px, py) => {
+    cyl(px, py, .22, 0, 56, shade(st.wall, -.06), 2.2, st.trim);
+    const [dx, dy] = P(px, py, 56); v2Dome(px, py, 56, 19, st, false);
+    const [bx, by] = P(px, py, 42); seg(bx - 13, by, bx + 13, by, 2, st.accent);
+    seg(dx, dy - 19, dx, dy - 29, 1.8, st.accent); star5(dx, dy - 33, 4, 1.8, st.accent, 1, T * .2);
+  };
+  tower(x + .25, y + .25); tower(x + w - .25, y + .25);
+  box(x + .12, y + .18, w - .24, h - .3, 0, body, st.wall, 2.7);
+  box(x + .08, y + .14, w - .16, h - .22, 0, 5, st.accent, 2);
+  planksL(x + .12, x + w - .12, Y, 5, body, 6, 'rgba(255,180,220,.28)'); planksR(X, y + .18, y + h - .12, 5, body, 6, 'rgba(255,180,220,.32)');
   [x + .16, x + w - .16].forEach(px => { const a = P(px, Y, 5), c = P(px, Y, body); seg(a[0], a[1], c[0], c[1], 2.2, st.accent); });
-  box(x + .02, y + h - .02, w - .04, .22, 28, 32, st.trim, 1.8);
-  const balconyY = y + h + .2;
-  for (let i = 0; i < 6; i++) { const px = x + .08 + i * (w - .16) / 5, a = P(px, balconyY, 32), c = P(px, balconyY, 43); seg(a[0], a[1], c[0], c[1], 1.5, st.accent); }
-  seg(...P(x + .08, balconyY, 43).concat(P(x + w - .08, balconyY, 43)), 2, st.accent);
-  [x + .18, x + w - .18].forEach(px => { const a = P(px, balconyY, 28), c = P(px, Y, 18); seg(a[0], a[1], c[0], c[1], 1.8, st.accent); });
-  cyl(cx, cy, .62, body, body + 7, shade(st.wall, -.08), 2.2, st.trim);
-  const domeR = Math.min(36, w * 18); v2Dome(cx, cy, body + 7, domeR, st, false);
-  const [dx, dy] = P(cx, cy, body + 7);
-  v2Cloud(dx - domeR * .65, dy + 3, 10, '#fff0f8'); v2Cloud(dx + domeR * .65, dy + 3, 10, '#f6f2ff');
-  seg(dx, dy - domeR, dx, dy - domeR - 12, 2, st.accent);
-  star5(dx, dy - domeR - 19, 9, 4, st.accent, 1.8, Math.sin(T) * .1);
-  v2Sign('ROYALE', cx, Y, body - 3, st.trim, st.accent, 7);
-  for (let i = 0; i < 3; i++) {
-    const a = T * .45 + i * TAU / 3, sx = dx + Math.cos(a) * (domeR + 10), sy = dy - domeR * .55 + Math.sin(a) * 12;
-    ctx.globalAlpha = .45 + .35 * Math.sin(T * 2 + i); star5(sx, sy, 3.5, 1.5, '#fff6a8', .8, a); ctx.globalAlpha = 1;
-  }
-  if (lit) { light(tx, ty - 40, 170, '#ffd37a', .52); light(dx, dy - domeR * .5, 80, '#ff9ec8', .35); }
+  poly([P(x + .68, Y, 5), P(x + 1.32, Y, 5), P(x + 1.32, Y, 29), P(x + 1.22, Y, 36), P(x + 1, Y, 40), P(x + .78, Y, 36), P(x + .68, Y, 29)], st.accent, 2.4);
+  poly([P(x + .76, Y, 5), P(x + 1.24, Y, 5), P(x + 1.24, Y, 28), P(x + 1.16, Y, 33), P(x + 1, Y, 36), P(x + .84, Y, 33), P(x + .76, Y, 28)], '#6b4a7a', 2);
+  seg(...P(x + 1, Y, 5).concat(P(x + 1, Y, 34)), 1.4, st.accent); fcircL(Y, x + 1.14, 18, 1.6, '#fff6c8', 0); fcircL(Y, x + .86, 18, 1.6, '#fff6c8', 0);
+  v2WindowL(x + .28, x + .58, Y, 15, 34, lit); v2WindowL(x + 1.42, x + w - .18, Y, 15, 34, lit);
+  v2WindowR(X, y + .3, y + .72, 15, 34, lit); v2WindowR(X, y + .92, y + h - .28, 15, 34, lit);
+  box(x + .04, y + h - .02, w - .08, .2, 27, 31, st.trim, 1.8);
+  const balconyY = y + h + .18;
+  [[x + .08, x + .62], [x + 1.38, x + w - .08]].forEach(([x0, x1]) => {
+    for (let i = 0; i < 3; i++) { const px = lerp(x0, x1, i / 2), a = P(px, balconyY, 31), c = P(px, balconyY, 41); seg(a[0], a[1], c[0], c[1], 1.5, st.accent); }
+    seg(...P(x0, balconyY, 41).concat(P(x1, balconyY, 41)), 2, st.accent);
+  });
+  [x + .12, x + w - .12].forEach(px => { const a = P(px, balconyY, 27), c = P(px, Y, 17); seg(a[0], a[1], c[0], c[1], 1.8, st.accent); });
+  cyl(cx, cy, .68, body, body + 7, shade(st.wall, -.08), 2.2, st.trim);
+  const [dx, dy] = P(cx, cy, body + 7), r = Math.min(42, w * 21); v2Dome(cx, cy, body + 7, r, st, false);
+  seg(dx - r, dy, dx + r, dy, 2, st.accent);
+  for (let i = 1; i < 5; i++) { const a = Math.PI + i * Math.PI / 5; seg(dx, dy - r, dx + Math.cos(a) * r, dy + Math.sin(a) * r, .8, 'rgba(255,210,63,.55)'); }
+  v2Cloud(dx - r * .72, dy + 3, 10, '#fff0f8'); v2Cloud(dx + r * .72, dy + 3, 10, '#f6f2ff');
+  seg(dx, dy - r, dx, dy - r - 17, 2, st.accent); star5(dx, dy - r - 24, 9, 4, st.accent, 1.8, Math.sin(T) * .1);
+  const [sx, sy] = P(cx, Y, 39); poly([[sx - 30, sy - 10], [sx + 30, sy - 10], [sx + 30, sy + 5], [sx - 30, sy + 5]], st.trim, 1.5); ctx.font = `700 8px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = st.accent; ctx.fillText('ROYALE', sx, sy - 3);
+  box(x + .72, y + h - .02, .56, .16, 0, 4, st.trim, 1.4); box(x + .66, y + h + .12, .68, .16, 0, 7, st.wall, 1.4);
+  [x + .3, x + w - .3].forEach(px => { const [lx, ly] = P(px, Y, 32); seg(lx, ly, lx, ly - 9, 1.5, OUT); blob(lx, ly - 13, 4, 5, lit ? '#fff0a8' : st.trim, 1.2); if (lit) light(lx, ly - 13, 35, '#ffd37a', .35); });
+  for (let i = 0; i < 3; i++) { const a = T * .45 + i * TAU / 3, px = dx + Math.cos(a) * (r + 10), py = dy - r * .55 + Math.sin(a) * 12; ctx.globalAlpha = .45 + .35 * Math.sin(T * 2 + i); star5(px, py, 3.5, 1.5, '#fff6a8', .8, a); ctx.globalAlpha = 1; }
+  if (lit) { light(tx, ty - 40, 170, '#ffd37a', .52); light(dx, dy - r * .5, 80, '#ff9ec8', .35); }
   if (b.sleepers) zzz(tx + 20, ty - 100, 3);
 }
 function v2CarnivoreSerre(b, st) {
@@ -2790,32 +2862,30 @@ function v2CarnivoreSerre(b, st) {
   if (lit) light(tx, ty - 30, 80, '#9ad36a', .38);
 }
 function v2IceCreamTruck(b, st) {
-  const x = b.x + .03, y = b.y + .16, w = .94, h = .68, Y = y + h, X = x + w, body = 38, lit = NIGHT > .3;
+  const x = b.x + .06, y = b.y + .14, w = (b.w || 2) - .12, h = .72, Y = y + h, X = x + w, cargoW = Math.max(.55, w - .68), cabinX = x + .02 + cargoW, cabinW = Math.max(.28, w - cargoW - .16), lit = NIGHT > .3;
   v2Base(b, st.trim);
-  box(x, y, w, h, 4, 10, '#4b3678', 2.2);
-  const wheel = (wx, wy, back) => { const [rx, ry] = P(wx, wy, 8); blob(rx, ry, back ? 7 : 9, back ? 4 : 6, '#2a2d3f', 2); blob(rx, ry, 3.5, 2.5, '#b8a8d0', 1.1); circ(rx, ry, 1.3, '#fff0d8', 0); };
-  wheel(x + .18, y + .02, true); wheel(X - .18, y + .02, true); wheel(x + .18, Y - .02, false); wheel(X - .18, Y - .02, false);
-  box(x, y, .58, h, 10, body, st.wall, 2.4); box(x + .56, y + .02, w - .56, h - .04, 10, 31, st.roof, 2.3);
-  box(X - .12, y + .06, .12, h - .12, 10, 20, shade(st.roof, .2), 2);
-  poly(fL(x + .07, x + .49, Y, 16, 33), lit ? '#ffe08a' : '#bff2ff', 2);
-  const [wx0, wy0] = P(x + .28, Y, 16), [wx1, wy1] = P(x + .28, Y, 33); seg(wx0, wy0, wx1, wy1, 1.1, OUT);
-  box(x + .06, Y + .02, .46, .12, 11, 16, st.trim, 1.6);
-  poly(fR(X, y + .08, Y - .08, 18, 29), '#bff2ff', 1.8);
-  poly(fR(x + .56, y + .08, Y - .08, 17, 29), lit ? '#ffe08a' : '#d8f6ff', 1.6);
-  for (let i = 0; i < 6; i++) {
-    const xa = x + .02 + i * .09, xb = x + .02 + (i + 1) * .09;
-    poly([P(xa, Y + .16, 35), P(xb, Y + .16, 35), P(xb, Y + .02, 43), P(xa, Y + .02, 43)], i % 2 ? st.trim : st.accent, 1.2);
+  box(x, y, w, h, 5, 12, '#4b3678', 2.2);
+  const wheel = (wx, wy, back) => { const [rx, ry] = P(wx, wy, 9); blob(rx, ry, back ? 8 : 10, back ? 5 : 7, '#2a2d3f', 2); blob(rx, ry, 4, 3, '#b8a8d0', 1.1); circ(rx, ry, 1.4, '#fff0d8', 0); };
+  wheel(x + .32, y + .02, true); wheel(X - .32, y + .02, true); wheel(x + .32, Y - .02, false); wheel(X - .32, Y - .02, false);
+  box(x + .02, y, cargoW, h, 12, 47, st.wall, 2.4); box(cabinX, y + .02, cabinW, h - .04, 12, 35, st.roof, 2.3); box(X - .16, y + .06, .16, h - .12, 10, 23, shade(st.roof, .2), 2);
+  poly(fL(x + .14, x + cargoW - .12, Y, 17, 42), lit ? '#ffe08a' : '#bff2ff', 2);
+  const [wx0, wy0] = P(x + cargoW * .5, Y, 17), [wx1, wy1] = P(x + cargoW * .5, Y, 42); seg(wx0, wy0, wx1, wy1, 1.1, OUT);
+  box(x + .12, Y + .02, cargoW - .24, .12, 11, 16, st.trim, 1.6);
+  poly(fL(cabinX + .06, cabinX + cabinW - .06, Y - .02, 21, 32), '#bff2ff', 1.8); poly(fR(X, y + .08, Y - .08, 20, 31), '#bff2ff', 1.8);
+  for (let i = 0; i < 7; i++) {
+    const xa = lerp(x + .06, x + cargoW - .06, i / 7), xb = lerp(x + .06, x + cargoW - .06, (i + 1) / 7);
+    poly([P(xa, Y + .16, 43), P(xb, Y + .16, 43), P(xb, Y + .02, 53), P(xa, Y + .02, 53)], i % 2 ? st.trim : st.accent, 1.2);
   }
-  [x + .03, x + .53].forEach(px => { const a = P(px, Y + .14, 16), c = P(px, Y + .14, 35); seg(a[0], a[1], c[0], c[1], 1.5, OUT); });
-  v2Sign('GLACE', x + .28, Y, 48, st.trim, st.accent, 7);
-  const [cx, cy] = P(x + .76, y + h / 2, 34);
+  [x + .08, x + cargoW - .08].forEach(px => { const a = P(px, Y + .14, 16), c = P(px, Y + .14, 43); seg(a[0], a[1], c[0], c[1], 1.5, OUT); });
+  v2Sign('GLACE', x + cargoW * .52, Y, 61, st.trim, st.accent, 8);
+  const [cx, cy] = P(cabinX + cabinW / 2, y + h / 2, 36);
   blob(cx, cy + 1, 10, 3, shade(st.roof, -.25), 1.4);
-  poly([[cx - 9, cy - 18], [cx + 9, cy - 18], [cx, cy]], '#f0b96a', 2);
-  seg(cx - 4, cy - 15, cx + 3, cy - 3, 1, '#b9772e'); seg(cx + 4, cy - 15, cx - 3, cy - 3, 1, '#b9772e');
-  circ(cx, cy - 27, 10, '#8ff0d0', 1.8); circ(cx, cy - 38, 9, '#ff9ac7', 1.8); circ(cx, cy - 48, 7.5, '#fff0b8', 1.6);
-  circ(cx - 3, cy - 40, 2, 'rgba(255,255,255,.75)', 0); circ(cx + 2, cy - 56, 3, '#ff3d5e', 1.2); seg(cx + 2, cy - 59, cx + 5, cy - 63, 1.2, '#3aa44d');
+  poly([[cx - 9, cy - 18], [cx + 9, cy - 18], [cx, cy]], '#f0b96a', 2); seg(cx - 4, cy - 15, cx + 3, cy - 3, 1, '#b9772e'); seg(cx + 4, cy - 15, cx - 3, cy - 3, 1, '#b9772e');
+  circ(cx, cy - 27, 10, '#8ff0d0', 1.8); circ(cx, cy - 38, 9, '#ff9ac7', 1.8); circ(cx, cy - 48, 7.5, '#fff0b8', 1.6); circ(cx - 3, cy - 40, 2, 'rgba(255,255,255,.75)', 0);
+  circ(cx + 2, cy - 56, 3, '#ff3d5e', 1.2); seg(cx + 2, cy - 59, cx + 5, cy - 63, 1.2, '#3aa44d');
   [y + .12, Y - .12].forEach(wy => { const [hx, hy] = P(X, wy, 14); circ(hx, hy, 3, lit ? '#fff6a8' : '#d8f6ff', 1.2); });
   const [bx, by] = P(X + .02, y + h / 2, 9); seg(bx, by - 5, bx + 5, by + 5, 2.5, '#d8d0ea');
+  for (let i = 0; i < 2; i++) { const [nx, ny] = P(x + .35 + i * .35, Y + .08, 17); poly([[nx - 4, ny - 8], [nx + 4, ny - 8], [nx, ny]], '#f0b96a', 1); circ(nx, ny - 11, 4, i ? '#ff9ac7' : '#8ff0d0', 1); }
   for (let i = 0; i < 3; i++) { const a = T * .7 + i * 2.1; star5(cx + Math.cos(a) * 17, cy - 30 + Math.sin(a) * 11, 2, 1, '#d8f6ff', .6, a); }
   if (lit) light(cx, cy - 25, 80, '#bff2ff', .42);
 }
@@ -4354,6 +4424,16 @@ function initWorld() {
   SCENERY.forEach(([t, x, y]) => { const b = addBuilding(t, x, y, FIXED[t]); b.var = (x * 7 + y * 3) % 6; });
 }
 function startNew() { S = newState(); initWorld(); SEL = null; parts.length = 0; }
+function savedBuildingSpot(type, x, y) {
+  if (canPlace(type, x, y) === true) return { x, y };
+  if (type !== 'glace') return null;
+  for (let r = 1; r <= 4; r++) for (let dx = -r; dx <= r; dx++) for (let dy = -r; dy <= r; dy++) {
+    if (Math.max(Math.abs(dx), Math.abs(dy)) !== r) continue;
+    const nx = x + dx, ny = y + dy;
+    if (canPlace(type, nx, ny) === true) return { x: nx, y: ny };
+  }
+  return null;
+}
 function startFrom(d) {
   if (!d || d.v !== 1 || !Array.isArray(d.buildings)) return startNew();
   S = newState(); initWorld();
@@ -4365,7 +4445,7 @@ function startFrom(d) {
   S.tradeCrystals = typeof d.tradeCrystals === 'number' && isFinite(d.tradeCrystals) ? Math.max(0, Math.round(d.tradeCrystals)) : Math.max(1, legacyCrystals);
   S.tradeCrystalProgress = typeof d.tradeCrystalProgress === 'number' && isFinite(d.tradeCrystalProgress) ? Math.max(0, Math.round(d.tradeCrystalProgress)) : 0;
   S.tradeDay = d.tradeDay || S.day; S.tradesToday = d.tradesToday || 0;
-  d.buildings.forEach(([t, x, y, l, v]) => { if (!BD[t] || canPlace(t, x, y) !== true) return; const b = addBuilding(t, x, y); b.lvl = clamp(l | 0, 1, 3); b.var = v | 0; b.born = -9; });
+  [...d.buildings].sort((a, b) => Number(a[0] === 'glace') - Number(b[0] === 'glace')).forEach(([t, x, y, l, v]) => { if (!BD[t]) return; const spot = savedBuildingSpot(t, x, y); if (!spot) return; const b = addBuilding(t, spot.x, spot.y); b.lvl = clamp(l | 0, 1, 3); b.var = v | 0; b.born = -9; });
   (d.staff || []).forEach(entry => { const kind = typeof entry === 'string' ? entry : entry && entry.kind; if (!STAFF[kind]) return; const member = makeStaff(kind); if (entry && typeof entry === 'object') { if (entry.name) member.name = String(entry.name).slice(0, 24); member.custom = normalizeCustom(entry.custom); member.custom.customized = !!(entry.custom && entry.custom.customized); } S.staff.push(member); });
   S.arrT = 4; SEL = null; parts.length = 0;
 }
