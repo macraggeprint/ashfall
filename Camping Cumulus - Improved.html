@@ -378,6 +378,11 @@ body.high-contrast #world { filter: contrast(1.18) saturate(1.1); }
 body.reduce-motion *, body.reduce-motion *::before, body.reduce-motion *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 @media (prefers-color-scheme: dark) { body.high-contrast { --ink: #fff; --line: #000; --muted: #e2d5f5; --panel: #21163a; --panel2: #3b2858; --btn: #2d1e47; --track: #171027; --good: #8ff0c8; --bad: #ff9fc0; --warn: #ffe08a; --info: #b7ccff; } }
 @media (max-width: 640px) { .customizer { grid-template-columns: 1fr; } .custom-preview { flex-direction: row; justify-content: center; } .custom-preview canvas { width: 90px; height: 90px; } .trade-offer { align-items: flex-start; flex-direction: column; } .trade-offer .btn { width: 100%; } }
+
+.reception-customizer{grid-template-columns:200px minmax(0,1fr)}
+.reception-preview{min-width:0}
+.reception-preview canvas{max-width:180px}
+.reception-choice{grid-column:1/-1;justify-content:center}
 </style>
 <div id="app"><canvas id="sky"></canvas><canvas id="world"></canvas></div>
 <script>
@@ -835,6 +840,14 @@ const CUSTOM_ACCESSORIES = [
   { id: 'scarf', name: 'Écharpe féerique' },
   { id: 'star', name: 'Étoile sur le front' },
 ];
+const DEFAULT_RECEPTION = { name: 'ACCUEIL', wall: '#ffd9a0', roof: '#35c4bb', sign: '#e0554f', decoration: 'fleurs' };
+const RECEPTION_DECORATIONS = [
+  { id: 'fleurs', name: 'Fleurs' },
+  { id: 'lanternes', name: 'Lanternes' },
+  { id: 'etoiles', name: 'Étoiles' },
+  { id: 'canard', name: 'Canard décoratif' },
+  { id: 'aucune', name: 'Aucune décoration' },
+];
 const TRADE_GOODS = {
   fleurs: { name: 'Fleur de nuage' },
   guimauves: { name: 'Guimauve étoilée' },
@@ -868,6 +881,7 @@ const QUESTS = [
   { id: 'q_4', text: 'Atteins 4 étoiles de réputation', quip: 'Les hiboux snobs commencent à te regarder. Avec condescendance.', rew: { n: 400, s: 4 }, chk: () => rating() >= 4, prog: () => [Math.min(4, +rating().toFixed(1)), 4] },
   { id: 'q_foodtruck', text: 'Fais rouler le Food Truck Comète', quip: 'Un vrai camion, des burgers fusée et un klaxon mélodieux.', rew: { n: 90, s: 1 }, chk: () => built('foodtruck') >= 1, prog: () => [Math.min(1, built('foodtruck')), 1] },
   { id: 'q_style', text: 'Personnalise un personnage', quip: 'Un nom, une couleur et une touche de magie : voilà un vrai style.', rew: { n: 50, s: 1 }, chk: () => S.stats.customized >= 1, prog: () => [Math.min(1, S.stats.customized), 1] },
+  { id: 'q_reception', text: 'Personnalise l’accueil du camping', quip: 'Une belle enseigne pour recevoir les voyageurs en style.', rew: { n: 60, s: 1 }, chk: () => S.stats.reception >= 1, prog: () => [Math.min(1, S.stats.reception), 1] },
   { id: 'q_troc', text: 'Réalise un troc à la Bourse aux nuages', quip: 'Une chaussette peut valoir plus qu’un trésor, paraît-il.', rew: { n: 70, s: 1 }, chk: () => S.stats.trades >= 1, prog: () => [Math.min(1, S.stats.trades), 1] },
   { id: 'q_access', text: 'Règle une option d’accessibilité', quip: 'Jouer confortablement, c’est aussi bien jouer.', rew: { n: 40 }, chk: () => S.stats.accessibility >= 1, prog: () => [Math.min(1, S.stats.accessibility), 1] },
   { id: 'q_incident', text: 'Résous un incident du camping', quip: 'Un feu, une tempête ou une fuite : à toi de choisir.', rew: { n: 80, s: 1 }, chk: () => S.stats.incidents >= 1, prog: () => [Math.min(1, S.stats.incidents), 1] },
@@ -2092,31 +2106,39 @@ ART.garage = b => {
 
 // ───────── Bâtiments fixes ─────────
 ART.accueil = b => {
-  const x = b.x, y = b.y, [tx, ty] = P(x + 1, y + 1, 0);
+  const x = b.x, y = b.y, [tx, ty] = P(x + 1, y + 1, 0), style = Object.assign({}, DEFAULT_RECEPTION, b.reception || (S && S.reception) || {});
   shadowAt(x + 1, y + 1, 1.1, 1.05);
-  box(x + .15, y + .15, 1.7, 1.45, 0, 34, '#ffd9a0');
+  box(x + .15, y + .15, 1.7, 1.45, 0, 34, style.wall);
   const Yf = y + 1.6, Xf = x + 1.85;
   planksL(x + .15, x + 1.85, Yf, 0, 34, 6, 'rgba(160,100,50,.28)'); planksR(Xf, y + .15, y + 1.6, 0, 34, 6, 'rgba(160,100,50,.35)');
-  poly([P(x + .4, Yf, 0), P(x + .85, Yf, 0), P(x + .85, Yf, 24), P(x + .62, Yf, 30), P(x + .4, Yf, 24)], '#b8733f', 2.2); fcircL(Yf, x + .78, 12, 1.5, '#ffd36b', 0);
+  poly([P(x + .4, Yf, 0), P(x + .85, Yf, 0), P(x + .85, Yf, 24), P(x + .62, Yf, 30), P(x + .4, Yf, 24)], shade(style.wall, -.35), 2.2); fcircL(Yf, x + .78, 12, 1.5, '#ffd36b', 0);
   poly(fL(x + 1.1, x + 1.7, Yf, 11, 28), NIGHT > .3 ? '#ffe08a' : '#a8e4ff', 2.4); seg(...P(x + 1.4, Yf, 11).concat(P(x + 1.4, Yf, 28)), 1.6);
   poly(fR(Xf, y + .4, y + 1.1, 11, 28), NIGHT > .3 ? '#ffe08a' : '#a8e4ff', 2.4);
-  // le canard comptable à la fenêtre (il dort)
   const [dx, dy] = P(Xf, y + .75, 13); ctx.save(); ctx.beginPath(); path(fR(Xf, y + .4, y + 1.1, 11, 28)); ctx.clip();
   circ(dx, dy - 8, 8, '#ffd83a', 1.8); blob(dx + 8, dy - 6, 4.5, 2.4, '#ff9a3c', 1.5);
   seg(dx - 3.5, dy - 9, dx + 1, dy - 9, 1.5); seg(dx + 3, dy - 9, dx + 6.5, dy - 8.6, 1.5);
   ctx.restore(); curlyText('z', dx + 2, dy - 24 - Math.sin(T * 2) * 2, 8, '#fff', 3);
-  for (let i = 0; i < 6; i++) { const xa = lerp(x + .05, x + 1.95, i / 6), xb = lerp(x + .05, x + 1.95, (i + 1) / 6); poly([P(xa, Yf + .2, 35), P(xb, Yf + .2, 35), P(xb, Yf, 42), P(xa, Yf, 42)], i % 2 ? '#fff' : '#35c4bb', 1.4); }
+  for (let i = 0; i < 6; i++) { const xa = lerp(x + .05, x + 1.95, i / 6), xb = lerp(x + .05, x + 1.95, (i + 1) / 6); poly([P(xa, Yf + .2, 35), P(xb, Yf + .2, 35), P(xb, Yf, 42), P(xa, Yf, 42)], i % 2 ? '#fff' : style.roof, 1.4); }
   poly([P(x + .05, Yf + .2, 35), P(x + 1.95, Yf + .2, 35), P(x + 1.95, Yf, 42), P(x + .05, Yf, 42)], null, 2.4);
-  gable(x + .15, y + .15, 1.7, 1.45, 44, 68, '#35c4bb', '#27a39b', .22, shade('#ffd9a0', -.3));
-  // enseigne
+  gable(x + .15, y + .15, 1.7, 1.45, 44, 68, style.roof, shade(style.roof, -.25), .22, shade(style.wall, -.3));
   const [sx, sy] = P(x + 1.0, y + 1.0, 70);
   seg(sx - 22, sy - 2, sx - 22, sy - 16, 2.6); seg(sx + 22, sy - 2, sx + 22, sy - 16, 2.6);
   poly([[sx - 30, sy - 16], [sx + 30, sy - 16], [sx + 30, sy - 36], [sx - 30, sy - 36]], '#fff6e0', 2.6);
-  ctx.font = `700 11px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#e0554f'; ctx.fillText('ACCUEIL', sx, sy - 25);
-  blob(sx, sy - 31.5, 14, 1.2, '#35c4bb', 0);
-  // cloche + pots de fleurs
+  const label = String(style.name || 'ACCUEIL').toUpperCase().slice(0, 18);
+  let fontSize = 11; ctx.font = `700 ${fontSize}px ${FONT}`;
+  while (ctx.measureText(label).width > 54 && fontSize > 7) { fontSize--; ctx.font = `700 ${fontSize}px ${FONT}`; }
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = style.sign; ctx.fillText(label, sx, sy - 25);
+  blob(sx, sy - 31.5, 14, 1.2, style.roof, 0);
   const [cx2, cy2] = P(x + .55, y + 1.78, 0); circ(cx2, cy2 - 5, 4, '#ffd23f', 1.8); blob(cx2, cy2, 5, 2, '#b8733f', 1.4);
-  const [px, py] = P(x + 1.5, y + 1.82, 0); blob(px, py - 3, 8, 4, '#c8785a', 2); [0, 1, 2].forEach(i => circ(px - 5 + i * 5, py - 9 - (i % 2) * 2, 3.4, ['#ff6b8b', '#ffd23f', '#fff'][i], 1.4));
+  if (style.decoration === 'fleurs') {
+    const [px, py] = P(x + 1.5, y + 1.82, 0); blob(px, py - 3, 8, 4, '#c8785a', 2); [0, 1, 2].forEach(i => circ(px - 5 + i * 5, py - 9 - (i % 2) * 2, 3.4, ['#ff6b8b', '#ffd23f', '#fff'][i], 1.4));
+  } else if (style.decoration === 'lanternes') {
+    [x + .25, x + 1.75].forEach((lx, i) => { const [lx0, ly0] = P(lx, Yf, 48), [lx1, ly1] = P(lx, Yf, 35); seg(lx0, ly0, lx1, ly1, 1.4, OUT); blob(lx1, ly1 + 4, 5, 7, i ? style.sign : style.roof, 1.5); light(lx1, ly1 + 4, 35, i ? style.sign : style.roof, .35); });
+  } else if (style.decoration === 'etoiles') {
+    star5(sx - 38, sy - 39, 5, 2.2, style.sign, 1.4, T * .4); star5(sx + 38, sy - 39, 5, 2.2, style.roof, 1.4, -T * .4); star5(sx, sy - 52, 6, 2.5, '#ffd23f', 1.5, T * .3);
+  } else if (style.decoration === 'canard') {
+    circ(sx - 39, sy - 27, 6, '#ffd83a', 1.5); blob(sx - 33, sy - 25, 4, 2, '#ff9a3c', 1.2); circ(sx - 41, sy - 29, 1, OUT, 0);
+  }
   if (NIGHT > .3) light(tx, ty - 26, 110, '#ffd37a', .45);
 };
 
@@ -2491,6 +2513,18 @@ function drawSpeciesFinish(sp, o, bob) {
   ctx.restore();
 }
 
+const CUSTOM_ANCHORS = {
+  gloumpi: { x: 0, y: -14, r: 13 }, moumoute: { x: 14, y: -15, r: 8 }, grognon: { x: 3, y: -29, r: 11 },
+  plouf: { x: 2, y: -24, r: 10 }, frimas: { x: 3, y: -23, r: 10 }, chouchou: { x: 0, y: -28, r: 12 },
+  gaston: { x: 13, y: -25, r: 9 }, canard: { x: 7, y: -24, r: 9 }, marmotte: { x: 3, y: -28, r: 10 },
+  gardien: { x: 2, y: -29, r: 10 }, chef: { x: 2, y: -29, r: 10 }, animateur: { x: 2, y: -29, r: 10 },
+  axolotl: { x: 0, y: -12, r: 10 }, pingouin: { x: 2, y: -29, r: 9.5 }, licorne: { x: 16, y: -25, r: 8 },
+  fee: { x: 2, y: -27, r: 9 }, salamandre: { x: 7, y: -26, r: 9 }, gobelin: { x: 2, y: -27, r: 9.5 },
+  elfe: { x: 2, y: -27, r: 8.5 }, dragonnet: { x: 7, y: -27, r: 9 }, renard: { x: 3, y: -27, r: 9.5 },
+  lapin: { x: 2, y: -27, r: 9 }, chauve_souris: { x: 2, y: -27, r: 8.5 }, phoenix: { x: 5, y: -28, r: 8.5 },
+  jardinier: { x: 2, y: -29, r: 10 }, magicien: { x: 2, y: -29, r: 10 }, serveuse: { x: 2, y: -29, r: 10 },
+};
+function customAnchor(sp) { return CUSTOM_ANCHORS[sp] || { x: 2, y: -28, r: 10 }; }
 function defaultCustom(color, iris) {
   return { color: color || '#ff9ec8', iris: iris || '#49305f', accessory: 'none', customized: false };
 }
@@ -2503,24 +2537,30 @@ function normalizeCustom(c) {
     customized: !!(c && c.customized),
   };
 }
-function drawCustomization(o) {
+function drawCustomization(sp, o) {
   const c = o.custom;
   if (!c || c.accessory === 'none') return;
-  const col = c.color || '#ff9ec8';
+  const col = c.color || '#ff9ec8', a = customAnchor(sp), x = a.x, y = a.y, r = a.r, top = y - r;
   ctx.save();
   if (c.accessory === 'crown') {
-    poly([[-10, -38], [-12, -49], [-5, -44], [1, -52], [7, -44], [14, -49], [11, -37]], col, 2);
-    circ(-5, -45, 1.5, '#fff2a8', 0); circ(7, -45, 1.5, '#fff2a8', 0);
+    const w = r * .85;
+    poly([[x - w, top + 3], [x - w * .8, top - 8], [x - w * .3, top - 2], [x, top - 12], [x + w * .3, top - 2], [x + w * .8, top - 8], [x + w, top + 3]], col, 1.8);
+    circ(x - w * .45, top - 3, 1.3, '#fff2a8', 0); circ(x + w * .45, top - 3, 1.3, '#fff2a8', 0);
   } else if (c.accessory === 'flower') {
-    for (let i = 0; i < 5; i++) { const a = i / 5 * TAU; circ(13 + Math.cos(a) * 4, -38 + Math.sin(a) * 4, 3, col, 1.1); }
-    circ(13, -38, 2, '#fff2a8', 1);
+    const fx = x + r + 3, fy = top + 2, pr = Math.max(2.2, r * .28);
+    for (let i = 0; i < 5; i++) { const angle = i / 5 * TAU; circ(fx + Math.cos(angle) * pr * 1.25, fy + Math.sin(angle) * pr * 1.25, pr, col, 1); }
+    circ(fx, fy, pr * .65, '#fff2a8', 1);
   } else if (c.accessory === 'glasses') {
-    ctx.strokeStyle = col; ctx.lineWidth = 2.2;
-    ctx.beginPath(); ctx.arc(-5, -28, 4.5, 0, TAU); ctx.arc(7, -28, 4.5, 0, TAU); ctx.moveTo(-1, -28); ctx.lineTo(3, -28); ctx.stroke();
-    seg(-10, -29, -15, -31, 1.8, col); seg(12, -29, 16, -31, 1.8, col);
+    const eyeY = y, dx = r * .45, er = Math.max(2.4, r * .36);
+    ctx.strokeStyle = col; ctx.lineWidth = 1.8;
+    ctx.beginPath(); ctx.arc(x - dx, eyeY, er, 0, TAU); ctx.stroke();
+    ctx.beginPath(); ctx.arc(x + dx, eyeY, er, 0, TAU); ctx.stroke();
+    seg(x - dx + er, eyeY, x + dx - er, eyeY, 1.5, col);
+    seg(x - dx - er, eyeY - 1, x - r - 3, eyeY - 3, 1.5, col); seg(x + dx + er, eyeY - 1, x + r + 3, eyeY - 3, 1.5, col);
   } else if (c.accessory === 'scarf') {
-    seg(-10, -16, 10, -16, 5, col); poly([[5, -16], [12, -12], [8, -5], [3, -13]], col, 1.5);
-  } else if (c.accessory === 'star') star5(13, -39, 5, 2.2, col, 1.4, o.t);
+    const neck = Math.min(y + r + 5, -10), w = r * 1.05;
+    seg(x - w, neck, x + w, neck, 4.5, col); poly([[x + w * .45, neck], [x + w * 1.1, neck + 5], [x + w * .75, neck + 12], [x + w * .2, neck + 5]], col, 1.3);
+  } else if (c.accessory === 'star') star5(x + r + 3, top + 2, Math.max(3.5, r * .45), Math.max(1.5, r * .2), col, 1.2, o.t);
   ctx.restore();
 }
 
@@ -2528,9 +2568,9 @@ function drawCustomization(o) {
 function drawSpeciesAt(sp, x, y, o) {
   ctx.save(); ctx.translate(x, y); ctx.scale(o.facing, 1);
   const bob = o.moving ? Math.abs(Math.sin(o.phase)) * 2.6 : (Math.sin(o.t * 2.4) * .5 + .5), opts = Object.assign({ iris: (o.custom && o.custom.iris) || CR_IRIS[sp] || '#49305f' }, o);
-  if (opts.custom && opts.custom.customized) { ctx.save(); ctx.globalAlpha = .13; blob(0, -16, 19, 23, opts.custom.color, 0); ctx.restore(); }
+  if (opts.custom && opts.custom.customized) { ctx.save(); ctx.globalAlpha = .35; ctx.beginPath(); ctx.ellipse(0, 2, 20, 6, 0, 0, TAU); ctx.strokeStyle = opts.custom.color; ctx.lineWidth = 2; ctx.stroke(); ctx.restore(); }
   ctx.save(); SPART[sp](opts, bob); ctx.restore();
-  drawCustomization(opts);
+  drawCustomization(sp, opts);
   drawSpeciesFinish(sp, opts, bob);
   ctx.restore();
 }
@@ -2591,9 +2631,9 @@ function newState() {
     money: 650, stars: 0, rep: 32, fee: 20, N: START_N,
     buildings: [], creatures: [], staff: [], litter: [], balloon: null, nextId: 1,
     grid: new Int16Array(MAXN * MAXN), wear: new Float32Array(MAXN * MAXN),
-    stats: { checkins: 0, checkouts: 0, meals: 0, earned: 0, maxGuests: 0, tips: 0, built: 0, customized: 0, trades: 0, incidents: 0, accessibility: 0 },
+    stats: { checkins: 0, checkouts: 0, meals: 0, earned: 0, maxGuests: 0, tips: 0, built: 0, customized: 0, reception: 0, trades: 0, incidents: 0, accessibility: 0 },
     quests: {}, discovered: {}, up: {}, unlocked: {},
-    settings: Object.assign({}, DEFAULT_SETTINGS), inventory: { fleurs: 2, guimauves: 1, chaussettes: 1 }, tradeDay: 1, tradesToday: 0,
+    reception: Object.assign({}, DEFAULT_RECEPTION), settings: Object.assign({}, DEFAULT_SETTINGS), inventory: { fleurs: 2, guimauves: 1, chaussettes: 1 }, tradeDay: 1, tradesToday: 0,
     fin: { cur: { in: {}, out: {} }, hist: [] },
     buff: { mood: 0, until: 0 }, arrT: 6, eventT: 0, lastEvent: '', strike: 0, advT: 20, qT: 0, moodAvg: 70, satHist: [], noroomT: 0,
   };
@@ -3377,7 +3417,7 @@ function checkQuests() {
 const SAVE_KEY = 'camping-cumulus-v3';
 function serialize() {
   return { v: 1, money: S.money, stars: S.stars, rep: S.rep, day: S.day, tod: S.tod, fee: S.fee, N: S.N, speed: S.speed, up: S.up, unlocked: S.unlocked, discovered: S.discovered, quests: S.quests, stats: S.stats,
-    settings: S.settings, inventory: S.inventory, tradeDay: S.tradeDay, tradesToday: S.tradesToday,
+    settings: S.settings, reception: S.reception, inventory: S.inventory, tradeDay: S.tradeDay, tradesToday: S.tradesToday,
     hist: S.fin.hist, buildings: S.buildings.filter(b => !b.def.fixed).map(b => [b.type, b.x, b.y, b.lvl, b.var]), staff: S.staff.map(s => ({ kind: s.sp, name: s.name, custom: s.custom })), strike: S.strike, satHist: S.satHist };
 }
 function saveLocal() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(serialize())); } catch (e) { /* stockage indisponible : on joue quand même */ } }
@@ -3394,7 +3434,7 @@ function startFrom(d) {
   ['money', 'stars', 'rep', 'day', 'tod', 'fee', 'N', 'speed', 'strike'].forEach(k => { if (typeof d[k] === 'number' && isFinite(d[k])) S[k] = d[k]; });
   S.N = clamp(Math.round(S.N), START_N, MAXN); S.speed = clamp(Math.round(S.speed) || 1, 1, 3);
   S.up = d.up || {}; S.unlocked = d.unlocked || {}; S.discovered = d.discovered || {}; S.quests = d.quests || {}; Object.assign(S.stats, d.stats || {}); S.fin.hist = d.hist || []; S.satHist = d.satHist || [];
-  S.settings = Object.assign({}, DEFAULT_SETTINGS, d.settings || {}); S.inventory = Object.assign({ fleurs: 0, guimauves: 0, chaussettes: 0 }, d.inventory || {}); S.tradeDay = d.tradeDay || S.day; S.tradesToday = d.tradesToday || 0;
+  S.settings = Object.assign({}, DEFAULT_SETTINGS, d.settings || {}); S.reception = normalizeReception(d.reception); S.inventory = Object.assign({ fleurs: 0, guimauves: 0, chaussettes: 0 }, d.inventory || {}); S.tradeDay = d.tradeDay || S.day; S.tradesToday = d.tradesToday || 0;
   d.buildings.forEach(([t, x, y, l, v]) => { if (!BD[t] || canPlace(t, x, y) !== true) return; const b = addBuilding(t, x, y); b.lvl = clamp(l | 0, 1, 3); b.var = v | 0; b.born = -9; });
   (d.staff || []).forEach(entry => { const kind = typeof entry === 'string' ? entry : entry && entry.kind; if (!STAFF[kind]) return; const member = makeStaff(kind); if (entry && typeof entry === 'object') { if (entry.name) member.name = String(entry.name).slice(0, 24); member.custom = normalizeCustom(entry.custom); member.custom.customized = !!(entry.custom && entry.custom.customized); } S.staff.push(member); });
   S.arrT = 4; SEL = null; parts.length = 0;
@@ -4154,6 +4194,8 @@ const SYM = {
   pause: '<rect x="5.6" y="4.6" width="4.6" height="14.8" rx="1.6" fill="currentColor"/><rect x="13.8" y="4.6" width="4.6" height="14.8" rx="1.6" fill="currentColor"/>',
   play: '<path d="M7.5 4.8v14.4c0 .8.9 1.3 1.6.9l10.6-7.2c.6-.4.6-1.4 0-1.8L9.1 3.9c-.7-.4-1.6.1-1.6.9z" fill="currentColor"/>',
   menu: '<path d="M4.6 7h14.8M4.6 12h14.8M4.6 17h14.8" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>',
+  fullscreen: '<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>',
+  fullscreenExit: '<path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>',
   book: '<path d="M12 6.4C10 4.9 7 4.5 4 4.9v13.2c3-.4 6 0 8 1.6 2-1.6 5-2 8-1.6V4.9c-3-.4-6 0-8 1.5z" fill="currentColor" fill-opacity=".16" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M12 6.4v13.3" stroke="currentColor" stroke-width="1.9"/>',
   bag: '<path d="M5.2 8.4h13.6l-1 11.6H6.2z" fill="currentColor" fill-opacity=".16" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M9 8.4V7a3 3 0 0 1 6 0v1.4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>',
   chart: '<path d="M5.4 19.4v-7M12 19.4V4.8M18.6 19.4v-9.6" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>',
@@ -4447,8 +4489,9 @@ function buildInspector() {
     if (d.upkeep) info.push(`entretien ${(d.upkeep * (1 + .5 * (b.lvl - 1))).toFixed(1).replace('.0', '')} 🌰 par jour`);
     const acts = [];
     if (canUpgrade(b)) acts.push(h('button', { class: 'btn primary', type: 'button', onclick: () => { if (upgradeBuilding(b)) { insKey = ''; refreshHUD(true); } } }, icEl('up', 'inl'), 'Améliorer ', iconize(`${upgradeCost(b)} 🌰`)));
+    if (b.type === 'accueil') acts.push(h('button', { class: 'btn', type: 'button', onclick: () => openReceptionCustomization() }, 'Personnaliser l’accueil'));
     if (!d.fixed) acts.push(sellBtn(b));
-    box.append(close, h('div', { class: 'i-head' }, d.fixed && !/^sc_/.test(b.type) ? h('span', { class: 'i-ph' }, icEl(d.walk ? 'flag' : 'logo')) : iconEl(b.type.replace(/^sc_/, ''), 64), h('div', { class: 'i-title' }, h('h3', {}, d.name), (d.serve || d.sleep) && !d.fixed ? pips : h('div', { class: 'i-sub' }, d.fixed ? 'Fait partie du décor' : ''))),
+    box.append(close, h('div', { class: 'i-head' }, d.fixed && !/^sc_/.test(b.type) ? h('span', { class: 'i-ph' }, icEl(d.walk ? 'flag' : 'logo')) : iconEl(b.type.replace(/^sc_/, ''), 64), h('div', { class: 'i-title' }, h('h3', {}, b.type === 'accueil' ? ((S.reception && S.reception.name) || d.name) : d.name), (d.serve || d.sleep) && !d.fixed ? pips : h('div', { class: 'i-sub' }, d.fixed ? 'Fait partie du décor' : ''))),
       h('p', { class: 'i-desc' }, d.desc), info.length ? h('div', { class: 'i-info' }, iconize(info.join(' · ').replace(/^./, m => m.toUpperCase()))) : null, INS.occ, INS.earn, acts.length ? h('div', { class: 'i-acts' }, acts) : null);
   }
 }
@@ -4577,11 +4620,18 @@ function closeModal() {
 }
 const modalDismissable = () => !!curModal && curModal.opts.dismissable !== false;
 
-function customSpeciesEl(c, size) {
+function customSpeciesEl(c, size, preview) {
   const dpr = udpr(), cv = document.createElement('canvas');
-  cv.width = size * dpr; cv.height = size * dpr; cv.style.width = size + 'px'; cv.style.height = size + 'px';
+  cv.width = size * dpr; cv.height = size * dpr;
+  cv.style.width = preview ? '100%' : size + 'px'; cv.style.maxWidth = size + 'px'; cv.style.height = 'auto';
   withCtx(cv.getContext('2d'), () => {
-    ctx.scale(dpr, dpr); const k = size / 56; ctx.translate(size / 2, size * .93); ctx.scale(k, k);
+    ctx.scale(dpr, dpr);
+    if (preview) {
+      const bg = ctx.createLinearGradient(0, 0, 0, size); bg.addColorStop(0, '#fff7fd'); bg.addColorStop(1, '#e9dcff');
+      ctx.fillStyle = bg; ctx.fillRect(0, 0, size, size);
+      ctx.globalAlpha = .35; circ(size * .18, size * .22, 3, '#fff', 0); circ(size * .82, size * .3, 2, '#fff', 0); ctx.globalAlpha = 1;
+    }
+    const k = size / 72; ctx.translate(size / 2, size - 8 * k); ctx.scale(k, k);
     ctx.beginPath(); ctx.ellipse(0, 2, 18, 5, 0, 0, TAU); ctx.fillStyle = 'rgba(48,24,90,.2)'; ctx.fill();
     const opts = { t: .3, phase: 0, facing: 1, mood: 90, blink: 0, moving: false, sleep: false };
     if (c.custom) { opts.custom = c.custom; opts.iris = c.custom.iris; }
@@ -4592,8 +4642,10 @@ function customSpeciesEl(c, size) {
 function openCustomization(c, draft) {
   if (!c) {
     const people = S.creatures.filter(p => !p.dead).concat(S.staff);
-    const body = h('div', { class: 'custom-list' }, people.length ? people.map(person => h('button', { class: 'btn custom-person', type: 'button', onclick: () => openCustomization(person) }, customSpeciesEl(person, 48), h('span', {}, person.name))) : h('p', { class: 'dim' }, 'Accueille d’abord une créature ou embauche un membre d’équipe pour le personnaliser.'));
-    showModal({ title: 'Personnaliser', kicker: 'Choisis un personnage', body, actions: [{ label: 'Fermer', kind: 'primary' }] }, true); return;
+    const choices = [h('button', { class: 'btn custom-person reception-choice', type: 'button', onclick: () => openReceptionCustomization() }, receptionPreviewEl(S.reception, 48, true), h('span', {}, 'Accueil du camping'))].concat(people.map(person => h('button', { class: 'btn custom-person', type: 'button', onclick: () => openCustomization(person) }, customSpeciesEl(person, 48), h('span', {}, person.name))));
+    const body = h('div', { class: 'custom-list' }, choices);
+    if (!people.length) body.append(h('p', { class: 'dim', style: 'grid-column:1/-1' }, 'Accueille une créature ou embauche un membre d’équipe pour les personnaliser aussi.'));
+    showModal({ title: 'Personnaliser', kicker: 'Personnage ou accueil', body, actions: [{ label: 'Fermer', kind: 'primary' }] }, true); return;
   }
   draft = draft || { name: c.name, custom: normalizeCustom(c.custom) };
   const person = () => Object.assign({}, c, { name: draft.name, custom: draft.custom });
@@ -4603,7 +4655,7 @@ function openCustomization(c, draft) {
   const accessory = h('select', { class: 'select-input', 'aria-label': 'Accessoire', onchange: e => { draft.custom.accessory = e.target.value; draft.custom.customized = true; openCustomization(c, draft); } }, CUSTOM_ACCESSORIES.map(a => h('option', { value: a.id }, a.name)));
   accessory.value = draft.custom.accessory;
   const body = h('div', { class: 'customizer' },
-    h('div', { class: 'custom-preview' }, customSpeciesEl(person(), 120), h('b', {}, draft.name || 'Sans nom')),
+    h('div', { class: 'custom-preview' }, customSpeciesEl(person(), 120, true), h('b', {}, draft.name || 'Sans nom')),
     h('div', { class: 'custom-fields' },
       h('label', { class: 'field' }, h('span', {}, 'Nom'), nameInput),
       h('div', { class: 'field' }, h('span', {}, 'Couleur magique'), swatches(CUSTOM_COLORS, 'color')),
@@ -4621,6 +4673,62 @@ function openCustomization(c, draft) {
     } },
   ] }, true);
 }
+function normalizeReception(c) {
+  const base = DEFAULT_RECEPTION, color = (value, fallback) => typeof value === 'string' && /^#[0-9a-f]{6}$/i.test(value) ? value : fallback;
+  return {
+    name: c && typeof c.name === 'string' ? c.name.slice(0, 18) : base.name,
+    wall: color(c && c.wall, base.wall), roof: color(c && c.roof, base.roof), sign: color(c && c.sign, base.sign),
+    decoration: c && RECEPTION_DECORATIONS.some(d => d.id === c.decoration) ? c.decoration : base.decoration,
+  };
+}
+function receptionPreviewEl(style, size, preview) {
+  const dpr = udpr(), cv = document.createElement('canvas'), b = pseudoB('accueil');
+  b.reception = normalizeReception(style);
+  cv.width = size * dpr; cv.height = size * dpr; cv.style.width = preview ? '100%' : size + 'px'; cv.style.maxWidth = size + 'px'; cv.style.height = 'auto';
+  const def = b.def, w = def.w, h = def.h, z = def.zmax || 80, wpx = (w + h) * HW + 30, hpx = (w + h) * HH + z + 30;
+  const scale = Math.min(size / wpx, size / hpx) * .9, left = -h * HW, right = w * HW, top = -z, bottom = (w + h) * HH;
+  const savedT = T, savedN = NIGHT; T = .6; NIGHT = 0;
+  try {
+    withCtx(cv.getContext('2d'), () => {
+      ctx.scale(dpr, dpr);
+      if (preview) {
+        const bg = ctx.createLinearGradient(0, 0, 0, size); bg.addColorStop(0, '#fff7fd'); bg.addColorStop(1, '#e9dcff');
+        ctx.fillStyle = bg; ctx.fillRect(0, 0, size, size);
+        ctx.globalAlpha = .35; circ(size * .18, size * .22, 3, '#fff', 0); circ(size * .82, size * .3, 2, '#fff', 0); ctx.globalAlpha = 1;
+      }
+      ctx.translate(size / 2 - (left + right) / 2 * scale, size / 2 - (top + bottom) / 2 * scale); ctx.scale(scale, scale);
+      LIGHTS.length = 0;
+      try { ART.accueil(b); drawBuildingRealism(b); } finally { LIGHTS.length = 0; }
+    });
+  } finally { T = savedT; NIGHT = savedN; }
+  cv.setAttribute('aria-hidden', 'true'); return cv;
+}
+function openReceptionCustomization(draft) {
+  draft = normalizeReception(draft || S.reception);
+  const nameInput = h('input', { class: 'text-input', type: 'text', maxlength: '18', 'aria-label': 'Nom de l’enseigne de l’accueil', oninput: e => { draft.name = e.target.value.slice(0, 18); } });
+  nameInput.value = draft.name;
+  const swatches = key => h('div', { class: 'palette' }, CUSTOM_COLORS.map(col => h('button', { class: 'swatch' + (draft[key] === col ? ' selected' : ''), type: 'button', style: 'background:' + col, 'aria-label': 'Couleur ' + key + ' ' + col, 'aria-pressed': draft[key] === col ? 'true' : 'false', onclick: () => { draft[key] = col; openReceptionCustomization(draft); } }, h('span', { class: 'sr' }, col))));
+  const decoration = h('select', { class: 'select-input', 'aria-label': 'Décoration de l’accueil', onchange: e => { draft.decoration = e.target.value; openReceptionCustomization(draft); } }, RECEPTION_DECORATIONS.map(d => h('option', { value: d.id }, d.name)));
+  decoration.value = draft.decoration;
+  const body = h('div', { class: 'customizer reception-customizer' },
+    h('div', { class: 'custom-preview reception-preview' }, receptionPreviewEl(draft, 180, true), h('b', {}, draft.name || 'ACCUEIL')),
+    h('div', { class: 'custom-fields' },
+      h('label', { class: 'field' }, h('span', {}, 'Nom de l’enseigne'), nameInput),
+      h('div', { class: 'field' }, h('span', {}, 'Couleur de la façade'), swatches('wall')),
+      h('div', { class: 'field' }, h('span', {}, 'Couleur de la toiture et de l’auvent'), swatches('roof')),
+      h('div', { class: 'field' }, h('span', {}, 'Couleur de l’enseigne'), swatches('sign')),
+      h('label', { class: 'field' }, h('span', {}, 'Décoration'), decoration)));
+  showModal({ title: 'Personnaliser l’accueil', kicker: 'La vitrine de ton camping', cls: 'wide', body, actions: [
+    { label: 'Annuler' },
+    { label: 'Enregistrer', kind: 'primary', run: () => {
+      const oldStyle = JSON.stringify(normalizeReception(S.reception)), next = normalizeReception(draft);
+      next.name = draft.name.trim().slice(0, 18) || 'ACCUEIL'; S.reception = next;
+      if (oldStyle !== JSON.stringify(next)) S.stats.reception = (S.stats.reception || 0) + 1;
+      saveLocal(); insKey = ''; refreshHUD(true); toast('Accueil personnalisé !', 'good');
+    } },
+  ] }, true);
+}
+
 function grantTradeGood() {
   if (!S.inventory) S.inventory = { fleurs: 0, guimauves: 0, chaussettes: 0 };
   const id = pick(Object.keys(TRADE_GOODS)); S.inventory[id] = (S.inventory[id] || 0) + 1; return id;
@@ -4688,7 +4796,7 @@ function mbtn(icon, label, fn) { return h('button', { class: 'btn mbtn', type: '
 function openMenu() {
   const soundBtn = h('button', { class: 'btn mbtn', type: 'button' }); const paintSound = () => { soundBtn.textContent = ''; soundBtn.append(icEl(SFXF.isMuted() ? 'mute' : 'vol'), h('span', {}, SFXF.isMuted() ? 'Son : coupé' : 'Son : activé')); };
   soundBtn.addEventListener('click', () => { toggleMute(); paintSound(); }); paintSound();
-  const body = h('div', { class: 'm-grid' }, mbtn('flag', 'Objectifs', () => openQuests()), mbtn('book', 'Créaturopédie', () => openBook()), mbtn('star', 'Personnaliser', () => openCustomization()), mbtn('bag', 'Troc', () => openTrading()), mbtn('menu', 'Accessibilité', () => openAccessibility()), mbtn('chart', 'Comptabilité', () => openFinance()), mbtn('bag', 'Bazar des étoiles', () => openBazar()),
+  const body = h('div', { class: 'm-grid' }, mbtn('flag', 'Objectifs', () => openQuests()), mbtn('book', 'Créaturopédie', () => openBook()), mbtn('star', 'Personnaliser', () => openCustomization()), mbtn('logo', 'Personnaliser l’accueil', () => openReceptionCustomization()), mbtn('bag', 'Troc', () => openTrading()), mbtn('menu', 'Accessibilité', () => openAccessibility()), mbtn(getFullscreenElement() ? 'fullscreenExit' : 'fullscreen', getFullscreenElement() ? 'Quitter le plein écran' : 'Plein écran', () => toggleFullscreen()), mbtn('chart', 'Comptabilité', () => openFinance()), mbtn('bag', 'Bazar des étoiles', () => openBazar()),
     mbtn('star', 'Réputation', () => openReputation()), mbtn(h('span', { class: 'qm' }, '?'), 'Comment jouer', () => openHelp()), soundBtn,
     twoStep('Recommencer', 'Sûr ? Tout effacer', () => resetGame(), 'mbtn wide-b'));
   body.append(h('p', { class: 'dim', style: 'grid-column:1/-1;font-size:11px;margin:4px 0 0' }, 'Musique principale : “The Enchanted Forest” by Laurastanley'));
@@ -4710,7 +4818,7 @@ function helpBody() {
       li('Ta note dépend de la satisfaction des clients, mais aussi de la variété de tes bâtiments. Les notes élevées débloquent de nouveaux bâtiments et attirent les hiboux snobs.')),
     h('h3', {}, 'Commandes'), h('ul', {}, li('Glisser : déplacer la vue. Molette ou pincement : zoomer. Toucher : sélectionner une créature, un bâtiment ou un déchet.'),
       li('En construction : toucher l\'île déplace le fantôme, « Poser ici » (ou un clic à la souris) valide. Échap annule.'),
-      li('Espace : pause. 1, 2, 3 : vitesse du jeu. Flèches : déplacer la vue. + et − : zoom.')));
+      li('Espace : pause. 1, 2, 3 : vitesse du jeu. Flèches : déplacer la vue. + et − : zoom. F : plein écran.')));
 }
 function openHelp() { showModal({ title: 'Comment jouer', kicker: 'Le mode d\'emploi (très court)', body: helpBody(), actions: [{ label: 'Compris !', kind: 'primary' }] }, true); }
 function showWelcome() {
@@ -4738,7 +4846,7 @@ function showWelcome() {
       li("Agrandis ton nuage au Bazar des étoiles ⭐.")));
   showModal({ title: "Bienvenue au Camping Cumulus !", kicker: "Direction : le ciel", cls: "welcome-modal", body, actions: [
     { label: "Comment jouer", run: () => openHelp() },
-    { label: "C\u2019est parti !", kind: "primary", focus: true }
+    { label: "C\u2019est parti en plein écran !", kind: "primary", focus: true, run: () => { enterFullscreen().then(ok => { if (!ok) toast('Clique sur le bouton Plein écran du menu si ton navigateur bloque la demande.', 'info'); }); } }
   ] }, true);
 }
 function resetGame() {
@@ -4968,6 +5076,35 @@ const SFXF = (() => {
 })();
 function toggleMute() { SFXF.setMuted(!SFXF.isMuted()); if (!SFXF.isMuted()) { SFXF.unlock(); sfx('pop'); } refreshHUD(true); }
 
+let fullscreenPending = false;
+function getFullscreenElement() { return document.fullscreenElement || document.webkitFullscreenElement || null; }
+function enterFullscreen() {
+  const root = document.documentElement;
+  if (getFullscreenElement() || fullscreenPending) return Promise.resolve(!!getFullscreenElement());
+  const request = root && (root.requestFullscreen || root.webkitRequestFullscreen);
+  if (!request) return Promise.resolve(false);
+  fullscreenPending = true;
+  try {
+    return Promise.resolve(request.call(root)).then(() => { fullscreenPending = false; return true; }).catch(() => { fullscreenPending = false; return false; });
+  } catch (e) { fullscreenPending = false; return Promise.resolve(false); }
+}
+function exitFullscreen() {
+  const exit = document.exitFullscreen || document.webkitExitFullscreen;
+  if (!getFullscreenElement() || !exit) return Promise.resolve(false);
+  try { return Promise.resolve(exit.call(document)).then(() => true).catch(() => false); } catch (e) { return Promise.resolve(false); }
+}
+function toggleFullscreen() {
+  if (getFullscreenElement()) { exitFullscreen(); return; }
+  enterFullscreen().then(ok => { if (!ok) toast('Le plein écran est bloqué par le navigateur. Utilise le bouton du menu ou la touche F.', 'info'); });
+}
+function armFullscreenOnGesture() {
+  const arm = () => {
+    document.removeEventListener('pointerdown', arm); document.removeEventListener('keydown', arm);
+    enterFullscreen();
+  };
+  document.addEventListener('pointerdown', arm, { once: true }); document.addEventListener('keydown', arm, { once: true });
+}
+
 // ───────── bavardages d'ambiance ─────────
 let ambT = 7;
 function ambientTalk(dt) {
@@ -5070,6 +5207,7 @@ function initInput() {
       case '1': case '2': case '3': setSpeed(+e.key); break;
       case '+': case '=': zoomAt(1.2, view.w / 2, view.h / 2); moved(); break;
       case '-': case '_': zoomAt(1 / 1.2, view.w / 2, view.h / 2); moved(); break;
+      case 'f': case 'F': if (!onField) toggleFullscreen(); break;
       case 'Enter': if (TOOL && tag !== 'BUTTON') { e.preventDefault(); tryPlace(); } break;
       case 'ArrowLeft': if (!onField && !inCards) pan(50, 0); break;
       case 'ArrowRight': if (!onField && !inCards) pan(-50, 0); break;
@@ -5119,6 +5257,7 @@ function start(data) {
   const saved = data.save || loadLocal();
   if (saved) startFrom(saved); else startNew();
   afterStateReady();
+  enterFullscreen().then(ok => { if (!ok) armFullscreenOnGesture(); });
   const refit = () => { resize(); layoutHUD(); if (!view.userMoved) fitView(); };
   window.addEventListener('resize', refit);
   if (window.ResizeObserver) new ResizeObserver(refit).observe($('app'));
@@ -5127,7 +5266,7 @@ function start(data) {
   document.addEventListener('visibilitychange', () => { if (document.hidden && S) saveLocal(); });
   window.addEventListener('pagehide', () => { if (S) saveLocal(); });
   if (window.claude && window.claude.hot && window.claude.hot.snapshot) window.claude.hot.snapshot(() => ({ save: serialize() }));
-  window.__game = { get S() { return S; }, step, render, setTool, placeBuilding, canPlace, hireStaff, buyUpgrade, buyExpansion, serialize, startFrom, startNew, view, pickAt, tileAt, openEvent, EVENTS, openCustomization, openTrading, openAccessibility, executeTrade, closeModal, get modalOpen() { return modalOpen; }, afterStateReady, refreshHUD, UI };
+  window.__game = { get S() { return S; }, step, render, setTool, placeBuilding, canPlace, hireStaff, buyUpgrade, buyExpansion, serialize, startFrom, startNew, view, pickAt, tileAt, openEvent, EVENTS, openCustomization, openTrading, openAccessibility, executeTrade, enterFullscreen, toggleFullscreen, closeModal, get modalOpen() { return modalOpen; }, afterStateReady, refreshHUD, UI };
 }
 
 // polices : on attend un court instant pour que les icônes (mises en cache) utilisent Fredoka
