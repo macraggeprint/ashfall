@@ -2488,21 +2488,139 @@ SPART.dragonnet = (o, bob) => {
   blob(-4 + w, -2, 4, 2.5, '#62b9a5', 2); blob(5 - w, -2, 4, 2.5, '#62b9a5', 2);
   ctx.translate(0, -bob);
   poly([[-6, -12], [-21, -22], [-16, -7], [-23, -3], [-7, -5]], '#79d6c8', 2.2);
-  poly([[-5, -18], [-20, -31], [-14, -10]], 'rgba(201,247,255,.8)', 1.8); poly([[6, -18], [20, -31], [14, -10]], 'rgba(201,247,255,.8)', 1.8);
+  const flap = o.moving ? Math.sin(o.phase) * .25 : Math.sin(o.t * 6) * .12;
+  ctx.save(); ctx.translate(-5, -18); ctx.rotate(-.12 + flap); poly([[-1, 0], [-15, -13], [-9, 8]], 'rgba(201,247,255,.8)', 1.8); ctx.restore();
+  ctx.save(); ctx.translate(6, -18); ctx.rotate(.12 - flap); poly([[1, 0], [15, -13], [9, 8]], 'rgba(201,247,255,.8)', 1.8); ctx.restore();
   blob(0, -13, 10, 10, '#9de8d0', 2.6); circ(7, -24, 8, '#c9f7ff', 2.6);
   poly([[3, -30], [1, -38], [7, -31]], '#fff0a8', 1.5); poly([[10, -30], [14, -37], [14, -28]], '#fff0a8', 1.5);
   eye(5, -26, 2, o); eye(10, -25, 2, o); smile(9, -19, 2, o.mood);
   flameShape(-20, -15, 3, 8 + Math.sin(o.t * 8) * 2, 1, '#ffd23f');
 };
+function drawSpeciesFinish(sp, o, bob) {
+  const t = o.t, seed = o.seed || 0, baseAlpha = typeof ctx.globalAlpha === 'number' ? ctx.globalAlpha : 1;
+  ctx.save();
+  ctx.translate(0, sp === 'gloumpi' || sp === 'gaston' ? 0 : -bob);
+  const sparkle = (x, y, r, col, phase) => {
+    ctx.globalAlpha = baseAlpha * (.35 + .35 * (.5 + .5 * Math.sin(t * 3 + phase)));
+    star5(x, y, r, r * .45, col, .5, phase + t * .3);
+    ctx.globalAlpha = baseAlpha;
+  };
+  switch (sp) {
+    case 'gloumpi': {
+      const sway = Math.sin(t * 3 + seed) * .12;
+      ctx.save(); ctx.translate(-2, -23); ctx.rotate(-.35 + sway);
+      seg(0, 0, 0, -6, 1.4, '#3f9a4a');
+      blob(-2, -6, 3, 1.6, '#8ee36e', 1.1, -.5); blob(2, -7, 3, 1.6, '#c3ff9b', 1.1, .5);
+      ctx.restore();
+      if (o.moving) { const w = Math.sin(o.phase) * 2; blob(-7 + w, -1, 3.5, 1.8, '#3fbf58', 1.4); blob(7 - w, -1, 3.5, 1.8, '#3fbf58', 1.4); }
+      break;
+    }
+    case 'moumoute': {
+      const flutter = Math.sin(t * 4 + seed) * .15;
+      ctx.save(); ctx.translate(14, -28); ctx.rotate(flutter);
+      poly([[-1, 0], [-7, -4], [-7, 4]], '#ff9ec8', 1.2); poly([[1, 0], [7, -4], [7, 4]], '#ff9ec8', 1.2); circ(0, 0, 2, '#ffc4d8', 1.2);
+      ctx.restore(); sparkle(20, -25, 2, '#fff', seed);
+      break;
+    }
+    case 'grognon': {
+      for (let i = 0; i < 2; i++) { const k = (t * .45 + i * .5) % 1; ctx.globalAlpha = baseAlpha * (1 - k) * .65; circ(-20 + Math.sin(t * 3 + i) * 3, -24 - k * 15, 1.5 + k * 2, '#ffd23f', 0); }
+      ctx.globalAlpha = baseAlpha;
+      break;
+    }
+    case 'plouf': {
+      for (let i = 0; i < 3; i++) { const k = (t * .28 + i / 3) % 1; ctx.globalAlpha = baseAlpha * (1 - k) * .55; circ(-15 + i * 6, -29 - k * 20, 1.5 + k * 2, '#e4f6ff', 1); }
+      ctx.globalAlpha = baseAlpha;
+      break;
+    }
+    case 'frimas': {
+      for (let i = 0; i < 3; i++) { const a = t * .7 + i * TAU / 3; sparkle(Math.cos(a) * 18, -18 + Math.sin(a) * 10, 2, '#fff', a); }
+      break;
+    }
+    case 'chouchou': sparkle(15, -34, 2.4, '#fff6a8', seed); sparkle(-14, -37, 1.8, '#fff', seed + 2); break;
+    case 'gaston': {
+      ctx.globalAlpha = baseAlpha * (.18 + .08 * Math.sin(t * 2 + seed));
+      for (let i = 0; i < 3; i++) blob(-22 - i * 5, -1 + i * .3, 4 - i, 1.4, '#fff3d6', 0);
+      ctx.globalAlpha = baseAlpha;
+      break;
+    }
+    case 'canard': {
+      ctx.save(); ctx.translate(5, -35); ctx.rotate(-.25 + Math.sin(t * 3 + seed) * .08); blob(0, 0, 2, 5, '#fff', 1); ctx.restore();
+      if (o.moving) { ctx.globalAlpha = baseAlpha * .3; ctx.beginPath(); ctx.ellipse(0, 1, 15 + Math.sin(o.phase) * 2, 4, 0, 0, TAU); ctx.lineWidth = 1.2; ctx.strokeStyle = '#fff'; ctx.stroke(); ctx.globalAlpha = baseAlpha; }
+      break;
+    }
+    case 'marmotte': {
+      const sway = Math.sin(t * 4 + seed) * .12;
+      ctx.save(); ctx.translate(15, -10); ctx.rotate(-.4 + sway); blob(0, 0, 2.5, 3.5, '#d9a574', 1.2); poly([[-3, -2], [3, -2], [2, -5], [-2, -5]], '#8a5a35', 1); ctx.restore();
+      sparkle(15, -10, 1.5, '#ffd23f', seed);
+      break;
+    }
+    case 'gardien': {
+      blob(-5, -12, 2.5, 3, '#ffd23f', 1.2); sparkle(-5, -12, 1.4, '#fff6a8', seed);
+      if (NIGHT > .3) { ctx.globalAlpha = baseAlpha * (.3 + .2 * Math.sin(t * 4)); star5(10, -36, 2.5, 1, '#ffe08a', .5, t); ctx.globalAlpha = baseAlpha; }
+      break;
+    }
+    case 'chef': {
+      blob(1, -10, 4, 3, '#f4f1ff', 1.2); seg(-2, -10, 4, -10, 1, '#d8d0e8');
+      for (let i = 0; i < 2; i++) { const k = (t * .35 + i * .5) % 1; ctx.globalAlpha = baseAlpha * (1 - k) * .3; circ(15 + Math.sin(t * 2 + i) * 2, -35 - k * 12, 2 + k * 2, '#fff', 0); }
+      ctx.globalAlpha = baseAlpha;
+      break;
+    }
+    case 'animateur': {
+      ctx.globalAlpha = baseAlpha * (.35 + .25 * Math.sin(t * 3 + seed));
+      seg(-17, -31, -17, -23, 1.5, '#ffd23f'); circ(-19, -22, 2, '#ffd23f', 0); seg(-10, -35, -10, -28, 1.3, '#ffd23f'); circ(-12, -27, 1.7, '#ffd23f', 0); ctx.globalAlpha = baseAlpha;
+      break;
+    }
+    case 'axolotl': {
+      for (let i = 0; i < 3; i++) { const k = (t * .3 + i / 3) % 1; ctx.globalAlpha = baseAlpha * (1 - k) * .55; circ(-16 + i * 7, -24 - k * 20, 2 + k * 2, '#fff', 1); }
+      ctx.globalAlpha = baseAlpha;
+      break;
+    }
+    case 'pingouin': {
+      const sway = Math.sin(t * 4 + seed) * .12;
+      seg(-7, -19, 9, -19, 3, '#ff6b6b');
+      ctx.save(); ctx.translate(8, -18); ctx.rotate(.3 + sway); poly([[0, 0], [5, 8], [1, 9], [-2, 2]], '#ff6b6b', 1.4); ctx.restore();
+      seg(-6, -19, 8, -19, 1, '#ffd23f');
+      break;
+    }
+    case 'licorne': {
+      const cols = ['#ff6b8b', '#ffd23f', '#35c4bb'];
+      for (let i = 0; i < 3; i++) { const a = t * .8 + i * TAU / 3; sparkle(5 + Math.cos(a) * 22, -24 + Math.sin(a) * 12, 2.5, cols[i], a); }
+      break;
+    }
+    case 'fee': sparkle(-13, -27, 2.5, '#fff', seed); sparkle(17, -34, 2, '#fff2a8', seed + 2); break;
+    case 'salamandre': {
+      for (let i = 0; i < 3; i++) { const k = (t * .7 + i / 3) % 1; ctx.globalAlpha = baseAlpha * (1 - k) * .7; circ(-20 + Math.sin(t * 3 + i) * 4, -18 - k * 18, 1.5 + k * 2, '#ffd23f', 0); }
+      ctx.globalAlpha = baseAlpha;
+      break;
+    }
+    case 'gobelin': {
+      ctx.save(); ctx.translate(2, -41); ctx.rotate(-.3 + Math.sin(t * 3 + seed) * .1); blob(0, 0, 5, 2, '#8ee36e', 1.2); seg(-4, 0, 4, 0, 1, '#3f9a4a'); ctx.restore();
+      break;
+    }
+    case 'elfe': {
+      for (let i = 0; i < 3; i++) { const k = (t * .4 + i / 3) % 1; ctx.globalAlpha = baseAlpha * (1 - k) * .6; star5(16 + k * 12, -30 - k * 15, 2, 1, '#fff2a8', .5, t + i); }
+      ctx.globalAlpha = baseAlpha;
+      break;
+    }
+    case 'dragonnet': {
+      for (let i = 0; i < 3; i++) { const k = (t * .65 + i / 3) % 1; ctx.globalAlpha = baseAlpha * (1 - k) * .65; circ(-20 + Math.sin(t * 3 + i) * 4, -15 - k * 16, 1.5 + k * 2, '#ffd23f', 0); }
+      ctx.globalAlpha = baseAlpha; sparkle(18, -34, 2, '#c9f7ff', seed);
+      break;
+    }
+    default: sparkle(0, -30, 2, '#fff', seed);
+  }
+  ctx.restore();
+}
 // ── enveloppe commune ──
 function drawSpeciesAt(sp, x, y, o) {
   ctx.save(); ctx.translate(x, y); ctx.scale(o.facing, 1);
   const bob = o.moving ? Math.abs(Math.sin(o.phase)) * 2.6 : (Math.sin(o.t * 2.4) * .5 + .5);
-  SPART[sp](o, bob);
+  ctx.save(); SPART[sp](o, bob); ctx.restore();
+  drawSpeciesFinish(sp, o, bob);
   ctx.restore();
 }
 function creatureO(c) {
-  return { t: T, phase: c.phase || 0, facing: c.face || 1, mood: c.mood === undefined ? 70 : c.mood, blink: ((T * 1000 + (c.id || 0) * 397) % 3400) < 130 ? 1 : 0, moving: !!c.moving, sleep: c.act === 'nap' || c.st === 'sleep', act: c.act };
+  return { t: T, phase: c.phase || 0, facing: c.face || 1, mood: c.mood === undefined ? 70 : c.mood, blink: ((T * 1000 + (c.id || 0) * 397) % 3400) < 130 ? 1 : 0, moving: !!c.moving, sleep: c.act === 'nap' || c.st === 'sleep', act: c.act, seed: c.id || 0 };
 }
 function drawCreatureAt(c, x, y) {
   const o = creatureO(c);
@@ -2633,7 +2751,7 @@ function sellBuilding(b) {
   if (b.def.fixed) return;
   S.buildings.splice(S.buildings.indexOf(b), 1); markGrid(b, 0);
   b.users.slice().forEach(c => releaseUse(c, true)); b.queue.slice().forEach(c => { c.st = 'idle'; c.stT = .5; c.useB = null; });
-  b.guests.slice().forEach(c => { c.lodging = null; if (c.st === 'sleep') { c.st = 'idle'; c.vis = true; c.stT = .3; } });
+  b.guests.slice().forEach(c => { c.lodging = null; if (c.sleepAt === b || c.sleepCounted || c.st === 'sleep' || c.st === 'sleepIn' || c.st === 'sleepOut' || c.act === 'nap') cancelSleep(c, b); });
   const [px, py] = P(bcx(b), bcy(b), 0); FX.puff(px, py, 10); earn(sellValue(b), 'revente'); sfx('pop');
   S.fin.cur.in['revente'] = (S.fin.cur.in['revente'] || 0); invalidatePaths();
   if (SEL && SEL.ref === b) SEL = null;
@@ -2642,7 +2760,7 @@ function destroyBuilding(b) {
   if (b.def.fixed && !b.type.startsWith('sc_')) return false;
   S.buildings.splice(S.buildings.indexOf(b), 1); markGrid(b, 0);
   b.users.slice().forEach(c => releaseUse(c, true)); b.queue.slice().forEach(c => { c.st = 'idle'; c.stT = .5; c.useB = null; });
-  b.guests.slice().forEach(c => { c.lodging = null; if (c.st === 'sleep') { c.st = 'idle'; c.vis = true; c.stT = .3; } });
+  b.guests.slice().forEach(c => { c.lodging = null; if (c.sleepAt === b || c.sleepCounted || c.st === 'sleep' || c.st === 'sleepIn' || c.st === 'sleepOut' || c.act === 'nap') cancelSleep(c, b); });
   const [px, py] = P(bcx(b), bcy(b), 0); FX.puff(px, py, 12); sfx('pop');
   invalidatePaths();
   if (SEL && SEL.ref === b) SEL = null;
@@ -2713,7 +2831,7 @@ function makeGuest(spId) {
   EXTRA_NEEDS.forEach(k => { needs[k] = (sp.extraNeeds || []).includes(k) ? rnd(62, 90) : 100; });
   return { id: S.nextId++, kind: 'guest', sp: spId, name: pick(sp.names), x: 1, y: 1, z: 16, face: 1, phase: 0, moving: false, st: 'hop', stT: 0, path: [], pi: 0, onArrive: null,
     needs, mood: 70, sat: 72, hit: 0, moodT: 0,
-    budget: rint(sp.budget[0], sp.budget[1]), nights: rint(sp.stay[0], sp.stay[1]), lodging: null, leaving: false, useB: null, vis: true, act: '', bubble: null, cool: rnd(1, 4),
+    budget: rint(sp.budget[0], sp.budget[1]), nights: rint(sp.stay[0], sp.stay[1]), lodging: null, sleepAt: null, sleepCounted: false, leaving: false, useB: null, vis: true, act: '', bubble: null, cool: rnd(1, 4),
     ox: rnd(-.17, .17), oy: rnd(-.17, .17), priceMood: 0, comfort: 0, spent: 0, tipped: false, born: S.t, unmetT: 0, cheerT: -99 };
 }
 function makeStaff(kind) {
@@ -2782,7 +2900,8 @@ function updateGuest(c, dt) {
   c.cool -= dt; c.hit = c.hit > 0 ? Math.max(0, c.hit - dt * .6) : Math.min(0, c.hit + dt * .5);
   if (c.bubble) { c.bubble.t += dt; if (c.bubble.t > c.bubble.max) c.bubble = null; }
   const sleeping = c.st === 'sleep' || c.act === 'nap';
-  if (c.st !== 'hop' && c.st !== 'arriving' && c.st !== 'checkin' && c.st !== 'board') {
+  const sleepTransition = c.st === 'sleepIn' || c.st === 'sleepOut';
+  if (c.st !== 'hop' && c.st !== 'arriving' && c.st !== 'checkin' && c.st !== 'board' && !sleepTransition) {
     if (!sleeping) { n.food -= dt * .85 * sp.hunger; n.fun -= dt * 1.0 * sp.fun; n.energy -= dt * .45; n.bladder -= dt * .75; }
     else { n.energy += dt * 2.5; n.food -= dt * .25; n.bladder -= dt * .2; n.fun -= dt * .1; }
     (sp.extraNeeds || []).forEach(k => { n[k] -= dt * (sleeping ? .18 : .65) * ((sp.needDecay && sp.needDecay[k]) || 1); });
@@ -2797,7 +2916,7 @@ function updateGuest(c, dt) {
     if (c.hopT <= 0) { c.z = c.hz1; const f = c.hopDone; c.hopDone = null; if (f) f(); }
     return;
   }
-  if (n.bladder <= 0 && c.st !== 'use' && c.st !== 'sleep' && c.st !== 'hop' && c.st !== 'board') accident(c);
+  if (n.bladder <= 0 && c.st !== 'use' && c.st !== 'sleep' && c.st !== 'hop' && c.st !== 'board' && !sleepTransition) accident(c);
   switch (c.st) {
     case 'walk': moveStep(c, dt); break;
     case 'idle': c.moving = false; c.stT -= dt; if (c.stT <= 0) decide(c); break;
@@ -2819,6 +2938,11 @@ function updateGuest(c, dt) {
       if (c.stT <= 0) endUse(c);
       break;
     }
+    case 'sleepIn':
+    case 'sleepOut':
+      c.moving = false;
+      if (!c.hopT) { c.st = 'idle'; c.stT = .3; }
+      break;
     case 'sleep': {
       c.moving = false; const hr = hourOf();
       if ((!isNightHr(hr) && n.energy >= 70) || n.energy >= 99.5) wakeUp(c);
@@ -2934,16 +3058,64 @@ function spawnLitter(x, y, kind) {
 }
 
 // ───────── sommeil, arrivée, départ ─────────
+function sleepSpot(b, c) {
+  const slot = Math.max(0, b.guests.indexOf(c));
+  const cols = Math.max(1, Math.min(2, Math.floor(b.w))), rows = Math.max(1, Math.min(2, Math.floor(b.h)));
+  const col = slot % cols, row = Math.floor(slot / cols) % rows;
+  return { x: b.x + (col + .5) * b.w / cols, y: b.y + (row + .5) * b.h / rows };
+}
+function sleepExitPoint(c, b) {
+  const dm = distMap(Math.floor(c.x), Math.floor(c.y));
+  const ap = (b && S.buildings.indexOf(b) >= 0 ? approach(c, b, dm) : null) || (c.ap && !isBlocked(c.ap.x, c.ap.y) ? c.ap : null) || nearestFree(Math.floor(c.x), Math.floor(c.y));
+  return ap ? { x: ap.x + .5 + (c.ox || 0) * .5, y: ap.y + .5 + (c.oy || 0) * .5 } : { x: c.x, y: c.y };
+}
+function clearSleepCount(c, b) {
+  if (!b) return;
+  if (c.sleepCounted || (c.sleepAt === b && (c.st === 'sleep' || c.act === 'nap'))) b.sleepers = Math.max(0, b.sleepers - 1);
+  c.sleepCounted = false;
+}
+function cancelSleep(c, b) {
+  clearSleepCount(c, b);
+  if (c.sleepAt === b) c.sleepAt = null;
+  releaseTaken(c, b);
+  c.act = ''; c.vis = true; c.st = 'idle'; c.stT = .3; c.moving = false;
+  c.path = []; c.pi = 0; c.onArrive = null; c.dest = null; c.repath = false; c.hopT = 0; c.hopDone = null;
+  const t = c.ap && !isBlocked(c.ap.x, c.ap.y) ? c.ap : nearestFree(Math.floor(c.x), Math.floor(c.y));
+  if (t) { c.x = t.x + .5 + (c.ox || 0) * .5; c.y = t.y + .5 + (c.oy || 0) * .5; }
+  c.z = 0;
+}
 function goSleep(c) {
-  const b = c.lodging; if (!b) return;
+  const b = c.lodging;
+  if (!b || S.buildings.indexOf(b) < 0) { c.st = 'idle'; c.stT = 1; return; }
   const dm = distMap(Math.floor(c.x), Math.floor(c.y)), ap = approach(c, b, dm);
   if (!ap) { c.stT = 2; return; }
-  const ok = walkTo(c, ap.x, ap.y, () => { if (S.buildings.indexOf(b) < 0) { c.st = 'idle'; return; } c.st = 'sleep'; c.vis = false; c.act = 'nap'; b.sleepers++; c.sleepAt = b; c.moving = false; c.ap = ap; });
-  if (!ok) c.stT = 2;
+  c.sleepAt = b; c.ap = ap; c.act = ''; c.vis = true; c.moving = false;
+  b.taken[gi(ap.x, ap.y)] = c;
+  const ok = walkTo(c, ap.x, ap.y, () => enterSleep(c, b, ap));
+  if (!ok) { releaseTaken(c, b); c.sleepAt = null; c.stT = 2; }
+}
+function enterSleep(c, b, ap) {
+  releaseTaken(c, b);
+  if (S.buildings.indexOf(b) < 0 || c.lodging !== b) { cancelSleep(c, b); return; }
+  c.ap = ap; c.st = 'sleepIn'; c.act = ''; c.vis = true; c.moving = false;
+  const p = sleepSpot(b, c);
+  hop(c, p.x, p.y, 0, .65, () => {
+    if (S.buildings.indexOf(b) < 0 || c.lodging !== b) { cancelSleep(c, b); return; }
+    if (c.sleepCounted) return;
+    c.st = 'sleep'; c.vis = false; c.act = 'nap'; c.sleepAt = b; c.sleepCounted = true; b.sleepers++; c.moving = false; c.z = 0;
+  });
 }
 function wakeUp(c) {
-  const b = c.sleepAt; c.vis = true; c.act = ''; c.st = 'idle'; c.stT = rnd(.4, 2);
-  if (b) { b.sleepers = Math.max(0, b.sleepers - 1); c.sleepAt = null; const e = eff(b); c.comfort = (e.comfort - SP[c.sp].minComfort) * 2.5; if (e.comfort < SP[c.sp].minComfort) { c.comfort = -9; say(c, c.sp === 'chouchou' ? 'Ce lit est une insulte à mon dos.' : 'Mon lit est dur comme un nuage de pierre.', 3.4, true); } }
+  const b = c.sleepAt;
+  clearSleepCount(c, b);
+  c.sleepAt = null;
+  if (b && S.buildings.indexOf(b) >= 0) {
+    const e = eff(b); c.comfort = (e.comfort - SP[c.sp].minComfort) * 2.5;
+    if (e.comfort < SP[c.sp].minComfort) { c.comfort = -9; say(c, c.sp === 'chouchou' ? 'Ce lit est une insulte à mon dos.' : 'Mon lit est dur comme un nuage de pierre.', 3.4, true); }
+  }
+  c.act = ''; c.vis = true; c.st = 'sleepOut'; c.moving = false;
+  const p = sleepExitPoint(c, b);
+  hop(c, p.x, p.y, 0, .55, () => { c.st = 'idle'; c.stT = rnd(.4, 2); c.moving = false; c.z = 0; });
 }
 function completeCheckin(c) {
   const sp = SP[c.sp], cand = S.buildings.filter(b => b.def.sleep && b.guests.length < eff(b).beds);
@@ -3652,6 +3824,11 @@ function drawCreatureEntity(c) {
   blob(x, gy + 1, 11 * (1 - lift * .4), 4.4 * (1 - lift * .4), 'rgba(48,24,90,.26)', 0);
   if (SEL && SEL.ref === c) { ctx.beginPath(); ctx.ellipse(x, gy + 1, 17, 7, 0, 0, TAU); ctx.lineWidth = 3.4; ctx.strokeStyle = OUT; ctx.stroke(); ctx.lineWidth = 1.8; ctx.strokeStyle = '#fff'; ctx.setLineDash([5, 4]); ctx.lineDashOffset = -T * 14; ctx.stroke(); ctx.setLineDash([]); }
   ctx.save();
+  if (c.st === 'sleepIn' || c.st === 'sleepOut') {
+    const k = c.hopD ? clamp(1 - Math.max(0, c.hopT) / c.hopD, 0, 1) : 1, entering = c.st === 'sleepIn', s = entering ? 1 - k * .35 : .65 + k * .35;
+    ctx.globalAlpha = entering ? 1 - k * .8 : .2 + k * .8;
+    ctx.translate(x, y0); ctx.scale(s, s); ctx.translate(-x, -y0);
+  }
   if (c.act === 'swim') { ctx.beginPath(); ctx.rect(x - 40, y0 - 100, 80, 94); ctx.clip(); }
   if (c.act === 'bounce') { const k = clamp((c.z || 0) / 34, 0, 1), sq = 1 + (1 - k) * .0 + k * .1; ctx.translate(x, y0); ctx.scale(1 / sq, sq); ctx.translate(-x, -y0); }
   drawCreatureAt(c, x, y0);
@@ -4213,6 +4390,8 @@ function activityOf(c) {
     case 'hop': return 'Atterrit (en douceur, parfois)';
     case 'checkin': return "S'enregistre à l'accueil";
     case 'sleep': return 'Dort à poings fermés';
+    case 'sleepIn': return 'Entre dans sa chambre';
+    case 'sleepOut': return 'Sort de sa chambre';
     case 'board': return 'Attend sa montgolfière';
     case 'queue': return 'Fait la queue : ' + nm;
     case 'use': return { stand: 'Profite : ' + nm, sit: 'Profite : ' + nm, enter: 'Est à l\'intérieur : ' + nm, swim: 'Barbote : ' + nm, bounce: 'Rebondit sans fin', ride: 'Tourne en rond (avec joie)' }[c.act] || 'Occupé';
