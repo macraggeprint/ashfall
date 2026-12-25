@@ -651,6 +651,12 @@ const STAFF = {
     desc: 'Améliore la qualité des repas de +20%. Cueille les herbes folles derrière le resto.' },
   animateur: { id: 'animateur', name: 'Animateur Aquatique', cost: 220, salary: 13, max: 2,
     desc: 'Encadre les activités nautiques. Gonfle les bouées et chante faux dans les piscines.' },
+  jardinier: { id: 'jardinier', name: 'Jardinier des Nuages', cost: 260, salary: 14, max: 2,
+    desc: "Arrose les fleurs, ramasse les déchets et rend les environs plus joyeux." },
+  magicien: { id: 'magicien', name: 'Magicien des Étoiles', cost: 320, salary: 18, max: 1,
+    desc: "Recharge la magie des créatures et protège le camping des vols nocturnes." },
+  serveuse: { id: 'serveuse', name: 'Serveuse Céleste', cost: 280, salary: 16, max: 2,
+    desc: "Sert des collations, remonte le moral et augmente les pourboires." },
 };
 
 // ── espèces ──
@@ -733,6 +739,26 @@ const SP = {
     desc: 'Un petit dragon qui fait des bulles de feu et dort dans les lits les plus moelleux.',
     names: ['Braise', 'Nuage', 'Fumée', 'Drago', 'Scone', 'Etincelle'],
     say: ['J’ai froid… même mes ailes tremblent.', 'Un feu de camp, s’il vous plaît !', 'Je ne crache pas de feu, seulement des bulles.', 'Mon lit est trop moelleux.'] },
+  renard: { name: 'Renard des Brumes', color: '#f29a5b', budget: [220, 320], tip: 24, stay: [1, 3], speed: 1.15, hunger: 1.1, fun: 1.1, w: 1.4,
+    likes: ['jardin_magique', 'feu', 'bbq'], hates: ['piscine'], req: () => rating() >= 2 && hasB('jardin_magique'), minComfort: 2,
+    desc: 'Renard espiègle des brumes. Il vole les guimauves, laisse des empreintes en étoile et adore les jardins lumineux.',
+    names: ['Roussin', 'Brume', 'Fauve', 'Renardot', 'Queuing', 'Mista', 'Sournois', 'Flambu'],
+    say: ['J’ai volé une guimauve… pour la sécurité.', 'Mes empreintes sont en étoile, pas en désordre.', 'Un jardin lumineux, s’il vous plaît !', 'Je surveille le camping. Ou je le surveille.'] },
+  lapin: { name: 'Lapin Lunaire', color: '#e4d4ff', budget: [180, 260], tip: 18, stay: [1, 3], speed: 1.2, hunger: .9, fun: 1.2, w: 1.5,
+    likes: ['jardin_magique', 'biblio', 'feu'], hates: ['boue'], req: () => rating() >= 2 && (hasB('jardin_magique') || hasB('biblio')), minComfort: 2, extraNeeds: ['magic'], needDecay: { magic: .7 },
+    desc: 'Lapin lunaire au cœur de brume. Il saute vers les étoiles et recharge sa magie près des livres et des fleurs magiques.',
+    names: ['Luna', 'Pétale', 'Sautilune', 'Mochi', 'Éclat', 'Nuage', 'Carotte', 'Lumine'],
+    say: ['Ma magie a besoin d’une sieste stellaire.', 'J’ai sauté si haut que j’ai vu le cloud computing.', 'Une bibliothèque magique, s’il vous plaît !', 'Carotte… ou étoile ? Les deux.'] },
+  chauve_souris: { name: 'Chauve-souris Stellaire', color: '#a98be8', budget: [260, 380], tip: 28, stay: [1, 2], speed: 1.25, hunger: .8, fun: 1.3, w: 1,
+    likes: ['observatoire', 'carrousel', 'bar_nuit'], hates: ['feu', 'bbq'], req: () => rating() >= 3 && hasB('observatoire'), minComfort: 3, extraNeeds: ['magic'], needDecay: { magic: .65 },
+    desc: 'Chauve-souris des constellations. Elle vole la nuit, collectionne les étoiles filantes et déteste les feux trop démonstratifs.',
+    names: ['Minuit', 'Nyx', 'Aile', 'Stella', 'Vesper', 'Nuit', 'Écho', 'Lune-Noire'],
+    say: ['La nuit est mon heure de magie.', 'J’ai rangé trois étoiles dans ma poche.', 'Un observatoire, s’il vous plaît !', 'Le soleil ? Je le laisse aux autres.'] },
+  phoenix: { name: 'Phoenix des Nuages', color: '#ffb34f', budget: [350, 500], tip: 35, stay: [1, 3], speed: 1.1, hunger: 1.2, fun: 1.2, w: 1.1,
+    likes: ['feu', 'bbq', 'yourte_aurora'], hates: ['piscine', 'sauna_glace'], req: () => rating() >= 3.5 && hasB('feu'), minComfort: 3, extraNeeds: ['warmth'], needDecay: { warmth: .75 },
+    desc: 'Phoenix céleste aux plumes de braise. Il renaît chaque matin et a besoin de chaleur pour garder ses ailes dorées.',
+    names: ['Aurore', 'Braise', 'Phénix', 'Soleil', 'Ember', 'Flamme', 'Aile-d’Or', 'Zéphyr'],
+    say: ['Je renaîtrai avec de meilleures plumes.', 'Un feu de camp, et mes ailes redeviennent dorées !', 'Je ne brûle pas, je me réchauffe.', 'Le ciel a besoin d’un peu de braise.'] },
 };
 const SPKEYS = Object.keys(SP);
 SPKEYS.forEach(k => { SP[k].id = k; });
@@ -2049,11 +2075,7 @@ function renderIcon(type, size, dpr) {
   const savedT = T, savedN = NIGHT; T = .6; NIGHT = 0;
   withCtx(c, () => {
     c.scale(dpr, dpr);
-    if (type === '@canard') { c.translate(size / 2, size * .92); const s = size / 56; c.scale(s, s); drawStaffAt('canard', 0, 0, { t: 0, phase: 0, facing: 1, mood: 90, blink: 0 }); return; }
-    if (type === '@marmotte') { c.translate(size / 2, size * .92); const s = size / 56; c.scale(s, s); drawStaffAt('marmotte', 0, 0, { t: 0, phase: 0, facing: 1, mood: 90, blink: 0 }); return; }
-    if (type === '@gardien') { c.translate(size / 2, size * .92); const s = size / 56; c.scale(s, s); drawStaffAt('gardien', 0, 0, { t: 0, phase: 0, facing: 1, mood: 90, blink: 0 }); return; }
-    if (type === '@chef') { c.translate(size / 2, size * .92); const s = size / 56; c.scale(s, s); drawStaffAt('chef', 0, 0, { t: 0, phase: 0, facing: 1, mood: 90, blink: 0 }); return; }
-    if (type === '@animateur') { c.translate(size / 2, size * .92); const s = size / 56; c.scale(s, s); drawStaffAt('animateur', 0, 0, { t: 0, phase: 0, facing: 1, mood: 90, blink: 0 }); return; }
+    if (type[0] === '@' && SPART[type.slice(1)]) { c.translate(size / 2, size * .92); const s = size / 56; c.scale(s, s); drawStaffAt(type.slice(1), 0, 0, { t: 0, phase: 0, facing: 1, mood: 90, blink: 0 }); return; }
     const zmax = d.zmax, w = d.w, h = d.h;
     const wpx = (w + h) * HW + 14, hpx = (w + h) * HH + zmax + 14;
     const s = Math.min(size / wpx, size / hpx) * .98;
@@ -2096,7 +2118,7 @@ function smile(cx, cy, w, mood, open) {
   } else { ctx.quadraticCurveTo(cx, cy + w * 1.3 * k, cx + w, cy); ctx.stroke(); }
 }
 const SPART = {};
-const CR_IRIS = { gloumpi: '#2f6b3c', moumoute: '#6b4a78', grognon: '#7a2e2e', plouf: '#225a9a', frimas: '#397aa8', chouchou: '#8a5a12', gaston: '#5a3a22', canard: '#5a3a12', marmotte: '#5a3a22', gardien: '#354a6a', chef: '#5a4a3a', animateur: '#354a6a', axolotl: '#9a4a78', pingouin: '#25253a', licorne: '#7a4aa0', fee: '#6a4a9a', salamandre: '#9a3a22', gobelin: '#246a62', elfe: '#6a3a9a', dragonnet: '#247a68' };
+const CR_IRIS = { gloumpi: '#2f6b3c', moumoute: '#6b4a78', grognon: '#7a2e2e', plouf: '#225a9a', frimas: '#397aa8', chouchou: '#8a5a12', gaston: '#5a3a22', canard: '#5a3a12', marmotte: '#5a3a22', gardien: '#354a6a', chef: '#5a4a3a', animateur: '#354a6a', axolotl: '#9a4a78', pingouin: '#25253a', licorne: '#7a4aa0', fee: '#6a4a9a', salamandre: '#9a3a22', gobelin: '#246a62', elfe: '#6a3a9a', dragonnet: '#247a68', renard: '#8a4a2a', lapin: '#7a5aa0', chauve_souris: '#5a3a8a', phoenix: '#a84a22' };
 
 function crLimb(x0, y0, x1, y1, w, color) {
   seg(x0, y0, x1, y1, w + 2, OUT); seg(x0, y0, x1, y1, w, color); circ(x1, y1, w * .48, color, 0);
@@ -2327,14 +2349,74 @@ SPART.dragonnet = (o, bob) => {
   poly([[3, -31], [1, -39], [7, -32]], '#fff0a8', 1.5); poly([[10, -31], [14, -38], [14, -29]], '#fff0a8', 1.5); crEyes(5, 10, -27, 2.4, o); smile(9, -20, 2, o.mood); crCheeks(3, 12, -22); circ(-3, -14, 1.4, '#62b9a5', 0); circ(3, -10, 1.2, '#62b9a5', 0);
 };
 
+SPART.renard = (o, bob) => {
+  const w = o.moving ? Math.sin(o.phase) * 2 : 0;
+  crLimb(-5 + w, -7, -5 + w, -1, 3.2, '#6b3a2a'); crLimb(5 - w, -7, 5 - w, -1, 3.2, '#6b3a2a'); ctx.translate(0, -bob);
+  ctx.save(); ctx.translate(-10, -13); ctx.rotate(-.35 + Math.sin(o.t * 4) * .12);
+  ctx.beginPath(); ctx.moveTo(0, 0); ctx.bezierCurveTo(-18, -8, -25, -2, -20, 8); ctx.bezierCurveTo(-12, 13, -4, 5, 0, 0); ctx.closePath(); ctx.fillStyle = lg(-22, -5, 0, 8, ['#ffc078', '#f29a5b', '#d96b3a']); ctx.fill(); ctx.lineWidth = 2.4; ctx.strokeStyle = OUT; ctx.stroke(); blob(-19, 5, 5, 4, '#fff0e0', 0); ctx.restore();
+  crBody(0, -14, 11, 12, ['#ffc078', '#f29a5b', '#d96b3a'], 2.7); blob(3, -11, 6, 8, '#fff0e0', 0);
+  poly([[-7, -25], [-10, -38], [-1, -31]], '#f29a5b', 2.2); poly([[7, -26], [12, -38], [13, -24]], '#f29a5b', 2.2); poly([[-7, -28], [-8, -34], [-4, -31]], '#ffb3a0', 1); poly([[8, -28], [11, -34], [11, -27]], '#ffb3a0', 1);
+  circ(3, -27, 9.5, lg(-6, -37, 13, -18, ['#ffd09a', '#f29a5b', '#d96b3a']), 2.6); blob(8, -23, 5, 3.5, '#fff0e0', 1.5); circ(12, -24, 1.4, OUT, 0);
+  crEyes(-1, 6, -29, 2.8, o); crCheeks(-5, 10, -23); smile(7, -20, 2.5, o.mood); seg(-8, -17, 9, -17, 3, '#35c4bb'); poly([[7, -17], [14, -12], [8, -10]], '#35c4bb', 1.4);
+};
+SPART.lapin = (o, bob) => {
+  const w = o.moving ? Math.sin(o.phase) * 2 : 0;
+  crLimb(-5 + w, -7, -5 + w, -1, 3.4, '#c4b0e8'); crLimb(5 - w, -7, 5 - w, -1, 3.4, '#c4b0e8'); ctx.translate(0, -bob);
+  circ(-11, -12, 5, '#fff', 2); crBody(0, -14, 10, 12, ['#f4edff', '#e4d4ff', '#c4b0e8'], 2.7); blob(3, -11, 6, 8, '#fff', 0);
+  const ear = Math.sin(o.t * 3) * .08;
+  ctx.save(); ctx.translate(-4, -31); ctx.rotate(-.18 + ear); blob(0, -8, 4, 11, '#e4d4ff', 2.2); blob(0, -8, 2, 7, '#ffc4d8', 0); ctx.restore();
+  ctx.save(); ctx.translate(7, -31); ctx.rotate(.18 - ear); blob(0, -8, 4, 11, '#e4d4ff', 2.2); blob(0, -8, 2, 7, '#ffc4d8', 0); ctx.restore();
+  circ(2, -27, 9, lg(-6, -36, 11, -18, ['#fff', '#e4d4ff', '#c4b0e8']), 2.6); crEyes(-2, 6, -28, 3, o); blob(2, -23, 2, 1.5, '#ff9ec8', 0); smile(2, -20, 2.5, o.mood); poly([[-1, -19], [1, -19], [1, -15], [-1, -15]], '#fff', 1); poly([[1, -19], [3, -19], [3, -15], [1, -15]], '#fff', 1); crCheeks(-6, 10, -23); star5(2, -36, 2.5, 1.2, '#fff2a8', .7, o.t);
+};
+SPART.chauve_souris = (o, bob) => {
+  const w = o.moving ? Math.sin(o.phase) * 2 : 0, flap = Math.sin(o.t * 9) * .28;
+  crLimb(-4 + w, -6, -4 + w, -1, 2.8, '#6a4a9a'); crLimb(4 - w, -6, 4 - w, -1, 2.8, '#6a4a9a'); ctx.translate(0, -bob);
+  ctx.save(); ctx.translate(-7, -18); ctx.rotate(-.2 + flap); poly([[0, 0], [-21, -13], [-16, 2], [-24, 8], [-11, 7], [-5, 14]], '#8a6ad0', 2.2); seg(-3, 1, -17, -8, 1.2, '#d4bfff'); seg(-4, 4, -17, 5, 1.2, '#d4bfff'); ctx.restore();
+  ctx.save(); ctx.translate(7, -18); ctx.rotate(.2 - flap); poly([[0, 0], [21, -13], [16, 2], [24, 8], [11, 7], [5, 14]], '#8a6ad0', 2.2); seg(3, 1, 17, -8, 1.2, '#d4bfff'); seg(4, 4, 17, 5, 1.2, '#d4bfff'); ctx.restore();
+  crBody(0, -14, 9, 11, ['#d4bfff', '#a98be8', '#7a5bb5'], 2.6); circ(2, -27, 8.5, lg(-5, -36, 11, -18, ['#e4d4ff', '#a98be8', '#7a5bb5']), 2.5);
+  poly([[-5, -32], [-7, -41], [0, -34]], '#a98be8', 1.8); poly([[7, -32], [11, -40], [11, -30]], '#a98be8', 1.8); crEyes(-2, 6, -28, 3.2, o); crCheeks(-6, 10, -23); smile(2, -21, 2.5, o.mood); poly([[-1, -19], [1, -19], [0, -15]], '#fff', 1); poly([[3, -19], [5, -19], [4, -15]], '#fff', 1); star5(2, -36, 2.5, 1.2, '#fff2a8', .7, o.t);
+};
+SPART.phoenix = (o, bob) => {
+  const w = o.moving ? Math.sin(o.phase) * 2 : 0, flap = Math.sin(o.t * 7) * .22;
+  crLimb(-4 + w, -6, -4 + w, -1, 2.8, '#d96b32'); crLimb(4 - w, -6, 4 - w, -1, 2.8, '#d96b32'); ctx.translate(0, -bob);
+  for (let i = 0; i < 3; i++) flameShape(-10 - i * 5, -11 + i * 3, 4, 15 + Math.sin(o.t * 7 + i) * 3, 1, ['#ffd23f', '#ff9a3c', '#ff6b4a'][i]);
+  ctx.save(); ctx.translate(-7, -19); ctx.rotate(-.25 + flap); poly([[0, 0], [-20, -15], [-16, -2], [-23, 5], [-9, 7], [-4, 14]], '#ff9a3c', 2.2); seg(-4, 1, -17, -9, 1.4, '#ffe08a'); seg(-5, 5, -17, 5, 1.4, '#ffd23f'); ctx.restore();
+  ctx.save(); ctx.translate(7, -19); ctx.rotate(.25 - flap); poly([[0, 0], [20, -15], [16, -2], [23, 5], [9, 7], [4, 14]], '#ff9a3c', 2.2); seg(4, 1, 17, -9, 1.4, '#ffe08a'); seg(5, 5, 17, 5, 1.4, '#ffd23f'); ctx.restore();
+  crBody(0, -15, 10, 12, ['#fff0a8', '#ffb34f', '#e86b32'], 2.7); blob(3, -11, 6, 7, '#fff0c8', 0); circ(5, -28, 8.5, lg(0, -37, 14, -19, ['#fff0a8', '#ffb34f', '#e86b32']), 2.6);
+  poly([[10, -29], [18, -26], [10, -23]], '#ffd23f', 2); poly([[-1, -34], [-5, -43], [3, -36]], '#ff6b4a', 1.8); poly([[5, -35], [8, -44], [10, -33]], '#ffd23f', 1.8); crEyes(3, 9, -29, 2.6, o); crCheeks(-1, 12, -24); smile(9, -22, 2, o.mood);
+};
+SPART.jardinier = (o, bob) => {
+  crPersonBase(o, bob, ['#79c98a', '#4fa66a', '#398a58'], '#6b4a2a', '#f6dfc6');
+  blob(2, -40, 15, 4, '#ffd23f', 2); blob(2, -45, 8, 7, '#ffd23f', 2); seg(-10, -40, 14, -40, 1.5, '#e0a62e'); star5(2, -45, 2.5, 1.2, '#fff6a8', .5, o.t);
+  crEyes(0, 6, -29, 2.7, o); smile(2, -23, 3, o.mood);
+  ctx.save(); ctx.translate(14, -14); ctx.rotate(-.25 + Math.sin(o.t * 3) * .08); blob(0, 0, 6, 5, '#7fd0ff', 2); seg(3, -2, 12, -8, 2.5, '#7fd0ff'); seg(12, -8, 16, -5, 2, '#7fd0ff'); ctx.beginPath(); ctx.arc(-2, -4, 5, Math.PI, TAU); ctx.lineWidth = 1.8; ctx.strokeStyle = OUT; ctx.stroke(); ctx.restore();
+  ctx.save(); const baseAlpha = ctx.globalAlpha;
+  for (let i = 0; i < 2; i++) { const k = (o.t * .7 + i * .5) % 1; ctx.globalAlpha = baseAlpha * (1 - k); circ(29 + k * 5, -20 + k * 14, 1.5, '#7fd0ff', 0); }
+  ctx.restore();
+};
+SPART.magicien = (o, bob) => {
+  crPersonBase(o, bob, ['#a98be8', '#7a5bb5', '#5e4496'], '#3a2a5a', '#f6dfc6');
+  seg(-10, -9, 10, -9, 2.5, '#ffd23f'); blob(0, -9, 2.5, 2, '#ffd23f', 1); blob(2, -21, 6, 7, '#fff', 1.5);
+  poly([[-7, -35], [2, -52], [11, -34]], '#5e4496', 2.2); blob(2, -36, 12, 3, '#7a5bb5', 1.8); star5(2, -44, 3, 1.4, '#fff2a8', .8, o.t);
+  crEyes(0, 6, -29, 2.7, o); smile(2, -23, 2.5, o.mood);
+  seg(12, -14, 20, -30, 2, '#ffd23f'); star5(21, -33, 4, 2, '#fff2a8', 1, o.t); star5(-13, -34, 2.5, 1.2, '#fff', .6, -o.t);
+};
+SPART.serveuse = (o, bob) => {
+  crPersonBase(o, bob, ['#ff9ec8', '#e87aaa', '#c95a8a'], '#4a3a5a', '#f6dfc6');
+  blob(2, -37, 10, 5, '#6b4a2a', 1.8); poly([[-6, -18], [6, -18], [8, -4], [-8, -4]], '#fff0f8', 1.8); seg(-6, -12, 6, -12, 1.2, '#ff9ec8');
+  crEyes(0, 6, -29, 2.7, o); smile(2, -23, 3, o.mood); poly([[-2, -18], [2, -18], [0, -14]], '#35c4bb', 1.2);
+  ctx.save(); ctx.translate(15, -18); ctx.rotate(-.12 + Math.sin(o.t * 3) * .06); ctx.beginPath(); ctx.ellipse(0, 0, 9, 3, 0, 0, TAU); ctx.lineWidth = 2; ctx.strokeStyle = OUT; ctx.stroke(); ctx.lineWidth = 1.2; ctx.strokeStyle = '#ffd23f'; ctx.stroke(); blob(-3, -5, 2.5, 4, '#7fd0ff', 1.2); blob(4, -5, 2.5, 4, '#ff9ec8', 1.2); ctx.restore();
+};
+
 function drawSpeciesFinish(sp, o, bob) {
-  const magical = ['fee', 'elfe', 'licorne', 'dragonnet'].includes(sp), aquatic = ['plouf', 'axolotl', 'gobelin'].includes(sp), icy = sp === 'frimas';
+  const magical = ['fee', 'elfe', 'licorne', 'dragonnet', 'lapin', 'chauve_souris', 'phoenix'].includes(sp), aquatic = ['plouf', 'axolotl', 'gobelin'].includes(sp), icy = sp === 'frimas';
   if (!magical && !aquatic && !icy) return;
   const t = o.t, seed = o.seed || 0;
   ctx.save(); ctx.translate(0, sp === 'gloumpi' || sp === 'gaston' ? 0 : -bob);
+  const baseAlpha = ctx.globalAlpha;
   for (let i = 0; i < 2; i++) {
     const k = (t * .35 + i * .5 + seed * .01) % 1, x = (i ? 1 : -1) * (15 + k * 8), y = -28 - k * 18;
-    ctx.globalAlpha = (1 - k) * (magical ? .65 : .35);
+    ctx.globalAlpha = baseAlpha * (1 - k) * (magical ? .65 : .35);
     if (magical) star5(x, y, 2.2, 1, i ? '#fff2a8' : '#fff', .5, t + i); else circ(x, y, 1.5 + k * 2, icy ? '#fff' : '#e4f6ff', 1);
   }
   ctx.restore();
@@ -2564,7 +2646,7 @@ function makeGuest(spId) {
     ox: rnd(-.17, .17), oy: rnd(-.17, .17), priceMood: 0, comfort: 0, spent: 0, tipped: false, born: S.t, unmetT: 0, cheerT: -99 };
 }
 function makeStaff(kind) {
-  return { id: S.nextId++, kind: 'staff', sp: kind, name: kind === 'canard' ? 'Canard Cantonnier' : 'Marmotte Animatrice', x: 1.6, y: 1.6, z: 5, face: 1, phase: 0, moving: false, st: 'idle', stT: 1, path: [], pi: 0, onArrive: null,
+  return { id: S.nextId++, kind: 'staff', sp: kind, name: (STAFF[kind] && STAFF[kind].name) || kind, x: 1.6, y: 1.6, z: 5, face: 1, phase: 0, moving: false, st: 'idle', stT: 1, path: [], pi: 0, onArrive: null,
     vis: true, act: '', bubble: null, cool: rnd(2, 6), ox: rnd(-.12, .12), oy: rnd(-.12, .12), mood: 90, target: null, cheerT: 0 };
 }
 function say(c, text, dur, force) {
@@ -2872,7 +2954,7 @@ function beginLeave(c) {
 }
 function settle(c) {
   c.tipped = true; const sp = SP[c.sp], sat = c.sat;
-  let tip = sat >= 35 ? sp.tip * (sat / 100) * (sat / 100 + .4) * rnd(.8, 1.25) * (1 + .25 * (S.up.tips || 0)) : 0; if (sat >= 80) tip *= 1.4; tip = Math.round(tip);
+  let tip = sat >= 35 ? sp.tip * (sat / 100) * (sat / 100 + .4) * rnd(.8, 1.25) * (1 + .25 * (S.up.tips || 0)) * (1 + .12 * staffCount('serveuse')) : 0; if (sat >= 80) tip *= 1.4; tip = Math.round(tip);
   if (tip > 0) { S.stats.tips += tip; const acc = S.buildings.find(x => x.type === 'accueil'); earn(tip, 'pourboires', acc); }
   S.rep = clamp(S.rep + (sat - S.rep) * (sp.vip ? .3 : .13), 0, 100); S.stats.checkouts++; S.satHist.push(sat); if (S.satHist.length > 24) S.satHist.shift();
   say(c, sat >= 70 ? pick(Q.happy) : sat < 38 ? pick(Q.angry) : pick(Q.bye), 3.6, true);
@@ -2884,6 +2966,20 @@ function settle(c) {
 }
 
 // ───────── mise à jour générale des créatures et du personnel ─────────
+function staffAura(c) {
+  const radius = c.sp === 'magicien' ? 4.2 : 3.4;
+  S.creatures.forEach(g => {
+    if (!g.vis || g.st === 'hop' || Math.hypot(g.x - c.x, g.y - c.y) > radius) return;
+    g.cheerT = S.t;
+    if (c.sp === 'jardinier') g.needs.fun = Math.min(100, g.needs.fun + 2);
+    else if (c.sp === 'magicien') { if (g.needs.magic !== undefined) g.needs.magic = Math.min(100, g.needs.magic + 3); g.hit = Math.max(0, g.hit - 1); }
+    else if (c.sp === 'serveuse') { g.needs.food = Math.min(100, g.needs.food + 3); g.needs.fun = Math.min(100, g.needs.fun + 2); }
+    else if (c.sp === 'chef') g.needs.food = Math.min(100, g.needs.food + 3);
+    else if (c.sp === 'animateur') { g.needs.fun = Math.min(100, g.needs.fun + 3); if (g.act === 'swim' || g.act === 'bounce') g.needs.energy = Math.min(100, g.needs.energy + 2); }
+    else if (c.sp === 'gardien') g.hit = Math.max(0, g.hit - 1);
+  });
+  if (Math.random() < .12) { const [x, y] = wpos(c); if (c.sp === 'serveuse' || c.sp === 'animateur') FX.heart(x, y - 36); else FX.star(x, y - 36); }
+}
 function updateStaff(c, dt) {
   c.cool -= dt; c.moving = c.st === 'walk';
   if (c.bubble) { c.bubble.t += dt; if (c.bubble.t > c.bubble.max) c.bubble = null; }
@@ -2892,8 +2988,9 @@ function updateStaff(c, dt) {
   else if (c.st === 'clean') { c.act = 'clean'; c.stT -= dt; if (c.stT <= 0) { const t = c.target; if (t) { const i = S.litter.indexOf(t); if (i >= 0) { S.litter.splice(i, 1); const [x, y] = P(t.x, t.y, 0); FX.puff(x, y, 4); FX.star(x, y - 10); } } c.target = null; c.act = ''; c.st = 'idle'; c.stT = .5; if (Math.random() < .35) say(c, pick(Q.staffDuck), 3); } }
   else {
     c.act = ''; c.stT -= dt; if (c.stT > 0) return;
-    if (c.sp === 'canard') {
-      if (S.strike > 0) { c.stT = 3; say(c, 'GRÈVE ! Quack !', 3, false); return; }
+    if (c.sp !== 'canard' && c.sp !== 'marmotte') staffAura(c);
+    if (c.sp === 'canard' && S.strike > 0) { c.stT = 3; say(c, 'GRÈVE ! Quack !', 3, false); return; }
+    if (c.sp === 'canard' || c.sp === 'jardinier') {
       const dm = distMap(Math.floor(c.x), Math.floor(c.y)); let best = null, bd = 1e9;
       for (const l of S.litter) { if (l.claimed && l.claimed !== c) continue; const tx = Math.floor(l.x), ty = Math.floor(l.y); let d = dm[gi(clamp(tx, 0, MAXN - 1), clamp(ty, 0, MAXN - 1))]; if (d < 0) { for (let k = 0; k < 4; k++) { const nx = tx + DX[k], ny = ty + DY[k]; if (inIsland(nx, ny) && dm[gi(nx, ny)] >= 0) { d = dm[gi(nx, ny)] + 1; break; } } } if (d >= 0 && d < bd) { bd = d; best = l; } }
       if (best) { best.claimed = c; let tx = Math.floor(best.x), ty = Math.floor(best.y); if (isBlocked(tx, ty)) { const t = nearestFree(tx, ty); tx = t.x; ty = t.y; } c.target = best; if (!walkTo(c, tx, ty, () => { if (S.litter.indexOf(best) >= 0) { c.st = 'clean'; c.stT = 1.5; } else c.target = null; })) { best.claimed = null; c.stT = 2; } return; }
@@ -2917,7 +3014,7 @@ function step(dt) {
   if (S.theftT <= 0) {
     S.theftT = 75;
     const hr = hourOf();
-    if ((hr >= 22 || hr < 5) && S.money > 150 && staffCount('gardien') === 0 && S.day >= 3) {
+    if ((hr >= 22 || hr < 5) && S.money > 150 && staffCount('gardien') + staffCount('magicien') === 0 && S.day >= 3) {
       const stolen = Math.max(5, Math.round(S.money * .08));
       spend(stolen, 'vol');
       toast(`Des voleurs ont dérobé ${stolen} noisettes pendant la nuit ! Engage un Gardien de Nuit pour les repousser.`, 'bad');
@@ -3041,7 +3138,7 @@ function newDay() {
 
 // ───────── événements ─────────
 const allG = () => S.creatures.filter(c => c.lodging && !c.dead);
-const allNeeds = (k, v) => allG().forEach(c => { c.needs[k] = clamp(c.needs[k] + v, 0, 100); });
+const allNeeds = (k, v) => allG().forEach(c => { if (c.needs[k] !== undefined) c.needs[k] = clamp(c.needs[k] + v, 0, 100); });
 const allHit = v => allG().forEach(c => { c.hit += v; });
 function burst(n, kind) { for (let i = 0; i < n; i++) spawnLitter(rnd(1, S.N - 1), rnd(1, S.N - 1), kind || pick(['papier', 'banane', 'chaussette'])); }
 function celebrate() { const [x, y] = P(S.N / 2, S.N / 2, 90); FX.confetti(x, y, 46); }
@@ -3105,6 +3202,44 @@ const EVENTS = [
     choices: [
       { label: 'Offrir un gâteau', hint: '−45 🌰', can: () => S.money >= 45, run: () => { spend(45, 'événements'); allNeeds('fun', 22); allNeeds('food', 28); allG().forEach(c => { const [x, y] = wpos(c); FX.heart(x, y - 34); }); return 'Le gâteau est énorme. Quelqu\'un a mis le doigt dedans. Tout le monde a mis le doigt dedans.'; } },
       { label: 'Chanter (faux)', hint: 'Gratuit', run: () => { allNeeds('fun', 8); return 'Ça sonne faux, mais ça compte. Un hibou grimace dans un coin.'; } },
+    ] },
+
+  { id: 'lucioles', title: 'La fête des lucioles', cond: () => allG().length >= 2 && (hasB('jardin_magique') || hasB('feu')),
+    text: "Des lucioles dansent au-dessus du camping et semblent attendre un spectacle. Les créatures ont faim de magie et de bonne humeur.",
+    choices: [
+      { label: 'Organiser la fête', hint: '−35 🌰', can: () => S.money >= 35, run: () => { spend(35, 'événements'); allNeeds('fun', 20); allNeeds('magic', 15); S.buff = { mood: 5, until: S.t + 120 }; celebrate(); return 'Les lucioles forment une couronne lumineuse. Tout le camp danse jusqu’à minuit !'; } },
+      { label: 'Suivre leur danse', hint: 'Gratuit', run: () => { allNeeds('fun', 8); const [fx, fy] = P(S.N / 2, S.N / 2, 80); for (let i = 0; i < 18; i++) FX.star(fx, fy); return 'Personne ne sait pourquoi, mais tout le monde sourit en suivant les lucioles.'; } },
+    ] },
+  { id: 'tempete', title: 'La tempête de nuages', cond: () => S.day >= 2 && allG().length >= 1,
+    text: "Un ouragan de nuages gronde au loin. Les toits dansent et les créatures cherchent un abri.",
+    choices: [
+      { label: 'Ouvrir tous les abris', hint: '−25 🌰', can: () => S.money >= 25, run: () => { spend(25, 'événements'); allG().forEach(c => { c.hit = Math.max(0, c.hit - 8); c.needs.energy = clamp(c.needs.energy + 10, 0, 100); }); return 'Chacun rentre au chaud. La tempête passe sans faire de dégâts.'; } },
+      { label: 'Braver la tempête', hint: 'Risqué', run: () => { if (Math.random() < .5) { allHit(10); burst(5, 'papier'); return 'Les nuages soulèvent les couvertures et éparpillent le camp !'; } giveStars(1); return 'Après l’orage, un arc-en-ciel apparaît. Les créatures adorent !'; } },
+    ] },
+  { id: 'grand_festival', title: 'Le grand festival des contes', cond: () => allG().length >= 3 && (staffCount('marmotte') > 0 || hasB('carrousel')),
+    text: "Les marmottes préparent un festival des contes. Les lanternes sont prêtes, mais la scène a besoin d’un coup de pouce.",
+    choices: [
+      { label: 'Financer le festival', hint: '−50 🌰', can: () => S.money >= 50, run: () => { spend(50, 'événements'); allNeeds('fun', 28); S.rep = clamp(S.rep + 4, 0, 100); celebrate(); return 'La scène s’illumine et les contes résonnent dans toute la vallée. Réputation +4 !'; } },
+      { label: 'Laisser l’improvisation', hint: 'Gratuit', run: () => { allNeeds('fun', 12); if (staffCount('marmotte') === 0) allHit(3); return staffCount('marmotte') > 0 ? 'Les marmottes improvisent un sketch mémorable.' : 'Sans animateur, le festival part un peu dans tous les sens… mais le public rit.'; } },
+    ] },
+  { id: 'feu_camp', title: 'Le feu de camp s’emballe', cond: () => hasB('feu') && allG().length >= 1,
+    text: "Les flammes du feu de camp dansent trop haut et des étincelles volent vers les tentes.",
+    choices: [
+      { label: 'Appeler le jardinier', hint: 'Nécessite un jardinier', can: () => staffCount('jardinier') > 0, run: () => { S.litter.length = 0; allNeeds('warmth', 15); return 'Le jardinier discipline les flammes et nettoie les abords. La chaleur reste agréable.'; } },
+      { label: 'Éteindre avec des nuages', hint: '−20 🌰', can: () => S.money >= 20, run: () => { spend(20, 'événements'); allG().forEach(c => { c.hit = Math.max(0, c.hit - 5); }); return 'Une salve de nuages étouffe les étincelles avant qu’elles ne partent.'; } },
+      { label: 'Laisser brûler', hint: 'Risqué', run: () => { burst(8, 'papier'); allHit(8); S.rep = clamp(S.rep - 3, 0, 100); return 'Le feu crépite, mais des étincelles atterrissent partout. Réputation −3.'; } },
+    ] },
+  { id: 'voyageur', title: 'Le voyageur mystérieux', cond: () => S.day >= 2 && allG().length >= 1,
+    text: "Un voyageur voilé apparaît avec une lanterne qui change de couleur. Il propose un marché aux créatures.",
+    choices: [
+      { label: 'Accueillir le voyageur', hint: '−40 🌰', can: () => S.money >= 40, run: () => { spend(40, 'événements'); giveStars(1); S.rep = clamp(S.rep + 3, 0, 100); allNeeds('magic', 12); return 'Il offre une étoile filante et un conte oublié. Réputation +3 !'; } },
+      { label: 'Échanger des contes', hint: 'Gratuit', run: () => { allNeeds('fun', 10); allNeeds('magic', 6); return 'Le voyageur raconte une histoire si étrange que tout le camp en redemande.'; } },
+    ] },
+  { id: 'fuite_piscine', title: 'La fuite de la piscine', cond: () => hasB('piscine') || hasB('boue'),
+    text: "Une flaque glissante apparaît près de l’eau. Les créatures glissent et les nuages se mouillent.",
+    choices: [
+      { label: 'Réparer la fuite', hint: '−30 🌰', can: () => S.money >= 30, run: () => { spend(30, 'événements'); allG().forEach(c => { c.hit = Math.max(0, c.hit - 6); }); return 'La plomberie des nuages est réparée. Tout le monde redevient sec et content.'; } },
+      { label: 'Laisser glisser', hint: 'Risqué', run: () => { burst(6, 'banane'); allHit(6); return 'Les créatures glissent sur la flaque et finissent en pile dans les coussins.'; } },
     ] },
 
   { id: 'voleurs', title: 'Les Voleurs de Nuages !', cond: () => S.money >= 100 && S.day >= 3,
@@ -3232,7 +3367,8 @@ function tintAt(h) {
 }
 const CLOUDS = Array.from({ length: 9 }, (_, i) => ({ x: hash2(i, 1, 5), y: .05 + hash2(i, 2, 5) * .62, s: .6 + hash2(i, 3, 5) * 1.0, sp: 4 + hash2(i, 4, 5) * 9, l: i % 3 }));
 const STARS = Array.from({ length: 90 }, (_, i) => ({ x: hash2(i, 7, 9), y: hash2(i, 8, 9) * .75, s: .6 + hash2(i, 9, 9) * 1.6, p: hash2(i, 10, 9) * TAU }));
-const FAIRY_MOTES = Array.from({ length: 24 }, (_, i) => ({ x: hash2(i, 31, 4), y: hash2(i, 32, 4), z: 18 + hash2(i, 33, 4) * 85, phase: hash2(i, 34, 4) * TAU, speed: .25 + hash2(i, 35, 4) * .45, size: 1.2 + hash2(i, 36, 4) * 1.8, color: ['#ffe8a3', '#f4c7ff', '#c9f7ff', '#ffd0e8'][i % 4] }));
+const FAIRY_MOTES = Array.from({ length: 36 }, (_, i) => ({ x: hash2(i, 31, 4), y: hash2(i, 32, 4), z: 18 + hash2(i, 33, 4) * 85, phase: hash2(i, 34, 4) * TAU, speed: .25 + hash2(i, 35, 4) * .45, size: 1.2 + hash2(i, 36, 4) * 1.8, color: ['#ffe8a3', '#f4c7ff', '#c9f7ff', '#ffd0e8'][i % 4] }));
+const SKY_LANTERNS = Array.from({ length: 7 }, (_, i) => ({ x: hash2(i, 41, 7), y: hash2(i, 42, 7), phase: hash2(i, 43, 7) * TAU, speed: .18 + hash2(i, 44, 7) * .22, color: ['#ffd37a', '#ff9ec8', '#c9f7ff'][i % 3] }));
 function softCloud(x, y, s, main, under) {
   const cs = [[-34, 4, 20], [-12, -8, 27], [18, -5, 25], [42, 5, 18], [0, 8, 24]];
   ctx.fillStyle = under; cs.forEach(c => { ctx.beginPath(); ctx.arc(x + c[0] * s, y + (c[1] + 6) * s, c[2] * s, 0, TAU); ctx.fill(); });
@@ -3524,6 +3660,13 @@ function drawBuildingMagic(b) {
   ctx.globalAlpha = .25 + pulse * .25; star5(x + 22, y - 18, 2.8, 1.2, col, .6, T * .4 + b.id); ctx.globalAlpha = 1;
   light(x, y, 65, col, .12 + pulse * .08);
 }
+function drawBuildingAmbience(b) {
+  const d = b.def, col = (d.light && d.light.c) || '#fff2a8', [x, y] = P(bcx(b), bcy(b), (d.zmax || 40) * .62), pulse = .5 + .5 * Math.sin(T * 1.8 + b.id);
+  ctx.save(); ctx.globalAlpha = .18 + pulse * .18; star5(x + 18, y - 12, 2.4, 1.1, col, .5, T * .4 + b.id);
+  if (d.light) for (let i = 0; i < 3; i++) { const a = T * .7 + i * TAU / 3; ctx.globalAlpha = .2 + .18 * (.5 + .5 * Math.sin(T * 2 + i)); circ(x + Math.cos(a) * 24, y + Math.sin(a) * 10 - 8, 1.5, col, 0); }
+  if (d.cat === 'deco') { const [fx, fy] = P(bcx(b), b.y + b.h, 3); for (let i = 0; i < 3; i++) { const a = T * .8 + i * 2; circ(fx + Math.cos(a) * 18, fy + Math.sin(a) * 6 - 4, 2, ['#ff9ec8', '#ffd23f', '#c9f7ff'][i], .6); } }
+  ctx.restore();
+}
 function drawBuildingSleepers(b) {
   if (!b.def.sleep || !b.sleepers || !S.creatures) return;
   const sleepers = S.creatures.filter(c => c.sleepAt === b && c.st === 'sleep' && !c.dead);
@@ -3560,18 +3703,19 @@ function drawBuildingEntity(b) {
   ctx.translate(pvx, pvy); ctx.scale(.8, .8); ctx.translate(-pvx, -pvy);
   if (a < .55 && a >= 0) { const [ax, ay] = P(bcx(b), bcy(b), 0), e = Math.max(.05, outBack(clamp(a / .55, 0, 1))); ctx.translate(ax, ay); ctx.scale(1 + (1 - e) * .22, e); ctx.translate(-ax, -ay); }
   const previousDetail = buildingDetail; buildingDetail = true;
-  try { fn(b); drawBuildingRealism(b); drawBuildingMagic(b); drawBuildingSleepers(b); } finally { buildingDetail = previousDetail; }
+  try { fn(b); drawBuildingRealism(b); drawBuildingMagic(b); drawBuildingAmbience(b); drawBuildingSleepers(b); } finally { buildingDetail = previousDetail; }
   ctx.restore();
   if (b.lvl > 1) { const [x, y] = P(bcx(b), bcy(b), b.def.zmax + 8); for (let i = 0; i < b.lvl - 1; i++) star5(x - (b.lvl - 2) * 7 + i * 14, y - 4, 6.4, 2.8, '#ffd23f', 1.8); }
 }
 function drawCreatureMagic(c, x, y) {
   if (c.kind !== 'guest' || c.st === 'sleep' || c.act === 'nap') return;
-  const sp = SP[c.sp] || {}, col = sp.color || '#f4c7ff', pulse = .5 + .5 * Math.sin(T * 3 + c.id);
-  if (c.mood <= 55 && !sp.extraNeeds) return;
-  ctx.globalAlpha = (sp.extraNeeds ? .35 : .18) + pulse * .18;
-  star5(x + 14, y - 38, 2.5, 1.1, col, .5, T * .5 + c.id);
-  if (sp.extraNeeds) star5(x - 15, y - 24, 1.8, .8, '#fff2a8', .4, -T * .4);
-  ctx.globalAlpha = 1;
+  const sp = SP[c.sp] || {}, col = sp.color || '#f4c7ff', pulse = .5 + .5 * Math.sin(T * 3 + c.id), happy = clamp((c.mood || 0) / 100, 0, 1);
+  ctx.save();
+  const glow = ctx.createRadialGradient(x, y - 24, 2, x, y - 24, 34);
+  glow.addColorStop(0, rgba(col, .08 + happy * .08)); glow.addColorStop(1, rgba(col, 0)); ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(x, y - 24, 34, 0, TAU); ctx.fill();
+  ctx.globalAlpha = .22 + happy * .35 + pulse * .12; star5(x + 14, y - 38, 2.5, 1.1, col, .5, T * .5 + c.id);
+  if (sp.extraNeeds || happy > .65) star5(x - 15, y - 24, 1.8, .8, '#fff2a8', .4, -T * .4);
+  ctx.restore();
 }
 function drawCreatureEntity(c) {
   if (!c.vis || c.dead) return;
@@ -3710,9 +3854,17 @@ function drawWaterMagic() {
     ctx.globalAlpha = 1;
   });
 }
+function drawFloatingLanterns() {
+  const N = S.N;
+  SKY_LANTERNS.forEach((l, i) => {
+    const x = (l.x * N + Math.sin(T * l.speed + l.phase) * .7 + N) % N, y = clamp(l.y * N + Math.cos(T * l.speed * .8 + l.phase) * .5, .2, N - .2), z = 42 + Math.sin(T * l.speed + i) * 12, [sx, sy] = P(x, y, z);
+    ctx.save(); ctx.translate(sx, sy + Math.sin(T * 1.8 + i) * 3); ctx.globalAlpha = (.25 + NIGHT * .45) * (.7 + .3 * Math.sin(T * 2 + i));
+    blob(0, 0, 4, 6, l.color, 1); poly([[-3, 4], [3, 4], [2, 8], [-2, 8]], '#ffd37a', .8); seg(0, 8, 0, 12, 1, '#fff2a8'); ctx.restore();
+  });
+}
 function drawAmbientAnimations() {
   const N = S.N;
-  drawWaterMagic();
+  drawWaterMagic(); drawFloatingLanterns();
   // Papillons qui voltigent autour des fleurs
   const flowers = S.buildings.filter(b => b.type === 'fleurs' || b.type === 'sc_fleurs');
   flowers.slice(0, 3).forEach((fb, idx) => {
@@ -4260,6 +4412,10 @@ const SP_HINT = {
   gobelin: 'Aquatique : une fontaine ou une piscine.',
   elfe: 'Étoilée : un Jardin des Fées ou un observatoire, avec une note de 2,5 étoiles.',
   dragonnet: 'Frileux et snob : un Gîte des Elfes et une note de 3 étoiles.',
+  renard: 'Espiègle : un Jardin des Fées et une note de 2 étoiles pour attirer les brumes.',
+  lapin: 'Lunaire et magique : un Jardin des Fées ou une Bibliothèque, avec une note de 2 étoiles.',
+  chauve_souris: 'Nocturne : un Observatoire Stellaire et une note de 3 étoiles.',
+  phoenix: 'Braise céleste : un Feu de Camp et une note de 3,5 étoiles.',
 };
 
 function svgEl(tag, attrs, ...kids) {
