@@ -9,3 +9,4 @@
 - Conditions d'utilisation : https://soundimage.org/attribution-info/
 - Attribution demandée : Music by Eric Matyas — www.soundimage.org
 - Fichier local : `assets/enchanted-forest-open.mp3`.
+- La piste est également intégrée directement dans le HTML pour fonctionner lorsque le fichier est ouvert seul.
