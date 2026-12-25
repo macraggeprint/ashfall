@@ -576,7 +576,7 @@ const BD = {
   smoothie: { name: 'Bar à Smoothies', short: 'Smoothies', cat: 'manger', w: 1, h: 1, cost: 150, upkeep: 3, tier: 1.5, zmax: 92,
     desc: 'Fruits mixés, secrets bien gardés. Pas de questions sur les noyaux.', serve: { food: 28, fun: 12 }, dur: 3.5, price: 7, cap: 2, mode: 'stand' },
   glace: { name: 'Glacier Givré', short: 'Glacier', cat: 'manger', w: 1, h: 1, cost: 190, upkeep: 3, tier: 2.2, zmax: 104,
-    desc: 'Boules glacées, cornets fondants. Le yéti adore. Le soleil, moins.', serve: { food: 22, fun: 16 }, dur: 3.5, price: 6, cap: 2, mode: 'stand' },
+    desc: 'Le camion à boules glacées et cornets fondants. Le yéti adore. Le soleil, moins.', serve: { food: 22, fun: 16 }, dur: 3.5, price: 6, cap: 2, mode: 'stand' },
   resto: { name: 'Resto du Chef Poulpe', short: 'Restaurant', cat: 'manger', w: 2, h: 2, cost: 640, upkeep: 9, tier: 3.5, zmax: 96,
     desc: 'Huit bras, zéro pause. Tous les plats arrivent en même temps.', serve: { food: 92, fun: 12 }, dur: 7, price: 26, cap: 4, mode: 'enter', light: { r: 110, c: '#ffd37a', a: .4 } },
 
@@ -664,6 +664,10 @@ const BD = {
     desc: "Coupe, brushing et petite mèche anti-gravité. Les poils flottants sont offerts.", serve: { fun: 24, energy: 8 }, dur: 4, price: 8, cap: 2, mode: "sit", appeal: { r: 2, v: 1 } },
   secours: { name: "Centre de Soins Céleste", short: "Soins", cat: "services", w: 2, h: 2, cost: 300, upkeep: 3, tier: 2.1, zmax: 72,
     desc: "Soigne les incidents, réduit les coups et redonne le moral. Des pansements en nuage et un thermomètre toujours rassurant.", serve: { energy: 38, fun: 8 }, care: { hit: 30 }, dur: 4, price: 0, cap: 2, mode: "enter", light: { r: 70, c: "#ff8a8a", a: .35 } },
+  recharge: { name: 'Borne de Recharge Céleste', short: 'Recharge', cat: 'services', w: 1, h: 1, cost: 220, upkeep: 2, tier: 1.8, zmax: 76,
+    desc: "Une borne céleste qui rend de l’énergie et recharge la magie des créatures fatiguées.", serve: { energy: 58, magic: 30 }, recharge: true, dur: 4, price: 0, cap: 2, mode: 'stand', light: { r: 80, c: '#bff2ff', a: .4 } },
+  jardin_medicinal: { name: 'Jardin Médicinal Céleste', short: 'Jardin médical', cat: 'services', w: 2, h: 2, cost: 340, upkeep: 3, tier: 2.3, zmax: 64,
+    desc: "Des plantes soignantes qui apaisent les incidents et soignent doucement les créatures proches.", serve: { magic: 26, fun: 12 }, care: { hit: 18 }, heal: { radius: 3.4, rate: .8 }, dur: 5, price: 0, cap: 3, mode: 'stand', appeal: { r: 3, v: 2 }, light: { r: 90, c: '#9de8d0', a: .4 } },
   jardin_magique: { name: 'Jardin des Fées', short: 'Jardin féerique', cat: 'deco', w: 2, h: 2, cost: 420, upkeep: 3, tier: 2.2, zmax: 64,
     desc: 'Un jardin de fleurs lumineuses qui recharge la magie et apaise les âmes fatiguées.', serve: { magic: 38, fun: 20, hydration: 12 }, dur: 5, price: 3, cap: 3, mode: 'stand', appeal: { r: 4, v: 3 }, light: { r: 100, c: '#f4c7ff', a: .45 } },
   atelier_elixirs: { name: 'Atelier des Élixirs', short: 'Élixirs', cat: 'services', w: 2, h: 2, cost: 520, upkeep: 5, tier: 2.8, zmax: 92,
@@ -2216,11 +2220,11 @@ ART.sc_arbre = ART.arbre; ART.sc_fleurs = ART.fleurs;
 
 const BUILDING_STYLES = {
   tente: { kind: 'tent', wall: '#ff8fa3', roof: '#ff5d73', accent: '#ffd23f', trim: '#fff0d8' },
-  cabane: { kind: 'treecabin', wall: '#d99a5b', roof: '#ff6b6b', accent: '#ffd23f', trim: '#fff0d8', awning: true },
+  cabane: { kind: 'treehouse', wall: '#d99a5b', roof: '#ff6b6b', accent: '#ffd23f', trim: '#fff0d8', awning: true },
   suite: { kind: 'cottage', wall: '#ffe3f1', roof: '#cdb6ff', accent: '#f6c344', trim: '#fff6e0', roofStyle: 'dome', awning: true },
   bbq: { kind: 'grill', wall: '#5a5373', roof: '#ff6b3c', accent: '#ffd23f', trim: '#fff0d8' },
   smoothie: { kind: 'stand', wall: '#7fe0d0', roof: '#ff6fa0', accent: '#ff8fb8', trim: '#fffaf0', awning: true },
-  glace: { kind: 'stand', wall: '#cdeeff', roof: '#8ff0d0', accent: '#ff9ac7', trim: '#ffffff', awning: true },
+  glace: { kind: 'icecream', wall: '#cdeeff', roof: '#8ff0d0', accent: '#ff9ac7', trim: '#ffffff', awning: true },
   resto: { kind: 'cottage', wall: '#fff0d8', roof: '#e0554f', accent: '#ffd37a', trim: '#fff6e0', awning: true, sign: 'SAVEURS' },
   feu: { kind: 'fire', wall: '#a8693a', roof: '#ff9a2e', accent: '#ffd36b', trim: '#fff0d8' },
   trampo: { kind: 'trampoline', wall: '#3b5bdb', roof: '#6f8cff', accent: '#ff5d73', trim: '#fff' },
@@ -2243,7 +2247,7 @@ const BUILDING_STYLES = {
   buvette: { kind: 'stand', wall: '#7fe0d0', roof: '#ff6b6b', accent: '#ffd23f', trim: '#fffaf0', awning: true },
   jardinzen: { kind: 'garden', wall: '#f4e4c1', roof: '#4a7a3a', accent: '#a89ec4', trim: '#7fd0ff' },
   biblio: { kind: 'cottage', wall: '#e8d4b8', roof: '#8b5a3c', accent: '#8a5530', trim: '#fff6e0', sign: 'BIBLIO' },
-  suite_royale: { kind: 'cottage', wall: '#fff0f8', roof: '#ff7ab8', accent: '#ffd23f', trim: '#fff6e0', roofStyle: 'dome', awning: true, sign: 'ROYALE' },
+  suite_royale: { kind: 'royal', wall: '#fff0f8', roof: '#ff7ab8', accent: '#ffd23f', trim: '#fff6e0', roofStyle: 'dome', awning: true, sign: 'ROYALE' },
   loft_stellaire: { kind: 'cottage', wall: '#e8d4b8', roof: '#b4dcff', accent: '#a8c8ff', trim: '#fff6e0', roofStyle: 'glass', sign: 'STELLA' },
   yourte_aurora: { kind: 'yurt', wall: '#d9a066', roof: '#a8693a', accent: '#ff9a6b', trim: '#ffd6ec' },
   bar_nuit: { kind: 'cottage', wall: '#3a2d5c', roof: '#2a1d4a', accent: '#b48cff', trim: '#d4c4f0', roofStyle: 'flat', awning: true, sign: 'LUNA' },
@@ -2251,13 +2255,15 @@ const BUILDING_STYLES = {
   cabane_arbre: { kind: 'treecabin', wall: '#d99a5b', roof: '#5a9a4a', accent: '#ffd23f', trim: '#fff0d8' },
   karaoke: { kind: 'karaoke', wall: '#4a2d6c', roof: '#2a1d4a', accent: '#ff6bd6', trim: '#d4c4f0' },
   sauna_glace: { kind: 'cottage', wall: '#b8e8ff', roof: '#7fd0ff', accent: '#fff', trim: '#e8f8ff', roofStyle: 'flat', sign: 'ARCTIC' },
-  serre_carnivore: { kind: 'greenhouse', wall: '#9ad36a', roof: '#bff2ff', accent: '#ff8fb8', trim: '#e8fff0', roofStyle: 'glass' },
+  serre_carnivore: { kind: 'carnivore', wall: '#9ad36a', roof: '#bff2ff', accent: '#ff8fb8', trim: '#e8fff0', roofStyle: 'glass' },
   observatoire: { kind: 'observatory', wall: '#e8d4b8', roof: '#a8c8ff', accent: '#fff6a8', trim: '#fff6e0', roofStyle: 'dome', sign: 'STELLAIRE' },
   creperie: { kind: 'cottage', wall: '#ffe3b0', roof: '#ff9a3c', accent: '#e0554f', trim: '#fff6e0', awning: true, sign: 'CRÊPES' },
   escalade: { kind: 'climbing', wall: '#8b7aa8', roof: '#ff6b8b', accent: '#ffd23f', trim: '#7fe0d0' },
   laverie: { kind: 'cottage', wall: '#bff2ff', roof: '#5ea8ff', accent: '#fff', trim: '#fff6e0', roofStyle: 'flat', sign: 'LAVERIE' },
   coiffeur: { kind: 'stand', wall: '#ff9ec8', roof: '#a77bff', accent: '#ffd23f', trim: '#fff6e0', awning: true, sign: 'COIFFURE' },
   secours: { kind: 'cottage', wall: '#fff0f0', roof: '#ff8a8a', accent: '#fff', trim: '#fff6e0', roofStyle: 'flat', sign: 'SOINS' },
+  recharge: { kind: 'recharge', wall: '#bff2ff', roof: '#8a6bd1', accent: '#ffd23f', trim: '#fff6e0', sign: 'RECHARGE' },
+  jardin_medicinal: { kind: 'medicinal', wall: '#5fc24f', roof: '#ff8fb8', accent: '#9de8d0', trim: '#fff6e0', sign: 'SOINS' },
   jardin_magique: { kind: 'garden', wall: '#5fc24f', roof: '#f4c7ff', accent: '#ffd0f0', trim: '#d8c4ff' },
   atelier_elixirs: { kind: 'cottage', wall: '#9de8d0', roof: '#5ea8ff', accent: '#a77bff', trim: '#fff6e0', roofStyle: 'flat', awning: true, sign: 'ÉLIXIRS' },
   gite_elfique: { kind: 'cottage', wall: '#f2b777', roof: '#a77bff', accent: '#ffd0f0', trim: '#fff0d8', roofStyle: 'dome', awning: true, sign: 'ELFES' },
@@ -2674,12 +2680,186 @@ function v2Quay(b) {
   const x = b.x, y = b.y; v2Base(b, '#d9a066'); box(x, y, 2, 2, 0, 5, '#d9a066', 2.4); for (let i = 1; i < 4; i++) { const a = P(x + i * .5, y, 5), c = P(x + i * .5, y + 2, 5); seg(a[0], a[1], c[0], c[1], 1.2, 'rgba(43,26,61,.28)'); }
   [[x + .15, y + 1.85], [x + 1.85, y + 1.85]].forEach(([px, py]) => cyl(px, py, .08, 0, 18, '#8a5530', 1.8, '#ffd37a')); const [px, py] = P(x + .1, y + .1, 5); seg(px, py, px, py - 34, 3, '#8a5530'); poly([[px - 22, py - 30], [px + 22, py - 30], [px + 22, py - 46], [px - 22, py - 46]], '#fff6e0', 2.2); ctx.font = `700 8px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#e0554f'; ctx.fillText('ARRIVÉES ⇄ DÉPARTS', px, py - 38);
 }
-const V2_RENDERERS = { cottage: v2Cottage, stand: v2Stand, tent: v2Tent, grill: v2Grill, pool: v2Pool, fire: v2Fire, trampoline: v2Trampoline, carousel: v2Carousel, slide: v2Slide, climbing: v2Climbing, karaoke: v2Karaoke, tree: v2Tree, treecabin: v2TreeCabin, flowers: v2Flowers, garden: v2Garden, fountain: v2Fountain, statue: v2Statue, bench: v2Bench, bin: v2Bin, lamp: v2Lamp, yurt: v2Yurt, greenhouse: v2Greenhouse, observatory: v2Observatory, foodtruck: v2FoodTruck, reception: v2Reception, quay: v2Quay };
+function v2Treehouse(b, st) {
+  const x = b.x + .12, y = b.y + .12, w = (b.w || 2) - .24, h = (b.h || 2) - .24;
+  const cx = x + w / 2, cy = y + h / 2, [tx, ty] = P(cx, cy, 0), sway = Math.sin(T * 1.1 + (b.id || 0)) * 1.4, lit = NIGHT > .3;
+  v2Base(b, st.trim);
+  cyl(cx, cy, .34, 0, 58, '#a96d3f', 2.6, '#d99a5b');
+  const [bx, by] = P(cx, cy, 38);
+  seg(bx, by, bx - 43, by - 28, 9, OUT); seg(bx, by, bx - 43, by - 28, 5, '#a96d3f');
+  seg(bx, by + 3, bx + 43, by - 24, 9, OUT); seg(bx, by + 3, bx + 43, by - 24, 5, '#a96d3f');
+  const leaves = [[-42, -82, 24], [38, -80, 26], [0, -112, 28], [-19, -99, 23], [20, -101, 24]];
+  cluster(leaves.map(p => [tx + p[0] + sway, ty + p[1], p[2]]), '#3aa44d', 2.2);
+  leaves.forEach((p, i) => circ(tx + p[0] - 5 + sway, ty + p[1] - 5, Math.max(5, p[2] - 10), i % 2 ? '#47bb5b' : '#5ed06f', 0));
+  box(x + .04, y + .04, w - .08, h - .08, 46, 53, '#c98a55', 2.4);
+  const railX = x + w - .08;
+  for (let i = 0; i < 5; i++) {
+    const ry = y + .12 + i * (h - .24) / 4, a = P(railX, ry, 53), c = P(railX, ry, 65);
+    seg(a[0], a[1], c[0], c[1], 1.8, OUT);
+  }
+  seg(...P(railX, y + .12, 65).concat(P(railX, y + h - .12, 65)), 2, st.trim);
+  const x0 = x + .28, y0 = y + .28, w0 = w - .56, h0 = h - .56, Y = y0 + h0, X = x0 + w0;
+  box(x0, y0, w0, h0, 53, 82, st.wall, 2.5);
+  planksL(x0, x0 + w0, Y, 53, 82, 5, 'rgba(80,45,70,.25)'); planksR(X, y0, y0 + h0, 53, 82, 5, 'rgba(80,45,70,.3)');
+  poly([P(x0 + .12, Y, 53), P(x0 + .42, Y, 53), P(x0 + .42, Y, 73), P(x0 + .27, Y, 79), P(x0 + .12, Y, 73)], '#8a5530', 2.1);
+  fcircL(Y, x0 + .36, 62, 1.4, '#ffd36b', 0);
+  v2WindowL(x0 + .58, x0 + w0 - .12, Y, 61, 75, lit);
+  v2WindowR(X, y0 + .18, y0 + h0 - .18, 61, 75, lit);
+  gable(x0 - .04, y0 - .04, w0 + .08, h0 + .08, 82, 102, st.roof, shade(st.roof, -.25), .06, shade(st.wall, -.25));
+  v2RoofSeams(x0, y0, w0, h0, 82, 20);
+  const lx = x + .12, ly = y + h + .1, [lx0, ly0] = P(lx, ly, 0), [lx1, ly1] = P(lx, ly, 49);
+  seg(lx0 - 5, ly0, lx1 - 5, ly1, 2.4, OUT); seg(lx0 + 5, ly0, lx1 + 5, ly1, 2.4, OUT);
+  seg(lx0 - 5, ly0, lx1 - 5, ly1, 1.3, st.accent); seg(lx0 + 5, ly0, lx1 + 5, ly1, 1.3, st.accent);
+  for (let i = 1; i < 7; i++) { const [rx, ry] = P(lx, ly, i * 7); seg(rx - 5, ry, rx + 5, ry, 1.6, st.accent); }
+  v2Sign('PERCHÉE', cx, Y, 86, st.trim, st.accent, 7);
+  const [fx, fy] = P(cx, cy, 102); seg(fx, fy, fx, fy - 18, 2, OUT); poly([[fx, fy - 18], [fx + 14, fy - 14 + Math.sin(T * 5) * 2], [fx, fy - 10]], st.accent, 1.6);
+  if (lit) light(tx + 18, ty - 70, 90, '#ffd37a', .48);
+  if (b.sleepers) zzz(tx + 6, ty - 116, 3);
+}
+function v2RoyalSuite(b, st) {
+  const x = b.x + .12, y = b.y + .12, w = (b.w || 2) - .24, h = (b.h || 2) - .24;
+  const cx = x + w / 2, cy = y + h / 2, [tx, ty] = P(cx, cy, 0), body = 42, lit = NIGHT > .3, Y = y + h - .08, X = x + w - .08;
+  v2Base(b, st.trim);
+  v2Cloud(tx - 42, ty + 4, 15, '#f6f2ff'); v2Cloud(tx + 42, ty + 4, 15, '#fff0f8');
+  box(x + .08, y + .08, w - .16, h - .16, 0, body, st.wall, 2.7);
+  box(x + .04, y + .04, w - .08, h - .08, 0, 5, st.accent, 2);
+  poly([P(x + .25, Y, 5), P(x + .57, Y, 5), P(x + .57, Y, 31), P(x + .41, Y, 38), P(x + .25, Y, 31)], st.accent, 2.4);
+  fcircL(Y, x + .51, 17, 1.8, '#fff6c8', 0);
+  star5(...P(x + .41, Y, 23), 4, 2, '#fff', 1.1);
+  v2WindowL(x + w * .53, x + w - .22, Y, 15, 35, lit);
+  v2WindowR(X, y + .22, y + h * .58, 15, 35, lit);
+  [x + .16, x + w - .16].forEach(px => { const a = P(px, Y, 5), c = P(px, Y, body); seg(a[0], a[1], c[0], c[1], 2.2, st.accent); });
+  box(x + .02, y + h - .02, w - .04, .22, 28, 32, st.trim, 1.8);
+  const balconyY = y + h + .2;
+  for (let i = 0; i < 6; i++) { const px = x + .08 + i * (w - .16) / 5, a = P(px, balconyY, 32), c = P(px, balconyY, 43); seg(a[0], a[1], c[0], c[1], 1.5, st.accent); }
+  seg(...P(x + .08, balconyY, 43).concat(P(x + w - .08, balconyY, 43)), 2, st.accent);
+  [x + .18, x + w - .18].forEach(px => { const a = P(px, balconyY, 28), c = P(px, Y, 18); seg(a[0], a[1], c[0], c[1], 1.8, st.accent); });
+  cyl(cx, cy, .62, body, body + 7, shade(st.wall, -.08), 2.2, st.trim);
+  const domeR = Math.min(36, w * 18); v2Dome(cx, cy, body + 7, domeR, st, false);
+  const [dx, dy] = P(cx, cy, body + 7);
+  v2Cloud(dx - domeR * .65, dy + 3, 10, '#fff0f8'); v2Cloud(dx + domeR * .65, dy + 3, 10, '#f6f2ff');
+  seg(dx, dy - domeR, dx, dy - domeR - 12, 2, st.accent);
+  star5(dx, dy - domeR - 19, 9, 4, st.accent, 1.8, Math.sin(T) * .1);
+  v2Sign('ROYALE', cx, Y, body - 3, st.trim, st.accent, 7);
+  for (let i = 0; i < 3; i++) {
+    const a = T * .45 + i * TAU / 3, sx = dx + Math.cos(a) * (domeR + 10), sy = dy - domeR * .55 + Math.sin(a) * 12;
+    ctx.globalAlpha = .45 + .35 * Math.sin(T * 2 + i); star5(sx, sy, 3.5, 1.5, '#fff6a8', .8, a); ctx.globalAlpha = 1;
+  }
+  if (lit) { light(tx, ty - 40, 170, '#ffd37a', .52); light(dx, dy - domeR * .5, 80, '#ff9ec8', .35); }
+  if (b.sleepers) zzz(tx + 20, ty - 100, 3);
+}
+function v2CarnivoreSerre(b, st) {
+  const x = b.x + .12, y = b.y + .12, w = (b.w || 2) - .24, h = (b.h || 2) - .24;
+  const cx = x + w / 2, cy = y + h / 2, [tx, ty] = P(cx, cy, 0), body = 42, ridge = 62, lit = NIGHT > .3;
+  v2Base(b, st.trim);
+  poly([P(x, y, 0), P(x + w, y, 0), P(x + w, y, body), P(x, y, body)], 'rgba(190,230,255,.16)', 1.4);
+  poly([P(x + w, y, 0), P(x + w, y + h, 0), P(x + w, y + h, body), P(x + w, y, body)], 'rgba(160,220,240,.14)', 1.4);
+  box(x + .12, y + .12, w - .24, h - .24, 0, 5, '#8a7a6a', 2.2);
+  const plant = (px, py, hh, col) => {
+    cyl(px, py, .14, 5, 10, '#c98a55', 1.6, '#e8b27a');
+    const [sx, sy] = P(px, py, 10), [ex, ey] = P(px, py, hh), hx = ex + Math.sin(T * 1.4 + px * 3 + py) * 2;
+    seg(sx, sy, hx, ey, 3, '#2a6a2a');
+    const [lx, ly] = P(px, py, hh * .52);
+    blob(lx - 8, ly, 10, 4, '#79e06a', 1.3, -.45); blob(lx + 8, ly - 5, 10, 4, '#9ad36a', 1.3, .45);
+    blob(hx, ey, 10, 7, col, 1.8);
+    poly([[hx - 8, ey], [hx + 8, ey], [hx + 5, ey + 5], [hx - 5, ey + 5]], '#7a2a3a', 1.4);
+    for (let k = 0; k < 4; k++) poly([[hx - 6 + k * 4, ey + 3], [hx - 4 + k * 4, ey + 7], [hx - 2 + k * 4, ey + 3]], '#fff6e0', .8);
+    circ(hx - 4, ey - 3, 1.2, shade(col, .3), 0); circ(hx + 4, ey - 3, 1.2, shade(col, .3), 0);
+  };
+  plant(x + .43, y + .55, 38, '#c44a5a'); plant(x + w - .43, y + .55, 34, '#a83a6a');
+  plant(x + .48, y + h - .43, 32, '#b84a3a'); plant(x + w - .48, y + h - .43, 40, '#c44a7a');
+  poly(fL(x, x + w, y + h, 5, body), 'rgba(200,240,255,.18)', 1.2);
+  poly(fR(x + w, y, y + h, 5, body), 'rgba(200,240,255,.16)', 1.2);
+  poly([P(x, y, body), P(x + w, y, body), P(cx, cy, ridge)], 'rgba(200,240,255,.2)', 1.4);
+  poly([P(x + w, y, body), P(x + w, y + h, body), P(cx, cy, ridge)], 'rgba(200,240,255,.18)', 1.4);
+  poly([P(x + w, y + h, body), P(x, y + h, body), P(cx, cy, ridge)], 'rgba(200,240,255,.2)', 1.4);
+  poly([P(x, y + h, body), P(x, y, body), P(cx, cy, ridge)], 'rgba(200,240,255,.16)', 1.4);
+  [[x, y], [x + w, y], [x, y + h], [x + w, y + h]].forEach(([px, py]) => { const a = P(px, py, 5), c = P(px, py, body); seg(a[0], a[1], c[0], c[1], 2.2, '#6a5a4a'); });
+  poly(fL(x + .18, x + .58, y + h, 5, 31), 'rgba(80,120,110,.28)', 1.8);
+  seg(...P(x + .18, y + h, 5).concat(P(x + .18, y + h, 31)), 1.8, '#6a5a4a'); seg(...P(x + .58, y + h, 5).concat(P(x + .58, y + h, 31)), 1.8, '#6a5a4a');
+  fcircL(y + h, x + .51, 17, 1.4, st.accent, 0);
+  seg(...P(x, y + h, body).concat(P(cx, cy, ridge)), 2, '#6a5a4a'); seg(...P(x + w, y + h, body).concat(P(cx, cy, ridge)), 2, '#6a5a4a');
+  seg(...P(x, y, body).concat(P(cx, cy, ridge)), 2, '#6a5a4a'); seg(...P(x + w, y, body).concat(P(cx, cy, ridge)), 2, '#6a5a4a');
+  seg(...P(cx, cy, body).concat(P(cx, cy, ridge)), 1.8, '#6a5a4a');
+  for (let i = 1; i < 4; i++) {
+    const px = x + i * w / 4, a = P(px, y + h, 5), c = P(px, y + h, body); seg(a[0], a[1], c[0], c[1], .8, 'rgba(43,26,61,.28)');
+  }
+  cyl(x + w - .18, y + .18, .12, 5, 24, '#7fd0ff', 1.8, '#d8f6ff');
+  v2Sign('SERRE', cx, y + h, body + 4, st.trim, st.wall, 8);
+  for (let i = 0; i < 3; i++) { const ph = (T * .2 + i * .33) % 1; ctx.globalAlpha = Math.sin(ph * Math.PI) * .25; circ(tx - 20 + i * 20, ty - 30 - ph * 20, 12 + ph * 8, '#9ad36a', 0); ctx.globalAlpha = 1; }
+  if (lit) light(tx, ty - 30, 80, '#9ad36a', .38);
+}
+function v2IceCreamTruck(b, st) {
+  const x = b.x + .03, y = b.y + .16, w = .94, h = .68, Y = y + h, X = x + w, body = 38, lit = NIGHT > .3;
+  v2Base(b, st.trim);
+  box(x, y, w, h, 4, 10, '#4b3678', 2.2);
+  const wheel = (wx, wy, back) => { const [rx, ry] = P(wx, wy, 8); blob(rx, ry, back ? 7 : 9, back ? 4 : 6, '#2a2d3f', 2); blob(rx, ry, 3.5, 2.5, '#b8a8d0', 1.1); circ(rx, ry, 1.3, '#fff0d8', 0); };
+  wheel(x + .18, y + .02, true); wheel(X - .18, y + .02, true); wheel(x + .18, Y - .02, false); wheel(X - .18, Y - .02, false);
+  box(x, y, .58, h, 10, body, st.wall, 2.4); box(x + .56, y + .02, w - .56, h - .04, 10, 31, st.roof, 2.3);
+  box(X - .12, y + .06, .12, h - .12, 10, 20, shade(st.roof, .2), 2);
+  poly(fL(x + .07, x + .49, Y, 16, 33), lit ? '#ffe08a' : '#bff2ff', 2);
+  const [wx0, wy0] = P(x + .28, Y, 16), [wx1, wy1] = P(x + .28, Y, 33); seg(wx0, wy0, wx1, wy1, 1.1, OUT);
+  box(x + .06, Y + .02, .46, .12, 11, 16, st.trim, 1.6);
+  poly(fR(X, y + .08, Y - .08, 18, 29), '#bff2ff', 1.8);
+  poly(fR(x + .56, y + .08, Y - .08, 17, 29), lit ? '#ffe08a' : '#d8f6ff', 1.6);
+  for (let i = 0; i < 6; i++) {
+    const xa = x + .02 + i * .09, xb = x + .02 + (i + 1) * .09;
+    poly([P(xa, Y + .16, 35), P(xb, Y + .16, 35), P(xb, Y + .02, 43), P(xa, Y + .02, 43)], i % 2 ? st.trim : st.accent, 1.2);
+  }
+  [x + .03, x + .53].forEach(px => { const a = P(px, Y + .14, 16), c = P(px, Y + .14, 35); seg(a[0], a[1], c[0], c[1], 1.5, OUT); });
+  v2Sign('GLACE', x + .28, Y, 48, st.trim, st.accent, 7);
+  const [cx, cy] = P(x + .76, y + h / 2, 34);
+  blob(cx, cy + 1, 10, 3, shade(st.roof, -.25), 1.4);
+  poly([[cx - 9, cy - 18], [cx + 9, cy - 18], [cx, cy]], '#f0b96a', 2);
+  seg(cx - 4, cy - 15, cx + 3, cy - 3, 1, '#b9772e'); seg(cx + 4, cy - 15, cx - 3, cy - 3, 1, '#b9772e');
+  circ(cx, cy - 27, 10, '#8ff0d0', 1.8); circ(cx, cy - 38, 9, '#ff9ac7', 1.8); circ(cx, cy - 48, 7.5, '#fff0b8', 1.6);
+  circ(cx - 3, cy - 40, 2, 'rgba(255,255,255,.75)', 0); circ(cx + 2, cy - 56, 3, '#ff3d5e', 1.2); seg(cx + 2, cy - 59, cx + 5, cy - 63, 1.2, '#3aa44d');
+  [y + .12, Y - .12].forEach(wy => { const [hx, hy] = P(X, wy, 14); circ(hx, hy, 3, lit ? '#fff6a8' : '#d8f6ff', 1.2); });
+  const [bx, by] = P(X + .02, y + h / 2, 9); seg(bx, by - 5, bx + 5, by + 5, 2.5, '#d8d0ea');
+  for (let i = 0; i < 3; i++) { const a = T * .7 + i * 2.1; star5(cx + Math.cos(a) * 17, cy - 30 + Math.sin(a) * 11, 2, 1, '#d8f6ff', .6, a); }
+  if (lit) light(cx, cy - 25, 80, '#bff2ff', .42);
+}
+function v2RechargeStation(b, st) {
+  const x = b.x + .1, y = b.y + .1, w = .8, h = .8, cx = x + w / 2, cy = y + h / 2, Y = y + h, lit = NIGHT > .3;
+  v2Base(b, st.trim);
+  box(x, y, w, h, 0, 34, st.wall, 2.4); box(x - .03, y - .03, w + .06, h + .06, 34, 39, st.roof, 2.2);
+  poly(fL(x + .12, x + w - .12, Y, 8, 29), '#26334f', 2);
+  const [px, py] = P(cx, Y, 19);
+  poly([[px - 3, py - 11], [px + 4, py - 11], [px, py - 2], [px + 5, py - 2], [px - 4, py + 11], [px - 1, py + 2], [px - 6, py + 2]], st.accent, 1.2);
+  cyl(x + w - .16, y + .18, .11, 5, 28, '#bff2ff', 1.8, '#fff6e0');
+  const [ax, ay] = P(x + w, y + .25, 18); seg(ax, ay, ax + 18, ay + 18, 2.2, OUT); seg(ax, ay, ax + 18, ay + 18, 1.2, st.accent); circ(ax + 18, ay + 18, 3, st.roof, 1.2);
+  v2Sign('RECHARGE', cx, cy, 48, st.trim, st.accent, 7);
+  for (let i = 0; i < 4; i++) { const a = T * .8 + i * TAU / 4; circ(px + Math.cos(a) * 17, py - 22 + Math.sin(a) * 9, 2, lit ? st.accent : '#d8f6ff', .7); }
+  if (lit) light(px, py - 15, 75, '#bff2ff', .42);
+}
+function v2MedicinalGarden(b, st) {
+  const x = b.x + .12, y = b.y + .12, w = (b.w || 2) - .24, h = (b.h || 2) - .24, cx = x + w / 2, cy = y + h / 2, [tx, ty] = P(cx, cy, 0), lit = NIGHT > .3;
+  v2Base(b, st.trim);
+  const [gx, gy] = P(cx, cy, 2); ctx.save(); ctx.globalAlpha = .35; ctx.beginPath(); ctx.ellipse(gx, gy, 48, 23, 0, 0, TAU); ctx.setLineDash([6, 6]); ctx.lineDashOffset = -T * 8; ctx.strokeStyle = st.accent; ctx.lineWidth = 2; ctx.stroke(); ctx.restore();
+  [[.15, .15], [1.05, .15], [.15, 1.05], [1.05, 1.05]].forEach(([px, py], i) => {
+    box(x + px, y + py, .7, .7, 0, 7, '#c98a55', 1.8);
+    const herb = (hx, hy, col) => {
+      const [sx, sy] = P(hx, hy, 7); seg(sx, sy, sx, sy - 23, 2, '#2f8a3d');
+      blob(sx - 6, sy - 10, 7, 3, '#79e06a', 1.1, -.45); blob(sx + 6, sy - 15, 7, 3, '#9ad36a', 1.1, .45);
+      for (let k = 0; k < 5; k++) { const a = k / 5 * TAU; circ(sx + Math.cos(a) * 4, sy - 25 + Math.sin(a) * 4, 2.8, col, .8); }
+      circ(sx, sy - 25, 2.2, '#fff6a8', .8);
+    };
+    herb(x + px + .2, y + py + .35, i % 2 ? '#ff8fb8' : '#c49aff'); herb(x + px + .5, y + py + .35, i % 2 ? '#9de8d0' : '#ffd0f0');
+  });
+  cyl(cx, cy, .28, 0, 12, '#d8f6ff', 2, '#fff6e0');
+  const [hx, hy] = P(cx, cy, 18), [bx, by] = P(cx, cy, 12); seg(bx, by, hx, hy + 7, 2, '#35c4bb'); seg(hx - 7, hy, hx + 7, hy, 3, '#35c4bb'); seg(hx, hy - 7, hx, hy + 7, 3, '#35c4bb'); heart(hx + 13, hy - 8, 4, '#ff8fb8', 1);
+  v2Sign('SOINS', cx, y + h, 28, st.trim, st.accent, 7);
+  const [sx, sy] = P(cx, y + h + .08, 0); seg(sx, sy, sx, sy - 25, 2, OUT);
+  for (let i = 0; i < 4; i++) { const a = T * .7 + i * TAU / 4; star5(tx + Math.cos(a) * 30, ty - 30 + Math.sin(a) * 12, 2.5, 1.1, i % 2 ? st.accent : '#fff6a8', .7, a); }
+  if (lit) light(tx, ty - 25, 90, '#9de8d0', .38);
+}
+
+const V2_RENDERERS = { treehouse: v2Treehouse, royal: v2RoyalSuite, carnivore: v2CarnivoreSerre, icecream: v2IceCreamTruck, recharge: v2RechargeStation, medicinal: v2MedicinalGarden, cottage: v2Cottage, stand: v2Stand, tent: v2Tent, grill: v2Grill, pool: v2Pool, fire: v2Fire, trampoline: v2Trampoline, carousel: v2Carousel, slide: v2Slide, climbing: v2Climbing, karaoke: v2Karaoke, tree: v2Tree, treecabin: v2TreeCabin, flowers: v2Flowers, garden: v2Garden, fountain: v2Fountain, statue: v2Statue, bench: v2Bench, bin: v2Bin, lamp: v2Lamp, yurt: v2Yurt, greenhouse: v2Greenhouse, observatory: v2Observatory, foodtruck: v2FoodTruck, reception: v2Reception, quay: v2Quay };
 function drawBuildingV2(b, id) {
   const def = b.def || BD[id] || FIXED[id] || BD.arbre, st = BUILDING_STYLES[id] || V2_DEFAULT_STYLE, view = Object.assign({}, b, { type: id, def });
   v2Shadow(view); const renderer = V2_RENDERERS[st.kind] || v2Cottage; renderer(view, st); v2DetailPass(view, st); v2Level(view, st);
 }
-const V2_LEGACY_ART = { foodtruck: ART.foodtruck, resto: ART.resto, glace: ART.glace, suite: ART.suite, secours: ART.secours };
+const V2_LEGACY_ART = { foodtruck: ART.foodtruck, resto: ART.resto, suite: ART.suite, secours: ART.secours };
 Object.keys(BD).forEach(id => {
   if (V2_LEGACY_ART[id]) ART[id] = b => { V2_LEGACY_ART[id](b); v2Level(Object.assign({}, b, { def: BD[id] }), BUILDING_STYLES[id]); };
   else ART[id] = b => drawBuildingV2(b, id);
@@ -3572,6 +3752,12 @@ function moveStep(c, dt) {
 function updateGuest(c, dt) {
   const sp = SP[c.sp], n = c.needs;
   c.cool -= dt; c.hit = c.hit > 0 ? Math.max(0, c.hit - dt * .6) : Math.min(0, c.hit + dt * .5);
+  let healRate = 0;
+  if (!c.dead && c.hit > 0) for (const b of S.buildings) {
+    const heal = b.def && b.def.heal;
+    if (heal && Math.hypot(c.x - bcx(b), c.y - bcy(b)) <= (heal.radius || 3.4)) healRate = Math.max(healRate, heal.rate || .8);
+  }
+  if (healRate && c.hit > 0) c.hit = Math.max(0, c.hit - healRate * dt);
   if (c.bubble) { c.bubble.t += dt; if (c.bubble.t > c.bubble.max) c.bubble = null; }
   const sleeping = c.st === 'sleep' || c.act === 'nap';
   const sleepTransition = c.st === 'sleepIn' || c.st === 'sleepOut';
@@ -3648,6 +3834,10 @@ function decide(c) {
     const b = pickBuilding(c, 'care');
     if (b && goUse(c, b)) return;
   }
+  if (!isNightHr(hr) && n.energy < 35) {
+    const b = pickBuilding(c, 'recharge');
+    if (b && goUse(c, b)) return;
+  }
   if (key && best > 0) {
     const b = pickBuilding(c, key);
     if (b && goUse(c, b)) return;
@@ -3672,6 +3862,7 @@ function pickBuilding(c, key) {
   for (const b of S.buildings) {
     const d = b.def; if (!d.serve) continue;
     if (key === 'care') { if (!d.care) continue; }
+    else if (key === 'recharge') { if (!d.recharge) continue; }
     else if (key === 'shop') { if (!d.shop) continue; }
     else { if (!(d.serve[key] > 0)) continue; if (key === 'fun' && d.shop && c.budget < 50) continue; }
     if (key === 'fun' && sp.hates.indexOf(b.type) >= 0) continue;
@@ -3681,6 +3872,9 @@ function pickBuilding(c, key) {
     let sc;
     if (key === 'care') {
       const need = (c.hit || 0) * 2.5 + Math.max(0, 45 - (c.mood || 0)) * .6;
+      sc = need * e.mult - ap.d * 2.2 - (b.users.length + b.queue.length) * 9 + rnd(0, 8);
+    } else if (key === 'recharge') {
+      const need = Math.max(0, 72 - n.energy) * 1.8 + (n.magic === undefined ? 0 : Math.max(0, 55 - n.magic) * .5);
       sc = need * e.mult - ap.d * 2.2 - (b.users.length + b.queue.length) * 9 + rnd(0, 8);
     } else {
       const kk = key === 'shop' ? 'fun' : key, current = n[kk] === undefined ? 100 : n[kk];
@@ -5059,6 +5253,8 @@ function statsLine(d) {
     if (d.cap) out.push(`${d.cap} place${d.cap > 1 ? 's' : ''}`); if (d.price) out.push(`${d.price} 🌰 par visite`);
   }
   if (d.care) out.push('soigne les incidents et redonne le moral');
+  if (d.recharge) out.push('recharge l’énergie et la magie');
+  if (d.heal) out.push('soin progressif des créatures proches');
   if (d.bin) out.push('ramasse les déchets alentour');
   if (d.light && !d.serve) out.push('éclaire la nuit');
   if (d.appeal) out.push('embellit les environs');
@@ -5197,7 +5393,7 @@ function activityOf(c) {
     case 'sleepOut': return 'Sort de sa chambre';
     case 'board': return 'Attend sa montgolfière';
     case 'queue': return 'Fait la queue : ' + nm;
-    case 'use': if (b && b.type === 'secours') return 'Se fait soigner au centre de soins'; return { stand: 'Profite : ' + nm, sit: 'Profite : ' + nm, enter: 'Est à l\'intérieur : ' + nm, swim: 'Barbote : ' + nm, bounce: 'Rebondit sans fin', ride: 'Tourne en rond (avec joie)' }[c.act] || 'Occupé';
+    case 'use': if (b && b.type === 'secours') return 'Se fait soigner au centre de soins'; if (b && b.type === 'recharge') return 'Se recharge à la borne céleste'; if (b && b.type === 'jardin_medicinal') return 'Se soigne dans le jardin médical'; return { stand: 'Profite : ' + nm, sit: 'Profite : ' + nm, enter: 'Est à l\'intérieur : ' + nm, swim: 'Barbote : ' + nm, bounce: 'Rebondit sans fin', ride: 'Tourne en rond (avec joie)' }[c.act] || 'Occupé';
     case 'walk': return b ? 'Se dirige vers : ' + nm : (c.leaving ? 'Va vers le quai' : 'Se promène');
     default: return c._idleTxt || (c._idleTxt = pick(['Contemple un nuage', 'Réfléchit', 'Cherche quoi faire', 'Observe un caillou']));
   }
@@ -5228,7 +5424,7 @@ function buildInspector() {
     const info = [];
     if (d.sleep) info.push(`${e.beds} couchage${e.beds > 1 ? 's' : ''}`, `confort ${e.comfort}`);
     if (d.serve) { const k = Object.keys(d.serve).filter(x => d.serve[x] >= 10).map(x => NEED_EASE[x]); if (k.length) info.push('soulage ' + k.join(' et ')); info.push(`${e.cap} place${e.cap > 1 ? 's' : ''}`); if (e.price) info.push(`${Math.round(e.price)} 🌰 par visite`); }
-    if (d.care) info.push('soigne les incidents et redonne le moral'); if (d.bin) info.push('ramasse les déchets alentour'); if (d.light && !d.serve) info.push('éclaire la nuit'); if (d.appeal) info.push('embellit les environs');
+    if (d.care) info.push('soigne les incidents et redonne le moral'); if (d.recharge) info.push('recharge l’énergie et la magie'); if (d.heal) info.push('soin progressif des créatures proches'); if (d.bin) info.push('ramasse les déchets alentour'); if (d.light && !d.serve) info.push('éclaire la nuit'); if (d.appeal) info.push('embellit les environs');
     if (d.upkeep) info.push(`entretien ${(d.upkeep * (1 + .5 * (b.lvl - 1))).toFixed(1).replace('.0', '')} 🌰 par jour`);
     const acts = [];
     if (canUpgrade(b)) acts.push(h('button', { class: 'btn primary', type: 'button', onclick: () => { if (upgradeBuilding(b)) { insKey = ''; refreshHUD(true); } } }, icEl('up', 'inl'), 'Améliorer ', iconize(`${upgradeCost(b)} 🌰`)));
