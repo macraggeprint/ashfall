@@ -521,9 +521,9 @@ const BD = {
   tente: { name: 'Tente Trois Étoiles Filantes', short: 'Tente', cat: 'dormir', w: 1, h: 1, cost: 45, upkeep: 1, tier: 0, zmax: 44,
     desc: 'Un lit, un toit de toile et trois étoiles… visibles par les trous.', sleep: { beds: 1, comfort: 1 } },
   cabane: { name: 'Cabane Perchée', short: 'Cabane', cat: 'dormir', w: 2, h: 2, cost: 260, upkeep: 4, tier: 2.5, zmax: 112,
-    desc: 'Vue imprenable sur le vide. Escalier fourni, rampe en option.', sleep: { beds: 2, comfort: 2 } },
+    desc: 'Vue imprenable sur le vide. Escalier fourni, rampe en option.', sleep: { beds: 3, comfort: 2 } },
   suite: { name: 'Suite Nuage', short: 'Suite Nuage', cat: 'dormir', w: 2, h: 2, cost: 780, upkeep: 10, tier: 4.2, zmax: 96,
-    desc: "Matelas en vrai nuage. Oui, on s'enfonce un peu.", sleep: { beds: 2, comfort: 4 } },
+    desc: "Matelas en vrai nuage. Oui, on s'enfonce un peu.", sleep: { beds: 4, comfort: 4 } },
 
   bbq: { name: 'Barbecue du Grognon', short: 'Barbecue', cat: 'manger', w: 1, h: 1, cost: 100, upkeep: 2, tier: 0, zmax: 62,
     desc: "Saucisses d'origine inconnue. Allumage par dragon.", serve: { food: 46, fun: 4 }, dur: 4.5, price: 10, cap: 2, mode: 'stand', light: { r: 80, c: '#ff9a3c', a: .45 } },
@@ -580,13 +580,13 @@ const BD = {
     desc: 'Des livres qui flottent et se lisent tout seuls. Chut… ou pas, ils sont muets.', serve: { fun: 28, energy: 12 }, dur: 6, price: 4, cap: 3, mode: 'sit', appeal: { r: 2.5, v: 1.5 } },
 
   suite_royale: { name: 'Suite Royale Céleste', short: 'Suite Royale', cat: 'dormir', w: 2, h: 2, cost: 1200, upkeep: 15, tier: 4.5, zmax: 120,
-    desc: 'Lit en plume de nuage, balcons privatifs et SERVICE DE CHAMBRE 24/7 (livré par canard).', sleep: { beds: 2, comfort: 5 }, appeal: { r: 4, v: 4 }, light: { r: 140, c: '#ffd37a', a: .6 } },
+    desc: 'Lit en plume de nuage, balcons privatifs et SERVICE DE CHAMBRE 24/7 (livré par canard).', sleep: { beds: 6, comfort: 5 }, appeal: { r: 4, v: 4 }, light: { r: 140, c: '#ffd37a', a: .6 } },
 
   loft_stellaire: { name: 'Loft Stellaire', short: 'Loft Stellaire', cat: 'dormir', w: 2, h: 2, cost: 850, upkeep: 10, tier: 3.8, zmax: 110,
-    desc: 'Toit transparent pour contempler les étoiles en se couchant. Réveil garanti à 3h du mat par une étoile filante.', sleep: { beds: 2, comfort: 4 }, appeal: { r: 3.5, v: 3 }, light: { r: 100, c: '#a8c8ff', a: .5 } },
+    desc: 'Toit transparent pour contempler les étoiles en se couchant. Réveil garanti à 3h du mat par une étoile filante.', sleep: { beds: 4, comfort: 4 }, appeal: { r: 3.5, v: 3 }, light: { r: 100, c: '#a8c8ff', a: .5 } },
 
   yourte_aurora: { name: 'Yourte Aurora', short: 'Yourte Aurora', cat: 'dormir', w: 2, h: 2, cost: 550, upkeep: 6, tier: 3.0, zmax: 95,
-    desc: 'Yourte mongole avec poêle à bois et vue sur l\'aurore boréale (fabriquée en interne). Chaleur garantie.', sleep: { beds: 3, comfort: 3 }, appeal: { r: 3, v: 2.5 }, light: { r: 90, c: '#ff9a6b', a: .55 } },
+    desc: 'Yourte mongole avec poêle à bois et vue sur l\'aurore boréale (fabriquée en interne). Chaleur garantie.', sleep: { beds: 5, comfort: 3 }, appeal: { r: 3, v: 2.5 }, light: { r: 90, c: '#ff9a6b', a: .55 } },
 
   bar_nuit: { name: 'Bar Lunaire', short: 'Bar Lunaire', cat: 'manger', w: 2, h: 2, cost: 420, upkeep: 6, tier: 3.2, zmax: 100,
     desc: 'Cocktails au clair de lune, DJ sets ambient et guinguette les nuits d\'été. Ouvert jusqu\'à ce que la lune se couche.', serve: { food: 45, fun: 38, energy: -5 }, dur: 5, price: 14, cap: 4, mode: 'stand', light: { r: 160, c: '#b48cff', a: .7 }, appeal: { r: 3, v: 2 } },
@@ -595,7 +595,7 @@ const BD = {
     desc: 'Des tacos volante et des burgers fusée. Le menus change selon la direction du vent.', serve: { food: 52, fun: 10 }, dur: 4, price: 11, cap: 3, mode: 'stand', appeal: { r: 2, v: 1 } },
 
   cabane_arbre: { name: 'Cabane dans les Nuages', short: 'Cabane arbre', cat: 'dormir', w: 2, h: 2, cost: 380, upkeep: 5, tier: 2.4, zmax: 130,
-    desc: 'Perchée entre deux nuages avec pont de singe. Les écureuils paient loyer en glands.', sleep: { beds: 2, comfort: 3 }, appeal: { r: 3, v: 2.5 } },
+    desc: 'Perchée entre deux nuages avec pont de singe. Les écureuils paient loyer en glands.', sleep: { beds: 3, comfort: 3 }, appeal: { r: 3, v: 2.5 } },
 
   karaoke: { name: 'Karaoké Stratosphérique', short: 'Karaoké', cat: 'jouer', w: 2, h: 2, cost: 390, upkeep: 5, tier: 2.7, zmax: 95,
     desc: 'Micro en lévitation et écran géant. Les fausses notes font léviter les chandelles.', serve: { fun: 48 }, dur: 6, price: 6, cap: 4, mode: 'stand', appeal: { r: 3, v: 2 }, light: { r: 100, c: '#ff6bd6', a: .5 } },
@@ -623,7 +623,7 @@ const BD = {
   atelier_elixirs: { name: 'Atelier des Élixirs', short: 'Élixirs', cat: 'services', w: 2, h: 2, cost: 520, upkeep: 5, tier: 2.8, zmax: 92,
     desc: 'Des fioles qui sentent la menthe, les étoiles et un peu de pluie liquide.', serve: { magic: 28, hydration: 32, energy: 12 }, dur: 5, price: 8, cap: 2, mode: 'enter', light: { r: 90, c: '#9de8d0', a: .4 } },
   gite_elfique: { name: 'Gîte des Elfes', short: 'Gîte elfique', cat: 'dormir', w: 2, h: 2, cost: 760, upkeep: 8, tier: 3.2, zmax: 104,
-    desc: 'Une chaumière champignon douillette pour les rêves les plus enchantés.', sleep: { beds: 2, comfort: 4 }, appeal: { r: 4, v: 3 }, light: { r: 120, c: '#ffd0f0', a: .45 } },
+    desc: 'Une chaumière champignon douillette pour les rêves les plus enchantés.', sleep: { beds: 6, comfort: 4 }, appeal: { r: 4, v: 3 }, light: { r: 120, c: '#ffd0f0', a: .45 } },
   garage: { name: "Garage des Montgolfières", short: "Garage", cat: "services", w: 2, h: 2, cost: 360, upkeep: 4, tier: 2.4, zmax: 82,
     desc: "Répare les voiles, gonfle les réservoirs et range les parachutes un peu trop colorés.", serve: { energy: 20, fun: 12 }, dur: 5, price: 7, cap: 2, mode: "enter", light: { r: 80, c: "#a8c8ff", a: .35 } },
 };
@@ -2077,12 +2077,15 @@ ART.sc_arbre = ART.arbre; ART.sc_fleurs = ART.fleurs;
 // ═════════════════════════════════════════════════════════════
 function eye(cx, cy, r, o) {
   if (o.sleep || o.blink) {
-    ctx.beginPath(); ctx.arc(cx, cy - r * .1, r * .75, .15 * Math.PI, .85 * Math.PI); ctx.lineWidth = 2; ctx.strokeStyle = OUT; ctx.lineCap = 'round'; ctx.stroke(); return;
+    ctx.beginPath(); ctx.arc(cx, cy - r * .1, r * .75, .15 * Math.PI, .85 * Math.PI); ctx.lineWidth = 2; ctx.strokeStyle = OUT; ctx.lineCap = 'round'; ctx.stroke();
+    seg(cx - r * .55, cy - r * .45, cx - r * .8, cy - r * .75, 1.1, OUT); seg(cx + r * .55, cy - r * .45, cx + r * .8, cy - r * .75, 1.1, OUT); return;
   }
-  blob(cx, cy, r, r * 1.1, '#fff', 1.7);
-  const lx = r * .3, ly = (o.mood < 30 ? .25 : 0) * r;
-  blob(cx + lx, cy + ly + r * .08, r * .56, r * .68, OUT, 0);
-  circ(cx + lx - r * .18, cy + ly - r * .2, r * .2, '#fff', 0);
+  blob(cx, cy, r, r * 1.12, '#fff', 1.8);
+  const lx = r * .25, ly = (o.mood < 30 ? .25 : 0) * r, iris = o.iris || '#49305f';
+  blob(cx + lx, cy + ly + r * .08, r * .62, r * .74, iris, 0);
+  blob(cx + lx + r * .05, cy + ly + r * .1, r * .34, r * .5, OUT, 0);
+  circ(cx + lx - r * .22, cy + ly - r * .25, r * .24, '#fff', 0); circ(cx + lx + r * .28, cy + ly + r * .3, r * .11, 'rgba(255,255,255,.85)', 0);
+  ctx.beginPath(); ctx.arc(cx, cy, r * .9, Math.PI * 1.08, Math.PI * 1.85); ctx.lineWidth = 1.1; ctx.strokeStyle = 'rgba(53,33,72,.45)'; ctx.stroke();
 }
 function smile(cx, cy, w, mood, open) {
   const k = clamp((mood - 50) / 38, -1, 1);
@@ -2093,530 +2096,256 @@ function smile(cx, cy, w, mood, open) {
   } else { ctx.quadraticCurveTo(cx, cy + w * 1.3 * k, cx + w, cy); ctx.stroke(); }
 }
 const SPART = {};
+const CR_IRIS = { gloumpi: '#2f6b3c', moumoute: '#6b4a78', grognon: '#7a2e2e', plouf: '#225a9a', frimas: '#397aa8', chouchou: '#8a5a12', gaston: '#5a3a22', canard: '#5a3a12', marmotte: '#5a3a22', gardien: '#354a6a', chef: '#5a4a3a', animateur: '#354a6a', axolotl: '#9a4a78', pingouin: '#25253a', licorne: '#7a4aa0', fee: '#6a4a9a', salamandre: '#9a3a22', gobelin: '#246a62', elfe: '#6a3a9a', dragonnet: '#247a68' };
+
+function crLimb(x0, y0, x1, y1, w, color) {
+  seg(x0, y0, x1, y1, w + 2, OUT); seg(x0, y0, x1, y1, w, color); circ(x1, y1, w * .48, color, 0);
+}
+function crBody(x, y, rx, ry, colors, lw) {
+  blob(x, y, rx, ry, lg(x - rx, y - ry, x + rx, y + ry, colors), lw === undefined ? 2.7 : lw);
+  blob(x - rx * .28, y - ry * .32, rx * .38, ry * .22, 'rgba(255,255,255,.32)', 0, -.35);
+}
+function crEyes(x1, x2, y, r, o) { eye(x1, y, r, o); eye(x2, y, r, o); }
+function crFeet(o, color, spread, y) {
+  const w = o.moving ? Math.sin(o.phase) * 2 : 0, fy = y === undefined ? -1 : y;
+  crLimb(-spread + w, -8, -spread + w, fy, 3.2, color); crLimb(spread - w, -8, spread - w, fy, 3.2, color);
+}
+function crWing(x, y, side, flap, color) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(side * (.18 + flap));
+  blob(0, 0, 5.5, 11, color, 1.8, side * .2); seg(0, 7, side * 2, -7, 1, 'rgba(255,255,255,.65)'); ctx.restore();
+}
+function crCheeks(x1, x2, y) { blob(x1, y, 3, 1.7, 'rgba(255,90,140,.42)', 0); blob(x2, y, 3, 1.7, 'rgba(255,90,140,.42)', 0); }
 
 SPART.gloumpi = (o) => {
-  const s = o.moving ? Math.sin(o.phase * 2) * .11 : Math.sin(o.t * 2.2) * .035;
-  const bw = 15.5 * (1 + s), bh = 24 * (1 - s) - (o.sleep ? 5 : 0);
-  ctx.beginPath(); ctx.moveTo(-bw, 0); ctx.bezierCurveTo(-bw * 1.08, -bh * 1.18, bw * 1.08, -bh * 1.18, bw, 0); ctx.quadraticCurveTo(0, 3.5, -bw, 0); ctx.closePath();
-  ctx.fillStyle = lg(0, -bh, 0, 4, ['#c3ff9b', '#69e36e', '#3fbf58']); ctx.fill(); ctx.lineWidth = 2.8; ctx.strokeStyle = OUT; ctx.lineJoin = 'round'; ctx.stroke();
-  ctx.save(); ctx.translate(-bw * .48, -bh * .74); ctx.rotate(-.55); blob(0, 0, 5, 2.5, 'rgba(255,255,255,.78)', 0); ctx.restore();
-  circ(-bw * .14, -bh * .92, 1.4, 'rgba(255,255,255,.85)', 0);
-  const ey = -bh * .55;
-  eye(-5.2, ey, 4.4, o); eye(5.6, ey, 4.4, o);
-  blob(-10, ey + 5.2, 3.2, 1.8, 'rgba(255,90,140,.5)', 0); blob(10.6, ey + 5.2, 3.2, 1.8, 'rgba(255,90,140,.5)', 0);
-  smile(.2, ey + 6.6, 3.6, o.mood, true);
+  const s = o.moving ? Math.sin(o.phase * 2) * .09 : Math.sin(o.t * 2.2) * .035, bw = 16 * (1 + s), bh = 25 * (1 - s) - (o.sleep ? 4 : 0), w = o.moving ? Math.sin(o.phase) * 2 : 0;
+  crLimb(-7 + w, -7, -7 + w, -1, 3.4, '#3fbf58'); crLimb(7 - w, -7, 7 - w, -1, 3.4, '#3fbf58');
+  ctx.save(); ctx.translate(-2, -bh + 2); ctx.rotate(-.25 + Math.sin(o.t * 3) * .12);
+  seg(0, 0, 0, -7, 1.6, '#3f9a4a'); blob(-2.5, -7, 3.4, 1.8, '#8ee36e', 1.1, -.5); blob(2.5, -8, 3.4, 1.8, '#c3ff9b', 1.1, .5); ctx.restore();
+  ctx.beginPath(); ctx.moveTo(-bw, 0); ctx.bezierCurveTo(-bw * 1.08, -bh * 1.18, bw * 1.08, -bh * 1.18, bw, 0); ctx.quadraticCurveTo(0, 4, -bw, 0); ctx.closePath();
+  ctx.fillStyle = lg(-bw, -bh, bw, 3, ['#d7ff9f', '#69e36e', '#35ad58']); ctx.fill(); ctx.lineWidth = 2.8; ctx.strokeStyle = OUT; ctx.lineJoin = 'round'; ctx.stroke();
+  blob(1, -bh * .34, bw * .55, bh * .28, 'rgba(225,255,180,.38)', 0);
+  crLimb(-bw * .78, -bh * .35, -bw * 1.02, -bh * .12, 3, '#69e36e'); crLimb(bw * .78, -bh * .35, bw * 1.02, -bh * .12, 3, '#69e36e');
+  crEyes(-5.2, 5.6, -bh * .55, 4.8, o); crCheeks(-10, 10.6, -bh * .55 + 5.2); smile(.2, -bh * .55 + 6.8, 3.8, o.mood, true);
 };
 
 SPART.moumoute = (o, bob) => {
-  const L = (x, ph) => { const lift = o.moving ? Math.max(0, Math.sin(o.phase + ph)) * 3 : 0; seg(x, -9, x, -1 - lift, 6.4, OUT); seg(x, -9, x, -1 - lift, 3.2, '#8a6a9a'); };
-  L(-8, 0); L(-3, Math.PI); L(5, 0); L(9, Math.PI);
+  const w = o.moving ? Math.sin(o.phase) * 2 : 0;
+  crLimb(-8 + w, -10, -8 + w, -1, 3.4, '#8a6a9a'); crLimb(-3 - w, -10, -3 - w, -1, 3.4, '#8a6a9a'); crLimb(5 + w, -10, 5 + w, -1, 3.4, '#8a6a9a'); crLimb(9 - w, -10, 9 - w, -1, 3.4, '#8a6a9a');
   ctx.translate(0, -bob);
-  cluster([[-9, -14, 8.6], [0, -19.5, 9.6], [9, -14, 8.6], [-5, -8.5, 8], [6, -8.5, 8], [0, -13.5, 10.5]], '#e6d9ff', 2.6);
-  [[-9, -16.5, 5.6], [0, -22, 6.6], [9, -16.5, 5.6], [0, -15.5, 7.4]].forEach(c => circ(c[0] - 1, c[1] - 1, c[2], '#fffaff', 0));
-  blob(13, -13.5, 7.2, 7.8, '#ffc4d8', 2.5);
-  blob(9, -21.5, 2.6, 4.4, '#ffc4d8', 2, -.7); blob(17.2, -21.5, 2.6, 4.4, '#ffc4d8', 2, .7);
-  cluster([[13, -23.5, 4.6], [9.6, -22.5, 3.4], [16.6, -22.5, 3.4]], '#fffaff', 2);
-  eye(11, -14.8, 2.5, o); eye(16.2, -14.8, 2.5, o);
-  blob(14, -11.4, 1.9, 1.3, '#d9577d', 0); smile(14, -9.2, 2.3, o.mood);
-  blob(8.8, -10.5, 1.8, 1.1, 'rgba(255,90,140,.5)', 0); blob(19, -10.5, 1.8, 1.1, 'rgba(255,90,140,.5)', 0);
+  cluster([[-10, -15, 8], [0, -21, 10], [10, -15, 8], [-6, -9, 8], [6, -9, 8], [0, -14, 11]], '#e6d9ff', 2.7);
+  [[-10, -17, 4.8], [0, -23, 5.8], [10, -17, 4.8], [0, -15, 6.5]].forEach(c => circ(c[0] - 1, c[1] - 1, c[2], '#fffaff', 0));
+  blob(13, -14, 7.5, 8, lg(7, -22, 19, -6, ['#ffd9e8', '#ffc4d8', '#eaa2c2']), 2.5);
+  blob(9, -22, 2.8, 4.6, '#ffc4d8', 2, -.7); blob(17.2, -22, 2.8, 4.6, '#ffc4d8', 2, .7);
+  cluster([[13, -24, 4.4], [9.6, -23, 3.2], [16.6, -23, 3.2]], '#fffaff', 2);
+  crEyes(11, 16.2, -15, 2.8, o); blob(14, -11.4, 2, 1.4, '#d9577d', 0); smile(14, -9.2, 2.5, o.mood); crCheeks(8.8, 19, -10.5);
+  ctx.save(); ctx.translate(14, -28); ctx.rotate(Math.sin(o.t * 4) * .12); poly([[-1, 0], [-7, -4], [-7, 4]], '#ff9ec8', 1.2); poly([[1, 0], [7, -4], [7, 4]], '#ff9ec8', 1.2); circ(0, 0, 2, '#ffc4d8', 1.2); ctx.restore();
 };
 
 SPART.grognon = (o, bob) => {
-  const w = o.moving ? Math.sin(o.phase) * 2.4 : 0;
-  ctx.beginPath(); ctx.moveTo(-8, -9); ctx.bezierCurveTo(-18, -6, -24, -15, -20, -23); ctx.lineTo(-16, -19); ctx.bezierCurveTo(-18, -14, -14, -11, -7, -14); ctx.closePath(); fs('#f0682f', 2.4);
-  poly([[-21, -24], [-17, -17], [-23.5, -18]], '#ffd23f', 1.8);
-  blob(-4 + w, -2.4, 4.8, 3, '#e8622a', 2.2); blob(5 - w, -2.4, 4.8, 3, '#e8622a', 2.2);
+  const w = o.moving ? Math.sin(o.phase) * 2.4 : 0, flap = Math.sin(o.t * 8) * .18 * (o.moving ? 1 : .4);
+  ctx.beginPath(); ctx.moveTo(-8, -10); ctx.bezierCurveTo(-20, -7, -25, -17, -20, -24); ctx.lineTo(-16, -19); ctx.bezierCurveTo(-18, -14, -13, -12, -7, -15); ctx.closePath(); fs('#f0682f', 2.4);
+  poly([[-21, -24], [-17, -17], [-23.5, -18]], '#ffd23f', 1.8); flameShape(-21, -22, 4, 10 + Math.sin(o.t * 8) * 2, 1, '#ffd23f');
+  crLimb(-4 + w, -7, -4 + w, -2, 4.2, '#e8622a'); crLimb(5 - w, -7, 5 - w, -2, 4.2, '#e8622a');
   ctx.translate(0, -bob);
-  const fl = Math.sin(o.t * 9) * .3 * (o.moving ? 1 : .35);
-  ctx.save(); ctx.translate(-3, -22); ctx.rotate(-.35 + fl); poly([[0, 0], [-15, -12], [-13, -3], [-18, 0], [-9, 3], [-5, 6]], '#a77bff', 2.2); ctx.restore();
-  blob(0, -13.5, 11.5, 12.8, lg(-10, -26, 10, 0, ['#ffa86a', '#ff7a3c', '#e8592b']), 2.8);
-  blob(3, -11.5, 6.6, 8.8, '#ffe4b5', 1.8);
+  ctx.save(); ctx.translate(-4, -23); ctx.rotate(-.35 + flap); poly([[0, 0], [-16, -13], [-13, -3], [-18, 0], [-9, 4], [-4, 7]], '#a77bff', 2.2); ctx.restore();
+  crBody(0, -14, 11.5, 13, ['#ffb36b', '#ff7a3c', '#e8592b'], 2.8); blob(3, -11.5, 6.6, 8.8, '#ffe4b5', 1.8);
   for (let i = 0; i < 3; i++) seg(-.5, -16 + i * 4.4, 6, -16 + i * 4.4, 1.2, 'rgba(184,110,20,.45)');
-  poly([[-11, -19], [-16, -23], [-9.5, -24]], '#ffd23f', 1.8); poly([[-9, -25], [-13.5, -30], [-6.5, -29.5]], '#ffd23f', 1.8);
-  circ(2.8, -28.5, 10.6, lg(-8, -40, 12, -18, ['#ffa86a', '#ff7a3c']), 2.8);
-  poly([[-3.5, -37], [-2.5, -45], [1.4, -38.5]], '#ffe9a8', 2); poly([[5, -38.5], [8.5, -45], [10, -36]], '#ffe9a8', 2);
-  blob(10.6, -26, 6.4, 4.8, '#ffb37a', 2.2); circ(12.4, -27.2, .95, OUT, 0); circ(15.8, -26.4, .95, OUT, 0);
-  eye(.6, -30.2, 3.2, o); eye(7.6, -30.2, 3.2, o);
+  poly([[-11, -20], [-16, -24], [-9.5, -25]], '#ffd23f', 1.8); poly([[-9, -26], [-13.5, -31], [-6.5, -30.5]], '#ffd23f', 1.8);
+  circ(3, -29, 11, lg(-8, -41, 14, -18, ['#ffc078', '#ff7a3c', '#e8592b']), 2.8);
+  poly([[-3.5, -38], [-2.5, -46], [1.4, -39.5]], '#ffe9a8', 2); poly([[5, -39], [8.5, -46], [10, -37]], '#ffe9a8', 2);
+  blob(11, -26, 6.5, 4.8, '#ffb37a', 2.2); circ(12.4, -27.2, 1, OUT, 0); circ(15.8, -26.4, 1, OUT, 0);
+  crEyes(.6, 7.6, -30.2, 3.5, o);
   if (o.mood < 62) { seg(-3.4, -35.2, 3.2, -33.2, 2.4); seg(5.2, -33.2, 11, -35.4, 2.4); } else { seg(-3.4, -34.2, 3.2, -34.8, 2); seg(5.2, -34.8, 11, -34.2, 2); }
   smile(10.2, -22.4, 3, o.mood - 8);
-  if (o.mood < 50 || (o.t * 1.3 % 7) < .9) for (let i = 0; i < 3; i++) { const ph = (o.t * .9 + i / 3) % 1; ctx.globalAlpha = (1 - ph) * .8; circ(16 + ph * 9, -27 - ph * 14, 2 + ph * 4.2, '#d9d2e6', 0); ctx.globalAlpha = 1; }
 };
 
 SPART.plouf = (o, bob) => {
   const w = o.moving ? Math.sin(o.phase) * 2.6 : 0;
-  blob(-4 + w, -1.6, 5.8, 2.8, '#ff9f43', 2.2); blob(5.4 - w, -1.6, 5.8, 2.8, '#ff9f43', 2.2);
-  ctx.translate(0, -bob);
-  poly([[-8, -16], [-21, -25], [-18, -15], [-22, -6], [-8, -10]], '#7fd0ff', 2.4);
-  poly([[-4, -27], [0, -38], [7, -27]], '#7fd0ff', 2.2);
-  blob(0, -15.5, 11.8, 14.2, lg(-10, -30, 10, 0, ['#9ee0ff', '#59b9ff', '#3a9be8']), 2.8);
-  blob(3, -11, 6.8, 9.2, '#e4f6ff', 0);
-  [[-4, -19], [1, -16], [-5, -12], [-1, -8]].forEach(p => { ctx.beginPath(); ctx.arc(p[0], p[1], 2.2, .1 * Math.PI, .9 * Math.PI); ctx.lineWidth = 1.2; ctx.strokeStyle = 'rgba(30,90,170,.45)'; ctx.stroke(); });
-  blob(-3, -13, 4.6, 2.6, '#7fd0ff', 1.8, .7);
-  ctx.beginPath(); ctx.ellipse(0, -8.5, 13.6, 5.2, 0, 0, TAU); ctx.lineWidth = 8; ctx.strokeStyle = OUT; ctx.stroke(); ctx.lineWidth = 5.2; ctx.strokeStyle = '#ffd23f'; ctx.stroke();
-  ctx.setLineDash([5, 5]); ctx.strokeStyle = '#ff5d73'; ctx.stroke(); ctx.setLineDash([]);
-  eye(-2.2, -23, 4.5, o); eye(7.2, -23, 4.5, o);
-  blob(11.4, -15.6, 3.8, 3, '#ff8da1', 2); seg(9, -15.6, 13.8, -15.6, 1.3);
-  blob(-7, -17.5, 2.6, 1.5, 'rgba(255,90,140,.5)', 0);
+  poly([[-8, -16], [-22, -26], [-18, -15], [-23, -6], [-8, -10]], '#7fd0ff', 2.4); poly([[-4, -28], [0, -39], [7, -28]], '#7fd0ff', 2.2);
+  crLimb(-4 + w, -5, -4 + w, -1, 3.4, '#ff9f43'); crLimb(5 - w, -5, 5 - w, -1, 3.4, '#ff9f43');
+  ctx.translate(0, -bob); crBody(0, -16, 12, 14, ['#c4f0ff', '#59b9ff', '#3a9be8'], 2.8); blob(3, -11, 6.8, 9.2, '#e4f6ff', 0);
+  [[-4, -20], [1, -17], [-5, -13], [-1, -9]].forEach(p => { ctx.beginPath(); ctx.arc(p[0], p[1], 2.2, .1 * Math.PI, .9 * Math.PI); ctx.lineWidth = 1.2; ctx.strokeStyle = 'rgba(30,90,170,.45)'; ctx.stroke(); });
+  ctx.beginPath(); ctx.ellipse(0, -8.5, 13.6, 5.2, 0, 0, TAU); ctx.lineWidth = 8; ctx.strokeStyle = OUT; ctx.stroke(); ctx.lineWidth = 5.2; ctx.strokeStyle = '#ffd23f'; ctx.stroke(); ctx.setLineDash([5, 5]); ctx.strokeStyle = '#ff5d73'; ctx.stroke(); ctx.setLineDash([]);
+  crEyes(-2.2, 7.2, -24, 4.8, o); blob(11.4, -15.6, 3.8, 3, '#ff8da1', 2); seg(9, -15.6, 13.8, -15.6, 1.3); crCheeks(-7, 10, -17.5);
 };
 
 SPART.frimas = (o, bob) => {
   const w = o.moving ? Math.sin(o.phase) * 2.6 : 0;
-  blob(-6 + w, -2.4, 7.4, 3.8, '#d6edff', 2.4); blob(6.4 - w, -2.4, 7.4, 3.8, '#d6edff', 2.4);
-  ctx.translate(0, -bob);
-  const fur = [];
-  for (let i = 0; i < 14; i++) { const a = i / 14 * TAU; fur.push([Math.cos(a) * 11.5, -17 + Math.sin(a) * 14, 5.4]); }
-  cluster(fur.concat([[0, -17, 12]]), '#f4fbff', 2.6);
-  blob(-12.6, -14, 3.8, 8.4, '#f4fbff', 2.4, .22); blob(12.6, -14, 3.8, 8.4, '#f4fbff', 2.4, -.22);
-  blob(2.8, -20.5, 8.2, 7.2, '#a9dcff', 2.2);
-  eye(-.6, -22, 2.7, o); eye(6.2, -22, 2.7, o);
-  smile(3, -16.4, 3.4, o.mood, true); poly([[1, -16.4], [2.4, -14], [3.8, -16.4]], '#fff', 1.1); poly([[3.6, -16.3], [5, -14], [6.2, -16.4]], '#fff', 1.1);
-  [[-5, -28.5], [0, -31], [5, -28.5]].forEach((p, i) => poly([[p[0] - 3, p[1] + 3], [p[0], p[1] - 5 - (i === 1 ? 2 : 0)], [p[0] + 3, p[1] + 3]], '#f4fbff', 1.8));
-  if (o.mood < 40) { const ph = (o.t * 1.2) % 1; ctx.globalAlpha = 1 - ph; circ(11, -28 + ph * 9, 1.8, '#7fd0ff', 1.2); ctx.globalAlpha = 1; }
+  crLimb(-6 + w, -7, -6 + w, -2, 4, '#d6edff'); crLimb(6 - w, -7, 6 - w, -2, 4, '#d6edff'); ctx.translate(0, -bob);
+  const fur = []; for (let i = 0; i < 16; i++) { const a = i / 16 * TAU; fur.push([Math.cos(a) * 12, -18 + Math.sin(a) * 14, 5.6]); }
+  cluster(fur.concat([[0, -18, 12]]), '#f4fbff', 2.7);
+  blob(-13, -14, 4, 8.5, '#f4fbff', 2.4, .22); blob(13, -14, 4, 8.5, '#f4fbff', 2.4, -.22);
+  blob(3, -21, 8.5, 7.5, lg(-5, -29, 11, -13, ['#e4f6ff', '#a9dcff', '#7fb9e8']), 2.2);
+  crEyes(-.6, 6.2, -22.5, 3, o); smile(3, -16.4, 3.4, o.mood, true); poly([[1, -16.4], [2.4, -14], [3.8, -16.4]], '#fff', 1.1); poly([[3.6, -16.3], [5, -14], [6.2, -16.4]], '#fff', 1.1);
+  [[-5, -29], [0, -32], [5, -29]].forEach((p, i) => poly([[p[0] - 3, p[1] + 3], [p[0], p[1] - 5 - (i === 1 ? 2 : 0)], [p[0] + 3, p[1] + 3]], '#e4f6ff', 1.8));
+  seg(-10, -10, 10, -10, 4, '#7fd0ff'); seg(-9, -10, 9, -10, 2, '#d9f4ff');
 };
 
 SPART.chouchou = (o, bob) => {
-  const w = o.moving ? Math.sin(o.phase) * 2.2 : 0;
-  poly([[-7 + w, -3], [-4 + w, 0], [-2 + w, -3.5]], '#ff9a3c', 2); poly([[2 - w, -3], [5 - w, 0], [7 - w, -3.5]], '#ff9a3c', 2);
-  ctx.translate(0, -bob);
-  const fl = o.moving ? Math.sin(o.t * 12) * .15 : 0;
-  ctx.save(); ctx.translate(-10.5, -17); ctx.rotate(.15 + fl); blob(0, 0, 4.4, 9, '#5e4496', 2.4); ctx.restore();
-  ctx.save(); ctx.translate(10.5, -17); ctx.rotate(-.15 - fl); blob(0, 0, 4.4, 9, '#5e4496', 2.4); ctx.restore();
-  blob(0, -14.5, 12, 13.8, lg(-10, -28, 10, 0, ['#a58be8', '#7a5bb5', '#5e4496']), 2.8);
-  blob(0, -11.5, 7.8, 9.6, '#f1e5ff', 1.6);
+  const w = o.moving ? Math.sin(o.phase) * 2.2 : 0, flap = o.moving ? Math.sin(o.t * 12) * .15 : Math.sin(o.t * 3) * .05;
+  crLimb(-6 + w, -6, -6 + w, -1, 3, '#ff9a3c'); crLimb(6 - w, -6, 6 - w, -1, 3, '#ff9a3c'); ctx.translate(0, -bob);
+  crWing(-10.5, -17, -1, flap, '#5e4496'); crWing(10.5, -17, 1, -flap, '#5e4496');
+  crBody(0, -15, 12, 14, ['#c4b0f2', '#7a5bb5', '#5e4496'], 2.8); blob(0, -11.5, 7.8, 9.6, '#f1e5ff', 1.6);
   for (let r = 0; r < 3; r++) for (let i = -1; i <= 1; i++) { ctx.beginPath(); ctx.arc(i * 4.6 + (r % 2) * 2.3 - 1, -16 + r * 4.6, 2.4, .1 * Math.PI, .9 * Math.PI); ctx.lineWidth = 1.2; ctx.strokeStyle = 'rgba(94,68,150,.55)'; ctx.stroke(); }
-  circ(0, -27.5, 12, lg(-10, -40, 10, -16, ['#a58be8', '#7a5bb5']), 2.8);
-  poly([[-10, -35], [-9, -44], [-4, -37.5]], '#5e4496', 2.2); poly([[10, -35], [9, -44], [4, -37.5]], '#5e4496', 2.2);
-  circ(-5.4, -27.5, 6.4, '#fff3d6', 2.2); circ(5.4, -27.5, 6.4, '#fff3d6', 2.2);
-  if (o.sleep || o.blink) { eye(-5.4, -27.5, 4, o); eye(5.4, -27.5, 4, o); }
-  else { circ(-5.4 + 1.4, -27.5, 3.8, '#ffcf3d', 0); circ(5.4 + 1.4, -27.5, 3.8, '#ffcf3d', 0); circ(-4, -27.5, 2, OUT, 0); circ(6.8, -27.5, 2, OUT, 0); circ(-3.4, -28.4, .7, '#fff', 0); circ(7.4, -28.4, .7, '#fff', 0); }
-  seg(-10.5, -34.5, -2.4, -32.8, 3.8, OUT); seg(-10.5, -34.5, -2.4, -32.8, 2, '#f1e5ff'); seg(10.5, -34.5, 2.4, -32.8, 3.8, OUT); seg(10.5, -34.5, 2.4, -32.8, 2, '#f1e5ff');
-  ctx.beginPath(); ctx.arc(5.4, -27.5, 7.6, 0, TAU); ctx.lineWidth = 2.2; ctx.strokeStyle = '#e7b72e'; ctx.stroke();
-  ctx.beginPath(); ctx.moveTo(10, -23); ctx.quadraticCurveTo(15, -17, 9.5, -10); ctx.lineWidth = 1.2; ctx.strokeStyle = '#e7b72e'; ctx.stroke();
-  poly([[-2.6, -23.6], [2.6, -23.6], [0, -18]], '#ff9a3c', 2);
-  poly([[0, -13.2], [-6, -16.5], [-6, -10]], '#ff4f6d', 1.8); poly([[0, -13.2], [6, -16.5], [6, -10]], '#ff4f6d', 1.8); circ(0, -13.2, 1.9, '#d63a57', 1.5);
+  circ(0, -28, 12.5, lg(-10, -41, 10, -16, ['#c4b0f2', '#7a5bb5']), 2.8); poly([[-10, -36], [-9, -45], [-4, -38]], '#5e4496', 2.2); poly([[10, -36], [9, -45], [4, -38]], '#5e4496', 2.2);
+  circ(-5.4, -28, 6.5, '#fff3d6', 2.2); circ(5.4, -28, 6.5, '#fff3d6', 2.2);
+  if (o.sleep || o.blink) { eye(-5.4, -28, 4, o); eye(5.4, -28, 4, o); }
+  else { circ(-5.4, -28, 3.8, '#ffcf3d', 0); circ(5.4, -28, 3.8, '#ffcf3d', 0); circ(-4, -28, 2, OUT, 0); circ(6.8, -28, 2, OUT, 0); circ(-4.8, -29.2, .8, '#fff', 0); circ(6, -29.2, .8, '#fff', 0); }
+  ctx.beginPath(); ctx.arc(5.4, -28, 7.6, 0, TAU); ctx.lineWidth = 2.2; ctx.strokeStyle = '#e7b72e'; ctx.stroke(); ctx.beginPath(); ctx.moveTo(11, -23); ctx.quadraticCurveTo(16, -17, 10, -10); ctx.lineWidth = 1.2; ctx.strokeStyle = '#e7b72e'; ctx.stroke();
+  poly([[-2.6, -23.6], [2.6, -23.6], [0, -18]], '#ff9a3c', 2); poly([[0, -13.2], [-6, -16.5], [-6, -10]], '#ff4f6d', 1.8); poly([[0, -13.2], [6, -16.5], [6, -10]], '#ff4f6d', 1.8); circ(0, -13.2, 1.9, '#d63a57', 1.5);
 };
 
 SPART.gaston = (o) => {
   const sq = o.moving ? Math.sin(o.phase * .7) * 1.4 : Math.sin(o.t * 1.5) * .4;
-  ctx.beginPath(); ctx.moveTo(-20, 0); ctx.bezierCurveTo(-20, -6, -15, -9.5 - sq * .2, -8, -9.5);
-  ctx.lineTo(6, -9.5); ctx.bezierCurveTo(9.5, -9.5, 10, -15, 10, -19); ctx.bezierCurveTo(10, -25, 17, -25, 17, -19); ctx.bezierCurveTo(17, -13, 18.4, -10, 18.4, -6); ctx.bezierCurveTo(18.4, -2, 16, 0, 10, 0); ctx.closePath();
-  ctx.fillStyle = lg(0, -25, 0, 0, ['#ffe7cf', '#f6c9a2']); ctx.fill(); ctx.lineWidth = 2.6; ctx.strokeStyle = OUT; ctx.lineJoin = 'round'; ctx.stroke();
-  seg(-16, -2.2, 12, -2.2, 1.4, 'rgba(255,255,255,.7)');
-  circ(-3.5, -17.5, 12.8, lg(-14, -30, 8, -6, ['#ffd980', '#f6c25a', '#e0983a']), 2.8);
-  ctx.beginPath(); for (let t = 0; t < 4.2 * Math.PI; t += .18) { const r = 11 * (1 - t / (4.6 * Math.PI)), px = -3.5 + Math.cos(t + .6) * r, py = -17.5 + Math.sin(t + .6) * r; t ? ctx.lineTo(px, py) : ctx.moveTo(px, py); } ctx.lineWidth = 2; ctx.strokeStyle = '#b86d22'; ctx.stroke();
-  ctx.save(); ctx.translate(-8, -23); ctx.rotate(-.7); blob(0, 0, 4, 1.8, 'rgba(255,255,255,.55)', 0); ctx.restore();
-  seg(11.6, -21, 9.4, -30, 2.6, OUT); seg(11.6, -21, 9.4, -30, 1.2, '#f6c9a2'); seg(15, -21, 16.4, -31, 2.6, OUT); seg(15, -21, 16.4, -31, 1.2, '#f6c9a2');
-  circ(9.4, -31, 3.8, '#fff', 1.8); circ(16.4, -32, 3.8, '#fff', 1.8);
-  if (o.sleep || o.blink) { seg(7.4, -31, 11.4, -31, 1.6); seg(14.4, -32, 18.4, -32, 1.6); } else { circ(10.2, -31, 1.7, OUT, 0); circ(17.2, -32, 1.7, OUT, 0); }
-  blob(13.4, -25, 7.6, 2.6, '#e0554f', 2.2, -.1); circ(13.4, -28, 1.5, '#e0554f', 1.4);
-  ctx.lineWidth = 1.8; ctx.strokeStyle = OUT; ctx.beginPath(); ctx.moveTo(12.4, -13.6); ctx.quadraticCurveTo(9.4, -10, 7.2, -12.6); ctx.moveTo(14.4, -13.6); ctx.quadraticCurveTo(18, -10, 19.6, -13.4); ctx.stroke();
-  smile(13.4, -12, 1.8, o.mood);
-  if (o.mood > 20) { poly([[19.6, -8], [26, -9.5], [26.6, -3.2], [20.4, -2]], '#fff6e0', 1.6); seg(21.8, -6.4, 25, -7.2, 1, '#8b7aa8'); seg(21.9, -4.4, 25.2, -5.2, 1, '#8b7aa8'); }
+  ctx.save(); ctx.globalAlpha = (typeof ctx.globalAlpha === 'number' ? ctx.globalAlpha : 1) * .22; for (let i = 0; i < 3; i++) blob(-23 - i * 5, -1 + i * .3, 4 - i, 1.4, '#fff3d6', 0); ctx.restore();
+  ctx.beginPath(); ctx.moveTo(-21, 0); ctx.bezierCurveTo(-21, -6, -15, -10 - sq * .2, -8, -10); ctx.lineTo(6, -10); ctx.bezierCurveTo(10, -10, 10, -15, 10, -19); ctx.bezierCurveTo(10, -26, 18, -26, 18, -19); ctx.bezierCurveTo(18, -13, 19, -10, 19, -6); ctx.bezierCurveTo(19, -2, 16, 0, 10, 0); ctx.closePath(); ctx.fillStyle = lg(0, -26, 0, 0, ['#fff0d8', '#f6c9a2', '#dca27d']); ctx.fill(); ctx.lineWidth = 2.6; ctx.strokeStyle = OUT; ctx.lineJoin = 'round'; ctx.stroke();
+  circ(-3.5, -18, 13, lg(-15, -31, 8, -5, ['#ffe59a', '#f6c25a', '#d88a32']), 2.8);
+  ctx.beginPath(); for (let t = 0; t < 4.2 * Math.PI; t += .18) { const r = 11 * (1 - t / (4.6 * Math.PI)), px = -3.5 + Math.cos(t + .6) * r, py = -18 + Math.sin(t + .6) * r; t ? ctx.lineTo(px, py) : ctx.moveTo(px, py); } ctx.lineWidth = 2; ctx.strokeStyle = '#b86d22'; ctx.stroke();
+  blob(-8, -24, 4, 1.8, 'rgba(255,255,255,.6)', 0, -.7);
+  seg(11.6, -22, 9.4, -32, 2.8, OUT); seg(11.6, -22, 9.4, -32, 1.3, '#f6c9a2'); seg(15, -22, 16.4, -33, 2.8, OUT); seg(15, -22, 16.4, -33, 1.3, '#f6c9a2');
+  circ(9.4, -33, 4, '#fff', 1.8); circ(16.4, -34, 4, '#fff', 1.8);
+  if (o.sleep || o.blink) { seg(7.4, -33, 11.4, -33, 1.6); seg(14.4, -34, 18.4, -34, 1.6); } else { circ(10.2, -33, 1.8, OUT, 0); circ(17.2, -34, 1.8, OUT, 0); circ(9.7, -33.6, .5, '#fff', 0); circ(16.7, -34.6, .5, '#fff', 0); }
+  blob(13.4, -26, 7.6, 2.6, '#e0554f', 2.2, -.1); circ(13.4, -29, 1.5, '#e0554f', 1.4);
+  ctx.lineWidth = 1.8; ctx.strokeStyle = OUT; ctx.beginPath(); ctx.moveTo(12.4, -14); ctx.quadraticCurveTo(9.4, -10, 7.2, -13); ctx.moveTo(14.4, -14); ctx.quadraticCurveTo(18, -10, 19.6, -14); ctx.stroke(); smile(13.4, -12.5, 1.8, o.mood);
+  poly([[19.6, -8], [26, -9.5], [26.6, -3.2], [20.4, -2]], '#fff6e0', 1.6); seg(21.8, -6.4, 25, -7.2, 1, '#8b7aa8'); seg(21.9, -4.4, 25.2, -5.2, 1, '#8b7aa8');
 };
 
 SPART.canard = (o, bob) => {
   const w = o.moving ? Math.sin(o.phase) * 2.6 : 0;
-  seg(-3 + w, -4, -3 + w, 0, 3.6, OUT); seg(-3 + w, -4, -3 + w, 0, 1.6, '#ff9a3c'); blob(-1 + w, 0, 4, 1.8, '#ff9a3c', 1.8);
-  seg(4 - w, -4, 4 - w, 0, 3.6, OUT); seg(4 - w, -4, 4 - w, 0, 1.6, '#ff9a3c'); blob(6 - w, 0, 4, 1.8, '#ff9a3c', 1.8);
-  ctx.translate(0, -bob);
-  poly([[-9, -14], [-17, -19], [-11, -9]], '#ffc21f', 2.2);
-  blob(0, -11.5, 11.4, 9.4, lg(-8, -22, 8, 0, ['#fff07a', '#ffd83a', '#ffbf1f']), 2.7);
-  blob(-1, -11, 6.2, 4.2, '#ffc21f', 1.7, -.2);
-  circ(7, -23.5, 8.6, lg(0, -33, 14, -14, ['#fff07a', '#ffc21f']), 2.7);
-  blob(15, -22, 5, 2.8, '#ff9a3c', 2.2); seg(11, -22, 18, -22, 1.2, '#a85a12');
-  eye(8.6, -25, 2.1, o);
-  poly([[-1.5, -29.5], [15, -29.5], [13, -33], [3, -35.5]], '#3b82f6', 2.2); blob(14.8, -29.4, 5.6, 1.8, '#2b62c8', 1.8);
-  circ(6.4, -35.6, 1.6, '#ffd23f', 1.2);
-  if (o.act === 'clean') { const sw = Math.sin(o.t * 8) * .5; ctx.save(); ctx.translate(11, -9); ctx.rotate(-.9 + sw); seg(0, 0, -2, 18, 3.8, OUT); seg(0, 0, -2, 18, 1.8, '#c98a55'); poly([[-6, 18], [3, 18], [5, 25], [-8, 25]], '#e8c36a', 2); ctx.restore(); }
-  else { seg(11, -7, 16, -14, 3.6, OUT); seg(11, -7, 16, -14, 1.6, '#c98a55'); }
+  crLimb(-3 + w, -5, -3 + w, 0, 2.2, '#ff9a3c'); blob(-1 + w, 0, 4, 1.8, '#ff9a3c', 1.8); crLimb(4 - w, -5, 4 - w, 0, 2.2, '#ff9a3c'); blob(6 - w, 0, 4, 1.8, '#ff9a3c', 1.8);
+  ctx.translate(0, -bob); poly([[-9, -14], [-18, -20], [-11, -9]], '#ffc21f', 2.2); crBody(0, -12, 11.5, 10, ['#fff59a', '#ffd83a', '#ffbf1f'], 2.7);
+  const flap = o.moving ? Math.sin(o.phase) * .25 : Math.sin(o.t * 3) * .08; ctx.save(); ctx.translate(-5, -13); ctx.rotate(-.2 + flap); blob(0, 0, 5, 7, '#ffc21f', 1.8); ctx.restore();
+  circ(7, -24, 9, lg(0, -34, 14, -14, ['#fff59a', '#ffc21f']), 2.7); blob(15, -22, 5.2, 3, '#ff9a3c', 2.2); seg(11, -22, 18, -22, 1.2, '#a85a12'); eye(8.6, -26, 2.3, o);
+  poly([[-1.5, -30], [15, -30], [13, -34], [3, -36.5]], '#3b82f6', 2.2); blob(14.8, -30, 5.6, 1.8, '#2b62c8', 1.8); circ(6.4, -36.6, 1.6, '#ffd23f', 1.2);
+  ctx.save(); ctx.translate(5, -36); ctx.rotate(-.25 + Math.sin(o.t * 3) * .08); blob(0, 0, 2, 5, '#fff', 1); ctx.restore();
+  if (o.moving) { ctx.globalAlpha = .3; ctx.beginPath(); ctx.ellipse(0, 1, 16 + Math.sin(o.phase) * 2, 4, 0, 0, TAU); ctx.lineWidth = 1.2; ctx.strokeStyle = '#fff'; ctx.stroke(); ctx.globalAlpha = 1; }
 };
 
 SPART.marmotte = (o, bob) => {
   const w = o.moving ? Math.sin(o.phase) * 2.4 : 0;
-  blob(-4 + w, -2.2, 4.8, 3, '#a16f45', 2.2); blob(5 - w, -2.2, 4.8, 3, '#a16f45', 2.2);
-  ctx.translate(0, -bob);
-  blob(0, -13, 11.6, 12.6, lg(-9, -26, 9, 0, ['#d9a574', '#c28d5f', '#a87648']), 2.7);
-  blob(2.6, -11, 6.4, 8.4, '#f6dfc6', 0);
-  circ(3, -27.4, 9.8, lg(-6, -37, 12, -18, ['#d9a574', '#c28d5f']), 2.7);
-  circ(-4, -35, 3.4, '#c28d5f', 2.2); circ(9.8, -35.4, 3.4, '#c28d5f', 2.2); circ(-4, -35, 1.4, '#ffb3c1', 0); circ(9.8, -35.4, 1.4, '#ffb3c1', 0);
-  blob(9.8, -24, 5.4, 4.4, '#f6dfc6', 2); circ(13.6, -25, 1.5, OUT, 0);
-  poly([[8.4, -21], [10.6, -21], [10.6, -17.8], [8.4, -17.8]], '#fff', 1.4); poly([[10.6, -21], [12.6, -21], [12.6, -18], [10.6, -17.8]], '#fff', 1.4);
-  eye(1.6, -28.4, 2.7, o); eye(7.6, -28.4, 2.7, o);
-  ctx.beginPath(); ctx.moveTo(-6, -33); ctx.quadraticCurveTo(3, -38, 12, -33); ctx.lineWidth = 5; ctx.strokeStyle = OUT; ctx.stroke(); ctx.lineWidth = 2.6; ctx.strokeStyle = '#ffd23f'; ctx.stroke(); star5(3, -35.3, 2.4, 1, '#ff4f6d', 0);
-  const sw = o.moving ? 0 : Math.sin(o.t * 5) * .08;
-  ctx.save(); ctx.translate(9, -14); ctx.rotate(-.5 + sw); blob(2, 0, 3.4, 5, '#c28d5f', 2.2);
-  poly([[4, -3], [15, -8], [15, 4], [4, 2]], '#ff5d73', 2.2); poly([[15, -9], [18, -9], [18, 5], [15, 5]], '#fff', 2); ctx.restore();
+  crLimb(-4 + w, -7, -4 + w, -2, 4, '#a16f45'); crLimb(5 - w, -7, 5 - w, -2, 4, '#a16f45'); ctx.translate(0, -bob);
+  ctx.save(); ctx.translate(-9, -13); ctx.rotate(-.5 + Math.sin(o.t * 4) * .08); blob(0, 0, 4, 7, '#a16f45', 2.2); ctx.restore();
+  crBody(0, -14, 11.6, 13, ['#e2b483', '#c28d5f', '#a87648'], 2.7); blob(2.6, -11, 6.4, 8.4, '#f6dfc6', 0);
+  circ(3, -28, 10, lg(-6, -38, 12, -18, ['#e2b483', '#c28d5f']), 2.7); circ(-4, -36, 3.5, '#c28d5f', 2.2); circ(10, -36, 3.5, '#c28d5f', 2.2); circ(-4, -36, 1.4, '#ffb3c1', 0); circ(10, -36, 1.4, '#ffb3c1', 0);
+  blob(10, -25, 5.5, 4.5, '#f6dfc6', 2); circ(14, -26, 1.5, OUT, 0); poly([[8.4, -22], [10.6, -22], [10.6, -18.8], [8.4, -18.8]], '#fff', 1.4); poly([[10.6, -22], [12.6, -22], [12.6, -19], [10.6, -18.8]], '#fff', 1.4);
+  crEyes(1.6, 7.6, -29, 3, o); ctx.beginPath(); ctx.moveTo(-6, -34); ctx.quadraticCurveTo(3, -39, 12, -34); ctx.lineWidth = 5; ctx.strokeStyle = OUT; ctx.stroke(); ctx.lineWidth = 2.6; ctx.strokeStyle = '#ffd23f'; ctx.stroke(); star5(3, -36.3, 2.4, 1, '#ff4f6d', 0);
+  const sw = Math.sin(o.t * 4) * .12; ctx.save(); ctx.translate(10, -14); ctx.rotate(-.5 + sw); blob(2, 0, 3.4, 5, '#c28d5f', 2.2); poly([[4, -3], [16, -8], [16, 4], [4, 2]], '#ff5d73', 2.2); poly([[16, -9], [19, -9], [19, 5], [16, 5]], '#fff', 2); ctx.restore();
 };
 
-SPART.gardien = (o, bob) => {
-  const w = o.moving ? Math.sin(o.phase) * 2.4 : 0;
-  // Jambières
-  blob(-4 + w, -2.2, 4.8, 3, '#2a3a5a', 2.2); blob(5 - w, -2.2, 4.8, 3, '#2a3a5a', 2.2);
-  ctx.translate(0, -bob);
-  // Corps avec uniforme de gardien
-  blob(0, -13, 11.6, 12.6, lg(-9, -26, 9, 0, ['#4a6a9a', '#3a5a8a', '#2a4a7a']), 2.7);
-  // Ceinture
-  seg(-10, -8, 10, -8, 3, '#1a2a4a');
-  blob(0, -8, 3, 2.5, '#ffd23f', 1.5);
-  // Tête avec béret de gardien
-  circ(2, -27.4, 9.8, lg(-6, -37, 12, -18, ['#f6dfc6', '#e8c9a8']), 2.7);
-  // Béret
-  poly([[-6, -34], [10, -34], [8, -40], [-4, -40]], '#2a3a5a', 2.2);
-  circ(2, -40, 2, '#ffd23f', 1.2);
-  // Yeux attentifs
-  eye(0, -28.4, 2.7, o); eye(6, -28.4, 2.7, o);
-  // Moustache de gardien
-  seg(-2, -24, 8, -24, 2, '#5a4a3a');
-  // Lanterne torche
-  const sw = o.moving ? 0 : Math.sin(o.t * 3) * .1;
-  ctx.save(); ctx.translate(10, -14); ctx.rotate(-.3 + sw);
-  seg(0, 0, 0, -18, 2.5, '#5a4a3a');
-  circ(0, -22, 5, NIGHT > .3 ? '#ffe08a' : '#d7f1ff', 2);
-  if (NIGHT > .3) light(0, -22, 50, '#ffcf6b', .5);
-  ctx.restore();
-};
-
-SPART.chef = (o, bob) => {
+function crPersonBase(o, bob, bodyColors, pants, skin) {
   const w = o.moving ? Math.sin(o.phase) * 2.2 : 0;
-  blob(-4 + w, -2, 4.5, 2.8, '#fff', 2); blob(5 - w, -2, 4.5, 2.8, '#fff', 2);
-  ctx.translate(0, -bob);
-  // Corps avec tablier de chef
-  blob(0, -13, 12, 13, lg(-9, -26, 9, 0, ['#fff', '#f4f1ff', '#e8e4f8']), 2.7);
-  // Tablier
-  poly([[-6, -18], [6, -18], [8, -4], [-8, -4]], '#fff', 2);
-  seg(-6, -12, 6, -12, 1.5, '#e0d8f0');
-  // Tête
-  circ(2, -28, 10, lg(-6, -38, 12, -18, ['#f6dfc6', '#e8c9a8']), 2.7);
-  // Toque de chef haute
-  circ(-2, -40, 6, '#fff', 2.2); circ(6, -40, 6, '#fff', 2.2); circ(2, -44, 7, '#fff', 2.2);
-  poly([[-6, -36], [10, -36], [9, -32], [-5, -32]], '#f4f1ff', 2);
-  // Yeux
-  eye(0, -28, 2.5, o); eye(6, -28, 2.5, o);
-  // Moustache de chef
-  blob(2, -23, 5, 2, '#8a6a4a', 0);
-  // Cuillère en main
-  const sw = o.moving ? 0 : Math.sin(o.t * 4) * .15;
-  ctx.save(); ctx.translate(11, -14); ctx.rotate(-.5 + sw);
-  seg(0, 0, 0, -14, 2, '#c0c0d0');
-  blob(0, -16, 3, 4, '#d0d0e0', 1.5);
-  ctx.restore();
+  crLimb(-4 + w, -8, -4 + w, -1, 4, pants); crLimb(5 - w, -8, 5 - w, -1, 4, pants); ctx.translate(0, -bob);
+  crBody(0, -14, 11.5, 13, bodyColors, 2.7); crLimb(-9, -18, -14, -9, 3.5, skin); crLimb(10, -18, 14, -10, 3.5, skin);
+  circ(2, -29, 10, lg(-7, -39, 12, -19, [shade(skin, .18), skin, shade(skin, -.16)]), 2.7);
+}
+SPART.gardien = (o, bob) => {
+  crPersonBase(o, bob, ['#6688b8', '#3a5a8a', '#2a4a7a'], '#2a3a5a', '#f6dfc6');
+  seg(-10, -8, 10, -8, 3, '#1a2a4a'); blob(0, -8, 3, 2.5, '#ffd23f', 1.5); poly([[-6, -35], [10, -35], [8, -41], [-4, -41]], '#2a3a5a', 2.2); circ(2, -41, 2, '#ffd23f', 1.2);
+  crEyes(0, 6, -29, 2.8, o); seg(-2, -24, 8, -24, 2, '#5a4a3a');
+  const sw = Math.sin(o.t * 3) * .1; ctx.save(); ctx.translate(11, -14); ctx.rotate(-.3 + sw); seg(0, 0, 0, -18, 2.5, '#5a4a3a'); circ(0, -22, 5, NIGHT > .3 ? '#ffe08a' : '#d7f1ff', 2); if (NIGHT > .3) light(0, -22, 50, '#ffcf6b', .5); ctx.restore();
 };
-
+SPART.chef = (o, bob) => {
+  crPersonBase(o, bob, ['#fff', '#f4f1ff', '#e8e4f8'], '#fff', '#f6dfc6');
+  poly([[-6, -18], [6, -18], [8, -4], [-8, -4]], '#fff', 2); seg(-6, -12, 6, -12, 1.5, '#e0d8f0'); blob(1, -9, 4, 3, '#f4f1ff', 1.2);
+  circ(-2, -41, 6, '#fff', 2.2); circ(6, -41, 6, '#fff', 2.2); circ(2, -45, 7, '#fff', 2.2); poly([[-6, -37], [10, -37], [9, -33], [-5, -33]], '#f4f1ff', 2);
+  crEyes(0, 6, -29, 2.7, o); blob(2, -23, 5, 2, '#8a6a4a', 0);
+  const sw = Math.sin(o.t * 4) * .15; ctx.save(); ctx.translate(12, -14); ctx.rotate(-.5 + sw); seg(0, 0, 0, -14, 2, '#c0c0d0'); blob(0, -16, 3, 4, '#d0d0e0', 1.5); ctx.restore();
+};
 SPART.animateur = (o, bob) => {
-  const w = o.moving ? Math.sin(o.phase) * 2.6 : 0;
-  blob(-4 + w, -2, 4.8, 3, '#ff9a3c', 2.2); blob(5 - w, -2, 4.8, 3, '#ff9a3c', 2.2);
-  ctx.translate(0, -bob);
-  // Corps avec short de baudroie
-  blob(0, -13, 11.6, 12.6, lg(-9, -26, 9, 0, ['#35c4bb', '#2aa8a0', '#1a8a82']), 2.7);
-  // Short rayé
+  crPersonBase(o, bob, ['#35c4bb', '#2aa8a0', '#1a8a82'], '#ff6b6b', '#f6dfc6');
   for (let i = 0; i < 3; i++) seg(-10 + i * 7, -8, -10 + i * 7, -2, 3, i % 2 ? '#fff' : '#ff6b6b');
-  // Tête avec lunettes de soleil
-  circ(2, -27.4, 9.8, lg(-6, -37, 12, -18, ['#f6dfc6', '#e8c9a8']), 2.7);
-  // Lunettes de soleil
-  poly([[-4, -30], [2, -30], [2, -26], [-4, -26]], '#1a1a2a', 1.8);
-  poly([[4, -30], [10, -30], [10, -26], [4, -26]], '#1a1a2a', 1.8);
-  seg(-4, -28, 10, -28, 1.5, '#1a1a2a');
-  // Sourire large
-  smile(2, -22, 4, 90, true);
-  // Bouée en main
-  const sw = o.moving ? Math.sin(o.phase) * .2 : Math.sin(o.t * 2) * .1;
-  ctx.save(); ctx.translate(-11, -14); ctx.rotate(sw);
-  ctx.beginPath(); ctx.ellipse(0, 0, 7, 4, 0, 0, TAU);
-  ctx.lineWidth = 4; ctx.strokeStyle = OUT; ctx.stroke();
-  ctx.lineWidth = 2.5; ctx.strokeStyle = '#ff6b6b'; ctx.stroke();
-  ctx.setLineDash([3, 3]); ctx.strokeStyle = '#fff'; ctx.stroke(); ctx.setLineDash([]);
-  ctx.restore();
+  poly([[-4, -31], [2, -31], [2, -27], [-4, -27]], '#1a1a2a', 1.8); poly([[4, -31], [10, -31], [10, -27], [4, -27]], '#1a1a2a', 1.8); seg(-4, -29, 10, -29, 1.5, '#1a1a2a'); smile(2, -22, 4, 90, true);
+  const sw = o.moving ? Math.sin(o.phase) * .2 : Math.sin(o.t * 2) * .1; ctx.save(); ctx.translate(-12, -14); ctx.rotate(sw); ctx.beginPath(); ctx.ellipse(0, 0, 7, 4, 0, 0, TAU); ctx.lineWidth = 4; ctx.strokeStyle = OUT; ctx.stroke(); ctx.lineWidth = 2.5; ctx.strokeStyle = '#ff6b6b'; ctx.stroke(); ctx.setLineDash([3, 3]); ctx.strokeStyle = '#fff'; ctx.stroke(); ctx.setLineDash([]); ctx.restore();
 };
 
 SPART.axolotl = (o, bob) => {
-  const w = o.moving ? Math.sin(o.phase) * 2.2 : 0;
-  const s = o.moving ? Math.sin(o.phase * 2) * .08 : Math.sin(o.t * 2) * .03;
-  // Queue qui ondule
-  ctx.beginPath(); ctx.moveTo(-8, -8);
-  ctx.quadraticCurveTo(-20 + w, -6 + Math.sin(o.t * 4) * 3, -26 + w, -12 + Math.sin(o.t * 4) * 4);
-  ctx.quadraticCurveTo(-20 + w, -2, -8, -2); ctx.closePath();
-  fs('#ffb3d9', 2.4);
-  // Pattes
-  blob(-5 + w, -1.5, 4, 2.2, '#ff9ec8', 2); blob(5 - w, -1.5, 4, 2.2, '#ff9ec8', 2);
-  ctx.translate(0, -bob);
-  // Corps
-  const bw = 13 * (1 + s), bh = 18 * (1 - s);
-  ctx.beginPath(); ctx.moveTo(-bw, 0); ctx.bezierCurveTo(-bw * 1.1, -bh * 1.2, bw * 1.1, -bh * 1.2, bw, 0);
-  ctx.quadraticCurveTo(0, 3, -bw, 0); ctx.closePath();
-  ctx.fillStyle = lg(0, -bh, 0, 4, ['#ffd6ec', '#ffb3d9', '#ff9ec8']); ctx.fill();
-  ctx.lineWidth = 2.6; ctx.strokeStyle = OUT; ctx.lineJoin = 'round'; ctx.stroke();
-  // Branchies (3 de chaque côté de la tête)
-  for (let side = -1; side <= 1; side += 2) {
-    for (let i = 0; i < 3; i++) {
-      const bx = side * (bw * .7), by = -bh * .7 + i * 4;
-      ctx.beginPath(); ctx.moveTo(bx, by);
-      ctx.quadraticCurveTo(bx + side * 8, by - 4 + Math.sin(o.t * 3 + i) * 2, bx + side * 10, by - 8);
-      ctx.lineWidth = 2.5; ctx.strokeStyle = '#ff6b9d'; ctx.lineCap = 'round'; ctx.stroke();
-    }
-  }
-  // Yeux
-  eye(-5, -bh * .6, 4, o); eye(5.5, -bh * .6, 4, o);
-  // Joues roses
-  blob(-9, -bh * .6 + 4, 2.5, 1.5, 'rgba(255,90,140,.5)', 0);
-  blob(9.5, -bh * .6 + 4, 2.5, 1.5, 'rgba(255,90,140,.5)', 0);
-  // Sourire
-  smile(.2, -bh * .6 + 5, 3, o.mood, true);
-  // Taches
-  circ(-6, -bh * .3, 1.2, 'rgba(255,255,255,.6)', 0);
-  circ(4, -bh * .4, 1, 'rgba(255,255,255,.6)', 0);
+  const w = o.moving ? Math.sin(o.phase) * 2.2 : 0, s = o.moving ? Math.sin(o.phase * 2) * .07 : Math.sin(o.t * 2) * .03;
+  ctx.beginPath(); ctx.moveTo(-8, -8); ctx.quadraticCurveTo(-21 + w, -6 + Math.sin(o.t * 4) * 3, -27 + w, -13 + Math.sin(o.t * 4) * 4); ctx.quadraticCurveTo(-20 + w, -2, -8, -2); ctx.closePath(); fs('#ffb3d9', 2.4);
+  crLimb(-5 + w, -5, -5 + w, -1, 3.2, '#ff9ec8'); crLimb(5 - w, -5, 5 - w, -1, 3.2, '#ff9ec8'); ctx.translate(0, -bob);
+  const bw = 13 * (1 + s), bh = 19 * (1 - s); ctx.beginPath(); ctx.moveTo(-bw, 0); ctx.bezierCurveTo(-bw * 1.1, -bh * 1.2, bw * 1.1, -bh * 1.2, bw, 0); ctx.quadraticCurveTo(0, 3, -bw, 0); ctx.closePath(); ctx.fillStyle = lg(0, -bh, 0, 4, ['#ffe0f0', '#ffb3d9', '#ff9ec8']); ctx.fill(); ctx.lineWidth = 2.6; ctx.strokeStyle = OUT; ctx.lineJoin = 'round'; ctx.stroke();
+  for (let side = -1; side <= 1; side += 2) for (let i = 0; i < 3; i++) { const bx = side * bw * .7, by = -bh * .7 + i * 4; ctx.beginPath(); ctx.moveTo(bx, by); ctx.quadraticCurveTo(bx + side * 8, by - 4 + Math.sin(o.t * 3 + i) * 2, bx + side * 10, by - 8); ctx.lineWidth = 2.5; ctx.strokeStyle = '#ff6b9d'; ctx.lineCap = 'round'; ctx.stroke(); }
+  crEyes(-5, 5.5, -bh * .6, 4.4, o); crCheeks(-9, 9.5, -bh * .6 + 4); smile(.2, -bh * .6 + 5, 3, o.mood, true); circ(-6, -bh * .3, 1.2, 'rgba(255,255,255,.65)', 0); circ(4, -bh * .4, 1, 'rgba(255,255,255,.65)', 0);
 };
 
 SPART.pingouin = (o, bob) => {
-  const w = o.moving ? Math.sin(o.phase) * 2 : 0;
-  // Pattes palmées
-  blob(-4 + w, -1, 4.5, 1.8, '#ff9a3c', 2); blob(5 - w, -1, 4.5, 1.8, '#ff9a3c', 2);
-  ctx.translate(0, -bob);
-  // Corps noir
-  blob(0, -14, 12, 14, lg(-10, -28, 10, 0, ['#4a4d5f', '#2a2d3f', '#1a1d2f']), 2.8);
-  // Ventre blanc
-  blob(1, -12, 8, 10, '#fff', 1.8);
-  // Ailes
-  const flap = o.moving ? Math.sin(o.phase) * .3 : Math.sin(o.t * 2) * .1;
-  ctx.save(); ctx.translate(-11, -16); ctx.rotate(.2 + flap);
-  blob(0, 0, 3.5, 8, '#2a2d3f', 2.2); ctx.restore();
-  ctx.save(); ctx.translate(11, -16); ctx.rotate(-.2 - flap);
-  blob(0, 0, 3.5, 8, '#2a2d3f', 2.2); ctx.restore();
-  // Tête
-  circ(2, -28, 9, '#2a2d3f', 2.6);
-  // Face blanche
-  blob(4, -26, 6, 5, '#fff', 1.5);
-  // Bec orange
-  poly([[8, -27], [15, -25], [8, -23]], '#ff9a3c', 2);
-  // Yeux
-  eye(0, -29, 2.5, o); eye(6, -29, 2.5, o);
-  // Joues roses
-  blob(-4, -25, 2, 1.2, 'rgba(255,90,140,.4)', 0);
+  const w = o.moving ? Math.sin(o.phase) * 2 : 0; crLimb(-4 + w, -5, -4 + w, -1, 3, '#ff9a3c'); blob(-1 + w, 0, 4.5, 1.8, '#ff9a3c', 2); crLimb(5 - w, -5, 5 - w, -1, 3, '#ff9a3c'); blob(6 - w, 0, 4.5, 1.8, '#ff9a3c', 2); ctx.translate(0, -bob);
+  crBody(0, -15, 12, 14, ['#5a5d70', '#2a2d3f', '#1a1d2f'], 2.8); blob(1, -12, 8, 10, '#fff', 1.8);
+  const flap = o.moving ? Math.sin(o.phase) * .3 : Math.sin(o.t * 2) * .1; crWing(-11, -17, -1, flap, '#2a2d3f'); crWing(11, -17, 1, -flap, '#2a2d3f');
+  circ(2, -29, 9.5, '#2a2d3f', 2.6); blob(4, -27, 6.2, 5.2, '#fff', 1.5); poly([[8, -28], [16, -26], [8, -24]], '#ff9a3c', 2); crEyes(0, 6, -30, 2.8, o); crCheeks(-4, 8, -25);
+  seg(-7, -20, 9, -20, 3, '#ff6b6b'); ctx.save(); ctx.translate(8, -19); ctx.rotate(.3 + Math.sin(o.t * 4) * .12); poly([[0, 0], [5, 8], [1, 9], [-2, 2]], '#ff6b6b', 1.4); ctx.restore(); seg(-6, -20, 8, -20, 1, '#ffd23f');
 };
 
 SPART.licorne = (o, bob) => {
   const w = o.moving ? Math.sin(o.phase) * 3 : 0;
-  // Pattes
-  [[-10, 0], [-4, Math.PI], [6, 0], [12, Math.PI]].forEach(([lx, ph]) => {
-    const lift = o.moving ? Math.max(0, Math.sin(o.phase + ph)) * 3 : 0;
-    seg(lx + w * .3, -10, lx + w * .3, -1 - lift, 3.5, OUT);
-    seg(lx + w * .3, -10, lx + w * .3, -1 - lift, 1.8, '#e0b3ff');
-  });
-  ctx.translate(0, -bob);
-  // Queue avec crinière arc-en-ciel
-  const qw = Math.sin(o.t * 3) * 3;
-  for (let i = 0; i < 4; i++) {
-    ctx.beginPath(); ctx.moveTo(-12, -18 + i * 2);
-    ctx.quadraticCurveTo(-22 + qw, -22 + i * 3, -26 + qw, -14 + i * 4);
-    ctx.lineWidth = 2.5; ctx.strokeStyle = ['#ff6b8b', '#ffd23f', '#35c4bb', '#a77bff'][i]; ctx.stroke();
-  }
-  // Corps
-  blob(0, -16, 15, 11, lg(-12, -28, 12, 0, ['#f0d6ff', '#e0b3ff', '#c99aff']), 2.8);
-  // Crinière arc-en-ciel
-  for (let i = 0; i < 5; i++) {
-    const cx0 = -6 + i * 3;
-    ctx.beginPath(); ctx.moveTo(cx0, -26);
-    ctx.quadraticCurveTo(cx0 - 2, -34, cx0 + 2, -38 + Math.sin(o.t * 4 + i) * 2);
-    ctx.lineWidth = 3; ctx.strokeStyle = ['#ff6b8b', '#ff9a3c', '#ffd23f', '#35c4bb', '#a77bff'][i]; ctx.stroke();
-  }
-  // Tête
-  blob(14, -24, 8, 7, '#e0b3ff', 2.5);
-  blob(19, -22, 5, 4, '#d4a3ff', 2);
-  // Corne arc-en-ciel
-  for (let i = 0; i < 4; i++) {
-    const t = i / 4;
-    seg(16 + t * 2, -30 - t * 8, 17 + t * 2, -32 - t * 8, 2.5, ['#ff6b8b', '#ffd23f', '#35c4bb', '#a77bff'][i]);
-  }
-  star5(18, -42, 3, 1.5, '#fff6a8', 1, o.t);
-  // Yeux
-  eye(15, -26, 2.2, o);
-  eye(20, -25, 2, o);
-  // Narek
-  blob(22, -21, 2, 1.2, '#c99aff', 0);
-  // Arc-en-ciel qui suit (si content)
-  if (o.mood > 70 && Math.sin(o.t * 1.5) > .7) {
-    ctx.globalAlpha = .4;
-    for (let i = 0; i < 5; i++) {
-      ctx.beginPath(); ctx.arc(-30, -20, 15 + i * 3, Math.PI * 1.1, Math.PI * 1.9);
-      ctx.lineWidth = 2; ctx.strokeStyle = ['#ff6b8b', '#ff9a3c', '#ffd23f', '#35c4bb', '#a77bff'][i]; ctx.stroke();
-    }
-    ctx.globalAlpha = 1;
-  }
+  [[-10, 0], [-4, Math.PI], [6, 0], [12, Math.PI]].forEach(([lx, ph]) => { const lift = o.moving ? Math.max(0, Math.sin(o.phase + ph)) * 3 : 0; crLimb(lx + w * .3, -11, lx + w * .3, -1 - lift, 2.2, '#e0b3ff'); });
+  ctx.translate(0, -bob); const qw = Math.sin(o.t * 3) * 3;
+  for (let i = 0; i < 4; i++) { ctx.beginPath(); ctx.moveTo(-12, -19 + i * 2); ctx.quadraticCurveTo(-23 + qw, -23 + i * 3, -27 + qw, -15 + i * 4); ctx.lineWidth = 2.8; ctx.strokeStyle = ['#ff6b8b', '#ffd23f', '#35c4bb', '#a77bff'][i]; ctx.stroke(); }
+  crBody(0, -17, 15, 11, ['#f7e4ff', '#e0b3ff', '#c99aff'], 2.8);
+  for (let i = 0; i < 5; i++) { const cx0 = -6 + i * 3; ctx.beginPath(); ctx.moveTo(cx0, -27); ctx.quadraticCurveTo(cx0 - 2, -35, cx0 + 2, -39 + Math.sin(o.t * 4 + i) * 2); ctx.lineWidth = 3; ctx.strokeStyle = ['#ff6b8b', '#ff9a3c', '#ffd23f', '#35c4bb', '#a77bff'][i]; ctx.stroke(); }
+  blob(14, -25, 8.5, 7.5, '#e0b3ff', 2.5); blob(20, -22, 5, 4, '#d4a3ff', 2);
+  for (let i = 0; i < 4; i++) { const t = i / 4; seg(16 + t * 2, -31 - t * 8, 17 + t * 2, -33 - t * 8, 2.5, ['#ff6b8b', '#ffd23f', '#35c4bb', '#a77bff'][i]); }
+  star5(18, -43, 3, 1.5, '#fff6a8', 1, o.t); crEyes(15, 20, -27, 2.4, o); blob(23, -21, 2, 1.2, '#c99aff', 0);
 };
 
 SPART.fee = (o, bob) => {
   const w = o.moving ? Math.sin(o.phase) * 2 : 0, flap = Math.sin(o.t * 8) * .25;
-  ctx.save(); ctx.translate(-8, -18); ctx.rotate(-.4 + flap); blob(0, 0, 5, 10, 'rgba(200,230,255,.75)', 1.8); ctx.restore();
-  ctx.save(); ctx.translate(8, -18); ctx.rotate(.4 - flap); blob(0, 0, 5, 10, 'rgba(200,230,255,.75)', 1.8); ctx.restore();
-  ctx.translate(0, -bob);
-  blob(-4 + w, -2, 3.5, 2.5, '#b7a2ef', 1.8); blob(4 - w, -2, 3.5, 2.5, '#b7a2ef', 1.8);
-  blob(0, -12, 8, 11, '#c9b6ff', 2.4);
-  circ(2, -25, 8, '#e0d4ff', 2.4);
-  eye(-1, -26, 2.2, o); eye(5, -26, 2.2, o); smile(2, -20, 2.5, o.mood);
-  seg(7, -12, 14, -25, 2, '#ffd23f'); star5(15, -28, 4, 2, '#fff6a8', 1, o.t);
-  star5(-12, -34, 2.5, 1.5, '#fff6a8', 1, o.t + 2); circ(13, -8, 2, '#fff6a8', 1);
+  crWing(-8, -19, -1, flap, 'rgba(200,230,255,.78)'); crWing(8, -19, 1, -flap, 'rgba(200,230,255,.78)'); ctx.translate(0, -bob);
+  crLimb(-4 + w, -5, -4 + w, -1, 2.5, '#b7a2ef'); crLimb(4 - w, -5, 4 - w, -1, 2.5, '#b7a2ef');
+  crBody(0, -13, 8, 11, ['#e2d4ff', '#c9b6ff', '#a88ae0'], 2.4); circ(2, -26, 8.5, lg(-5, -35, 10, -18, ['#fff0fa', '#e0d4ff', '#c9b6ff']), 2.4);
+  poly([[-6, -31], [2, -39], [10, -30]], '#b7a2ef', 1.8); crEyes(-1, 5, -27, 2.5, o); smile(2, -21, 2.5, o.mood); crCheeks(-4, 8, -23);
+  seg(7, -13, 15, -27, 2, '#ffd23f'); star5(16, -30, 4, 2, '#fff6a8', 1, o.t); star5(-12, -35, 2.5, 1.5, '#fff6a8', 1, o.t + 2); circ(13, -8, 2, '#fff6a8', 1);
 };
+
 SPART.salamandre = (o, bob) => {
-  const w = o.moving ? Math.sin(o.phase) * 2 : 0;
-  blob(-4 + w, -2, 4, 2.5, '#ff9a5c', 2); blob(5 - w, -2, 4, 2.5, '#ff9a5c', 2);
-  ctx.translate(0, -bob);
-  poly([[-8, -10], [-20, -18], [-16, -7], [-22, -3], [-8, -5]], '#ff7a4c', 2.2);
-  blob(0, -13, 11, 9, '#ff9a5c', 2.6); circ(7, -23, 8, '#ffb37a', 2.6);
-  eye(5, -25, 2.2, o); eye(10, -24, 2, o); smile(9, -18, 2, o.mood);
-  blob(13, -20, 4, 2.5, '#ffd23f', 1.5); flameShape(-18, -17, 4, 10 + Math.sin(o.t * 8) * 2, 2, '#ffd23f');
+  const w = o.moving ? Math.sin(o.phase) * 2 : 0; crLimb(-4 + w, -5, -4 + w, -1, 3, '#ff9a5c'); crLimb(5 - w, -5, 5 - w, -1, 3, '#ff9a5c'); ctx.translate(0, -bob);
+  poly([[-8, -11], [-21, -19], [-16, -7], [-23, -3], [-8, -5]], '#ff7a4c', 2.2); flameShape(-20, -17, 4, 11 + Math.sin(o.t * 8) * 2, 1, '#ffd23f');
+  crBody(0, -14, 11, 10, ['#ffc07a', '#ff9a5c', '#e86b42'], 2.6); circ(7, -24, 8.5, lg(0, -33, 15, -16, ['#ffd09a', '#ffb37a', '#ff9a5c']), 2.6);
+  crEyes(5, 10, -26, 2.5, o); smile(9, -19, 2, o.mood); blob(13, -21, 4, 2.5, '#ffd23f', 1.5); circ(-4, -15, 1.5, '#ffd23f', 0); circ(2, -11, 1.2, '#ffd23f', 0); crLimb(-8, -14, -14, -8, 2.5, '#ff9a5c'); crLimb(8, -14, 14, -9, 2.5, '#ff9a5c');
 };
+
 SPART.gobelin = (o, bob) => {
-  const w = o.moving ? Math.sin(o.phase) * 2 : 0;
-  blob(-4 + w, -2, 4, 2.5, '#4fb8aa', 2); blob(5 - w, -2, 4, 2.5, '#4fb8aa', 2);
-  ctx.translate(0, -bob);
-  poly([[-8, -18], [-16, -24], [-10, -10]], '#79d6c8', 2); poly([[8, -18], [16, -24], [10, -10]], '#79d6c8', 2);
-  blob(0, -13, 10, 12, '#79d6c8', 2.6); circ(2, -26, 9, '#9af0e2', 2.6);
-  eye(-1, -27, 2.2, o); eye(5, -27, 2.2, o); smile(2, -20, 3, o.mood);
-  blob(2, -36, 4, 6, '#7fd0ff', 1.8); seg(-8, -12, -15, -6, 2, '#79d6c8');
+  const w = o.moving ? Math.sin(o.phase) * 2 : 0; crLimb(-4 + w, -5, -4 + w, -1, 3, '#4fb8aa'); crLimb(5 - w, -5, 5 - w, -1, 3, '#4fb8aa'); ctx.translate(0, -bob);
+  poly([[-8, -19], [-18, -26], [-10, -10]], '#79d6c8', 2.2); poly([[8, -19], [18, -26], [10, -10]], '#79d6c8', 2.2);
+  crBody(0, -14, 10, 12, ['#b4f4e8', '#79d6c8', '#4fb8aa'], 2.6); circ(2, -27, 9.5, lg(-6, -37, 12, -18, ['#c9f7ef', '#9af0e2', '#79d6c8']), 2.6);
+  crEyes(-1, 5, -28, 2.6, o); smile(2, -21, 3, o.mood); crCheeks(-5, 9, -23); blob(2, -38, 4, 6, '#7fd0ff', 1.8); seg(-8, -13, -15, -7, 2, '#79d6c8'); seg(9, -13, 15, -8, 2, '#79d6c8');
+  ctx.save(); ctx.translate(2, -43); ctx.rotate(-.3 + Math.sin(o.t * 3) * .1); blob(0, 0, 5, 2, '#8ee36e', 1.2); seg(-4, 0, 4, 0, 1, '#3f9a4a'); ctx.restore();
 };
+
 SPART.elfe = (o, bob) => {
   const w = o.moving ? Math.sin(o.phase) * 2 : 0, flap = Math.sin(o.t * 9) * .25;
-  ctx.save(); ctx.translate(-7, -18); ctx.rotate(-.4 + flap); blob(0, 0, 5, 9, 'rgba(220,240,255,.75)', 1.4); ctx.restore();
-  ctx.save(); ctx.translate(7, -18); ctx.rotate(.4 - flap); blob(0, 0, 5, 9, 'rgba(220,240,255,.75)', 1.4); ctx.restore();
-  ctx.translate(0, -bob);
-  blob(-4 + w, -2, 3.5, 2.5, '#b56ad7', 1.8); blob(4 - w, -2, 3.5, 2.5, '#b56ad7', 1.8);
-  blob(0, -13, 8, 11, '#c49aff', 2.4); circ(2, -26, 8, '#ffe8f5', 2.4);
-  poly([[-6, -30], [2, -44], [10, -29]], '#a86ed6', 2); eye(-1, -27, 2, o); eye(5, -27, 2, o); smile(2, -21, 2.5, o.mood);
-  seg(8, -12, 15, -27, 2, '#ffd23f'); star5(16, -30, 4, 1.8, '#fff2a8', 1, o.t);
+  crWing(-7, -19, -1, flap, 'rgba(220,240,255,.78)'); crWing(7, -19, 1, -flap, 'rgba(220,240,255,.78)'); ctx.translate(0, -bob);
+  crLimb(-4 + w, -5, -4 + w, -1, 2.5, '#b56ad7'); crLimb(4 - w, -5, 4 - w, -1, 2.5, '#b56ad7'); crBody(0, -14, 8, 11, ['#e2c4ff', '#c49aff', '#a86ed6'], 2.4);
+  poly([[-7, -26], [-13, -28], [-7, -22]], '#ffe8f5', 1.5); poly([[11, -26], [17, -28], [11, -22]], '#ffe8f5', 1.5); circ(2, -27, 8.5, lg(-5, -36, 10, -18, ['#fff0fa', '#ffe8f5', '#e0c4f0']), 2.4);
+  poly([[-6, -31], [2, -46], [10, -30]], '#a86ed6', 2); crEyes(-1, 5, -28, 2.4, o); smile(2, -22, 2.5, o.mood); crCheeks(-4, 8, -24); seg(8, -13, 15, -28, 2, '#ffd23f'); star5(16, -31, 4, 1.8, '#fff2a8', 1, o.t);
 };
+
 SPART.dragonnet = (o, bob) => {
-  const w = o.moving ? Math.sin(o.phase) * 2 : 0;
-  blob(-4 + w, -2, 4, 2.5, '#62b9a5', 2); blob(5 - w, -2, 4, 2.5, '#62b9a5', 2);
-  ctx.translate(0, -bob);
-  poly([[-6, -12], [-21, -22], [-16, -7], [-23, -3], [-7, -5]], '#79d6c8', 2.2);
-  const flap = o.moving ? Math.sin(o.phase) * .25 : Math.sin(o.t * 6) * .12;
-  ctx.save(); ctx.translate(-5, -18); ctx.rotate(-.12 + flap); poly([[-1, 0], [-15, -13], [-9, 8]], 'rgba(201,247,255,.8)', 1.8); ctx.restore();
-  ctx.save(); ctx.translate(6, -18); ctx.rotate(.12 - flap); poly([[1, 0], [15, -13], [9, 8]], 'rgba(201,247,255,.8)', 1.8); ctx.restore();
-  blob(0, -13, 10, 10, '#9de8d0', 2.6); circ(7, -24, 8, '#c9f7ff', 2.6);
-  poly([[3, -30], [1, -38], [7, -31]], '#fff0a8', 1.5); poly([[10, -30], [14, -37], [14, -28]], '#fff0a8', 1.5);
-  eye(5, -26, 2, o); eye(10, -25, 2, o); smile(9, -19, 2, o.mood);
-  flameShape(-20, -15, 3, 8 + Math.sin(o.t * 8) * 2, 1, '#ffd23f');
+  const w = o.moving ? Math.sin(o.phase) * 2 : 0; crLimb(-4 + w, -5, -4 + w, -1, 3, '#62b9a5'); crLimb(5 - w, -5, 5 - w, -1, 3, '#62b9a5'); ctx.translate(0, -bob);
+  poly([[-6, -13], [-22, -23], [-16, -7], [-24, -3], [-7, -5]], '#79d6c8', 2.2); flameShape(-21, -16, 3.5, 9 + Math.sin(o.t * 8) * 2, 1, '#ffd23f');
+  const flap = o.moving ? Math.sin(o.phase) * .25 : Math.sin(o.t * 6) * .12; crWing(-6, -19, -1, flap, 'rgba(201,247,255,.82)'); crWing(7, -19, 1, -flap, 'rgba(201,247,255,.82)');
+  crBody(0, -14, 10, 10, ['#c9f7e8', '#9de8d0', '#62b9a5'], 2.6); blob(1, -11, 6, 6, '#e4fff4', 0); circ(7, -25, 8.5, lg(0, -34, 15, -17, ['#e4fff4', '#c9f7ff', '#9de8d0']), 2.6);
+  poly([[3, -31], [1, -39], [7, -32]], '#fff0a8', 1.5); poly([[10, -31], [14, -38], [14, -29]], '#fff0a8', 1.5); crEyes(5, 10, -27, 2.4, o); smile(9, -20, 2, o.mood); crCheeks(3, 12, -22); circ(-3, -14, 1.4, '#62b9a5', 0); circ(3, -10, 1.2, '#62b9a5', 0);
 };
+
 function drawSpeciesFinish(sp, o, bob) {
-  const t = o.t, seed = o.seed || 0, baseAlpha = typeof ctx.globalAlpha === 'number' ? ctx.globalAlpha : 1;
-  ctx.save();
-  ctx.translate(0, sp === 'gloumpi' || sp === 'gaston' ? 0 : -bob);
-  const sparkle = (x, y, r, col, phase) => {
-    ctx.globalAlpha = baseAlpha * (.35 + .35 * (.5 + .5 * Math.sin(t * 3 + phase)));
-    star5(x, y, r, r * .45, col, .5, phase + t * .3);
-    ctx.globalAlpha = baseAlpha;
-  };
-  switch (sp) {
-    case 'gloumpi': {
-      const sway = Math.sin(t * 3 + seed) * .12;
-      ctx.save(); ctx.translate(-2, -23); ctx.rotate(-.35 + sway);
-      seg(0, 0, 0, -6, 1.4, '#3f9a4a');
-      blob(-2, -6, 3, 1.6, '#8ee36e', 1.1, -.5); blob(2, -7, 3, 1.6, '#c3ff9b', 1.1, .5);
-      ctx.restore();
-      if (o.moving) { const w = Math.sin(o.phase) * 2; blob(-7 + w, -1, 3.5, 1.8, '#3fbf58', 1.4); blob(7 - w, -1, 3.5, 1.8, '#3fbf58', 1.4); }
-      break;
-    }
-    case 'moumoute': {
-      const flutter = Math.sin(t * 4 + seed) * .15;
-      ctx.save(); ctx.translate(14, -28); ctx.rotate(flutter);
-      poly([[-1, 0], [-7, -4], [-7, 4]], '#ff9ec8', 1.2); poly([[1, 0], [7, -4], [7, 4]], '#ff9ec8', 1.2); circ(0, 0, 2, '#ffc4d8', 1.2);
-      ctx.restore(); sparkle(20, -25, 2, '#fff', seed);
-      break;
-    }
-    case 'grognon': {
-      for (let i = 0; i < 2; i++) { const k = (t * .45 + i * .5) % 1; ctx.globalAlpha = baseAlpha * (1 - k) * .65; circ(-20 + Math.sin(t * 3 + i) * 3, -24 - k * 15, 1.5 + k * 2, '#ffd23f', 0); }
-      ctx.globalAlpha = baseAlpha;
-      break;
-    }
-    case 'plouf': {
-      for (let i = 0; i < 3; i++) { const k = (t * .28 + i / 3) % 1; ctx.globalAlpha = baseAlpha * (1 - k) * .55; circ(-15 + i * 6, -29 - k * 20, 1.5 + k * 2, '#e4f6ff', 1); }
-      ctx.globalAlpha = baseAlpha;
-      break;
-    }
-    case 'frimas': {
-      for (let i = 0; i < 3; i++) { const a = t * .7 + i * TAU / 3; sparkle(Math.cos(a) * 18, -18 + Math.sin(a) * 10, 2, '#fff', a); }
-      break;
-    }
-    case 'chouchou': sparkle(15, -34, 2.4, '#fff6a8', seed); sparkle(-14, -37, 1.8, '#fff', seed + 2); break;
-    case 'gaston': {
-      ctx.globalAlpha = baseAlpha * (.18 + .08 * Math.sin(t * 2 + seed));
-      for (let i = 0; i < 3; i++) blob(-22 - i * 5, -1 + i * .3, 4 - i, 1.4, '#fff3d6', 0);
-      ctx.globalAlpha = baseAlpha;
-      break;
-    }
-    case 'canard': {
-      ctx.save(); ctx.translate(5, -35); ctx.rotate(-.25 + Math.sin(t * 3 + seed) * .08); blob(0, 0, 2, 5, '#fff', 1); ctx.restore();
-      if (o.moving) { ctx.globalAlpha = baseAlpha * .3; ctx.beginPath(); ctx.ellipse(0, 1, 15 + Math.sin(o.phase) * 2, 4, 0, 0, TAU); ctx.lineWidth = 1.2; ctx.strokeStyle = '#fff'; ctx.stroke(); ctx.globalAlpha = baseAlpha; }
-      break;
-    }
-    case 'marmotte': {
-      const sway = Math.sin(t * 4 + seed) * .12;
-      ctx.save(); ctx.translate(15, -10); ctx.rotate(-.4 + sway); blob(0, 0, 2.5, 3.5, '#d9a574', 1.2); poly([[-3, -2], [3, -2], [2, -5], [-2, -5]], '#8a5a35', 1); ctx.restore();
-      sparkle(15, -10, 1.5, '#ffd23f', seed);
-      break;
-    }
-    case 'gardien': {
-      blob(-5, -12, 2.5, 3, '#ffd23f', 1.2); sparkle(-5, -12, 1.4, '#fff6a8', seed);
-      if (NIGHT > .3) { ctx.globalAlpha = baseAlpha * (.3 + .2 * Math.sin(t * 4)); star5(10, -36, 2.5, 1, '#ffe08a', .5, t); ctx.globalAlpha = baseAlpha; }
-      break;
-    }
-    case 'chef': {
-      blob(1, -10, 4, 3, '#f4f1ff', 1.2); seg(-2, -10, 4, -10, 1, '#d8d0e8');
-      for (let i = 0; i < 2; i++) { const k = (t * .35 + i * .5) % 1; ctx.globalAlpha = baseAlpha * (1 - k) * .3; circ(15 + Math.sin(t * 2 + i) * 2, -35 - k * 12, 2 + k * 2, '#fff', 0); }
-      ctx.globalAlpha = baseAlpha;
-      break;
-    }
-    case 'animateur': {
-      ctx.globalAlpha = baseAlpha * (.35 + .25 * Math.sin(t * 3 + seed));
-      seg(-17, -31, -17, -23, 1.5, '#ffd23f'); circ(-19, -22, 2, '#ffd23f', 0); seg(-10, -35, -10, -28, 1.3, '#ffd23f'); circ(-12, -27, 1.7, '#ffd23f', 0); ctx.globalAlpha = baseAlpha;
-      break;
-    }
-    case 'axolotl': {
-      for (let i = 0; i < 3; i++) { const k = (t * .3 + i / 3) % 1; ctx.globalAlpha = baseAlpha * (1 - k) * .55; circ(-16 + i * 7, -24 - k * 20, 2 + k * 2, '#fff', 1); }
-      ctx.globalAlpha = baseAlpha;
-      break;
-    }
-    case 'pingouin': {
-      const sway = Math.sin(t * 4 + seed) * .12;
-      seg(-7, -19, 9, -19, 3, '#ff6b6b');
-      ctx.save(); ctx.translate(8, -18); ctx.rotate(.3 + sway); poly([[0, 0], [5, 8], [1, 9], [-2, 2]], '#ff6b6b', 1.4); ctx.restore();
-      seg(-6, -19, 8, -19, 1, '#ffd23f');
-      break;
-    }
-    case 'licorne': {
-      const cols = ['#ff6b8b', '#ffd23f', '#35c4bb'];
-      for (let i = 0; i < 3; i++) { const a = t * .8 + i * TAU / 3; sparkle(5 + Math.cos(a) * 22, -24 + Math.sin(a) * 12, 2.5, cols[i], a); }
-      break;
-    }
-    case 'fee': sparkle(-13, -27, 2.5, '#fff', seed); sparkle(17, -34, 2, '#fff2a8', seed + 2); break;
-    case 'salamandre': {
-      for (let i = 0; i < 3; i++) { const k = (t * .7 + i / 3) % 1; ctx.globalAlpha = baseAlpha * (1 - k) * .7; circ(-20 + Math.sin(t * 3 + i) * 4, -18 - k * 18, 1.5 + k * 2, '#ffd23f', 0); }
-      ctx.globalAlpha = baseAlpha;
-      break;
-    }
-    case 'gobelin': {
-      ctx.save(); ctx.translate(2, -41); ctx.rotate(-.3 + Math.sin(t * 3 + seed) * .1); blob(0, 0, 5, 2, '#8ee36e', 1.2); seg(-4, 0, 4, 0, 1, '#3f9a4a'); ctx.restore();
-      break;
-    }
-    case 'elfe': {
-      for (let i = 0; i < 3; i++) { const k = (t * .4 + i / 3) % 1; ctx.globalAlpha = baseAlpha * (1 - k) * .6; star5(16 + k * 12, -30 - k * 15, 2, 1, '#fff2a8', .5, t + i); }
-      ctx.globalAlpha = baseAlpha;
-      break;
-    }
-    case 'dragonnet': {
-      for (let i = 0; i < 3; i++) { const k = (t * .65 + i / 3) % 1; ctx.globalAlpha = baseAlpha * (1 - k) * .65; circ(-20 + Math.sin(t * 3 + i) * 4, -15 - k * 16, 1.5 + k * 2, '#ffd23f', 0); }
-      ctx.globalAlpha = baseAlpha; sparkle(18, -34, 2, '#c9f7ff', seed);
-      break;
-    }
-    default: sparkle(0, -30, 2, '#fff', seed);
+  const magical = ['fee', 'elfe', 'licorne', 'dragonnet'].includes(sp), aquatic = ['plouf', 'axolotl', 'gobelin'].includes(sp), icy = sp === 'frimas';
+  if (!magical && !aquatic && !icy) return;
+  const t = o.t, seed = o.seed || 0;
+  ctx.save(); ctx.translate(0, sp === 'gloumpi' || sp === 'gaston' ? 0 : -bob);
+  for (let i = 0; i < 2; i++) {
+    const k = (t * .35 + i * .5 + seed * .01) % 1, x = (i ? 1 : -1) * (15 + k * 8), y = -28 - k * 18;
+    ctx.globalAlpha = (1 - k) * (magical ? .65 : .35);
+    if (magical) star5(x, y, 2.2, 1, i ? '#fff2a8' : '#fff', .5, t + i); else circ(x, y, 1.5 + k * 2, icy ? '#fff' : '#e4f6ff', 1);
   }
   ctx.restore();
 }
+
 // ── enveloppe commune ──
 function drawSpeciesAt(sp, x, y, o) {
   ctx.save(); ctx.translate(x, y); ctx.scale(o.facing, 1);
-  const bob = o.moving ? Math.abs(Math.sin(o.phase)) * 2.6 : (Math.sin(o.t * 2.4) * .5 + .5);
-  ctx.save(); SPART[sp](o, bob); ctx.restore();
-  drawSpeciesFinish(sp, o, bob);
+  const bob = o.moving ? Math.abs(Math.sin(o.phase)) * 2.6 : (Math.sin(o.t * 2.4) * .5 + .5), opts = Object.assign({ iris: CR_IRIS[sp] || '#49305f' }, o);
+  ctx.save(); SPART[sp](opts, bob); ctx.restore();
+  drawSpeciesFinish(sp, opts, bob);
   ctx.restore();
 }
 function creatureO(c) {
@@ -2714,7 +2443,7 @@ function addBuilding(type, x, y, def) {
 function markGrid(b, v) { for (let i = 0; i < b.w; i++) for (let j = 0; j < b.h; j++) S.grid[gi(b.x + i, b.y + j)] = v; }
 function eff(b) {
   const d = b.def, l = b.lvl - 1;
-  return { price: (d.price || 0) * (1 + .25 * l) * (1 + .15 * (S.up.pockets || 0)), mult: 1 + .18 * l, cap: (d.cap || 1) + (b.lvl >= 3 ? 1 : 0), comfort: d.sleep ? d.sleep.comfort + (b.lvl >= 2 ? 1 : 0) : 0, beds: d.sleep ? d.sleep.beds : 0 };
+  return { price: (d.price || 0) * (1 + .25 * l) * (1 + .15 * (S.up.pockets || 0)), mult: 1 + .18 * l, cap: (d.cap || 1) + (b.lvl >= 3 ? 1 : 0), comfort: d.sleep ? d.sleep.comfort + (b.lvl >= 2 ? 1 : 0) : 0, beds: d.sleep ? d.sleep.beds + (b.lvl - 1) * 2 : 0 };
 }
 function canPlace(type, x, y) {
   const d = BD[type];
@@ -3059,8 +2788,8 @@ function spawnLitter(x, y, kind) {
 
 // ───────── sommeil, arrivée, départ ─────────
 function sleepSpot(b, c) {
-  const slot = Math.max(0, b.guests.indexOf(c));
-  const cols = Math.max(1, Math.min(2, Math.floor(b.w))), rows = Math.max(1, Math.min(2, Math.floor(b.h)));
+  const slot = Math.max(0, b.guests.indexOf(c)), beds = Math.max(1, eff(b).beds);
+  const cols = Math.min(3, Math.max(1, Math.ceil(Math.sqrt(beds)))), rows = Math.ceil(beds / cols);
   const col = slot % cols, row = Math.floor(slot / cols) % rows;
   return { x: b.x + (col + .5) * b.w / cols, y: b.y + (row + .5) * b.h / rows };
 }
@@ -3795,6 +3524,33 @@ function drawBuildingMagic(b) {
   ctx.globalAlpha = .25 + pulse * .25; star5(x + 22, y - 18, 2.8, 1.2, col, .6, T * .4 + b.id); ctx.globalAlpha = 1;
   light(x, y, 65, col, .12 + pulse * .08);
 }
+function drawBuildingSleepers(b) {
+  if (!b.def.sleep || !b.sleepers || !S.creatures) return;
+  const sleepers = S.creatures.filter(c => c.sleepAt === b && c.st === 'sleep' && !c.dead);
+  if (!sleepers.length) return;
+  const z = b.type === 'cabane_arbre' || b.type === 'cabane' ? 66 : b.type === 'tente' ? 16 : Math.min(32, (b.def.zmax || 40) * .3);
+  const [cx, cy] = P(bcx(b), b.y + b.h, z), rx = Math.max(15, Math.min(31, b.w * 13)), ry = Math.max(12, Math.min(22, (b.def.zmax || 40) * .18));
+  const previousDetail = buildingDetail; buildingDetail = false;
+  ctx.save();
+  try {
+    ctx.beginPath(); ctx.ellipse(cx, cy, rx, ry, 0, 0, TAU); ctx.fillStyle = 'rgba(45,25,70,.88)'; ctx.fill();
+    ctx.clip();
+    const glow = ctx.createRadialGradient(cx, cy - ry * .2, 2, cx, cy, rx);
+    glow.addColorStop(0, 'rgba(255,220,150,.42)'); glow.addColorStop(1, 'rgba(80,40,110,.05)'); ctx.fillStyle = glow; ctx.fillRect(cx - rx, cy - ry, rx * 2, ry * 2);
+    const sc = sleepers.length > 3 ? .27 : sleepers.length > 1 ? .34 : .44, gap = sleepers.length > 1 ? Math.min(18, rx * 1.55 / (sleepers.length - 1)) : 0;
+    sleepers.forEach((c, i) => {
+      const px = cx + (i - (sleepers.length - 1) / 2) * gap, py = cy + ry * .58;
+      ctx.save(); ctx.translate(px, py); ctx.scale(sc, sc);
+      blob(0, 0, 13, 3, '#fff0f8', 1.2);
+      ctx.save(); ctx.translate(0, -5); ctx.rotate(-.16); drawSpeciesAt(c.sp, 0, 0, Object.assign(creatureO(c), { facing: 1, moving: false, sleep: true, act: 'nap' })); ctx.restore();
+      blob(0, -2, 11, 3, 'rgba(255,208,240,.78)', 1);
+      ctx.restore();
+    });
+    ctx.restore();
+    ctx.save();
+    ctx.beginPath(); ctx.ellipse(cx, cy, rx, ry, 0, 0, TAU); ctx.lineWidth = 2.2; ctx.strokeStyle = '#ffe0a3'; ctx.stroke();
+  } finally { ctx.restore(); buildingDetail = previousDetail; }
+}
 function drawBuildingEntity(b) {
   const fn = ART[b.type]; if (!fn) return;
   const a = S.anim - b.born;
@@ -3804,7 +3560,7 @@ function drawBuildingEntity(b) {
   ctx.translate(pvx, pvy); ctx.scale(.8, .8); ctx.translate(-pvx, -pvy);
   if (a < .55 && a >= 0) { const [ax, ay] = P(bcx(b), bcy(b), 0), e = Math.max(.05, outBack(clamp(a / .55, 0, 1))); ctx.translate(ax, ay); ctx.scale(1 + (1 - e) * .22, e); ctx.translate(-ax, -ay); }
   const previousDetail = buildingDetail; buildingDetail = true;
-  try { fn(b); drawBuildingRealism(b); drawBuildingMagic(b); } finally { buildingDetail = previousDetail; }
+  try { fn(b); drawBuildingRealism(b); drawBuildingMagic(b); drawBuildingSleepers(b); } finally { buildingDetail = previousDetail; }
   ctx.restore();
   if (b.lvl > 1) { const [x, y] = P(bcx(b), bcy(b), b.def.zmax + 8); for (let i = 0; i < b.lvl - 1; i++) star5(x - (b.lvl - 2) * 7 + i * 14, y - 4, 6.4, 2.8, '#ffd23f', 1.8); }
 }
