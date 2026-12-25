@@ -16,6 +16,14 @@
 - Intégrée directement dans le HTML.
 - Troisième piste en boucle, à volume très réduit.
 
+## Ambiance supplémentaire
+
+- **The Mischievous Wizard** by **Luis Humanoide**
+- Piste fournie avec la demande.
+- Fichier local : `assets/luis_humanoide-the-mischievous-wizard-311524.mp3`.
+- Intégrée directement dans le HTML.
+- Quatrième piste en boucle, à volume très réduit.
+
 ## Accompagnement
 
 - **Enchanted Forest Open** by **Eric Matyas**
