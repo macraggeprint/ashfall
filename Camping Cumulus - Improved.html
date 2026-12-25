@@ -662,8 +662,8 @@ const BD = {
     desc: "Lave les chaussettes orphelines et sèche les peignoirs de dragon. Tambour inclus.", serve: { energy: 22, fun: 8 }, dur: 5, price: 5, cap: 2, mode: "enter" },
   coiffeur: { name: "Coiffeur des Cieux", short: "Coiffeur", cat: "services", w: 1, h: 1, cost: 170, upkeep: 2, tier: 1.8, zmax: 68,
     desc: "Coupe, brushing et petite mèche anti-gravité. Les poils flottants sont offerts.", serve: { fun: 24, energy: 8 }, dur: 4, price: 8, cap: 2, mode: "sit", appeal: { r: 2, v: 1 } },
-  secours: { name: "Poste de Secours Céleste", short: "Secours", cat: "services", w: 2, h: 2, cost: 300, upkeep: 3, tier: 2.1, zmax: 72,
-    desc: "Des pansements en nuage et un thermomètre qui indique toujours vingt-deux degrés. Rassurant.", serve: { energy: 38 }, dur: 4, price: 0, cap: 2, mode: "enter", light: { r: 70, c: "#ff8a8a", a: .35 } },
+  secours: { name: "Centre de Soins Céleste", short: "Soins", cat: "services", w: 2, h: 2, cost: 300, upkeep: 3, tier: 2.1, zmax: 72,
+    desc: "Soigne les incidents, réduit les coups et redonne le moral. Des pansements en nuage et un thermomètre toujours rassurant.", serve: { energy: 38, fun: 8 }, care: { hit: 30 }, dur: 4, price: 0, cap: 2, mode: "enter", light: { r: 70, c: "#ff8a8a", a: .35 } },
   jardin_magique: { name: 'Jardin des Fées', short: 'Jardin féerique', cat: 'deco', w: 2, h: 2, cost: 420, upkeep: 3, tier: 2.2, zmax: 64,
     desc: 'Un jardin de fleurs lumineuses qui recharge la magie et apaise les âmes fatiguées.', serve: { magic: 38, fun: 20, hydration: 12 }, dur: 5, price: 3, cap: 3, mode: 'stand', appeal: { r: 4, v: 3 }, light: { r: 100, c: '#f4c7ff', a: .45 } },
   atelier_elixirs: { name: 'Atelier des Élixirs', short: 'Élixirs', cat: 'services', w: 2, h: 2, cost: 520, upkeep: 5, tier: 2.8, zmax: 92,
@@ -874,10 +874,11 @@ const TRADE_GOODS = {
 const TRADE_OFFERS = [
   { id: 'crystals_etoile', label: '2 cristaux → 1 ⭐', give: { crystals: 2 }, get: { stars: 1 } },
   { id: 'crystal_noisettes', label: '1 cristal → 90 🌰', give: { crystals: 1 }, get: { money: 90 } },
-  { id: 'etoile_cristaux', label: '1 ⭐ → 3 cristaux', give: { stars: 1 }, get: { crystals: 3 } },
-  { id: 'noisettes_cristal', label: '140 🌰 → 1 cristal', give: { money: 140 }, get: { crystals: 1 } },
+  { id: 'etoile_cristaux', label: '1 ⭐ → 2 cristaux', give: { stars: 1 }, get: { crystals: 2 } },
+  { id: 'noisettes_cristal', label: '180 🌰 → 1 cristal', give: { money: 180 }, get: { crystals: 1 } },
   { id: 'cristaux_noisettes', label: '3 cristaux → 240 🌰', give: { crystals: 3 }, get: { money: 240 } },
 ];
+const TRADE_DAILY_LIMIT = 5;
 
 // ── objectifs ──
 const QUESTS = [
@@ -905,6 +906,7 @@ const QUESTS = [
   { id: 'q_incident', text: 'Résous un incident du camping', quip: 'Un feu, une tempête ou une fuite : à toi de choisir.', rew: { n: 80, s: 1 }, chk: () => S.stats.incidents >= 1, prog: () => [Math.min(1, S.stats.incidents), 1] },
   { id: 'q_team', text: 'Embauche trois membres d’équipe', quip: 'Un balai, une baguette et un plateau : l’équipe est complète.', rew: { n: 100, s: 1 }, chk: () => S.staff.length >= 3, prog: () => [Math.min(3, S.staff.length), 3] },
   { id: 'q_map30', text: 'Agrandis le nuage jusqu’à 30×30', quip: 'Encore de la place pour les rêves et les food trucks.', rew: { n: 180, s: 2 }, chk: () => S.N >= 30, prog: () => [Math.min(30, S.N), 30] },
+  { id: 'q_care', text: 'Fais soigner une créature au centre de soins', quip: 'Un centre de soins qui sert vraiment, voilà une belle découverte.', rew: { n: 60, s: 1 }, chk: () => (S.stats.care || 0) >= 1, prog: () => [Math.min(1, S.stats.care || 0), 1] },
   { id: 'q_all', text: 'Rencontre toutes les espèces', quip: 'Collection complète. Il ne manque que les cartes à collectionner.', rew: { s: 6 }, chk: () => discoveredCount() >= SPKEYS.length, prog: () => [discoveredCount(), SPKEYS.length] },
 ];
 
@@ -1042,6 +1044,7 @@ ART.suite = b => {
   circ(tx - 10, ty - 66, 9, 'rgba(255,255,255,.65)', 0);
   star5(tx, ty - 108, 9, 4, '#ffd23f', 2, Math.sin(T * 2) * .15);
   for (let i = 0; i < 9; i++) { const a = i / 9 * TAU, px = tx + Math.cos(a) * 58, py = ty + Math.sin(a) * 28 + 4; if (Math.sin(a) >= 0) circ(px, py - 6, 15 - (i % 2) * 3, '#fff'); }
+  v2Sign('SUITE', x + 1, y + 1, 82, '#fff6e0', '#b56ad7', 8);
   if (NIGHT > .3) light(tx + 24, ty - 30, 100, '#ffd37a', .45);
   if (b.sleepers) zzz(tx + 22, ty - 100, 3);
 };
@@ -1087,22 +1090,28 @@ ART.smoothie = b => {
 };
 
 ART.glace = b => {
-  const x = b.x, y = b.y;
-  shadowAt(x + .5, y + .5, .62, .5);
-  box(x + .1, y + .16, .8, .68, 8, 26, '#cdeeff');
-  planksL(x + .1, x + .9, y + .84, 8, 26, 3, 'rgba(60,120,200,.25)');
-  fcircL(y + .84, x + .27, 8, 6.5, '#5a5373', 2.2); fcircL(y + .84, x + .27, 8, 2.5, '#d8d0ea', 1.4);
-  fcircR(x + .9, y + .5, 8, 6.5, '#5a5373', 2.2);
-  box(x + .06, y + .12, .88, .76, 26, 30, '#ffffff');
-  const [sx, sy] = P(x + .5, y + .5, 30);
-  // coupe-cône
-  const sw = Math.sin(T * 1.6) * .8;
-  poly([[sx - 11 + sw, sy - 26], [sx + 11 + sw, sy - 26], [sx + sw, sy - 2]], '#f0b96a', 2.4);
-  seg(sx - 6 + sw, sy - 24, sx + 3 + sw, sy - 8, 1.2, '#b9772e'); seg(sx + 6 + sw, sy - 24, sx - 3 + sw, sy - 8, 1.2, '#b9772e');
-  circ(sx + sw, sy - 31, 12, '#8ff0d0'); circ(sx + sw, sy - 43, 10.5, '#ff9ac7'); circ(sx + sw, sy - 54, 9, '#fff0b8');
-  circ(sx - 4 + sw, sy - 46, 3, 'rgba(255,255,255,.7)', 0); circ(sx - 4 + sw, sy - 34, 3.5, 'rgba(255,255,255,.7)', 0);
-  circ(sx + 2 + sw, sy - 65, 4, '#ff3d5e', 1.8); seg(sx + 2 + sw, sy - 68, sx + 6 + sw, sy - 74, 1.6, '#3aa44d');
-  poly([[sx - 10 + sw, sy - 28], [sx - 7 + sw, sy - 22], [sx - 4 + sw, sy - 28]], '#8ff0d0', 1.6);
+  const x = b.x + .08, y = b.y + .12, w = .84, h = .76, body = 27, Y = y + h;
+  shadowAt(x + w / 2, y + h / 2, .62, .5);
+  box(x, y, w, h, 5, body, '#cdeeff', 2.4);
+  planksL(x, x + w, Y, 5, body, 3, 'rgba(60,120,200,.25)');
+  [[x + .18, y + .02], [x + w - .18, y + .02], [x + .18, Y], [x + w - .18, Y]].forEach(([wx, wy], i) => {
+    const [rx, ry] = P(wx, wy, 5); blob(rx, ry, i < 2 ? 7 : 9, i < 2 ? 4 : 6, '#5a5373', 2); blob(rx, ry, 3, 2, '#d8d0ea', 1);
+  });
+  box(x - .03, y - .03, w + .06, h + .06, body, body + 5, '#ffffff', 2.2);
+  [x + .06, x + w - .06].forEach(px => seg(...P(px, Y, body + 5).concat(P(px, Y, body + 28)), 2, OUT));
+  for (let i = 0; i < 6; i++) {
+    const xa = lerp(x - .02, x + w + .02, i / 6), xb = lerp(x - .02, x + w + .02, (i + 1) / 6);
+    poly([P(xa, Y + .12, body + 28), P(xb, Y + .12, body + 28), P(xb, y + .08, body + 36), P(xa, y + .08, body + 36)], i % 2 ? '#ffffff' : '#8ff0d0', 1.3);
+  }
+  v2Sign('GLACE', x + w / 2, Y, body + 12, '#ffffff', '#e0554f', 7);
+  const [cx, cy] = P(x + w / 2, y + h / 2, body + 5);
+  poly([[cx - 10, cy - 23], [cx + 10, cy - 23], [cx, cy]], '#f0b96a', 2.2);
+  seg(cx - 5, cy - 20, cx + 3, cy - 5, 1.1, '#b9772e'); seg(cx + 5, cy - 20, cx - 3, cy - 5, 1.1, '#b9772e');
+  circ(cx, cy - 30, 11, '#8ff0d0', 2); circ(cx, cy - 42, 10, '#ff9ac7', 2); circ(cx, cy - 53, 8.5, '#fff0b8', 2);
+  circ(cx - 4, cy - 44, 2.5, 'rgba(255,255,255,.75)', 0); circ(cx - 4, cy - 32, 3, 'rgba(255,255,255,.75)', 0);
+  circ(cx + 2, cy - 63, 3.5, '#ff3d5e', 1.5); seg(cx + 2, cy - 66, cx + 6, cy - 71, 1.4, '#3aa44d');
+  for (let i = 0; i < 3; i++) { const a = T * .7 + i * 2.1; star5(cx + Math.cos(a) * 19, cy - 35 + Math.sin(a) * 12, 2.2, 1, '#d8f6ff', .6, a); }
+  if (NIGHT > .3) light(cx, cy - 25, 75, '#bff2ff', .4);
 };
 
 ART.resto = b => {
@@ -2054,19 +2063,22 @@ ART.coiffeur = b => {
 };
 
 ART.secours = b => {
-  const x = b.x, y = b.y, [tx, ty] = P(x + 1, y + 1, 0);
-  shadowAt(x + 1, y + 1, 1.08, 1);
-  box(x + .2, y + .2, 1.6, 1.6, 0, 40, "#f4f1ff");
-  const Yf = y + 1.8;
-  poly(fL(x + .2, x + 1.8, Yf, 0, 40), "#ffffff", 2.4);
-  gable(x + .2, y + .2, 1.6, 1.6, 42, 58, "#ff8a8a", "#d85f6a", .18, shade("#f4f1ff", -.25));
-  const [sx, sy] = P(x + 1, Yf, 22);
-  seg(sx, sy - 13, sx, sy + 13, 7, "#ff5d73");
-  seg(sx - 13, sy, sx + 13, sy, 7, "#ff5d73");
-  poly(fL(x + 1.15, x + 1.65, Yf, 8, 18), NIGHT > .3 ? "#ffe08a" : "#bff2ff", 2);
-  if (NIGHT > .3) light(tx, ty - 25, 80, "#ff8a8a", .4);
+  const x = b.x + .18, y = b.y + .18, w = 1.64, h = 1.64, body = 38, Y = y + h, X = x + w;
+  shadowAt(x + w / 2, y + h / 2, 1.08, 1);
+  v2Base(b, '#fff6e0'); box(x, y, w, h, 0, body, '#f4f1ff', 2.6);
+  planksL(x, x + w, Y, 0, body, 5, 'rgba(120,100,150,.2)'); planksR(X, y, y + h, 0, body, 5, 'rgba(120,100,150,.25)');
+  poly([P(x + .25, Y, 0), P(x + .7, Y, 0), P(x + .7, Y, 25), P(x + .47, Y, 31), P(x + .25, Y, 25)], '#8a6a9a', 2.2);
+  v2WindowL(x + .93, x + 1.42, Y, 10, 28, NIGHT > .3); v2WindowR(X, y + .35, y + .95, 10, 28, NIGHT > .3);
+  gable(x, y, w, h, body + 2, body + 20, '#ff8a8a', '#d85f6a', .16, shade('#f4f1ff', -.25)); v2RoofSeams(x, y, w, h, body + 2, 18);
+  const [px, py] = P(x + w * .72, Y, body * .55); seg(px - 8, py, px + 8, py, 5, '#ff5d73'); seg(px, py - 8, px, py + 8, 5, '#ff5d73');
+  v2Sign('SOINS', x + w / 2, y + h / 2, body + 29, '#fff6e0', '#d85f6a', 8);
+  const [bx, by] = P(x + w * .72, Y, 17); blob(bx, by, 10, 4, '#ffffff', 1.3); blob(bx - 4, by - 3, 4, 2, '#ffd6ec', 1); seg(bx - 8, by + 1, bx + 8, by + 1, 1, '#8a6a9a');
+  const [mx, my] = P(x + w - .12, Y + .06, 0);
+  blob(mx - 7, my - 3, 4, 3, '#5a5373', 1.5); blob(mx + 7, my - 3, 4, 3, '#5a5373', 1.5);
+  poly([[mx - 11, my - 5], [mx + 11, my - 5], [mx + 9, my - 20], [mx - 9, my - 20]], '#ffffff', 1.8);
+  seg(mx - 8, my - 20, mx - 14, my - 30, 1.5, OUT); seg(mx, my - 13, mx, my - 7, 3, '#ff6b6b'); seg(mx - 3, my - 10, mx + 3, my - 10, 3, '#ff6b6b');
+  if (NIGHT > .3) light(...P(x + w / 2, y + h / 2, 35), 90, '#ff8a8a', .42);
 };
-
 ART.jardin_magique = b => {
   const x = b.x, y = b.y, [tx, ty] = P(x + 1, y + 1, 0);
   shadowAt(x + 1, y + 1, 1.05, .9, .22);
@@ -2245,7 +2257,7 @@ const BUILDING_STYLES = {
   escalade: { kind: 'climbing', wall: '#8b7aa8', roof: '#ff6b8b', accent: '#ffd23f', trim: '#7fe0d0' },
   laverie: { kind: 'cottage', wall: '#bff2ff', roof: '#5ea8ff', accent: '#fff', trim: '#fff6e0', roofStyle: 'flat', sign: 'LAVERIE' },
   coiffeur: { kind: 'stand', wall: '#ff9ec8', roof: '#a77bff', accent: '#ffd23f', trim: '#fff6e0', awning: true, sign: 'COIFFURE' },
-  secours: { kind: 'cottage', wall: '#fff0f0', roof: '#ff8a8a', accent: '#fff', trim: '#fff6e0', roofStyle: 'flat', sign: 'SECOURS' },
+  secours: { kind: 'cottage', wall: '#fff0f0', roof: '#ff8a8a', accent: '#fff', trim: '#fff6e0', roofStyle: 'flat', sign: 'SOINS' },
   jardin_magique: { kind: 'garden', wall: '#5fc24f', roof: '#f4c7ff', accent: '#ffd0f0', trim: '#d8c4ff' },
   atelier_elixirs: { kind: 'cottage', wall: '#9de8d0', roof: '#5ea8ff', accent: '#a77bff', trim: '#fff6e0', roofStyle: 'flat', awning: true, sign: 'ÉLIXIRS' },
   gite_elfique: { kind: 'cottage', wall: '#f2b777', roof: '#a77bff', accent: '#ffd0f0', trim: '#fff0d8', roofStyle: 'dome', awning: true, sign: 'ELFES' },
@@ -2263,6 +2275,7 @@ function v2Base(b, color) {
 function v2Sign(text, x, y, z, bg, fg, size) {
   const [sx, sy] = P(x, y, z), label = String(text || '').toUpperCase().slice(0, 18), fs0 = size || 8, w = Math.min(76, Math.max(25, label.length * fs0 * .62 + 12));
   poly([[sx - w / 2, sy - 13], [sx + w / 2, sy - 13], [sx + w / 2, sy + 3], [sx - w / 2, sy + 3]], bg, 1.8);
+  seg(sx - w * .32, sy + 3, sx - w * .32, sy + 15, 1.4, OUT); seg(sx + w * .32, sy + 3, sx + w * .32, sy + 15, 1.4, OUT);
   ctx.font = `700 ${fs0}px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = fg; ctx.fillText(label, sx, sy - 5);
 }
 function v2WindowL(x0, x1, Y, z0, z1, lit) {
@@ -2284,13 +2297,14 @@ function v2Awning(b, st, z) {
   poly([P(x0, yf, z), P(x1, yf, z), P(x1, yb, z + 10), P(x0, yb, z + 10)], null, 2.2);
 }
 function v2Level(b, st) {
-  const lvl = b.lvl || 1, d = b.def || {}, [sx, sy] = P(b.x + (b.w || 1) / 2, b.y + (b.h || 1) / 2, (d.zmax || 60) + 3);
-  if (lvl >= 2) {
-    circ(sx - 15, sy + 5, 3, st.accent, 1.2); circ(sx + 15, sy + 5, 3, st.accent, 1.2);
-    if (NIGHT > .3) { light(sx - 15, sy + 5, 34, st.accent, .35); light(sx + 15, sy + 5, 34, st.accent, .35); }
+  const lvl = b.lvl || 1, w = b.w || 1, h = b.h || 1, n = Math.max(0, lvl - 1), bw = Math.max(20, n * 14 + 8);
+  const [sx, sy] = P(b.x + w / 2, b.y + h + .04, 4);
+  if (n) {
+    poly([[sx - bw / 2, sy - 5], [sx + bw / 2, sy - 5], [sx + bw / 2, sy + 4], [sx - bw / 2, sy + 4]], 'rgba(43,26,61,.72)', 1.2);
+    for (let i = 0; i < n; i++) circ(sx - (n - 1) * 7 + i * 14, sy, 3, st.accent, 1);
   }
   if (lvl >= 3) {
-    seg(sx, sy, sx, sy - 18, 2, OUT); poly([[sx, sy - 18], [sx + 13, sy - 14 + Math.sin(T * 4) * 2], [sx, sy - 10]], st.accent, 1.5);
+    seg(sx, sy - 5, sx, sy - 25, 2, OUT); poly([[sx, sy - 25], [sx + 13, sy - 21 + Math.sin(T * 4) * 2], [sx, sy - 17]], st.accent, 1.5);
   }
   if (NIGHT > .3) light(sx, sy - 8, 62, st.accent || '#ffd37a', .24);
 }
@@ -2328,7 +2342,7 @@ function v2Dome(cx, cy, z, r, st, open) {
   if (open) poly([[dx + 3, dy - r + 5], [dx + 14, dy - r + 10], [dx + 10, dy - 4], [dx + 2, dy - 4]], '#26334f', 1.8);
 }
 function v2Lantern(x, y, col) {
-  seg(x, y, x, y - 10, 1.4, OUT); blob(x, y - 13, 4, 5, col, 1.1); circ(x - 1, y - 14, 1.2, '#fff6c8', 0);
+  blob(x, y, 3, 1.5, shade(col, -.35), 1); seg(x, y, x, y - 10, 1.4, OUT); blob(x, y - 13, 4, 5, col, 1.1); circ(x - 1, y - 14, 1.2, '#fff6c8', 0);
   if (NIGHT > .3) light(x, y - 13, 28, col, .28);
 }
 function v2Bottle(x, y, col) {
@@ -2359,11 +2373,13 @@ function v2CottageDetails(b, st, g) {
     const a = P(x + w * .58, Y, body * .3), c = P(x + w * .9, Y, body * .72); seg(a[0], a[1], c[0], c[1], 1.2, st.accent);
   } else if (type === 'bar_nuit') {
     for (let i = 0; i < 7; i++) { const p = P(x + .18 + i * (w - .36) / 6, Y + .1, body + roof * .45), col = [st.accent, '#ff6b8b', '#7fe0d0', '#ffd23f'][i % 4]; circ(p[0], p[1] + Math.sin(T * 2 + i) * 2, 2.4, lit ? col : st.trim, 1); if (lit) light(p[0], p[1], 22, col, .25); }
+    const shelfA = P(x + .25, Y + .12, body * .55), shelfB = P(x + w - .25, Y + .12, body * .55); seg(shelfA[0], shelfA[1] + 1, shelfB[0], shelfB[1] + 1, 2, st.trim);
     for (let i = 0; i < 4; i++) { const p = P(x + .35 + i * .32, Y + .12, body * .55); v2Bottle(p[0], p[1], [st.accent, '#ff6b8b', '#7fe0d0', '#ffd23f'][i]); }
   } else if (type === 'sauna_glace') {
     for (let i = 0; i < 5; i++) { const p = P(x + .25 + i * .3, Y + .03, body * (.35 + (i % 2) * .35)); seg(p[0] - 3, p[1], p[0] + 3, p[1], 1, '#fff'); seg(p[0], p[1] - 3, p[0], p[1] + 3, 1, '#fff'); }
     const [tx, ty] = P(X, y + .25, body * .55); seg(tx, ty, tx, ty - 18, 2, '#fff'); circ(tx, ty - 21, 4, '#7fd0ff', 1.4);
   } else if (type === 'atelier_elixirs') {
+    const shelfA = P(x + .25, Y + .08, body * .5), shelfB = P(x + w - .25, Y + .08, body * .5); seg(shelfA[0], shelfA[1] + 1, shelfB[0], shelfB[1] + 1, 2, st.trim);
     for (let i = 0; i < 3; i++) { const p = P(x + .35 + i * .42, Y + .08, body * .5); v2Bottle(p[0], p[1], [st.accent, '#9de8d0', '#ffd0f0'][i]); if (lit) bubble(p[0], p[1] - 15 - Math.sin(T * 2 + i) * 3, 2.5, .65); }
     star5(cx, cy - 12, 6, 2.5, st.accent, 1.2, T * .4);
   } else if (type === 'gite_elfique') {
@@ -2383,7 +2399,6 @@ function v2CottageDetails(b, st, g) {
   } else if (type === 'creperie') {
     const [px, py] = P(x + w * .72, Y, body * .55); blob(px, py, 8, 4, '#ffd37a', 1.4); poly([[px - 7, py - 2], [px + 7, py - 2], [px, py - 10]], st.accent, 1.2); star5(cx, cy - 12, 6, 2.5, st.accent, 1.2, T * .4);
   }
-  if (st.roofStyle !== 'flat' && st.roofStyle !== 'glass' && st.roofStyle !== 'dome' && !['cabane_arbre', 'treecabin'].includes(type)) v2Chimney(x + w * .72, y + h * .18, body + roof * .55, st);
   if (lit) light(cx, cy + 12, 70, st.accent, .22);
 }
 function v2Cottage(b, st) {
@@ -2401,6 +2416,7 @@ function v2Cottage(b, st) {
     v2WindowL(x + w * .58, x + w * .9, Y, body * .3, body * .72, lit); v2WindowR(X, y + h * .2, y + h * .58, body * .3, body * .72, lit);
     poly(fL(x + w * .54, x + w * .58, Y, body * .27, body * .75), shade(st.roof, -.12), 1.2); poly(fL(x + w * .9, x + w * .94, Y, body * .27, body * .75), shade(st.roof, -.12), 1.2);
   }
+  if (!['flat', 'glass', 'dome'].includes(st.roofStyle) && !['cabane_arbre', 'treecabin', 'accueil'].includes(b.type)) v2Chimney(x + w * .72, y + h * .18, body + roof * .45, st);
   if (st.roofStyle === 'flat') {
     box(x - .03, y - .03, w + .06, h + .06, body, body + 8, st.roof, 2.4);
     const [vx, vy] = P(x + w * .72, y + h * .3, body + 10); blob(vx, vy, 7, 3, st.trim, 1.2); seg(vx, vy, vx, vy - 8, 1.5, st.trim);
@@ -2443,16 +2459,16 @@ function v2Observatory(b, st) {
 }
 function v2DetailPass(b, st) {
   if (['cottage', 'observatory', 'reception'].includes(st.kind)) return;
-  const type = b.type || '', w = b.w || 1, h = b.h || 1, [cx, cy] = P(b.x + w / 2, b.y + h / 2, 0), [fx, fy] = P(b.x + w / 2, b.y + h, 0), lit = NIGHT > .3;
+  const w = b.w || 1, h = b.h || 1, [cx, cy] = P(b.x + w / 2, b.y + h / 2, 0), [fx, fy] = P(b.x + w / 2, b.y + h, 0), lit = NIGHT > .3;
   switch (st.kind) {
     case 'stand':
-      v2Lantern(fx - 20, fy - 5, st.accent); v2Lantern(fx + 20, fy - 5, st.roof);
-      for (let i = 0; i < 3; i++) { const [px, py] = P(b.x + .25 + i * .25, b.y + h * .72, 25); circ(px, py - 4, 3, [st.accent, st.roof, st.wall][i], 1.1); }
+      v2Lantern(fx - 20, fy, st.accent); v2Lantern(fx + 20, fy, st.roof);
+      for (let i = 0; i < 3; i++) { const [px, py] = P(b.x + .25 + i * .25, b.y + h * .72, 23); circ(px, py - 3, 3, [st.accent, st.roof, st.wall][i], 1.1); }
       poly([[fx - 12, fy + 3], [fx + 12, fy + 3], [fx + 10, fy - 12], [fx - 10, fy - 12]], st.trim, 1.2); break;
     case 'tent':
-      seg(fx, fy - 30, fx - 25, fy + 3, 1.2, st.trim); seg(fx, fy - 30, fx + 25, fy + 3, 1.2, st.trim); v2Lantern(fx + 17, fy - 2, st.accent); break;
+      seg(fx, fy - 30, fx - 25, fy + 3, 1.2, st.trim); seg(fx, fy - 30, fx + 25, fy + 3, 1.2, st.trim); v2Lantern(fx + 17, fy, st.accent); break;
     case 'grill':
-      for (let i = -1; i <= 1; i++) { seg(cx + i * 7, cy - 31, cx + i * 7 + 8, cy - 42, 1.2, OUT); circ(cx + i * 7 + 8, cy - 43, 2.5, '#ff8da1', 1); } break;
+      for (let i = -1; i <= 1; i++) { seg(cx + i * 7, cy - 29, cx + i * 7 + 8, cy - 40, 1.2, OUT); circ(cx + i * 7 + 8, cy - 41, 2.5, '#ff8da1', 1); } break;
     case 'pool': {
       const [lx, ly] = P(b.x + w - .12, b.y + h * .65, 4); seg(lx, ly, lx, ly - 22, 2, st.trim); seg(lx + 7, ly, lx + 7, ly - 22, 2, st.trim); for (let i = 1; i < 4; i++) seg(lx, ly - i * 5, lx + 7, ly - i * 5, 1.2, st.trim);
       const [tx, ty] = P(b.x + .2, b.y + h - .15, 5); blob(tx, ty, 8, 4, st.accent, 1.2); break;
@@ -2474,7 +2490,7 @@ function v2DetailPass(b, st) {
     case 'tree':
       for (let i = 0; i < 3; i++) circ(cx - 15 + i * 15, cy - 48 - (i % 2) * 12, 3, st.accent, 1); break;
     case 'treecabin': {
-      const [lx, ly] = P(b.x + 1.7, b.y + 1, 0); seg(lx - 4, ly, lx - 4, ly - 52, 2, OUT); seg(lx + 4, ly, lx + 4, ly - 52, 2, OUT); for (let i = 1; i < 7; i++) seg(lx - 4, ly - i * 7, lx + 4, ly - i * 7, 1.2, st.accent); break;
+      const [lx, ly] = P(b.x + 1.55, b.y + 1.58, 0); seg(lx - 4, ly, lx - 4, ly - 48, 2, OUT); seg(lx + 4, ly, lx + 4, ly - 48, 2, OUT); for (let i = 1; i < 7; i++) seg(lx - 4, ly - i * 7, lx + 4, ly - i * 7, 1.2, st.accent); break;
     }
     case 'flowers':
     case 'garden':
@@ -2494,8 +2510,11 @@ function v2DetailPass(b, st) {
     case 'yurt':
       for (let i = 0; i < 3; i++) { const [bx, by] = P(b.x + 1, b.y + 1, 15 + i * 12); ctx.beginPath(); ctx.ellipse(bx, by, .9 * HW * 1.414, .9 * HH * 1.414, 0, 0, Math.PI); ctx.lineWidth = 2; ctx.strokeStyle = i % 2 ? st.roof : st.accent; ctx.stroke(); } star5(cx, cy - 82, 6, 2.5, st.accent, 1.2, T * .3); break;
     case 'greenhouse':
-      for (let i = 1; i < 4; i++) { const a = P(b.x + .15 + i * (w - .3) / 4, b.y + h - .15, 5), c = P(b.x + .15 + i * (w - .3) / 4, b.y + .15, 43); seg(a[0], a[1], c[0], c[1], .8, 'rgba(43,26,61,.25)'); }
-      for (let i = 0; i < 3; i++) { const [px, py] = P(b.x + .4 + i * .5, b.y + h - .1, 28); blob(px, py, 6, 4, i % 2 ? '#ff8fb8' : '#9ad36a', 1.2); } break;
+      for (let i = 1; i < 4; i++) {
+        const px = b.x + .15 + i * (w - .3) / 4, a = P(px, b.y + h - .15, 5), c = P(px, b.y + h - .15, 43), d = P(b.x + w - .15, b.y + .15 + i * (h - .3) / 4, 5), e = P(b.x + w - .15, b.y + .15 + i * (h - .3) / 4, 43);
+        seg(a[0], a[1], c[0], c[1], .8, 'rgba(43,26,61,.25)'); seg(d[0], d[1], e[0], e[1], .8, 'rgba(43,26,61,.25)');
+      }
+      break;
     case 'quay': {
       const [px, py] = P(b.x + .1, b.y + .1, 5); seg(px, py, px, py - 34, 2, OUT); poly([[px, py - 34], [px + 18, py - 29], [px, py - 24]], st.accent, 1.2); break;
     }
@@ -2660,7 +2679,7 @@ function drawBuildingV2(b, id) {
   const def = b.def || BD[id] || FIXED[id] || BD.arbre, st = BUILDING_STYLES[id] || V2_DEFAULT_STYLE, view = Object.assign({}, b, { type: id, def });
   v2Shadow(view); const renderer = V2_RENDERERS[st.kind] || v2Cottage; renderer(view, st); v2DetailPass(view, st); v2Level(view, st);
 }
-const V2_LEGACY_ART = { foodtruck: ART.foodtruck, resto: ART.resto };
+const V2_LEGACY_ART = { foodtruck: ART.foodtruck, resto: ART.resto, glace: ART.glace, suite: ART.suite, secours: ART.secours };
 Object.keys(BD).forEach(id => {
   if (V2_LEGACY_ART[id]) ART[id] = b => { V2_LEGACY_ART[id](b); v2Level(Object.assign({}, b, { def: BD[id] }), BUILDING_STYLES[id]); };
   else ART[id] = b => drawBuildingV2(b, id);
@@ -3328,9 +3347,9 @@ function newState() {
     money: 650, stars: 0, rep: 32, fee: 20, N: START_N,
     buildings: [], creatures: [], staff: [], litter: [], balloon: null, nextId: 1,
     grid: new Int16Array(MAXN * MAXN), wear: new Float32Array(MAXN * MAXN),
-    stats: { checkins: 0, checkouts: 0, meals: 0, earned: 0, maxGuests: 0, tips: 0, built: 0, customized: 0, reception: 0, trades: 0, incidents: 0, accessibility: 0 },
+    stats: { checkins: 0, checkouts: 0, meals: 0, earned: 0, maxGuests: 0, tips: 0, built: 0, customized: 0, reception: 0, trades: 0, incidents: 0, care: 0, accessibility: 0 },
     quests: {}, discovered: {}, up: {}, unlocked: {},
-    reception: Object.assign({}, DEFAULT_RECEPTION), settings: Object.assign({}, DEFAULT_SETTINGS), tradeCrystals: 1, tradeDay: 1, tradesToday: 0,
+    reception: Object.assign({}, DEFAULT_RECEPTION), settings: Object.assign({}, DEFAULT_SETTINGS), tradeCrystals: 1, tradeCrystalProgress: 0, tradeDay: 1, tradesToday: 0,
     fin: { cur: { in: {}, out: {} }, hist: [] },
     buff: { mood: 0, until: 0 }, arrT: 6, eventT: 0, lastEvent: '', strike: 0, advT: 20, qT: 0, moodAvg: 70, satHist: [], noroomT: 0,
   };
@@ -3625,6 +3644,10 @@ function decide(c) {
   (sp.extraNeeds || []).forEach(k => { thr[k] = 50; });
   let key = null, best = 0;
   for (const k in thr) { const u = (thr[k] - n[k]) / thr[k]; if (u > best) { best = u; key = k; } }
+  if (c.hit > 0 || c.mood < 32) {
+    const b = pickBuilding(c, 'care');
+    if (b && goUse(c, b)) return;
+  }
   if (key && best > 0) {
     const b = pickBuilding(c, key);
     if (b && goUse(c, b)) return;
@@ -3648,14 +3671,21 @@ function pickBuilding(c, key) {
   let best = null, bs = -1e9;
   for (const b of S.buildings) {
     const d = b.def; if (!d.serve) continue;
-    if (key === 'shop') { if (!d.shop) continue; } else { if (!(d.serve[key] > 0)) continue; if (key === 'fun' && d.shop && c.budget < 50) continue; }
+    if (key === 'care') { if (!d.care) continue; }
+    else if (key === 'shop') { if (!d.shop) continue; }
+    else { if (!(d.serve[key] > 0)) continue; if (key === 'fun' && d.shop && c.budget < 50) continue; }
     if (key === 'fun' && sp.hates.indexOf(b.type) >= 0) continue;
     const e = eff(b); if (e.price > c.budget) continue;
     if (b.users.length + b.queue.length >= e.cap + 2) continue;
     const ap = approach(c, b, dm); if (!ap) continue;
-    const kk = key === 'shop' ? 'fun' : key;
-    const current = n[kk] === undefined ? 100 : n[kk];
-    let sc = Math.min(100 - current, (d.serve[kk] || 0) * e.mult) * (kk === 'fun' ? 1 : 1.2) - ap.d * 2.2 - e.price * .35 - (b.users.length + b.queue.length) * 9 + rnd(0, 8);
+    let sc;
+    if (key === 'care') {
+      const need = (c.hit || 0) * 2.5 + Math.max(0, 45 - (c.mood || 0)) * .6;
+      sc = need * e.mult - ap.d * 2.2 - (b.users.length + b.queue.length) * 9 + rnd(0, 8);
+    } else {
+      const kk = key === 'shop' ? 'fun' : key, current = n[kk] === undefined ? 100 : n[kk];
+      sc = Math.min(100 - current, (d.serve[kk] || 0) * e.mult) * (kk === 'fun' ? 1 : 1.2) - ap.d * 2.2 - e.price * .35 - (b.users.length + b.queue.length) * 9 + rnd(0, 8);
+    }
     if (sp.likes.indexOf(b.type) >= 0) sc += 24;
     if (sc > bs) { bs = sc; best = b; }
   }
@@ -3700,6 +3730,10 @@ function releaseUse(c, silent) {
 function endUse(c) {
   const b = c.useB, d = b.def, sp = SP[c.sp], loved = sp.likes.indexOf(b.type) >= 0;
   if (loved) { c.hit = Math.min(c.hit, 0) - 8; const [x, y] = wpos(c); FX.heart(x, y - 34); FX.heart(x + 8, y - 40); }
+  if (d.care) {
+    c.hit = Math.max(0, c.hit - (d.care.hit || 30)); c.cheerT = S.t; S.stats.care = (S.stats.care || 0) + 1;
+    const [x, y] = wpos(c); FX.heart(x, y - 34); FX.heart(x + 8, y - 40); say(c, pick(['Me voilà soigné !', 'Les pansements en nuage sont magiques.', 'Je me sens déjà mieux.']), 3, true);
+  }
   if (d.serve.food || d.shop) {
     let bin = null, bd = 1e9; for (const o of S.buildings) { const radius = eff(o).bin; if (radius) { const dd = Math.hypot(bcx(o) - c.x, bcy(o) - c.y); if (dd < radius && dd < bd) { bd = dd; bin = o; } } }
     if (bin) { bin.flash = 1; if (Math.random() < .4) say(c, pick(Q.bin), 2.2); } else if (Math.random() < (d.serve.food ? .75 : .2)) spawnLitter(c.x + rnd(-.3, .3), c.y + rnd(-.3, .3), pick(['banane', 'papier', 'chaussette']));
@@ -4115,7 +4149,7 @@ function checkQuests() {
 const SAVE_KEY = 'camping-cumulus-v3';
 function serialize() {
   return { v: 1, money: S.money, stars: S.stars, rep: S.rep, day: S.day, tod: S.tod, fee: S.fee, N: S.N, speed: S.speed, up: S.up, unlocked: S.unlocked, discovered: S.discovered, quests: S.quests, stats: S.stats,
-    settings: S.settings, reception: S.reception, tradeCrystals: S.tradeCrystals, tradeDay: S.tradeDay, tradesToday: S.tradesToday,
+    settings: S.settings, reception: S.reception, tradeCrystals: S.tradeCrystals, tradeCrystalProgress: S.tradeCrystalProgress, tradeDay: S.tradeDay, tradesToday: S.tradesToday,
     hist: S.fin.hist, buildings: S.buildings.filter(b => !b.def.fixed).map(b => [b.type, b.x, b.y, b.lvl, b.var]), staff: S.staff.map(s => ({ kind: s.sp, name: s.name, custom: s.custom })), strike: S.strike, satHist: S.satHist };
 }
 function saveLocal() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(serialize())); } catch (e) { /* stockage indisponible : on joue quand même */ } }
@@ -4135,6 +4169,7 @@ function startFrom(d) {
   S.settings = Object.assign({}, DEFAULT_SETTINGS, d.settings || {}); S.reception = normalizeReception(d.reception);
   const legacyCrystals = d.inventory && typeof d.inventory === 'object' ? Object.values(d.inventory).reduce((n, v) => n + (Number(v) || 0), 0) : 0;
   S.tradeCrystals = typeof d.tradeCrystals === 'number' && isFinite(d.tradeCrystals) ? Math.max(0, Math.round(d.tradeCrystals)) : Math.max(1, legacyCrystals);
+  S.tradeCrystalProgress = typeof d.tradeCrystalProgress === 'number' && isFinite(d.tradeCrystalProgress) ? Math.max(0, Math.round(d.tradeCrystalProgress)) : 0;
   S.tradeDay = d.tradeDay || S.day; S.tradesToday = d.tradesToday || 0;
   d.buildings.forEach(([t, x, y, l, v]) => { if (!BD[t] || canPlace(t, x, y) !== true) return; const b = addBuilding(t, x, y); b.lvl = clamp(l | 0, 1, 3); b.var = v | 0; b.born = -9; });
   (d.staff || []).forEach(entry => { const kind = typeof entry === 'string' ? entry : entry && entry.kind; if (!STAFF[kind]) return; const member = makeStaff(kind); if (entry && typeof entry === 'object') { if (entry.name) member.name = String(entry.name).slice(0, 24); member.custom = normalizeCustom(entry.custom); member.custom.customized = !!(entry.custom && entry.custom.customized); } S.staff.push(member); });
@@ -4554,7 +4589,6 @@ function drawBuildingEntity(b) {
   const previousDetail = buildingDetail; buildingDetail = true;
   try { fn(b); drawBuildingRealism(b); drawBuildingMagic(b); drawBuildingAmbience(b); drawBuildingSleepers(b); } finally { buildingDetail = previousDetail; }
   ctx.restore();
-  if (b.lvl > 1) { const [x, y] = P(bcx(b), bcy(b), b.def.zmax + 8); for (let i = 0; i < b.lvl - 1; i++) star5(x - (b.lvl - 2) * 7 + i * 14, y - 4, 6.4, 2.8, '#ffd23f', 1.8); }
 }
 function drawCreatureMagic(c, x, y) {
   if (c.kind !== 'guest' || c.st === 'sleep' || c.act === 'nap') return;
@@ -5024,6 +5058,7 @@ function statsLine(d) {
     const k = Object.keys(d.serve).filter(x => d.serve[x] >= 10).map(x => NEED_EASE[x]); if (k.length) out.push('soulage ' + k.join(' et '));
     if (d.cap) out.push(`${d.cap} place${d.cap > 1 ? 's' : ''}`); if (d.price) out.push(`${d.price} 🌰 par visite`);
   }
+  if (d.care) out.push('soigne les incidents et redonne le moral');
   if (d.bin) out.push('ramasse les déchets alentour');
   if (d.light && !d.serve) out.push('éclaire la nuit');
   if (d.appeal) out.push('embellit les environs');
@@ -5162,7 +5197,7 @@ function activityOf(c) {
     case 'sleepOut': return 'Sort de sa chambre';
     case 'board': return 'Attend sa montgolfière';
     case 'queue': return 'Fait la queue : ' + nm;
-    case 'use': return { stand: 'Profite : ' + nm, sit: 'Profite : ' + nm, enter: 'Est à l\'intérieur : ' + nm, swim: 'Barbote : ' + nm, bounce: 'Rebondit sans fin', ride: 'Tourne en rond (avec joie)' }[c.act] || 'Occupé';
+    case 'use': if (b && b.type === 'secours') return 'Se fait soigner au centre de soins'; return { stand: 'Profite : ' + nm, sit: 'Profite : ' + nm, enter: 'Est à l\'intérieur : ' + nm, swim: 'Barbote : ' + nm, bounce: 'Rebondit sans fin', ride: 'Tourne en rond (avec joie)' }[c.act] || 'Occupé';
     case 'walk': return b ? 'Se dirige vers : ' + nm : (c.leaving ? 'Va vers le quai' : 'Se promène');
     default: return c._idleTxt || (c._idleTxt = pick(['Contemple un nuage', 'Réfléchit', 'Cherche quoi faire', 'Observe un caillou']));
   }
@@ -5193,7 +5228,7 @@ function buildInspector() {
     const info = [];
     if (d.sleep) info.push(`${e.beds} couchage${e.beds > 1 ? 's' : ''}`, `confort ${e.comfort}`);
     if (d.serve) { const k = Object.keys(d.serve).filter(x => d.serve[x] >= 10).map(x => NEED_EASE[x]); if (k.length) info.push('soulage ' + k.join(' et ')); info.push(`${e.cap} place${e.cap > 1 ? 's' : ''}`); if (e.price) info.push(`${Math.round(e.price)} 🌰 par visite`); }
-    if (d.bin) info.push('ramasse les déchets alentour'); if (d.light && !d.serve) info.push('éclaire la nuit'); if (d.appeal) info.push('embellit les environs');
+    if (d.care) info.push('soigne les incidents et redonne le moral'); if (d.bin) info.push('ramasse les déchets alentour'); if (d.light && !d.serve) info.push('éclaire la nuit'); if (d.appeal) info.push('embellit les environs');
     if (d.upkeep) info.push(`entretien ${(d.upkeep * (1 + .5 * (b.lvl - 1))).toFixed(1).replace('.0', '')} 🌰 par jour`);
     const acts = [];
     if (canUpgrade(b)) acts.push(h('button', { class: 'btn primary', type: 'button', onclick: () => { if (upgradeBuilding(b)) { insKey = ''; refreshHUD(true); } } }, icEl('up', 'inl'), 'Améliorer ', iconize(`${upgradeCost(b)} 🌰`)));
@@ -5439,6 +5474,8 @@ function openReceptionCustomization(draft) {
 
 function grantTradeGood() {
   if (!Number.isFinite(S.tradeCrystals)) S.tradeCrystals = 0;
+  S.tradeCrystalProgress = (S.tradeCrystalProgress || 0) + 1;
+  if (S.tradeCrystalProgress % 2) return null;
   S.tradeCrystals++;
   return 'crystals';
 }
@@ -5449,7 +5486,7 @@ function ensureTradeDay() {
 function tradeAfford(offer) {
   return (offer.give.crystals || 0) <= S.tradeCrystals && (offer.give.money || 0) <= S.money && (offer.give.stars || 0) <= S.stars;
 }
-function canTrade(offer) { ensureTradeDay(); return S.tradesToday < 3 && tradeAfford(offer); }
+function canTrade(offer) { ensureTradeDay(); return S.tradesToday < TRADE_DAILY_LIMIT && tradeAfford(offer); }
 function executeTrade(id) {
   ensureTradeDay(); const offer = TRADE_OFFERS.find(o => o.id === id);
   if (!offer || !canTrade(offer)) { toast('Cette offre n’est pas disponible pour le moment.', 'bad'); return false; }
@@ -5467,7 +5504,7 @@ function tradingBody() {
   const inventory = h('div', { class: 'trade-inventory' }, h('span', { class: 'trade-good' }, icEl('crystal'), h('b', {}, fmt(S.tradeCrystals)), ' Cristal de troc universel'));
   const offers = h('div', { class: 'trade-offers' }, TRADE_OFFERS.map(offer => h('div', { class: 'trade-offer' }, h('span', {}, offer.label), h('button', { class: 'btn primary', type: 'button', disabled: !canTrade(offer), onclick: () => { if (executeTrade(offer.id)) openTrading(); } }, 'Troc'))));
   return h('div', { class: 'trade' },
-    h('p', { class: 'dim' }, `Trocs restants aujourd’hui : ${Math.max(0, 3 - S.tradesToday)} / 3. Chaque client t’offre un cristal universel.`),
+    h('p', { class: 'dim' }, `Trocs restants aujourd’hui : ${Math.max(0, TRADE_DAILY_LIMIT - S.tradesToday)} / ${TRADE_DAILY_LIMIT}. Un cristal est offert tous les deux départs.`),
     h('p', {}, iconize(`Caisse : ${fmt(S.money)} 🌰  •  Étoiles : ${fmt(S.stars)} ⭐`), '  •  ', icEl('crystal', 'inl'), ` ${fmt(S.tradeCrystals)} cristaux`),
     h('h3', {}, 'Ton cristal unique'), inventory, h('p', { class: 'dim' }, 'Un seul cristal pour tous les types d’échanges : plus besoin de collectionner des objets.'), h('h3', {}, 'Offres du voyageur'), offers);
 }
