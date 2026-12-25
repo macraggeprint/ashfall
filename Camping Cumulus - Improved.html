@@ -523,13 +523,13 @@ const BD = {
     desc: 'Huit bras, zéro pause. Tous les plats arrivent en même temps.', serve: { food: 92, fun: 12 }, dur: 7, price: 26, cap: 4, mode: 'enter', light: { r: 110, c: '#ffd37a', a: .4 } },
 
   feu: { name: 'Feu de Camp', short: 'Feu de camp', cat: 'jouer', w: 1, h: 1, cost: 70, upkeep: 1, tier: 0, zmax: 50,
-    desc: 'Ambiance garantie. Les guimauves ne sont pas comptées dans l\'inventaire.', serve: { fun: 34, energy: 5 }, dur: 8, price: 0, cap: 4, mode: 'sit', light: { r: 140, c: '#ff9a3c', a: .62 }, appeal: { r: 3, v: 2 } },
+    desc: 'Ambiance garantie. Les guimauves ne sont pas comptées dans l\'inventaire.', serve: { fun: 34, energy: 5, warmth: 55 }, dur: 8, price: 0, cap: 4, mode: 'sit', light: { r: 140, c: '#ff9a3c', a: .62 }, appeal: { r: 3, v: 2 } },
   trampo: { name: 'Trampoline Anti-Gravité', short: 'Trampoline', cat: 'jouer', w: 1, h: 1, cost: 170, upkeep: 2, tier: 1.5, zmax: 40,
     desc: 'Monte, redescend, regrette son repas.', serve: { fun: 42 }, dur: 6, price: 3, cap: 1, mode: 'bounce' },
   boue: { name: 'Mare de Boue Thérapeutique', short: 'Mare de boue', cat: 'jouer', w: 2, h: 2, cost: 210, upkeep: 2, tier: 1.5, zmax: 30,
     desc: 'Détente, soins de peau et gros câlins de boue.', serve: { fun: 36 }, dur: 9, price: 5, cap: 3, mode: 'swim' },
   piscine: { name: 'Piscine à Bulles', short: 'Piscine', cat: 'jouer', w: 2, h: 2, cost: 340, upkeep: 4, tier: 2.5, zmax: 40,
-    desc: 'Chlore remplacé par des bulles de savon. Ça marche, personne ne sait pourquoi.', serve: { fun: 42, energy: 6 }, dur: 9, price: 5, cap: 4, mode: 'swim' },
+    desc: 'Chlore remplacé par des bulles de savon. Ça marche, personne ne sait pourquoi.', serve: { fun: 42, energy: 6, hydration: 45 }, dur: 9, price: 5, cap: 4, mode: 'swim' },
   carrousel: { name: 'Carrousel à Canards', short: 'Carrousel', cat: 'jouer', w: 2, h: 2, cost: 520, upkeep: 6, tier: 3.4, zmax: 100,
     desc: 'Les canards tournent. Le canard comptable pleure.', serve: { fun: 64 }, dur: 9, price: 8, cap: 4, mode: 'ride', appeal: { r: 3.5, v: 1.5 } },
   spa: { name: 'Spa du Nuage', short: 'Spa', cat: 'jouer', w: 2, h: 2, cost: 820, upkeep: 10, tier: 4, zmax: 64,
@@ -551,7 +551,7 @@ const BD = {
   banc: { name: 'Banc de Repos', short: 'Banc', cat: 'deco', w: 1, h: 1, cost: 30, upkeep: 0, tier: 0, zmax: 34,
     desc: 'Pour reprendre son souffle et juger les passants.', serve: { energy: 26, fun: 6 }, dur: 6, price: 0, cap: 1, mode: 'sit', appeal: { r: 2, v: .6 } },
   fontaine: { name: 'Fontaine Pas Potable', short: 'Fontaine', cat: 'deco', w: 2, h: 2, cost: 290, upkeep: 2, tier: 2.3, zmax: 70,
-    desc: 'Jolie, mouillée, déconseillée à la boisson.', appeal: { r: 4, v: 3 } },
+    desc: 'Jolie, mouillée, déconseillée à la boisson.', serve: { hydration: 65 }, dur: 4, price: 0, cap: 4, mode: 'stand', appeal: { r: 4, v: 3 } },
   canard: { name: 'Statue de Canard Géant', short: 'Canard géant', cat: 'deco', w: 2, h: 2, cost: 480, upkeep: 2, tier: 3.2, zmax: 100,
     desc: 'Symbole du camping. Personne ne sait pourquoi. Tout le monde adore.', appeal: { r: 5, v: 5 } },
 
@@ -595,7 +595,7 @@ const BD = {
     desc: 'Des plantes qui mangent les mauvaises herbes… et parfois les doigts. Arrosage automatique.', appeal: { r: 4, v: 3 }, light: { r: 60, c: '#9ad36a', a: .3 } },
 
   observatoire: { name: 'Observatoire Stellaire', short: 'Observatoire', cat: 'deco', w: 2, h: 2, cost: 550, upkeep: 5, tier: 3.5, zmax: 140,
-    desc: 'Télescope géant pointé sur les étoiles filantes. Parfait pour les romantiques et les hiboux.', appeal: { r: 5, v: 4 }, light: { r: 120, c: '#a8c8ff', a: .5 } },
+    desc: 'Télescope géant pointé sur les étoiles filantes. Parfait pour les romantiques et les hiboux.', serve: { magic: 60, fun: 15 }, dur: 6, price: 4, cap: 2, mode: 'sit', appeal: { r: 5, v: 4 }, light: { r: 120, c: '#a8c8ff', a: .5 } },
   creperie: { name: "Crêperie des Étoiles", short: "Crêperie", cat: "manger", w: 2, h: 2, cost: 460, upkeep: 6, tier: 2.9, zmax: 88,
     desc: "Des crêpes pliées en montgolfière et une pâte qui ne tombe jamais. Parfaite pour les ventres affamés.", serve: { food: 72, fun: 16 }, dur: 6, price: 16, cap: 4, mode: "enter", light: { r: 100, c: "#ffd37a", a: .4 } },
   escalade: { name: "Mur d'Escalade Céleste", short: "Escalade", cat: "jouer", w: 2, h: 2, cost: 560, upkeep: 6, tier: 3.1, zmax: 105,
@@ -690,9 +690,27 @@ const SP = {
     desc: 'Cheval magical à corne arc-en-ciel. Crée des arcs-en-ciel en trottinant. Très rare et très snob.',
     names: ['Arc-en-Ciel', 'Étoile', 'Corne d\'Or', 'Nébuleuse', 'Prisme', 'Aurore'],
     say: ['Je crée un arc-en-ciel…', 'Ma corne brille ce matin.', 'Tu sens ma magie ?', 'Quel beau nuage.'] },
+  fee: { name: 'Fée des Brumes', color: '#c9b6ff', budget: [220, 320], tip: 24, stay: [1, 2], speed: 1.05, hunger: .8, fun: 1.2, w: 1.4,
+    likes: ['observatoire', 'biblio', 'jardinzen'], hates: ['sauna_glace', 'boue'], req: () => rating() >= 2 && hasB('observatoire'), minComfort: 2, extraNeeds: ['magic'], needDecay: { magic: .75 },
+    desc: "Petite fée faite de brume et d'étoiles. Sa magie s'éteint sans un observatoire bien garni.",
+    names: ['Fée Flore', 'Brume', 'Éclat', 'Lumine', 'Fée Clochette', 'Nébuleuse'],
+    say: ['Ma magie s’éteint…', 'Un peu de magie, s’il vous plaît !', 'Je brille quand vous me comprenez.', 'Les étoiles sont mes amies.'] },
+  salamandre: { name: 'Salamandre de Braise', color: '#ff9a5c', budget: [170, 240], tip: 20, stay: [1, 2], speed: 1, hunger: 1.15, fun: 1, w: 1.8,
+    likes: ['feu', 'bbq', 'yourte_aurora'], hates: ['piscine', 'sauna_glace'], req: () => hasB('feu') && rating() >= 1.5, minComfort: 1, extraNeeds: ['warmth'], needDecay: { warmth: .9 },
+    desc: 'Petite salamandre qui chauffe le camping de son simple passage. Elle refuse de mouiller ses écailles.',
+    names: ['Braise', 'Flamme', 'Braisi', 'Braisine', 'Tison', 'Cuivre'],
+    say: ['J’ai froid… même mes écailles tremblent.', 'Un petit feu et je redeviens orange !', 'Je ne suis pas en colère, je suis juste chaude.', 'Où est mon cocon ?'] },
+  gobelin: { name: 'Gobelin des Profondeurs', color: '#79d6c8', budget: [180, 260], tip: 18, stay: [1, 3], speed: 1.1, hunger: 1.1, fun: 1, w: 1.7,
+    likes: ['fontaine', 'piscine', 'boue'], hates: ['sauna_glace', 'feu'], req: () => hasB('fontaine') || hasB('piscine'), minComfort: 1, extraNeeds: ['hydration'], needDecay: { hydration: .85 },
+    desc: 'Gobelin aquatique qui collectionne les gouttes de rosée. Sans point d’eau, il devient très grognon.',
+    names: ['Glouton', 'Goutte', 'Profondeur', 'Rosée', 'Gobeline', 'Splash'],
+    say: ['J’ai soif… même mon chapeau est sec.', 'Une fontaine, s’il vous plaît !', 'Je collectionne les gouttes, pas les chaussettes.', 'Plouf ! enfin… presque.'] },
 };
 const SPKEYS = Object.keys(SP);
 SPKEYS.forEach(k => { SP[k].id = k; });
+const BASE_NEEDS = ['food', 'fun', 'energy', 'bladder'];
+const EXTRA_NEEDS = ['hydration', 'warmth', 'magic'];
+function needKeys(c) { return BASE_NEEDS.concat((SP[c.sp] && SP[c.sp].extraNeeds) || []); }
 
 // ── répliques ──
 const Q = {
@@ -700,6 +718,9 @@ const Q = {
   food: ["J'ai faim ! Même mon ventre fait des vocalises.", "Quelqu'un a vu une saucisse ?", "Mon estomac vient de me poser un ultimatum.", 'À manger ! Ou je mange la tente.', 'Ventre vide, cerveau en vacances.'],
   bladder: ['URGENT. Là. Maintenant.', 'Je serre les… tout !', "Ce n'est pas un exercice !", 'Où sont les toilettes ?! (question personnelle)', 'Je vais exploser. Poliment.'],
   fun: ["Je m'ennuie… même mon ombre fait la sieste.", 'On fait quoi, ici ?', 'Y a pas un truc rigolo à faire ?', "Je compte les nuages. J'en suis à douze.", 'Quelqu\'un a un jeu de cartes ? Ou un trampoline ?'],
+  hydration: ['J’ai soif… même mon nuage est desséché.', 'Une goutte d’eau, s’il vous plaît !', 'Mon chapeau a besoin d’une douche.', 'Je cherche la fontaine la plus proche.'],
+  warmth: ['Je tremble… il fait froid ici.', 'Un peu de chaleur, s’il vous plaît !', 'Mes écailles ne sont plus orange.', 'Je veux un feu, pas un glaçon.'],
+  magic: ['Ma magie s’éteint…', 'J’ai besoin d’étoiles pour recharger.', 'Sans magie, je suis juste une fée fatiguée.', 'Un observatoire pourrait m’aider.'],
   tired: ['Zzz… mon lit m\'appelle.', 'Je dors debout, c\'est une technique.', 'Dodo. Tout de suite.', 'Mes paupières pèsent trois tonnes.'],
   happy: ['Les meilleures vacances de ma vie !', 'Je reviendrai ! Peut-être.', 'Ce camping, c\'est un nuage de bonheur.', 'Dix sur dix ! Neuf. Neuf et demi.', 'On est bien, ici.'],
   angry: ['Je veux voir le directeur ! (c\'est un canard ?)', 'Scandaleux ! Je vais écrire une lettre. À la plume.', 'Inadmissible !', 'Je mets une étoile. Une seule. Filante.', 'Je rentre chez ma mère.'],
@@ -736,7 +757,7 @@ const QUESTS = [
   { id: 'q_3', text: 'Atteins 3 étoiles de réputation', quip: 'Un critique pourrait bien montrer le bout de sa coquille.', rew: { n: 200, s: 2 }, chk: () => rating() >= 3, prog: () => [Math.min(3, +rating().toFixed(1)), 3] },
   { id: 'q_statue', text: 'Érige une Statue de Canard Géant', quip: 'Personne ne l\'a demandée. Tout le monde la voulait.', rew: { s: 3 }, chk: () => built('canard') >= 1, prog: () => [Math.min(1, built('canard')), 1] },
   { id: 'q_4', text: 'Atteins 4 étoiles de réputation', quip: 'Les hiboux snobs commencent à te regarder. Avec condescendance.', rew: { n: 400, s: 4 }, chk: () => rating() >= 4, prog: () => [Math.min(4, +rating().toFixed(1)), 4] },
-  { id: 'q_all', text: 'Rencontre les sept espèces', quip: 'Collection complète. Il ne manque que les cartes à collectionner.', rew: { s: 6 }, chk: () => discoveredCount() >= SPKEYS.length, prog: () => [discoveredCount(), SPKEYS.length] },
+  { id: 'q_all', text: 'Rencontre toutes les espèces', quip: 'Collection complète. Il ne manque que les cartes à collectionner.', rew: { s: 6 }, chk: () => discoveredCount() >= SPKEYS.length, prog: () => [discoveredCount(), SPKEYS.length] },
 ];
 
 // ── améliorations à étoiles filantes ──
@@ -2333,6 +2354,36 @@ SPART.licorne = (o, bob) => {
   }
 };
 
+SPART.fee = (o, bob) => {
+  const w = o.moving ? Math.sin(o.phase) * 2 : 0, flap = Math.sin(o.t * 8) * .25;
+  ctx.save(); ctx.translate(-8, -18); ctx.rotate(-.4 + flap); blob(0, 0, 5, 10, 'rgba(200,230,255,.75)', 1.8); ctx.restore();
+  ctx.save(); ctx.translate(8, -18); ctx.rotate(.4 - flap); blob(0, 0, 5, 10, 'rgba(200,230,255,.75)', 1.8); ctx.restore();
+  ctx.translate(0, -bob);
+  blob(-4 + w, -2, 3.5, 2.5, '#b7a2ef', 1.8); blob(4 - w, -2, 3.5, 2.5, '#b7a2ef', 1.8);
+  blob(0, -12, 8, 11, '#c9b6ff', 2.4);
+  circ(2, -25, 8, '#e0d4ff', 2.4);
+  eye(-1, -26, 2.2, o); eye(5, -26, 2.2, o); smile(2, -20, 2.5, o.mood);
+  seg(7, -12, 14, -25, 2, '#ffd23f'); star5(15, -28, 4, 2, '#fff6a8', 1, o.t);
+  star5(-12, -34, 2.5, 1.5, '#fff6a8', 1, o.t + 2); circ(13, -8, 2, '#fff6a8', 1);
+};
+SPART.salamandre = (o, bob) => {
+  const w = o.moving ? Math.sin(o.phase) * 2 : 0;
+  blob(-4 + w, -2, 4, 2.5, '#ff9a5c', 2); blob(5 - w, -2, 4, 2.5, '#ff9a5c', 2);
+  ctx.translate(0, -bob);
+  poly([[-8, -10], [-20, -18], [-16, -7], [-22, -3], [-8, -5]], '#ff7a4c', 2.2);
+  blob(0, -13, 11, 9, '#ff9a5c', 2.6); circ(7, -23, 8, '#ffb37a', 2.6);
+  eye(5, -25, 2.2, o); eye(10, -24, 2, o); smile(9, -18, 2, o.mood);
+  blob(13, -20, 4, 2.5, '#ffd23f', 1.5); flameShape(-18, -17, 4, 10 + Math.sin(o.t * 8) * 2, 2, '#ffd23f');
+};
+SPART.gobelin = (o, bob) => {
+  const w = o.moving ? Math.sin(o.phase) * 2 : 0;
+  blob(-4 + w, -2, 4, 2.5, '#4fb8aa', 2); blob(5 - w, -2, 4, 2.5, '#4fb8aa', 2);
+  ctx.translate(0, -bob);
+  poly([[-8, -18], [-16, -24], [-10, -10]], '#79d6c8', 2); poly([[8, -18], [16, -24], [10, -10]], '#79d6c8', 2);
+  blob(0, -13, 10, 12, '#79d6c8', 2.6); circ(2, -26, 9, '#9af0e2', 2.6);
+  eye(-1, -27, 2.2, o); eye(5, -27, 2.2, o); smile(2, -20, 3, o.mood);
+  blob(2, -36, 4, 6, '#7fd0ff', 1.8); seg(-8, -12, -15, -6, 2, '#79d6c8');
+};
 // ── enveloppe commune ──
 function drawSpeciesAt(sp, x, y, o) {
   ctx.save(); ctx.translate(x, y); ctx.scale(o.facing, 1);
@@ -2548,9 +2599,10 @@ function invalidatePaths() { S.creatures.concat(S.staff).forEach(c => { if (c.st
 
 // ───────── créatures : création ─────────
 function makeGuest(spId) {
-  const sp = SP[spId];
+  const sp = SP[spId], needs = { food: rnd(62, 92), fun: rnd(60, 90), energy: rnd(70, 100), bladder: rnd(65, 95) };
+  EXTRA_NEEDS.forEach(k => { needs[k] = (sp.extraNeeds || []).includes(k) ? rnd(62, 90) : 100; });
   return { id: S.nextId++, kind: 'guest', sp: spId, name: pick(sp.names), x: 1, y: 1, z: 16, face: 1, phase: 0, moving: false, st: 'hop', stT: 0, path: [], pi: 0, onArrive: null,
-    needs: { food: rnd(62, 92), fun: rnd(60, 90), energy: rnd(70, 100), bladder: rnd(65, 95) }, mood: 70, sat: 72, hit: 0, moodT: 0,
+    needs, mood: 70, sat: 72, hit: 0, moodT: 0,
     budget: rint(sp.budget[0], sp.budget[1]), nights: rint(sp.stay[0], sp.stay[1]), lodging: null, leaving: false, useB: null, vis: true, act: '', bubble: null, cool: rnd(1, 4),
     ox: rnd(-.17, .17), oy: rnd(-.17, .17), priceMood: 0, comfort: 0, spent: 0, tipped: false, born: S.t, unmetT: 0, cheerT: -99 };
 }
@@ -2566,9 +2618,11 @@ function say(c, text, dur, force) {
 
 // ───────── humeur ─────────
 function computeMood(c) {
-  const n = c.needs, sp = SP[c.sp];
-  let m = (n.food + n.fun * 1.2 + n.energy * .8 + n.bladder * 1.4) / 4.4;
-  ['food', 'fun', 'bladder'].forEach(k => { if (n[k] < 22) m -= (22 - n[k]) * .7; });
+  const n = c.needs, sp = SP[c.sp], keys = needKeys(c);
+  let total = 0, weight = 0;
+  keys.forEach(k => { const w = k === 'fun' ? 1.2 : k === 'energy' ? .8 : k === 'bladder' ? 1.4 : 1; total += (n[k] === undefined ? 100 : n[k]) * w; weight += w; });
+  let m = total / weight;
+  keys.forEach(k => { if (k !== 'energy' && n[k] < 22) m -= (22 - n[k]) * .7; });
   let lit = 0, dec = 0, love = 0, hate = 0;
   for (const l of S.litter) { if (Math.abs(l.x - c.x) < 2.6 && Math.abs(l.y - c.y) < 2.6) lit++; }
   for (const b of S.buildings) {
@@ -2621,6 +2675,7 @@ function updateGuest(c, dt) {
   if (c.st !== 'hop' && c.st !== 'arriving' && c.st !== 'checkin' && c.st !== 'board') {
     if (!sleeping) { n.food -= dt * .85 * sp.hunger; n.fun -= dt * 1.0 * sp.fun; n.energy -= dt * .45; n.bladder -= dt * .75; }
     else { n.energy += dt * 2.5; n.food -= dt * .25; n.bladder -= dt * .2; n.fun -= dt * .1; }
+    (sp.extraNeeds || []).forEach(k => { n[k] -= dt * (sleeping ? .18 : .65) * ((sp.needDecay && sp.needDecay[k]) || 1); });
     for (const k in n) n[k] = clamp(n[k], 0, 100);
   }
   c.moodT -= dt; if (c.moodT <= 0) { c.moodT = .5; computeMood(c); }
@@ -2647,7 +2702,7 @@ function updateGuest(c, dt) {
     case 'use': {
       const b = c.useB; if (!b) { c.st = 'idle'; break; }
       const d = b.def, e = eff(b), loved = sp.likes.indexOf(b.type) >= 0, k = (loved ? 1.5 : 1) * e.mult;
-      for (const key in d.serve) n[key] = Math.min(100, n[key] + d.serve[key] * k / c.useDur * dt);
+      for (const key in d.serve) if (n[key] !== undefined) n[key] = Math.min(100, n[key] + d.serve[key] * k / c.useDur * dt);
       c.stT -= dt;
       if (d.mode === 'bounce') c.z = Math.abs(Math.sin((c.useDur - c.stT) * 5)) * 34;
       if (c.stT > 0 && Math.random() < dt * 1.5) { const [x, y] = wpos(c); if (b.type === 'feu') FX.note(x, y - 30); if (d.mode === 'swim' || d.mode === 'ride') if (Math.random() < .5) FX.heart(x, y - 30); }
@@ -2678,6 +2733,7 @@ function decide(c) {
     if (isNightHr(hr)) { say(c, pick(Q.noroom), 3, false); c.stT = 3; return; }
   }
   const thr = { bladder: 46, food: 54, fun: 46 };
+  (sp.extraNeeds || []).forEach(k => { thr[k] = 50; });
   let key = null, best = 0;
   for (const k in thr) { const u = (thr[k] - n[k]) / thr[k]; if (u > best) { best = u; key = k; } }
   if (key && best > 0) {
@@ -2709,7 +2765,8 @@ function pickBuilding(c, key) {
     if (b.users.length + b.queue.length >= e.cap + 2) continue;
     const ap = approach(c, b, dm); if (!ap) continue;
     const kk = key === 'shop' ? 'fun' : key;
-    let sc = Math.min(100 - n[kk], d.serve[kk] * e.mult) * (kk === 'fun' ? 1 : 1.2) - ap.d * 2.2 - e.price * .35 - (b.users.length + b.queue.length) * 9 + rnd(0, 8);
+    const current = n[kk] === undefined ? 100 : n[kk];
+    let sc = Math.min(100 - current, (d.serve[kk] || 0) * e.mult) * (kk === 'fun' ? 1 : 1.2) - ap.d * 2.2 - e.price * .35 - (b.users.length + b.queue.length) * 9 + rnd(0, 8);
     if (sp.likes.indexOf(b.type) >= 0) sc += 24;
     if (sc > bs) { bs = sc; best = b; }
   }
@@ -2941,6 +2998,9 @@ function advice() {
   if ((un.bladder || 0) >= 1 && !hasB('wc')) return toast('Des créatures cherchent désespérément des toilettes. Elles ne le diront pas deux fois (elles ne le diront pas poliment).', 'warn');
   if ((un.food || 0) >= 1 && !S.buildings.some(b => b.def.serve && b.def.serve.food)) return toast('Ventres vides ! Un barbecue ou un bar à smoothies règlerait le problème.', 'warn');
   if ((un.fun || 0) >= 2 && !S.buildings.some(b => b.def.serve && b.def.serve.fun && b.def.cat === 'jouer')) return toast("Ça s'ennuie ferme. Un feu de camp, un trampoline… n'importe quoi de rigolo !", 'warn');
+  if ((un.hydration || 0) >= 1 && !S.buildings.some(b => b.def.serve && b.def.serve.hydration)) return toast('Des bestioles ont soif ! Une fontaine ou une piscine les aidera.', 'warn');
+  if ((un.warmth || 0) >= 1 && !S.buildings.some(b => b.def.serve && b.def.serve.warmth)) return toast('Une salamandre tremble : un feu de camp lui redonnera de la chaleur.', 'warn');
+  if ((un.magic || 0) >= 1 && !S.buildings.some(b => b.def.serve && b.def.serve.magic)) return toast('Une fée a perdu sa magie : l’observatoire stellaire peut la recharger.', 'warn');
   if (S.litter.length >= 8 && staffCount('canard') === 0) return toast('Ça traîne beaucoup. Un Canard Cantonnier (onglet Équipe) ferait des merveilles.', 'warn');
   if (S.fullFlag && S.t > 40) { S.fullFlag = false; return toast('Complet ! D\'autres créatures voulaient venir. Construis plus de couchages.', 'info'); }
   const g = S.creatures.filter(c => c.lodging && c.vis); if (g.length >= 3) { const avg = g.reduce((s, c) => s + c.mood, 0) / g.length; if (avg < 42) return toast('L\'ambiance est tendue. Vérifie les besoins : toilettes, repas, divertissements, propreté.', 'warn'); }
@@ -3628,8 +3688,8 @@ const REDUCED = (() => { try { return matchMedia('(prefers-reduced-motion: reduc
 const udpr = () => Math.min(2, window.devicePixelRatio || 1);
 const SVGNS = 'http://www.w3.org/2000/svg';
 const UI = { cat: 'dormir', cardEls: [], moneyShown: null };
-const NEED_NAME = { food: 'Ventre', fun: 'Amusement', energy: 'Énergie', bladder: 'Vessie' };
-const NEED_EASE = { food: 'la faim', fun: "l'ennui", energy: 'la fatigue', bladder: "l'urgence" };
+const NEED_NAME = { food: 'Ventre', fun: 'Amusement', energy: 'Énergie', bladder: 'Vessie', hydration: 'Hydratation', warmth: 'Chaleur', magic: 'Magie' };
+const NEED_EASE = { food: 'la faim', fun: "l'ennui", energy: 'la fatigue', bladder: "l'urgence", hydration: 'la soif', warmth: 'le froid', magic: 'le manque de magie' };
 const FEE_MIN = 3, FEE_MAX = 90;
 
 // ───────── petits outils DOM ─────────
@@ -3946,7 +4006,7 @@ function buildInspector() {
   if (SEL.kind === 'creature') {
     const c = SEL.ref, sp = SP[c.sp];
     INS.act = h('div', { class: 'i-act' });
-    const needs = ['food', 'fun', 'energy', 'bladder'].map(k => { const bar = h('i'); INS[k] = bar; return h('div', { class: 'need' }, h('span', { class: 'nl' }, NEED_NAME[k]), h('span', { class: 'nb' }, bar)); });
+    const needs = needKeys(c).map(k => { const bar = h('i'); INS[k] = bar; return h('div', { class: 'need' }, h('span', { class: 'nl' }, NEED_NAME[k]), h('span', { class: 'nb' }, bar)); });
     INS.mood = h('i'); INS.moodW = h('b', { class: 'mw' }); INS.budget = h('b'); INS.nights = h('span', { class: 'dim' });
     const likes = (arr, ic) => h('span', { class: 'lk-l' }, icEl(ic), arr.map(id => { const w = iconEl(id, 30); w.title = BD[id].short; w.setAttribute('role', 'img'); w.setAttribute('aria-label', (ic === 'heart' ? 'Aime : ' : 'Déteste : ') + BD[id].short); w.removeAttribute('aria-hidden'); return w; }));
     box.append(close, h('div', { class: 'i-head' }, speciesEl(c.sp, 64), h('div', { class: 'i-title' }, h('h3', {}, c.name), h('div', { class: 'i-sub' }, sp.name + (sp.vip ? ' · critique VIP' : '')), INS.act)),
@@ -3986,7 +4046,7 @@ function updateInspector() {
   if (!SEL || !INS) return;
   if (SEL.kind === 'creature') {
     const c = SEL.ref;
-    ['food', 'fun', 'energy', 'bladder'].forEach(k => { const v = clamp(c.needs[k], 0, 100); INS[k].style.width = v + '%'; INS[k].style.background = needColor(v); });
+    needKeys(c).forEach(k => { const v = clamp(c.needs[k], 0, 100); INS[k].style.width = v + '%'; INS[k].style.background = needColor(v); });
     INS.mood.style.width = c.mood + '%'; INS.mood.style.background = needColor(c.mood); INS.moodW.textContent = moodWord(c.mood);
     INS.budget.textContent = fmt(c.budget); INS.nights.textContent = c.lodging ? ` · reste ${Math.max(0, c.nights)} nuit${c.nights > 1 ? 's' : ''}` : '';
     const a = activityOf(c); if (INS._a !== a) { INS._a = a; INS.act.textContent = a; }
@@ -4040,6 +4100,9 @@ const SP_HINT = {
   axolotl: 'Amoureux de l\'eau : construis une piscine à bulles ou une mare de boue.',
   pingouin: 'Sensible au froid : un glacier ou un sauna glacé le fera venir.',
   licorne: 'Rare et snob : une note de 2,5 étoiles et une fontaine ou un observatoire.',
+  fee: 'Magique et snob : une note de 2 étoiles et un observatoire.',
+  salamandre: 'Frileuse : un feu de camp et un peu de réputation.',
+  gobelin: 'Aquatique : une fontaine ou une piscine.',
 };
 
 function svgEl(tag, attrs, ...kids) {
@@ -4098,12 +4161,13 @@ function openMenu() {
   const body = h('div', { class: 'm-grid' }, mbtn('flag', 'Objectifs', () => openQuests()), mbtn('book', 'Créaturopédie', () => openBook()), mbtn('chart', 'Comptabilité', () => openFinance()), mbtn('bag', 'Bazar des étoiles', () => openBazar()),
     mbtn('star', 'Réputation', () => openReputation()), mbtn(h('span', { class: 'qm' }, '?'), 'Comment jouer', () => openHelp()), soundBtn,
     twoStep('Recommencer', 'Sûr ? Tout effacer', () => resetGame(), 'mbtn wide-b'));
+  body.append(h('p', { class: 'dim', style: 'grid-column:1/-1;font-size:11px;margin:4px 0 0' }, 'Musique : “Enchanted Forest Open” by Eric Matyas — www.soundimage.org'));
   showModal({ title: 'Camping Cumulus', kicker: 'Menu', body, actions: [{ label: 'Reprendre', kind: 'primary' }] }, true);
 }
 function helpBody() {
   const li = t => h('li', {}, iconize(t));
   return h('div', { class: 'help' },
-    h('h3', {}, 'Le principe'), h('ul', {}, li('Les montgolfières déposent des créatures. Chacune a besoin d\'un lit, de manger, de s\'amuser et… d\'aller aux toilettes.'),
+    h('h3', {}, 'Le principe'), h('ul', {}, li('Les montgolfières déposent des créatures. Chacune a besoin d\'un lit, de manger, de s\'amuser et… d\'aller aux toilettes. Certaines bestioles ont aussi soif, froid ou manque de magie.'),
       li('Elles paient leur nuit à l\'arrivée 🌰, dépensent dans tes bâtiments et laissent un pourboire si elles sont contentes.'),
       li('Chaque matin, l\'entretien, les salaires et le loyer du nuage sont prélevés. Garde un œil sur la caisse.')),
     h('h3', {}, 'Pour bien démarrer'), h('ul', {}, li('Pose quelques tentes, des toilettes et un barbecue. Ajoute un feu de camp : les créatures adorent s\'y asseoir.'),
@@ -4256,11 +4320,11 @@ function openEvent(ev) {
 //  INTERFACE (3/3) : sons, souris / tactile, clavier
 // ═════════════════════════════════════════════════════════════
 const SFXF = (() => {
-  let ac = null, master = null, musicGain = null, muted = false, lastCoin = 0, lastPop = 0;
-  let musicTimer = null, musicStep = 0, musicPlaying = false;
+  let ac = null, master = null, muted = false, lastCoin = 0, lastPop = 0;
+  let musicAudio = null, musicPlaying = false;
   try { muted = localStorage.getItem('camping-cumulus-mute-v3') === '1'; } catch (e) { }
   function ensure() {
-    if (!ac) { try { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null; ac = new AC(); master = ac.createGain(); master.gain.value = .3; master.connect(ac.destination); musicGain = ac.createGain(); musicGain.gain.value = .18; musicGain.connect(master); } catch (e) { ac = null; return null; } }
+    if (!ac) { try { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null; ac = new AC(); master = ac.createGain(); master.gain.value = .3; master.connect(ac.destination); } catch (e) { ac = null; return null; } }
     if (ac.state === 'suspended') { try { ac.resume(); } catch (e) { } }
     return ac;
   }
@@ -4273,123 +4337,23 @@ const SFXF = (() => {
       o.connect(g); g.connect(dest || master); o.start(t0); o.stop(t0 + dur + .03);
     } catch (e) { }
   }
-  const MUSIC_BPM = 104;
-  const MUSIC_STEP_DUR = 60 / MUSIC_BPM / 4;
-  const MUSIC_CHORDS = [
-    { root: 48, notes: [60, 64, 67, 71] },
-    { root: 45, notes: [57, 60, 64, 67] },
-    { root: 41, notes: [53, 57, 60, 64] },
-    { root: 43, notes: [55, 59, 62, 65] },
-    { root: 40, notes: [52, 55, 59, 62] },
-  ];
-  const MUSIC_PROGRESSION = [0, 1, 2, 3, 0, 4, 2, 3];
-  const MUSIC_MELODY_A = [
-    [76, null, 79, null, 81, null, 79, null, 76, null, 74, null, 72, null, null, null],
-    [72, null, 76, null, 79, null, 76, null, 74, null, 72, null, 69, null, null, null],
-    [77, null, 81, null, 84, null, 81, null, 79, null, 77, null, 76, null, null, null],
-    [74, null, 79, null, 83, null, 79, null, 77, null, 74, null, 71, null, null, null],
-    [76, null, 79, null, 84, null, 81, null, 79, null, 76, null, 72, null, 74, null],
-    [71, null, 74, null, 79, null, 76, null, 74, null, 71, null, 67, null, null, null],
-    [77, null, 81, null, 86, null, 84, null, 81, null, 79, null, 77, null, null, null],
-    [74, null, 79, null, 83, null, 86, null, 83, null, 79, null, 74, null, null, null],
-  ];
-  const MUSIC_MELODY_B = [
-    [72, 76, 79, 76, 81, 79, 76, 74, 72, null, 74, 76, 79, null, 76, null],
-    [69, 72, 76, 72, 79, 76, 72, 71, 69, null, 71, 72, 76, null, 72, null],
-    [77, 81, 84, 81, 86, 84, 81, 79, 77, null, 79, 81, 84, null, 81, null],
-    [74, 79, 83, 79, 86, 83, 79, 77, 74, null, 77, 79, 83, null, 79, null],
-    [76, null, 81, null, 84, null, 81, null, 79, null, 76, null, 72, null, 76, null],
-    [71, null, 76, null, 79, null, 76, null, 74, null, 71, null, 67, null, 71, null],
-    [77, null, 84, null, 81, null, 79, null, 77, null, 76, null, 74, null, 77, null],
-    [74, null, 83, null, 86, null, 83, null, 79, null, 74, null, 71, null, 74, null],
-  ];
-  let nextNoteTime = 0;
-  let musicNoiseBuffer = null;
-  const midiFreq = note => 440 * Math.pow(2, (note - 69) / 12);
-  function musicNote(note, at, dur, type, vol) {
-    const o = ac.createOscillator();
-    const g = ac.createGain();
-    o.type = type;
-    o.frequency.setValueAtTime(midiFreq(note), at);
-    g.gain.setValueAtTime(.0001, at);
-    g.gain.exponentialRampToValueAtTime(vol, at + .025);
-    g.gain.exponentialRampToValueAtTime(.0001, at + dur);
-    o.connect(g);
-    g.connect(musicGain);
-    o.start(at);
-    o.stop(at + dur + .04);
-  }
-  function musicNoise(at, dur, vol, cutoff) {
-    if (!musicNoiseBuffer) {
-      const length = Math.floor(ac.sampleRate * .25);
-      musicNoiseBuffer = ac.createBuffer(1, length, ac.sampleRate);
-      const data = musicNoiseBuffer.getChannelData(0);
-      for (let i = 0; i < length; i++) data[i] = Math.random() * 2 - 1;
-    }
-    const src = ac.createBufferSource();
-    const g = ac.createGain();
-    src.buffer = musicNoiseBuffer;
-    g.gain.setValueAtTime(vol, at);
-    g.gain.exponentialRampToValueAtTime(.0001, at + dur);
-    if (cutoff) {
-      const filter = ac.createBiquadFilter();
-      filter.type = 'highpass';
-      filter.frequency.value = cutoff;
-      src.connect(filter);
-      filter.connect(g);
-    } else src.connect(g);
-    g.connect(musicGain);
-    src.start(at);
-    src.stop(at + dur + .02);
-  }
-  function musicKick(at) {
-    const o = ac.createOscillator();
-    const g = ac.createGain();
-    o.type = 'sine';
-    o.frequency.setValueAtTime(130, at);
-    o.frequency.exponentialRampToValueAtTime(45, at + .12);
-    g.gain.setValueAtTime(.11, at);
-    g.gain.exponentialRampToValueAtTime(.0001, at + .16);
-    o.connect(g);
-    g.connect(musicGain);
-    o.start(at);
-    o.stop(at + .18);
-  }
-  function scheduleMusicStep(step, at) {
-    const bar = Math.floor(step / 16) % 16;
-    const local = step % 16;
-    const chord = MUSIC_CHORDS[MUSIC_PROGRESSION[bar % 8]];
-    const melody = bar < 8 ? MUSIC_MELODY_A[bar] : MUSIC_MELODY_B[bar - 8];
-    if (local === 0) chord.notes.forEach((note, i) => musicNote(note, at, MUSIC_STEP_DUR * 15, 'sine', .018 + i * .002));
-    if (local % 4 === 0) musicNote(chord.root + (local === 8 ? 7 : 0), at, MUSIC_STEP_DUR * 3.2, 'triangle', .07);
-    if (melody[local] !== null) musicNote(melody[local], at, MUSIC_STEP_DUR * 1.65, 'triangle', .075);
-    if (local % 4 === 0) musicNote(chord.notes[2] + 12, at, MUSIC_STEP_DUR * 2.4, 'sine', .022);
-    if (local === 0 || local === 8) musicKick(at);
-    if (local === 4 || local === 12) musicNoise(at, .09, .035, 500);
-    if (local % 2 === 0) musicNoise(at, .035, local % 4 === 0 ? .018 : .012, 6000);
-  }
-  function scheduleMusic() {
-    if (!ac || !musicPlaying || muted) return;
-    if (nextNoteTime < ac.currentTime) nextNoteTime = ac.currentTime + .05;
-    while (nextNoteTime < ac.currentTime + .3) {
-      scheduleMusicStep(musicStep, nextNoteTime);
-      nextNoteTime += MUSIC_STEP_DUR;
-      musicStep = (musicStep + 1) % 256;
-    }
-  }
   function startMusic() {
     if (musicPlaying || muted) return;
-    ensure();
-    if (!ac) return;
-    musicPlaying = true;
-    musicStep = 0;
-    nextNoteTime = ac.currentTime + .08;
-    scheduleMusic();
-    musicTimer = setInterval(scheduleMusic, 100);
+    try {
+      if (!musicAudio) {
+        musicAudio = new Audio('assets/enchanted-forest-open.mp3');
+        musicAudio.loop = true;
+        musicAudio.volume = .22;
+        musicAudio.preload = 'auto';
+      }
+      const play = musicAudio.play();
+      musicPlaying = true;
+      if (play && play.catch) play.catch(() => { musicPlaying = false; });
+    } catch (e) { musicPlaying = false; }
   }
   function stopMusic() {
     musicPlaying = false;
-    if (musicTimer) { clearInterval(musicTimer); musicTimer = null; }
+    if (musicAudio) musicAudio.pause();
   }
   return {
     unlock() { 
