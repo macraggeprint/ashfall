@@ -8,6 +8,14 @@
 - Intégrée directement dans le HTML pour fonctionner lorsque le fichier est ouvert seul.
 - Lecture en boucle au volume principal.
 
+## Ambiance
+
+- **Hiding Place in the Forest** by **Geoff Harvey**
+- Piste fournie avec la demande.
+- Fichier local : `assets/geoffharvey-hiding-place-in-the-forest-111724.mp3`.
+- Intégrée directement dans le HTML.
+- Troisième piste en boucle, à volume très réduit.
+
 ## Accompagnement
 
 - **Enchanted Forest Open** by **Eric Matyas**
