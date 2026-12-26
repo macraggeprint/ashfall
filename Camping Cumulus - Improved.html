@@ -136,6 +136,9 @@ button.chip:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--line)
 .tab canvas { width: 20px; height: 20px; display: block; }
 .tab span { max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .tab[aria-selected="true"] { background: var(--panel2); border-color: var(--line); color: var(--ink); }
+.move-tab { color: var(--info); }
+.move-tab[aria-pressed="true"] { background: var(--info); color: #fff; border-color: var(--line); }
+.move-tab canvas { filter: none; }
 .destroy-tab { color: var(--bad); }
 .destroy-tab[aria-pressed="true"] { background: var(--bad); color: #fff; border-color: var(--line); }
 .destroy-tab canvas { filter: none; }
@@ -160,6 +163,8 @@ button.chip:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--line)
 .card.maxed { opacity: .55; }
 .card .cnt { position: absolute; top: 2px; right: 5px; font: 600 11px var(--f-display); color: var(--muted); }
 .card.featured { border-color: var(--accent); }
+.card.promo { border-color: #2f9e62; }
+.card.promo .new-badge { background: #ff9a9a; }
 .card .new-badge { position: absolute; top: 1px; right: 1px; pointer-events: none; padding: 1px 3px; border: 1px solid var(--line); border-radius: 5px; background: var(--gold); color: #2b1a3d; font: 700 7px/1.2 var(--f-display); }
 
 #placebar { position: absolute; left: 0; right: 0; bottom: calc(100% + 10px); margin-inline: auto; width: min(640px, 100%); display: flex; align-items: center; gap: 10px; padding: 8px 10px; }
@@ -678,6 +683,13 @@ const BD = {
     desc: 'Une chaumière champignon douillette pour les rêves les plus enchantés.', sleep: { beds: 6, comfort: 4 }, appeal: { r: 4, v: 3 }, light: { r: 120, c: '#ffd0f0', a: .45 } },
   garage: { name: "Garage des Montgolfières", short: "Garage", cat: "services", w: 2, h: 2, cost: 360, upkeep: 4, tier: 2.4, zmax: 82,
     desc: "Répare les voiles, gonfle les réservoirs et range les parachutes un peu trop colorés.", serve: { energy: 20, fun: 12 }, dur: 5, price: 7, cap: 2, mode: "enter", light: { r: 80, c: "#a8c8ff", a: .35 } },
+
+  sapin_noel: { name: 'Sapin de Noël Céleste', short: 'Sapin de Noël', cat: 'deco', w: 1, h: 1, cost: 90, upkeep: 1, tier: 0, promo: 'Christmas01', zmax: 92,
+    desc: 'Un sapin illuminé qui apporte de la magie et de la joie à tout le camping.', appeal: { r: 4, v: 3 }, light: { r: 110, c: '#ff6b6b', a: .45 } },
+  chalet_noel: { name: 'Chalet du Père Nuage', short: 'Chalet de Noël', cat: 'dormir', w: 2, h: 2, cost: 520, upkeep: 7, tier: 0, promo: 'Christmas01', zmax: 110,
+    desc: 'Un chalet douillet avec lits en plume de nuage, guirlandes et service de chambre féerique.', sleep: { beds: 4, comfort: 4 }, appeal: { r: 3, v: 2 }, light: { r: 120, c: '#ffd37a', a: .5 } },
+  traineau_noel: { name: 'Traîneau aux Friandises', short: 'Traîneau de Noël', cat: 'manger', w: 2, h: 1, cost: 240, upkeep: 4, tier: 0, promo: 'Christmas01', zmax: 76,
+    desc: 'Des friandises, des biscuits et un peu de chaleur pour réchauffer les visiteurs.', serve: { food: 48, fun: 14, warmth: 18 }, dur: 4.5, price: 10, cap: 3, mode: 'stand', light: { r: 90, c: '#ff8a5c', a: .4 } },
 };
 const BUILDING_REQUIREMENTS = {
   suite_royale: { type: 'suite', level: 3, label: 'Suite Nuage niveau 3' },
@@ -689,6 +701,9 @@ const BUILDING_REQUIREMENTS = {
   bar_nuit: { type: 'resto', level: 2, label: 'Restaurant niveau 2' },
 };
 Object.entries(BUILDING_REQUIREMENTS).forEach(([id, req]) => { BD[id].req = req; });
+const PROMO_CODES = {
+  Christmas01: { name: 'Noël Céleste', buildings: ['sapin_noel', 'chalet_noel', 'traineau_noel'] },
+};
 const BKEYS = Object.keys(BD);
 BKEYS.forEach(k => { BD[k].id = k; });
 
@@ -2270,6 +2285,9 @@ const BUILDING_STYLES = {
   atelier_elixirs: { kind: 'cottage', wall: '#9de8d0', roof: '#5ea8ff', accent: '#a77bff', trim: '#fff6e0', roofStyle: 'flat', awning: true, sign: 'ÉLIXIRS' },
   gite_elfique: { kind: 'cottage', wall: '#f2b777', roof: '#a77bff', accent: '#ffd0f0', trim: '#fff0d8', roofStyle: 'dome', awning: true, sign: 'ELFES' },
   garage: { kind: 'cottage', wall: '#a8c8ff', roof: '#6b5a86', accent: '#ffd23f', trim: '#fff6e0', roofStyle: 'flat', sign: 'GARAGE' },
+  sapin_noel: { kind: 'christmasTree', wall: '#2f9e62', roof: '#1f7a4d', accent: '#ffd23f', trim: '#fff6e0' },
+  chalet_noel: { kind: 'christmasCottage', wall: '#fff0d8', roof: '#c94f4f', accent: '#ffd23f', trim: '#fff6e0', roofStyle: 'gable', awning: true, sign: 'NOËL' },
+  traineau_noel: { kind: 'christmasStand', wall: '#fff0d8', roof: '#c94f4f', accent: '#2f9e62', trim: '#fff6e0', awning: true, sign: 'NOËL' },
   accueil: { kind: 'reception', wall: '#ffd9a0', roof: '#35c4bb', accent: '#e0554f', trim: '#fff6e0', sign: 'ACCUEIL' },
   quai: { kind: 'quay', wall: '#d9a066', roof: '#fff6e0', accent: '#ff6b6b', trim: '#ffd37a' },
 };
@@ -2693,29 +2711,43 @@ function v2Fountain(b, st) {
   if (lit) light(wx, wy - 5, 90, st.roof, .35);
 }
 function v2Statue(b, st) {
-  const cx = b.x + 1, cy = b.y + 1, [bx, by] = P(cx, cy, 18), Y = b.y + 1.82, lit = NIGHT > .3;
-  const gold = st.roof, dark = shade(gold, -.28), lightGold = shade(gold, .28);
+  const cx = b.x + 1, cy = b.y + 1, Y = b.y + 1.82, lit = NIGHT > .3;
+  const gold = st.roof, dark = shade(gold, -.32), lightGold = shade(gold, .32);
   v2Base(b, st.trim);
-  box(b.x + .22, b.y + .22, 1.56, 1.56, 0, 9, '#a8a0b8', 2.5);
-  box(b.x + .16, b.y + .16, 1.68, 1.68, 9, 14, st.wall, 2.5);
-  box(b.x + .3, b.y + .3, 1.4, 1.4, 14, 18, shade(st.wall, .18), 2);
-  poly(fL(b.x + .5, b.x + 1.5, Y, 3, 12), st.trim, 1.5);
-  const [px, py] = P(cx, Y, 7.5); ctx.font = `700 8px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = dark; ctx.fillText('CANARD', px, py);
-  const foot = ox => { const [fx, fy] = P(cx, cy + .12, 18); blob(fx + ox, fy, 10, 3.5, st.accent, 1.4); for (let i = -1; i <= 1; i++) seg(fx + ox + i * 4, fy + 1, fx + ox + i * 5, fy + 5, 1.2, st.accent); };
-  foot(-14); foot(14);
-  poly([[bx + 24, by - 40], [bx + 52, by - 51], [bx + 45, by - 34], [bx + 55, by - 32], [bx + 35, by - 22], [bx + 23, by - 27]], dark, 2.2);
-  ctx.save(); ctx.translate(bx, by - 38); ctx.rotate(-.12);
-  blob(0, 0, 42, 25, lg(-35, -25, 30, 25, [lightGold, gold, dark]), 2.8);
-  blob(7, -2, 25, 15, shade(gold, -.12), 2);
-  for (let i = 0; i < 4; i++) { ctx.beginPath(); ctx.moveTo(-5 + i * 7, -12); ctx.quadraticCurveTo(5 + i * 6, -3, 20 + i * 2, 5); ctx.lineWidth = 1.2; ctx.strokeStyle = dark; ctx.stroke(); }
+  cyl(cx, cy, .92, 0, 8, '#a8a0b8', 2.5, '#e8e0f0');
+  cyl(cx, cy, .74, 8, 14, st.wall, 2.3, '#f0e8f8');
+  cyl(cx, cy, .58, 14, 18, shade(st.wall, .12), 2, st.trim);
+  const [px, py] = P(cx, Y, 8);
+  poly([[px - 25, py - 7], [px + 25, py - 7], [px + 25, py + 5], [px - 25, py + 5]], st.trim, 1.4);
+  ctx.font = `700 8px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = dark; ctx.fillText('CANARD', px, py - 1);
+  const [bx, by] = P(cx, cy, 18);
+  ctx.save(); ctx.translate(bx, by);
+  const foot = ox => {
+    blob(ox, 0, 11, 3.8, st.accent, 1.5);
+    for (let i = -1; i <= 1; i++) seg(ox + i * 4, 1, ox + i * 5, 6, 1.3, st.accent);
+  };
+  foot(-15); foot(15);
+  poly([[25, -39], [52, -51], [46, -35], [57, -32], [36, -20], [23, -26]], dark, 2.3);
+  poly([[29, -39], [45, -45], [39, -34], [48, -32], [34, -26]], lightGold, 1.2);
+  blob(0, -38, 43, 25, lg(-35, -60, 32, -18, [lightGold, gold, dark]), 2.8);
+  blob(8, -41, 27, 16, shade(gold, -.1), 2.1);
+  for (let i = 0; i < 5; i++) {
+    ctx.beginPath(); ctx.moveTo(-7 + i * 7, -51); ctx.quadraticCurveTo(5 + i * 6, -42, 23 + i * 2, -32);
+    ctx.lineWidth = 1.25; ctx.strokeStyle = dark; ctx.stroke();
+  }
+  poly([[-19, -48], [-8, -61], [-5, -79], [-17, -88], [-31, -79], [-34, -61]], gold, 2.4);
+  circ(-27, -84, 20, gold, 2.6);
+  blob(-47, -80, 18, 7, st.accent, 2);
+  poly([[-65, -80], [-43, -87], [-43, -73]], st.accent, 1.8);
+  circ(-32, -90, 5.2, '#fff6e0', 1.4); circ(-33, -90, 2.3, OUT, 0); circ(-34, -92, 1.2, '#fff', 0);
+  seg(-39, -72, -18, -72, 1.5, dark);
+  circ(-43, -76, 2.2, lightGold, 0);
+  for (let i = 0; i < 3; i++) {
+    const a = T * .7 + i * TAU / 3, sx = Math.cos(a) * 48, sy = -48 + Math.sin(a) * 18;
+    star5(sx, sy, 3.2, 1.3, i % 2 ? st.trim : lightGold, .8, a);
+  }
   ctx.restore();
-  poly([[bx - 28, by - 45], [bx - 12, by - 50], [bx - 7, by - 72], [bx - 20, by - 82], [bx - 34, by - 72]], gold, 2.4);
-  circ(bx - 25, by - 79, 20, gold, 2.6);
-  blob(bx - 47, by - 75, 17, 7, st.accent, 2); poly([[bx - 64, by - 75], [bx - 43, by - 82], [bx - 43, by - 68]], st.accent, 1.8);
-  circ(bx - 30, by - 85, 5, '#fff6e0', 1.4); circ(bx - 31, by - 85, 2.2, OUT, 0); circ(bx - 32, by - 87, 1.2, '#fff', 0);
-  seg(bx - 36, by - 67, bx - 17, by - 67, 1.4, dark);
-  star5(px + 29, py, 3, 1.3, st.accent, .8, T * .2);
-  if (lit) light(bx, by - 50, 80, gold, .25);
+  if (lit) light(bx, by - 50, 90, gold, .3);
 }
 function v2Bench(b, st) {
   const x = b.x + .04, y = b.y + .1, w = .92, h = .78, Y = y + .68;
@@ -2733,7 +2765,34 @@ function v2Bench(b, st) {
   const [hx, hy] = P(x + w / 2, y + .28, 29); heart(hx, hy, 3.5, st.trim, .9);
 }
 function v2Bin(b, st) {
-  const cx = b.x + .5, cy = b.y + .5, [sx, sy] = P(cx, cy, 0); v2Base(b, st.trim); cyl(cx, cy, .3, 0, 21, st.wall, 2.4, st.roof); blob(sx, sy - 22, 13, 6, st.roof, 2); [[-6, -30], [6, -30]].forEach(([ex, ey]) => { circ(sx + ex, sy + ey, 5, '#fff', 1.8); circ(sx + ex, sy + ey + 1, 2.2, OUT, 0); }); poly([[sx - 10, sy - 37], [sx - 1, sy - 34], [sx - 10, sy - 33]], st.wall, 0); circ(sx + 13, sy - 20, 5, st.accent, 1.4);
+  const cx = b.x + .5, cy = b.y + .5, [sx, sy] = P(cx, cy, 0), flash = b.flash || 0;
+  const ch = flash > 0 ? Math.abs(Math.sin(T * 14)) : .15 + .1 * Math.sin(T * 2 + b.id);
+  const [rx, ry] = P(cx, cy, 24), lit = NIGHT > .3;
+  v2Base(b, st.trim);
+  [-11, 11].forEach(ox => blob(sx + ox, sy + 2, 5, 2.4, st.roof, 1.4));
+  cyl(cx, cy, .34, 0, 24, st.wall, 2.6, st.roof);
+  for (let i = -2; i <= 2; i++) {
+    const a = P(cx + i * .11, cy + .29, 3), c = P(cx + i * .11, cy + .29, 21);
+    seg(a[0], a[1], c[0], c[1], 1, 'rgba(43,26,61,.25)');
+  }
+  blob(rx, ry, 15, 7, st.roof, 2.2);
+  blob(rx, ry - 1, 11, 4, '#2a1b38', 1.4);
+  for (let i = -2; i <= 2; i++) poly([[rx + i * 4 - 2, ry - 3], [rx + i * 4 + 2, ry - 3], [rx + i * 4, ry + 1]], '#fff', .8);
+  seg(rx - 14, ry - 8, rx - 22, ry - 16, 2.2, OUT); seg(rx - 14, ry - 8, rx - 22, ry - 16, 1.2, st.wall);
+  seg(rx + 14, ry - 8, rx + 22, ry - 16, 2.2, OUT); seg(rx + 14, ry - 8, rx + 22, ry - 16, 1.2, st.wall);
+  [-6, 6].forEach((ex, i) => {
+    const ey = ry - 18, look = Math.sin(T * .7 + b.id) * 1.3;
+    circ(rx + ex, ey, 5.8, '#fff', 2); circ(rx + ex + look, ey + 1, 2.5, OUT, 0); circ(rx + ex - 1 + look, ey - 1, 1, '#fff', 0);
+    seg(rx + ex - 5, ey - 8 - i, rx + ex + 5, ey - 9 + i, 1.3, OUT);
+  });
+  ctx.save(); ctx.translate(rx + 13, ry - 4); ctx.rotate(-.65 - ch * .45);
+  poly([[0, 0], [-15, -5], [-15, 3], [0, 5]], st.wall, 2); seg(-12, -2, -3, -2, 1.2, st.trim); ctx.restore();
+  if (flash > .2) blob(rx + 2, ry + 5, 5, 2.5, st.accent, 1);
+  poly([[sx - 7, sy - 9], [sx + 7, sy - 9], [sx, sy - 20]], st.trim, 1.1);
+  poly([[sx - 3, sy - 11], [sx + 3, sy - 11], [sx, sy - 16]], st.wall, .7);
+  seg(sx - 8, sy - 10, sx - 12, sy - 15, 1.4, st.trim); poly([[sx - 13, sy - 15], [sx - 8, sy - 16], [sx - 10, sy - 11]], st.trim, .8);
+  if (flash > .4) curlyText('BRRP', rx, ry - 34 - (1 - flash) * 10, 8, '#fff', 3);
+  if (lit) light(rx, ry - 12, 42, st.accent, .18);
 }
 function v2Lamp(b, st) {
   const cx = b.x + .5, cy = b.y + .5, [sx, sy] = P(cx, cy, 0), lit = NIGHT > .3;
@@ -2980,7 +3039,64 @@ function v2MedicinalGarden(b, st) {
   if (lit) light(tx, ty - 25, 90, '#9de8d0', .38);
 }
 
-const V2_RENDERERS = { toilet: v2Toilet,  treehouse: v2Treehouse, royal: v2RoyalSuite, carnivore: v2CarnivoreSerre, icecream: v2IceCreamTruck, recharge: v2RechargeStation, medicinal: v2MedicinalGarden, cottage: v2Cottage, stand: v2Stand, tent: v2Tent, grill: v2Grill, pool: v2Pool, fire: v2Fire, trampoline: v2Trampoline, carousel: v2Carousel, slide: v2Slide, climbing: v2Climbing, karaoke: v2Karaoke, tree: v2Tree, treecabin: v2TreeCabin, flowers: v2Flowers, garden: v2Garden, fountain: v2Fountain, statue: v2Statue, bench: v2Bench, bin: v2Bin, lamp: v2Lamp, yurt: v2Yurt, greenhouse: v2Greenhouse, observatory: v2Observatory, foodtruck: v2FoodTruck, reception: v2Reception, quay: v2Quay };
+function v2ChristmasTree(b, st) {
+  const cx = b.x + .5, cy = b.y + .5, [tx, ty] = P(cx, cy, 0), lit = NIGHT > .3;
+  v2Base(b, st.trim);
+  cyl(cx, cy, .24, 0, 10, '#a8693a', 2.2, '#ffd23f');
+  for (let i = 0; i < 3; i++) {
+    const yy = ty - 12 - i * 19, ww = 27 - i * 6, hh = 31;
+    poly([[tx, yy - hh], [tx - ww, yy + 3], [tx + ww, yy + 3]], i === 1 ? shade(st.roof, .12) : st.roof, 2.2);
+    poly([[tx - ww + 4, yy + 1], [tx, yy - hh + 5], [tx + ww - 4, yy + 1], [tx + ww - 8, yy + 4], [tx, yy - hh + 10], [tx - ww + 8, yy + 4]], '#fff6e0', .8);
+  }
+  star5(tx, ty - 82, 7, 3, st.accent, 1.4, T * .2);
+  for (let i = 0; i < 9; i++) {
+    const a = i * 2.4, yy = ty - 20 - (i % 4) * 14, xx = tx + Math.sin(a) * (20 - (i % 3) * 4);
+    circ(xx, yy, 2.8, ['#ff6b6b', '#ffd23f', '#7fe0d0'][i % 3], 1);
+  }
+  for (let i = 0; i < 4; i++) {
+    seg(tx - 20 + i * 10, ty - 22 - i * 12, tx - 10 + i * 10, ty - 28 - i * 12, 1.2, st.trim);
+  }
+  if (lit) light(tx, ty - 45, 110, st.accent, .45);
+}
+function v2ChristmasCottage(b, st) {
+  v2Cottage(b, st);
+  const d = b.def || {}, x = b.x + .12, y = b.y + .12, w = (b.w || 2) - .24, h = (b.h || 2) - .24;
+  const body = Math.min(46, (d.zmax || 110) * .43), Y = y + h, lit = NIGHT > .3;
+  const [dx, dy] = P(x + w * .18 + .21, Y, body * .32);
+  circ(dx, dy, 8, '#2f9e62', 2); circ(dx, dy, 4, st.wall, 1);
+  poly([[dx - 5, dy + 5], [dx, dy + 1], [dx + 5, dy + 5], [dx, dy + 8]], st.accent, 1);
+  const a = P(x + .1, Y, body * .75), c = P(x + w - .1, Y, body * .75);
+  seg(a[0], a[1], c[0], c[1], 1.4, st.accent);
+  for (let i = 0; i < 6; i++) {
+    const p = P(x + .14 + i * (w - .28) / 5, Y, body * .75), col = ['#ff6b6b', '#ffd23f', '#7fe0d0'][i % 3];
+    circ(p[0], p[1] + 3, 2.6, lit ? col : st.trim, 1);
+    if (lit) light(p[0], p[1] + 3, 24, col, .22);
+  }
+  const r1 = P(x - .02, y + h + .02, body + 2), r2 = P(x + w + .02, y + h + .02, body + 2);
+  seg(r1[0], r1[1], r2[0], r2[1], 3, '#fff');
+  const [sx, sy] = P(x + w / 2, y + h / 2, body + 42); star5(sx, sy, 6, 2.5, st.accent, 1.2, T * .2);
+}
+function v2ChristmasStand(b, st) {
+  const x = b.x + .08, y = b.y + .1, w = (b.w || 2) - .16, h = (b.h || 1) - .16, Y = y + h, lit = NIGHT > .3;
+  v2Base(b, st.trim);
+  const r1 = P(x + .1, Y + .12, 2), r2 = P(x + w - .1, Y + .12, 2);
+  seg(r1[0], r1[1], r2[0], r2[1], 4, OUT); seg(r1[0], r1[1], r2[0], r2[1], 2, st.accent);
+  box(x + .12, y + .28, w - .24, h * .5, 5, 25, st.roof, 2.5);
+  box(x + .18, y + .12, w * .52, h * .42, 25, 48, st.wall, 2.4);
+  box(x + .12, y + h * .55, w - .24, h * .25, 20, 28, st.trim, 2);
+  v2Awning(b, st, 42);
+  for (let i = 0; i < 3; i++) {
+    const gx = x + .35 + i * .42, col = ['#ff6b6b', '#2f9e62', '#ffd23f'][i];
+    box(gx, y + h * .58, .22, .18, 28, 36, col, 1.2);
+    const a = P(gx + .11, y + h * .58, 36), c = P(gx + .11, y + h * .58 + .18, 28);
+    seg(a[0], a[1], c[0], c[1], 1.2, st.trim);
+  }
+  v2Sign('NOËL', x + w / 2, y + h / 2, 58, st.trim, st.accent, 8);
+  const [sx, sy] = P(x + w * .72, y + .2, 62); star5(sx, sy, 6, 2.5, st.accent, 1.2, T * .2);
+  if (lit) light(sx, sy, 70, st.accent, .35);
+}
+
+const V2_RENDERERS = { toilet: v2Toilet,  treehouse: v2Treehouse, royal: v2RoyalSuite, carnivore: v2CarnivoreSerre, icecream: v2IceCreamTruck, recharge: v2RechargeStation, medicinal: v2MedicinalGarden, cottage: v2Cottage, stand: v2Stand, tent: v2Tent, grill: v2Grill, pool: v2Pool, fire: v2Fire, trampoline: v2Trampoline, carousel: v2Carousel, slide: v2Slide, climbing: v2Climbing, karaoke: v2Karaoke, tree: v2Tree, treecabin: v2TreeCabin, flowers: v2Flowers, garden: v2Garden, fountain: v2Fountain, statue: v2Statue, bench: v2Bench, bin: v2Bin, lamp: v2Lamp, yurt: v2Yurt, greenhouse: v2Greenhouse, observatory: v2Observatory, foodtruck: v2FoodTruck, reception: v2Reception, quay: v2Quay, christmasTree: v2ChristmasTree, christmasCottage: v2ChristmasCottage, christmasStand: v2ChristmasStand };
 function drawBuildingV2(b, id) {
   const def = b.def || BD[id] || FIXED[id] || BD.arbre, st = BUILDING_STYLES[id] || V2_DEFAULT_STYLE, view = Object.assign({}, b, { type: id, def });
   v2Shadow(view); const renderer = V2_RENDERERS[st.kind] || v2Cottage; renderer(view, st); v2DetailPass(view, st); v2Level(view, st);
@@ -3644,7 +3760,12 @@ function requirementText(id) {
   const req = BD[id] && BD[id].req;
   return req ? req.label : '';
 }
-const isUnlocked = id => requirementMet(id) && (!!S.unlocked[id] || rating() >= BD[id].tier);
+const isUnlocked = id => {
+  const d = BD[id];
+  if (!d) return false;
+  if (d.promo) return !!S.unlocked[id];
+  return requirementMet(id) && (!!S.unlocked[id] || rating() >= d.tier);
+};
 function sfx(n) { if (typeof SFXF !== 'undefined' && SFXF[n]) SFXF[n](); }
 
 function newState() {
@@ -3654,7 +3775,7 @@ function newState() {
     buildings: [], creatures: [], staff: [], litter: [], balloon: null, nextId: 1,
     grid: new Int16Array(MAXN * MAXN), wear: new Float32Array(MAXN * MAXN),
     stats: { checkins: 0, checkouts: 0, meals: 0, earned: 0, maxGuests: 0, tips: 0, built: 0, customized: 0, reception: 0, trades: 0, incidents: 0, care: 0, accessibility: 0 },
-    quests: {}, discovered: {}, up: {}, unlocked: {},
+    quests: {}, discovered: {}, up: {}, unlocked: {}, codes: {},
     reception: Object.assign({}, DEFAULT_RECEPTION), settings: Object.assign({}, DEFAULT_SETTINGS), tradeCrystals: 1, tradeCrystalProgress: 0, tradeDay: 1, tradesToday: 0,
     fin: { cur: { in: {}, out: {} }, hist: [] },
     buff: { mood: 0, until: 0 }, arrT: 6, eventT: 0, lastEvent: '', strike: 0, advT: 20, qT: 0, moodAvg: 70, satHist: [], noroomT: 0,
@@ -3705,13 +3826,14 @@ function eff(b) {
   const d = b.def, l = b.lvl - 1;
   return { price: (d.price || 0) * (1 + .25 * l) * (1 + .15 * (S.up.pockets || 0)), mult: 1 + .18 * l, cap: (d.cap || 1) + (b.lvl >= 3 ? 1 : 0), comfort: d.sleep ? d.sleep.comfort + (b.lvl >= 2 ? 1 : 0) : 0, beds: d.sleep ? d.sleep.beds + (b.lvl - 1) * 2 : 0, appeal: d.appeal ? { r: d.appeal.r + l * .4, v: d.appeal.v + l * .3 } : null, bin: d.bin ? d.bin + l * .5 : 0 };
 }
-function canPlace(type, x, y, h) {
+function canPlace(type, x, y, h, ignoreId) {
   const d = BD[type], height = h || d.h;
   for (let i = 0; i < d.w; i++) for (let j = 0; j < height; j++) {
     const tx = x + i, ty = y + j;
     if (!inIsland(tx, ty)) return 'Hors du nuage !';
     if (isPad(tx, ty)) return "Zone d'atterrissage des montgolfières";
-    if (S.grid[gi(tx, ty)]) return 'Déjà occupé';
+    const occupied = S.grid[gi(tx, ty)];
+    if (occupied && occupied !== ignoreId) return 'Déjà occupé';
   }
   return true;
 }
@@ -3725,6 +3847,23 @@ function placeBuilding(type, x, y) {
   const [px, py] = P(bcx(b), bcy(b), 0); FX.puff(px, py, 9); sfx('build');
   nudgeCreatures(b); invalidatePaths();
   return b;
+}
+function moveBuilding(b, x, y) {
+  if (!b || b.def.fixed) { toast('Ce bâtiment fait partie du décor fixe.', 'bad'); sfx('bad'); return false; }
+  const ok = canPlace(b.type, x, y, b.h, b.id);
+  if (ok !== true) { toast(ok, 'bad'); sfx('bad'); return false; }
+  if (b.x === x && b.y === y) return true;
+  markGrid(b, 0);
+  b.users.slice().forEach(c => releaseUse(c, true));
+  b.queue.slice().forEach(c => { c.st = 'idle'; c.stT = .5; c.useB = null; });
+  b.guests.slice().forEach(c => {
+    if (c.sleepAt === b || c.sleepCounted || c.st === 'sleep' || c.st === 'sleepIn' || c.st === 'sleepOut' || c.act === 'nap') cancelSleep(c, b);
+  });
+  b.x = x; b.y = y; markGrid(b, b.id);
+  nudgeCreatures(b); invalidatePaths(); b.born = S.anim;
+  const [px, py] = P(bcx(b), bcy(b), 0); FX.puff(px, py, 8); sfx('pop');
+  toast(`${b.def.short || b.def.name} déplacé.`, 'good');
+  return true;
 }
 function nudgeCreatures(b) {
   S.creatures.concat(S.staff).forEach(c => {
@@ -4481,7 +4620,7 @@ function checkQuests() {
 // ───────── sauvegarde ─────────
 const SAVE_KEY = 'camping-cumulus-v3';
 function serialize() {
-  return { v: 1, money: S.money, stars: S.stars, rep: S.rep, day: S.day, tod: S.tod, fee: S.fee, N: S.N, speed: S.speed, up: S.up, unlocked: S.unlocked, discovered: S.discovered, quests: S.quests, stats: S.stats,
+  return { v: 1, money: S.money, stars: S.stars, rep: S.rep, day: S.day, tod: S.tod, fee: S.fee, N: S.N, speed: S.speed, up: S.up, unlocked: S.unlocked, codes: S.codes, discovered: S.discovered, quests: S.quests, stats: S.stats,
     settings: S.settings, reception: S.reception, tradeCrystals: S.tradeCrystals, tradeCrystalProgress: S.tradeCrystalProgress, tradeDay: S.tradeDay, tradesToday: S.tradesToday,
     hist: S.fin.hist, buildings: S.buildings.filter(b => !b.def.fixed).map(b => [b.type, b.x, b.y, b.lvl, b.var]), staff: S.staff.map(s => ({ kind: s.sp, name: s.name, custom: s.custom })), strike: S.strike, satHist: S.satHist };
 }
@@ -4509,7 +4648,7 @@ function startFrom(d) {
   S = newState(); initWorld();
   ['money', 'stars', 'rep', 'day', 'tod', 'fee', 'N', 'speed', 'strike'].forEach(k => { if (typeof d[k] === 'number' && isFinite(d[k])) S[k] = d[k]; });
   S.N = clamp(Math.round(S.N), START_N, MAXN); S.speed = clamp(Math.round(S.speed) || 1, 1, 3);
-  S.up = d.up || {}; S.unlocked = d.unlocked || {}; S.discovered = d.discovered || {}; S.quests = d.quests || {}; Object.assign(S.stats, d.stats || {}); S.fin.hist = d.hist || []; S.satHist = d.satHist || [];
+  S.up = d.up || {}; S.unlocked = d.unlocked || {}; S.codes = d.codes || {}; S.discovered = d.discovered || {}; S.quests = d.quests || {}; Object.assign(S.stats, d.stats || {}); S.fin.hist = d.hist || []; S.satHist = d.satHist || [];
   S.settings = Object.assign({}, DEFAULT_SETTINGS, d.settings || {}); S.reception = normalizeReception(d.reception);
   const legacyCrystals = d.inventory && typeof d.inventory === 'object' ? Object.values(d.inventory).reduce((n, v) => n + (Number(v) || 0), 0) : 0;
   S.tradeCrystals = typeof d.tradeCrystals === 'number' && isFinite(d.tradeCrystals) ? Math.max(0, Math.round(d.tradeCrystals)) : Math.max(1, legacyCrystals);
@@ -4542,7 +4681,24 @@ function buyExpansion(i) {
   if (S.money < e.cost || S.stars < e.stars) { toast('Il manque des noisettes ou des étoiles filantes.', 'bad'); sfx('bad'); return; }
   spend(e.cost, 'construction'); S.stars -= e.stars; S.N = e.n; sfx('star'); celebrate(); toast(`Le nuage s'agrandit ! L'île fait maintenant ${e.n}×${e.n}.`, 'good');
 }
+function redeemCode(raw) {
+  const normalized = String(raw || '').trim().toLowerCase();
+  const entry = Object.entries(PROMO_CODES).find(([code]) => code.toLowerCase() === normalized);
+  if (!entry) { toast('Code incorrect. Essaie Christmas01 pour débloquer Noël.', 'bad'); sfx('bad'); return false; }
+  const [code, promo] = entry;
+  if (!S.codes) S.codes = {};
+  const already = !!S.codes[code];
+  S.codes[code] = true;
+  promo.buildings.forEach(id => { if (BD[id]) S.unlocked[id] = true; });
+  saveLocal();
+  if (UI.cards) buildCards();
+  refreshHUD(true);
+  if (already) toast('Ce code est déjà activé.', 'info');
+  else { toast(`Code ${code} activé : ${promo.buildings.map(id => BD[id].short).join(', ')} débloqués !`, 'good'); sfx('star'); celebrate(); }
+  return true;
+}
 function unlockWithStars(id) {
+  if (BD[id].promo) { toast(`Ce bâtiment se débloque avec le code ${BD[id].promo}.`, 'info'); sfx('bad'); return false; }
   if (!requirementMet(id)) { toast(`Il faut d’abord : ${requirementText(id)}.`, 'bad'); sfx('bad'); return false; }
   const c = Math.max(2, Math.ceil(BD[id].tier * 1.2)); if (S.stars < c) { toast(`Il faut ${c} étoiles filantes, ou une note de ${BD[id].tier} étoiles.`, 'bad'); sfx('bad'); return false; }
   S.stars -= c; S.unlocked[id] = true; sfx('star'); toast(`${BD[id].name} débloqué !`, 'good'); return true;
@@ -5035,15 +5191,19 @@ function drawParts() {
 
 // ───────── fantôme de construction ─────────
 function drawGhost() {
-  if (!TOOL || !GHOSTPOS) return; const d = BD[TOOL.id], { x, y } = GHOSTPOS, ok = canPlace(TOOL.id, x, y) === true && S.money >= costOf(TOOL.id);
-  for (let i = 0; i < d.w; i++) for (let j = 0; j < d.h; j++) { poly(diamond(x + i, y + j, 1, 1, 0), ok ? 'rgba(80,230,120,.42)' : 'rgba(255,70,90,.45)', 2, ok ? '#fff' : '#ffd0d6'); }
+  if (!TOOL || !GHOSTPOS) return;
+  const moving = TOOL.kind === 'move', b = moving ? TOOL.ref : null;
+  if (moving && !b) return;
+  const id = moving ? b.type : TOOL.id, d = b ? b.def : BD[id], w = b ? b.w : d.w, h = b ? b.h : d.h, z = d.zmax || 40, { x, y } = GHOSTPOS;
+  const ok = moving ? canPlace(id, x, y, h, b.id) === true : canPlace(id, x, y) === true && S.money >= costOf(id);
+  for (let i = 0; i < w; i++) for (let j = 0; j < h; j++) { poly(diamond(x + i, y + j, 1, 1, 0), ok ? 'rgba(80,230,120,.42)' : 'rgba(255,70,90,.45)', 2, ok ? '#fff' : '#ffd0d6'); }
   const r = (d.appeal && d.appeal.r) || d.bin || (d.light && 3.2) || 0;
-  if (r) { const [cx, cy] = P(x + d.w / 2, y + d.h / 2, 0); ctx.beginPath(); ctx.ellipse(cx, cy, r * HW * 1.414, r * HH * 1.414, 0, 0, TAU); ctx.setLineDash([6, 6]); ctx.lineDashOffset = -T * 12; ctx.lineWidth = 2; ctx.strokeStyle = 'rgba(255,255,255,.85)'; ctx.stroke(); ctx.setLineDash([]); ctx.fillStyle = 'rgba(255,255,255,.08)'; ctx.fill(); }
-  const W = (d.w + d.h) * HW + 90, H = (d.w + d.h) * HH + d.zmax + 90, left = P(x, y + d.h, 0)[0] - 45, top = P(x, y, d.zmax)[1] - 45, sc = view.dpr * Math.min(view.zoom, 1.5);
+  if (r) { const [cx, cy] = P(x + w / 2, y + h / 2, 0); ctx.beginPath(); ctx.ellipse(cx, cy, r * HW * 1.414, r * HH * 1.414, 0, 0, TAU); ctx.setLineDash([6, 6]); ctx.lineDashOffset = -T * 12; ctx.lineWidth = 2; ctx.strokeStyle = 'rgba(255,255,255,.85)'; ctx.stroke(); ctx.setLineDash([]); ctx.fillStyle = 'rgba(255,255,255,.08)'; ctx.fill(); }
+  const W = (w + h) * HW + 90, H = (w + h) * HH + z + 90, left = P(x, y + h, 0)[0] - 45, top = P(x, y, z)[1] - 45, sc = view.dpr * Math.min(view.zoom, 1.5);
   ghostC.width = Math.ceil(W * sc); ghostC.height = Math.ceil(H * sc);
-  const keep = ctx; withCtx(ghostX, () => { ghostX.setTransform(sc, 0, 0, sc, -left * sc, -top * sc); const b = pseudoB(TOOL.id); b.x = x; b.y = y; b.id = 7;
+  const keep = ctx; withCtx(ghostX, () => { ghostX.setTransform(sc, 0, 0, sc, -left * sc, -top * sc); const ghost = pseudoB(id); ghost.x = x; ghost.y = y; ghost.w = w; ghost.h = h; ghost.lvl = b ? b.lvl : 1; ghost.var = b ? b.var : 0; ghost.id = b ? b.id : 7;
     const previousDetail = buildingDetail; buildingDetail = true;
-    try { ART[TOOL.id](b); drawBuildingRealism(b); } finally { buildingDetail = previousDetail; } });
+    try { ART[id](ghost); drawBuildingRealism(ghost); } finally { buildingDetail = previousDetail; } });
   ctx = keep; ctx.globalAlpha = ok ? .8 : .55; ctx.drawImage(ghostC, left, top, W, H); ctx.globalAlpha = 1;
 }
 
@@ -5173,7 +5333,7 @@ function drawWorld() {
   else if (HOVER && !TOOL && !modalOpen && inIsland(HOVER.x, HOVER.y)) { poly(diamond(HOVER.x, HOVER.y, 1, 1, 0), 'rgba(255,255,255,.18)', 0); }
   S.litter.forEach(drawLitter);
   const list = [];
-  S.buildings.forEach(b => { if (b.type !== 'quai') list.push({ d: bcx(b) + bcy(b) - .02, f: () => drawBuildingEntity(b) }); });
+  S.buildings.forEach(b => { if (b.type !== 'quai' && !(TOOL && TOOL.kind === 'move' && TOOL.ref === b)) list.push({ d: bcx(b) + bcy(b) - .02, f: () => drawBuildingEntity(b) }); });
   S.creatures.forEach(cr => { if (cr.vis && !cr.dead && cr.act !== 'ride') list.push({ d: cr.x + cr.y + (cr.id % 7) * .001 + .02, f: () => drawCreatureEntity(cr) }); });
   S.staff.forEach(cr => list.push({ d: cr.x + cr.y + .02, f: () => drawCreatureEntity(cr) }));
   if (S.balloon) list.push({ d: 3.7, f: () => drawBalloon(S.balloon) });
@@ -5384,6 +5544,12 @@ function buildDock() {
 
   UI.tabEls = CATS.map(c => h('button', { class: 'tab', type: 'button', role: 'tab', 'aria-selected': c.id === UI.cat ? 'true' : 'false', 'data-cat': c.id, onclick: () => setCat(c.id) }, iconEl(c.icon, 30), h('span', {}, c.name)));
   UI.tabs = h('div', { id: 'tabs', role: 'tablist', 'aria-label': 'Catégories' }, UI.tabEls);
+  UI.moveBtn = h('button', { class: 'tab move-tab', type: 'button', 'aria-pressed': 'false', title: 'Mode déplacer : choisis un bâtiment puis sa nouvelle case', onclick: () => setTool(TOOL && TOOL.kind === 'move' ? null : 'move') },
+    h('canvas', { width: 20, height: 20 }), h('span', {}, 'Déplacer'));
+  const moveCv = UI.moveBtn.querySelector('canvas'), mctx = moveCv.getContext('2d');
+  mctx.strokeStyle = '#5577cc'; mctx.lineWidth = 3; mctx.lineCap = 'round'; mctx.lineJoin = 'round';
+  mctx.beginPath(); mctx.moveTo(3, 10); mctx.lineTo(17, 10); mctx.moveTo(7, 6); mctx.lineTo(3, 10); mctx.lineTo(7, 14); mctx.moveTo(13, 6); mctx.lineTo(17, 10); mctx.lineTo(13, 14); mctx.stroke();
+  UI.tabs.appendChild(UI.moveBtn);
   // Bouton mode détruire
   UI.destroyBtn = h('button', { class: 'tab destroy-tab', type: 'button', 'aria-pressed': 'false', title: 'Mode détruire : clique sur un bâtiment ou décor pour le supprimer', onclick: () => setTool(TOOL && TOOL.kind === 'destroy' ? null : 'destroy') },
     h('canvas', { width: 20, height: 20 }), h('span', {}, 'Détruire'));
@@ -5428,9 +5594,9 @@ function buildCards() {
       UI.cardEls.push({ staff: k, el, cost, badge }); UI.cards.appendChild(el);
     });
   } else {
-    BKEYS.filter(k => BD[k].cat === UI.cat).sort((a, b) => Number(isFeaturedBuilding(b)) - Number(isFeaturedBuilding(a))).forEach(k => {
-      const d = BD[k], featured = isFeaturedBuilding(k), cost = h('b', {}, costOf(k)), tier = h('span', { class: 'lk' }, icEl('lock'), h('b', {}, fmtR(d.tier).replace(',0', '')), icEl('star', 'inl'));
-      const el = h('button', { class: 'card' + (featured ? ' featured' : ''), type: 'button', role: 'listitem', 'aria-pressed': 'false', 'data-id': k, title: `${d.name} : ${d.desc}${d.req ? ` Prérequis : ${d.req.label}.` : ''}`, onclick: () => onCardClick(k) }, iconEl(k, 28), h('span', { class: 'nm' }, d.short || d.name), h('span', { class: 'pr' }, icEl('nut'), cost), featured ? h('span', { class: 'new-badge' }, 'NEW') : null, tier);
+    BKEYS.filter(k => BD[k].cat === UI.cat).sort((a, b) => Number(isFeaturedBuilding(b) || !!BD[b].promo) - Number(isFeaturedBuilding(a) || !!BD[a].promo)).forEach(k => {
+      const d = BD[k], featured = isFeaturedBuilding(k), promo = !!d.promo, cost = h('b', {}, costOf(k)), tier = h('span', { class: 'lk' }, icEl('lock'), h('b', {}, d.promo || fmtR(d.tier).replace(',0', '')), d.promo ? null : icEl('star', 'inl'));
+      const el = h('button', { class: 'card' + (featured ? ' featured' : '') + (promo ? ' promo' : ''), type: 'button', role: 'listitem', 'aria-pressed': 'false', 'data-id': k, title: `${d.name} : ${d.desc}${d.req ? ` Prérequis : ${d.req.label}.` : ''}${promo ? ` Code : ${d.promo}.` : ''}`, onclick: () => onCardClick(k) }, iconEl(k, 28), h('span', { class: 'nm' }, d.short || d.name), h('span', { class: 'pr' }, icEl('nut'), cost), (featured || promo) ? h('span', { class: 'new-badge' }, promo ? 'NOËL' : 'NEW') : null, tier);
       UI.cardEls.push({ id: k, el, cost }); UI.cards.appendChild(el);
     });
   }
@@ -5447,7 +5613,7 @@ function updateDock(force) {
       if (!force && ce._st === st) return; ce._st = st;
       ce.el.classList.toggle('poor', poor && !max); ce.el.classList.toggle('maxed', max); ce.badge.textContent = `${n}/${d.max}`;
     } else {
-      const id = ce.id, locked = !isUnlocked(id), c = costOf(id), poor = !locked && S.money < c, act = !!(TOOL && TOOL.id === id), st = [locked, poor, act, c].join();
+      const id = ce.id, locked = !isUnlocked(id), c = costOf(id), poor = !locked && S.money < c, act = !!(TOOL && TOOL.kind === 'build' && TOOL.id === id), st = [locked, poor, act, c].join();
       if (!force && ce._st === st) return; ce._st = st;
       ce.el.classList.toggle('locked', locked); ce.el.classList.toggle('poor', poor); ce.el.setAttribute('aria-pressed', act ? 'true' : 'false'); ce.cost.textContent = c;
     }
@@ -5455,7 +5621,11 @@ function updateDock(force) {
 }
 
 // ───────── outil de construction ─────────
-const originFor = (id, fx, fy) => ({ x: Math.round(fx - BD[id].w / 2), y: Math.round(fy - BD[id].h / 2) });
+const originFor = (id, fx, fy, b) => {
+  const d = b || BD[id], w = b ? b.w : d.w, h = b ? b.h : d.h;
+  return { x: Math.round(fx - w / 2), y: Math.round(fy - h / 2) };
+};
+const toolOrigin = (fx, fy) => TOOL && TOOL.kind === 'move' && TOOL.ref ? originFor(TOOL.id, fx, fy, TOOL.ref) : originFor(TOOL.id, fx, fy);
 function suggestSpot(id) {
   const d = BD[id]; let best = null, bs = 1e9;
   for (let x = 0; x <= S.N - d.w; x++) for (let y = 0; y <= S.N - d.h; y++) {
@@ -5463,29 +5633,65 @@ function suggestSpot(id) {
   }
   return best;
 }
-function setTool(id) {
-  if (!id || (TOOL && (TOOL.id === id || TOOL.kind === id))) { TOOL = null; GHOSTPOS = null; }
-  else if (id === 'destroy') { TOOL = { kind: 'destroy' }; SEL = null; GHOSTPOS = null; refreshInspector(); }
-  else { TOOL = { kind: 'build', id }; SEL = null; GHOSTPOS = suggestSpot(id); refreshInspector(); }
-  updatePlacebar(); updateDock(true); syncModes();
-  // Mettre à jour l'apparence du bouton destroy
+function updateModeButtons() {
   if (UI.destroyBtn) UI.destroyBtn.setAttribute('aria-pressed', TOOL && TOOL.kind === 'destroy' ? 'true' : 'false');
+  if (UI.moveBtn) UI.moveBtn.setAttribute('aria-pressed', TOOL && TOOL.kind === 'move' ? 'true' : 'false');
 }
-function syncModes() { const a = $('app'); a.classList.toggle('mode-tool', !!TOOL && TOOL.kind !== 'destroy'); a.classList.toggle('mode-destroy', !!TOOL && TOOL.kind === 'destroy'); a.classList.toggle('mode-insp', !!SEL && !!UI.ins && !UI.ins.hidden); }
+function startMove(b) {
+  if (!b || b.def.fixed) { toast('Ce bâtiment ne peut pas être déplacé.', 'bad'); sfx('bad'); return; }
+  TOOL = { kind: 'move', id: b.type, ref: b }; GHOSTPOS = { x: b.x, y: b.y }; SEL = null;
+  sfx('click'); refreshInspector(); updatePlacebar(); updateDock(true); syncModes(); updateModeButtons();
+  toast('Choisis la nouvelle case, puis confirme le déplacement.', 'info');
+}
+function setTool(id) {
+  const same = TOOL && (TOOL.kind === id || (TOOL.kind === 'build' && TOOL.id === id));
+  if (!id || same) { TOOL = null; GHOSTPOS = null; }
+  else if (id === 'destroy') { TOOL = { kind: 'destroy' }; SEL = null; GHOSTPOS = null; refreshInspector(); }
+  else if (id === 'move') { TOOL = { kind: 'move', id: null, ref: null }; SEL = null; GHOSTPOS = null; toast('Touche un bâtiment à déplacer.', 'info'); refreshInspector(); }
+  else { TOOL = { kind: 'build', id }; SEL = null; GHOSTPOS = suggestSpot(id); refreshInspector(); }
+  updatePlacebar(); updateDock(true); syncModes(); updateModeButtons();
+}
+function syncModes() { const a = $('app'); a.classList.toggle('mode-tool', !!TOOL && TOOL.kind !== 'destroy'); a.classList.toggle('mode-destroy', !!TOOL && TOOL.kind === 'destroy'); a.classList.toggle('mode-move', !!TOOL && TOOL.kind === 'move'); a.classList.toggle('mode-insp', !!SEL && !!UI.ins && !UI.ins.hidden); }
 function tryPlace() {
-  if (!TOOL || !GHOSTPOS) { if (TOOL) toast('Touche l\'île pour choisir où poser.', 'info'); return; }
+  if (!TOOL || !GHOSTPOS) { if (TOOL) toast('Touche l’île pour choisir où poser.', 'info'); return; }
+  if (TOOL.kind === 'move') {
+    const b = TOOL.ref;
+    if (!b) { toast('Touche d’abord un bâtiment à déplacer.', 'info'); return; }
+    if (moveBuilding(b, GHOSTPOS.x, GHOSTPOS.y)) {
+      TOOL = null; GHOSTPOS = null; SEL = { kind: 'building', ref: b };
+      refreshHUD(true); updatePlacebar(); updateDock(true); syncModes(); updateModeButtons(); refreshInspector();
+    }
+    return;
+  }
   const id = TOOL.id, b = placeBuilding(id, GHOSTPOS.x, GHOSTPOS.y);
   if (b) { refreshHUD(true); updatePlacebar(); }
 }
 function updatePlacebar() {
-  const bar = UI.placebar; if (!TOOL) { bar.hidden = true; return; }
-  const id = TOOL.id, d = BD[id], c = costOf(id);
-  if (UI._pb !== id) { UI._pb = id; UI.placeIcon.textContent = ''; UI.placeIcon.appendChild(iconEl(id, 40)); UI.placeName.textContent = d.name; UI.placeInfo.textContent = ''; UI.placeInfo.appendChild(iconize(d.desc + '  ' + statsLine(d).replace(/^./, m => m.toUpperCase()) + '.')); }
-  const why = GHOSTPOS ? canPlace(id, GHOSTPOS.x, GHOSTPOS.y) : 'Touche l\'île pour choisir où poser';
-  const msg = why !== true ? why : S.money < c ? 'Pas assez de noisettes' : '';
+  const bar = UI.placebar; if (!bar) return;
+  if (!TOOL) { bar.hidden = true; return; }
+  const moving = TOOL.kind === 'move', b = moving ? TOOL.ref : null;
+  if (moving && !b) {
+    if (UI._pb !== 'move-select') {
+      UI._pb = 'move-select'; UI.placeIcon.textContent = ''; UI.placeIcon.appendChild(icEl('menu'));
+      UI.placeName.textContent = 'Déplacer un bâtiment'; UI.placeInfo.textContent = 'Touche un bâtiment sur l’île pour commencer.';
+    }
+    UI.placeWarn.textContent = 'Aucun bâtiment sélectionné';
+    UI.placeBtn.disabled = true;
+    if (UI._pl !== 'Choisis un bâtiment') { UI._pl = 'Choisis un bâtiment'; UI.placeBtn.textContent = UI._pl; }
+    bar.hidden = false; return;
+  }
+  const id = moving ? b.type : TOOL.id, d = moving ? b.def : BD[id], c = moving ? 0 : costOf(id), key = moving ? 'move:' + b.id : id;
+  if (UI._pb !== key) {
+    UI._pb = key; UI.placeIcon.textContent = ''; UI.placeIcon.appendChild(iconEl(id, 40));
+    UI.placeName.textContent = moving ? `Déplacer : ${d.name}` : d.name; UI.placeInfo.textContent = '';
+    UI.placeInfo.appendChild(iconize(d.desc + '  ' + statsLine(d).replace(/^./, m => m.toUpperCase()) + '.'));
+  }
+  const why = GHOSTPOS ? (moving ? canPlace(id, GHOSTPOS.x, GHOSTPOS.y, b.h, b.id) : canPlace(id, GHOSTPOS.x, GHOSTPOS.y)) : 'Touche l’île pour choisir où poser';
+  const msg = why !== true ? why : !moving && S.money < c ? 'Pas assez de noisettes' : '';
   if (UI._pw !== msg) { UI._pw = msg; UI.placeWarn.textContent = msg; }
-  UI.placeBtn.disabled = !(why === true && S.money >= c);
-  const lab = 'Poser · ' + c; if (UI._pl !== lab) { UI._pl = lab; UI.placeBtn.textContent = lab; UI.placeBtn.prepend(icEl('nut', 'inl')); }
+  UI.placeBtn.disabled = moving ? why !== true : !(why === true && S.money >= c);
+  const lab = moving ? 'Déplacer ici' : 'Poser · ' + c;
+  if (UI._pl !== lab) { UI._pl = lab; UI.placeBtn.textContent = lab; UI.placeBtn.prepend(icEl(moving ? 'up' : 'nut', 'inl')); }
   bar.hidden = false;
 }
 
@@ -5587,6 +5793,7 @@ function buildInspector() {
     const acts = [];
     if (canUpgrade(b)) acts.push(h('button', { class: 'btn primary', type: 'button', onclick: () => { if (upgradeBuilding(b)) { insKey = ''; refreshHUD(true); } } }, icEl('up', 'inl'), 'Améliorer ', iconize(`${upgradeCost(b)} 🌰`)));
     if (b.type === 'accueil') acts.push(h('button', { class: 'btn', type: 'button', onclick: () => openReceptionCustomization() }, 'Personnaliser l’accueil'));
+    if (!d.fixed) acts.push(h('button', { class: 'btn', type: 'button', onclick: () => startMove(b) }, 'Déplacer'));
     if (!d.fixed) acts.push(sellBtn(b));
     box.append(close, h('div', { class: 'i-head' }, d.fixed && !/^sc_/.test(b.type) ? h('span', { class: 'i-ph' }, icEl(d.walk ? 'flag' : 'logo')) : iconEl(b.type.replace(/^sc_/, ''), 64), h('div', { class: 'i-title' }, h('h3', {}, b.type === 'accueil' ? ((S.reception && S.reception.name) || d.name) : d.name), !d.fixed ? pips : h('div', { class: 'i-sub' }, 'Fait partie du décor'))),
       h('p', { class: 'i-desc' }, d.desc), info.length ? h('div', { class: 'i-info' }, iconize(info.join(' · ').replace(/^./, m => m.toUpperCase()))) : null, INS.occ, INS.earn, acts.length ? h('div', { class: 'i-acts' }, acts) : null);
@@ -5895,11 +6102,24 @@ function openAccessibility() {
 
 // ───────── menu, aide, accueil ─────────
 function mbtn(icon, label, fn) { return h('button', { class: 'btn mbtn', type: 'button', onclick: fn }, typeof icon === 'string' ? icEl(icon) : icon, h('span', {}, label)); }
+function openPromoCode() {
+  const input = h('input', { class: 'text-input', type: 'text', maxlength: '32', autocomplete: 'off', autocapitalize: 'characters', spellcheck: 'false', placeholder: 'Christmas01', 'aria-label': 'Code de déblocage', 'data-autofocus': '1' });
+  const status = h('p', { class: 'dim', role: 'status' }, 'Le code est sauvegardé avec ton camping.');
+  const activate = () => {
+    if (redeemCode(input.value)) { closeModal(); setCat('deco'); }
+    else { status.textContent = 'Code invalide. Essaie Christmas01.'; status.style.color = 'var(--bad)'; input.focus(); input.select(); }
+  };
+  input.addEventListener('input', () => { status.textContent = 'Le code est sauvegardé avec ton camping.'; status.style.color = ''; });
+  input.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); activate(); } });
+  const body = h('div', { class: 'code-box' }, h('p', {}, 'Entre un code pour débloquer des bâtiments exclusifs.'), input, status, h('p', { class: 'dim' }, 'Essaye Christmas01 : sapin, chalet et traîneau de Noël.'));
+  showModal({ title: 'Codes & Noël', kicker: 'Promotion du camping', body, actions: [{ label: 'Activer le code', kind: 'primary', close: false, run: activate }, { label: 'Fermer' }] }, true);
+  setTimeout(() => { try { input.focus(); } catch (e) { } }, 0);
+}
 function openMenu() {
   const soundBtn = h('button', { class: 'btn mbtn', type: 'button' }); const paintSound = () => { soundBtn.textContent = ''; soundBtn.append(icEl(SFXF.isMuted() ? 'mute' : 'vol'), h('span', {}, SFXF.isMuted() ? 'Son : coupé' : 'Son : activé')); };
   soundBtn.addEventListener('click', () => { toggleMute(); paintSound(); }); paintSound();
   const body = h('div', { class: 'm-grid' }, mbtn('flag', 'Objectifs', () => openQuests()), mbtn('book', 'Créaturopédie', () => openBook()), mbtn('star', 'Personnaliser', () => openCustomization()), mbtn('logo', 'Personnaliser l’accueil', () => openReceptionCustomization()), mbtn('crystal', 'Cristaux', () => openTrading()), mbtn('menu', 'Accessibilité', () => openAccessibility()), mbtn(getFullscreenElement() ? 'fullscreenExit' : 'fullscreen', getFullscreenElement() ? 'Quitter le plein écran' : 'Plein écran', () => toggleFullscreen()), mbtn('chart', 'Comptabilité', () => openFinance()), mbtn('bag', 'Bazar des étoiles', () => openBazar()),
-    mbtn('star', 'Réputation', () => openReputation()), mbtn(h('span', { class: 'qm' }, '?'), 'Comment jouer', () => openHelp()), soundBtn,
+    mbtn('star', 'Réputation', () => openReputation()), mbtn('star', 'Codes & Noël', () => openPromoCode()), mbtn(h('span', { class: 'qm' }, '?'), 'Comment jouer', () => openHelp()), soundBtn,
     twoStep('Recommencer', 'Sûr ? Tout effacer', () => resetGame(), 'mbtn wide-b'));
   body.append(h('p', { class: 'dim', style: 'grid-column:1/-1;font-size:11px;margin:4px 0 0' }, 'Musique principale : “The Enchanted Forest” by Laurastanley'));
   body.append(h('p', { class: 'dim', style: 'grid-column:1/-1;font-size:11px;margin:4px 0 0' }, 'Accompagnement : “Enchanted Forest Open” by Eric Matyas — www.soundimage.org'));
@@ -5915,11 +6135,13 @@ function helpBody() {
       li('Chaque matin, l\'entretien, les salaires et le loyer du nuage sont prélevés. Garde un œil sur la caisse.')),
     h('h3', {}, 'Pour bien démarrer'), h('ul', {}, li('Pose quelques tentes, des toilettes et un barbecue. Ajoute un feu de camp : les créatures adorent s\'y asseoir.'),
       li('Le prix de la nuit se règle en bas. Trop cher : elles râlent et viennent moins. Trop bas : tu perds de l\'argent. Le petit repère montre le prix « juste ».'),
-      li('Les poubelles et un Canard Cantonnier (onglet Équipe) gardent le camping propre. Tu peux aussi toucher les déchets pour les ramasser.')),
+      li('Les poubelles et un Canard Cantonnier (onglet Équipe) gardent le camping propre. Tu peux aussi toucher les déchets pour les ramasser.'),
+      li('Le bouton Déplacer permet de repositionner un bâtiment sans le vendre. Menu → Codes & Noël accepte le code Christmas01.')),
     h('h3', {}, 'Étoiles et réputation'), h('ul', {}, li('Les quêtes, les nouvelles espèces et les clients ravis rapportent des étoiles filantes ⭐ à dépenser au Bazar.'),
       li('Ta note dépend de la satisfaction des clients, mais aussi de la variété de tes bâtiments. Les notes élevées débloquent de nouveaux bâtiments et attirent les hiboux snobs.')),
     h('h3', {}, 'Commandes'), h('ul', {}, li('Glisser : déplacer la vue. Molette ou pincement : zoomer. Toucher : sélectionner une créature, un bâtiment ou un déchet.'),
       li('En construction : toucher l\'île déplace le fantôme, « Poser ici » (ou un clic à la souris) valide. Échap annule.'),
+      li('Mode Déplacer : choisis un bâtiment, place le fantôme sur la nouvelle case, puis confirme. Aucun frais de revente.'),
       li('Espace : pause. 1, 2, 3 : vitesse du jeu. Flèches : déplacer la vue. + et − : zoom. F : plein écran.')));
 }
 function openHelp() { showModal({ title: 'Comment jouer', kicker: 'Le mode d\'emploi (très court)', body: helpBody(), actions: [{ label: 'Compris !', kind: 'primary' }] }, true); }
@@ -5947,6 +6169,7 @@ function showWelcome() {
       li("Engage du personnel (onglet Équipe) pour automatiser."),
       li("Agrandis ton nuage au Bazar des étoiles ⭐.")));
   showModal({ title: "Bienvenue au Camping Cumulus !", kicker: "Direction : le ciel", cls: "welcome-modal", body, actions: [
+    { label: "Codes & Noël", run: () => openPromoCode() },
     { label: "Comment jouer", run: () => openHelp() },
     { label: "C\u2019est parti en plein écran !", kind: "primary", focus: true, run: () => { enterFullscreen().then(ok => { if (!ok) toast('Clique sur le bouton Plein écran du menu si ton navigateur bloque la demande.', 'info'); }); } }
   ] }, true);
@@ -6031,7 +6254,7 @@ function bazarBody() {
     return h('div', { class: 'bz-row' }, h('div', { class: 'bz-t' }, h('b', {}, e.name), h('small', {}, `L'île passe à ${e.n}×${e.n} cases. Le loyer du nuage augmente (le nuage est plus grand, c'est logique).`)),
       h('button', { class: 'btn ' + (owned ? '' : 'primary'), type: 'button', disabled: owned || !can, onclick: () => { buyExpansion(i); refresh(); } }, owned ? 'Acquis' : iconize(`${fmt(e.cost)} 🌰 + ${e.stars} ⭐`)));
   });
-  const locked = BKEYS.filter(k => !isUnlocked(k)).sort((a, b) => BD[a].tier - BD[b].tier);
+  const locked = BKEYS.filter(k => !BD[k].promo && !isUnlocked(k)).sort((a, b) => BD[a].tier - BD[b].tier);
   const unRows = locked.length ? locked.map(k => { const d = BD[k], c = Math.max(2, Math.ceil(d.tier * 1.2)), reqOk = requirementMet(k), req = requirementText(k);
     return h('div', { class: 'bz-row' }, iconEl(k, 44), h('div', { class: 'bz-t' }, h('b', {}, d.name), h('small', {}, reqOk ? `Se débloque seul à ${fmtR(d.tier).replace(',0', '')} étoiles de réputation.` : `Prérequis : ${req}.`)),
       h('button', { class: 'btn primary', type: 'button', disabled: !reqOk || S.stars < c, onclick: () => { if (unlockWithStars(k)) { updateDock(true); } refresh(); } }, reqOk ? iconize(`${c} ⭐`) : 'Prérequis')); }) : [h('p', { class: 'dim' }, 'Tout est débloqué. Le canard comptable n\'en revient pas.')];
@@ -6041,7 +6264,13 @@ function bazarBody() {
 function openBazar() { showModal({ title: 'Bazar des étoiles', kicker: 'Ici, tout se paie en lumière', cls: 'wide', body: bazarBody(), actions: [{ label: 'Fermer', kind: 'primary' }] }, true); }
 
 function showUnlock(id) {
-  const d = BD[id], c = Math.max(2, Math.ceil(d.tier * 1.2)), reqOk = requirementMet(id), can = reqOk && S.stars >= c, req = requirementText(id);
+  const d = BD[id];
+  if (d.promo) {
+    const body = h('div', { class: 'unlock' }, h('div', { class: 'ul-pic' }, iconEl(id, 96)), h('div', {}, h('p', {}, d.desc), h('p', { class: 'dim' }, `Ce bâtiment est réservé à la promotion ${d.promo}. Ouvre Menu → Codes & Noël pour l’activer.`)));
+    showModal({ title: d.name, kicker: 'Bâtiment de promotion', body, actions: [{ label: 'Ouvrir les codes', kind: 'primary', run: () => openPromoCode() }, { label: 'Plus tard' }] }, true);
+    return;
+  }
+  const c = Math.max(2, Math.ceil(d.tier * 1.2)), reqOk = requirementMet(id), can = reqOk && S.stars >= c, req = requirementText(id);
   const requirement = reqOk ? '' : ` Prérequis : ${req}. Améliore ce bâtiment avant de débloquer celui-ci.`;
   const purchase = reqOk ? ` Ou tout de suite contre ${c} ⭐${can ? '.' : ` (il t'en manque ${Math.max(0, c - S.stars)}).`}` : '';
   const body = h('div', { class: 'unlock' }, h('div', { class: 'ul-pic' }, iconEl(id, 96)), h('div', {}, h('p', {}, d.desc), h('p', { class: 'dim' }, iconize(`Il se débloque tout seul à ${fmtR(d.tier).replace(',0', '')} étoiles de réputation (tu en es à ${fmtR(rating())}).${requirement}${purchase}`))));
@@ -6228,10 +6457,28 @@ function initInput() {
 
   function hover(x, y) {
     const t = tileAt(x, y); HOVER = inIsland(t.x, t.y) ? { x: t.x, y: t.y } : null;
-    if (TOOL) { GHOSTPOS = originFor(TOOL.id, t.fx, t.fy); cv.style.cursor = 'copy'; if (UI.placebar && !UI.placebar.hidden) updatePlacebar(); }
+    if (TOOL) {
+      if (TOOL.kind === 'move' && !TOOL.ref) cv.style.cursor = 'pointer';
+      else { GHOSTPOS = toolOrigin(t.fx, t.fy); cv.style.cursor = 'copy'; if (UI.placebar && !UI.placebar.hidden) updatePlacebar(); }
+    }
     else cv.style.cursor = pickAt(x, y) ? 'pointer' : 'grab';
   }
   function tap(x, y, type) {
+    if (TOOL && TOOL.kind === 'move') {
+      if (!TOOL.ref) {
+        const hit = pickAt(x, y);
+        if (hit && hit.kind === 'building') {
+          if (hit.ref.def.fixed) { toast('Ce bâtiment fait partie du décor fixe.', 'bad'); sfx('bad'); }
+          else startMove(hit.ref);
+        } else toast('Touche un bâtiment à déplacer.', 'info');
+        return;
+      }
+      const t = tileAt(x, y), o = originFor(TOOL.id, t.fx, t.fy, TOOL.ref);
+      if (type === 'mouse') { GHOSTPOS = o; tryPlace(); }
+      else if (GHOSTPOS && GHOSTPOS.x === o.x && GHOSTPOS.y === o.y) tryPlace();
+      else { GHOSTPOS = o; sfx('click'); updatePlacebar(); }
+      return;
+    }
     if (TOOL && TOOL.kind === 'destroy') {
       const hit = pickAt(x, y);
       if (hit && hit.kind === 'building') {
@@ -6285,7 +6532,7 @@ function initInput() {
     const p = ptrs.get(e.pointerId); if (!p) return; ptrs.delete(e.pointerId);
     try { cv.releasePointerCapture(e.pointerId); } catch (_) { }
     if (g && g.kind === 'pan' && !g.moved && e.type === 'pointerup' && !modalOpen) tap(p.x, p.y, p.type);
-    if (ptrs.size === 0) { g = null; if (p.type === 'mouse') cv.style.cursor = TOOL ? 'copy' : 'grab'; } else if (ptrs.size === 1) g = { kind: 'pan', moved: true };
+    if (ptrs.size === 0) { g = null; if (p.type === 'mouse') cv.style.cursor = TOOL ? (TOOL.kind === 'move' && !TOOL.ref ? 'pointer' : 'copy') : 'grab'; } else if (ptrs.size === 1) g = { kind: 'pan', moved: true };
   };
   cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
   cv.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && !ptrs.size) HOVER = null; });
@@ -6370,7 +6617,7 @@ function start(data) {
   document.addEventListener('visibilitychange', () => { if (document.hidden && S) saveLocal(); });
   window.addEventListener('pagehide', () => { if (S) saveLocal(); });
   if (window.claude && window.claude.hot && window.claude.hot.snapshot) window.claude.hot.snapshot(() => ({ save: serialize() }));
-  window.__game = { get S() { return S; }, step, render, setTool, placeBuilding, canPlace, hireStaff, buyUpgrade, buyExpansion, serialize, startFrom, startNew, view, pickAt, tileAt, openEvent, EVENTS, openCustomization, openTrading, openAccessibility, executeTrade, enterFullscreen, toggleFullscreen, closeModal, get modalOpen() { return modalOpen; }, afterStateReady, refreshHUD, UI };
+  window.__game = { get S() { return S; }, step, render, setTool, placeBuilding, canPlace, moveBuilding, redeemCode, openPromoCode, startMove, hireStaff, buyUpgrade, buyExpansion, serialize, startFrom, startNew, view, pickAt, tileAt, get TOOL() { return TOOL; }, get GHOSTPOS() { return GHOSTPOS; }, openEvent, EVENTS, openCustomization, openTrading, openAccessibility, executeTrade, enterFullscreen, toggleFullscreen, closeModal, get modalOpen() { return modalOpen; }, afterStateReady, refreshHUD, UI };
 }
 
 // polices : on attend un court instant pour que les icônes (mises en cache) utilisent Fredoka
