@@ -751,6 +751,14 @@ const STAFF = {
     desc: "Recharge la magie des créatures et protège le camping des vols nocturnes." },
   serveuse: { id: 'serveuse', name: 'Serveuse Céleste', cost: 280, salary: 16, max: 2,
     desc: "Sert des collations, remonte le moral et augmente les pourboires." },
+  pere_noel: { id: 'pere_noel', name: 'Père Nuage', cost: 450, salary: 22, max: 1, promo: true, color: '#c94f4f',
+    desc: 'Distribue de la magie, de l’énergie et du moral avec son sac de cadeaux céleste.' },
+  elfe_cadeaux: { id: 'elfe_cadeaux', name: 'Elfe des Cadeaux', cost: 240, salary: 14, max: 3, promo: true, color: '#2f9e62',
+    desc: 'Emballe les cadeaux et remont le moral des visiteurs avec des surprises scintillantes.' },
+  renne_guide: { id: 'renne_guide', name: 'Guide des Rennes', cost: 280, salary: 15, max: 2, promo: true, color: '#a8693a',
+    desc: 'Guide les visiteurs sur la piste et leur redonne de la chaleur et de l’énergie.' },
+  bonhomme_gardien: { id: 'bonhomme_gardien', name: 'Bonhomme Gardien', cost: 300, salary: 16, max: 2, promo: true, color: '#5ea8ff',
+    desc: 'Veille sur le camping, repousse les incidents et protège les noisettes la nuit.' },
 };
 
 // ── espèces ──
@@ -3068,105 +3076,129 @@ function v2MedicinalGarden(b, st) {
   if (lit) light(tx, ty - 25, 90, '#9de8d0', .38);
 }
 
+function v2ChristmasGift(x, y, z, col) {
+  box(x, y, .18, .18, z, z + .16, col, 1.1);
+  const a = P(x + .09, y, z + .16), c = P(x + .09, y + .18, z);
+  seg(a[0], a[1], c[0], c[1], 1, '#fff6e0');
+  const [bx, by] = P(x + .09, y + .09, z + .18); circ(bx - 2, by, 2, '#ffd23f', .8); circ(bx + 2, by, 2, '#ffd23f', .8);
+}
+function v2ChristmasLights(b, st, z) {
+  const x = b.x + .1, y = b.y + (b.h || 1) + .02, w = (b.w || 1) - .2, lit = NIGHT > .3;
+  const a = P(x, y, z), c = P(x + w, y, z); seg(a[0], a[1], c[0], c[1], 1.2, st.accent);
+  for (let i = 0; i < 6; i++) {
+    const p = P(x + i * w / 5, y, z), col = ['#ff6b6b', '#ffd23f', '#7fe0d0'][i % 3];
+    circ(p[0], p[1] + 3, 2.2, lit ? col : st.trim, .8); if (lit) light(p[0], p[1] + 3, 22, col, .2);
+  }
+}
 function v2ChristmasTree(b, st) {
   const cx = b.x + .5, cy = b.y + .5, [tx, ty] = P(cx, cy, 0), lit = NIGHT > .3;
   v2Base(b, st.trim);
-  cyl(cx, cy, .24, 0, 10, '#a8693a', 2.2, '#ffd23f');
-  for (let i = 0; i < 3; i++) {
-    const yy = ty - 12 - i * 19, ww = 27 - i * 6, hh = 31;
-    poly([[tx, yy - hh], [tx - ww, yy + 3], [tx + ww, yy + 3]], i === 1 ? shade(st.roof, .12) : st.roof, 2.2);
+  cyl(cx, cy, .25, 0, 10, '#a8693a', 2.2, '#ffd23f');
+  blob(tx, ty - 8, 18, 5, '#7a4a2a', 1.5);
+  for (let i = 0; i < 4; i++) {
+    const yy = ty - 10 - i * 16, ww = 29 - i * 5, hh = 29;
+    poly([[tx, yy - hh], [tx - ww, yy + 3], [tx + ww, yy + 3]], i % 2 ? shade(st.roof, .14) : st.roof, 2.2);
     poly([[tx - ww + 4, yy + 1], [tx, yy - hh + 5], [tx + ww - 4, yy + 1], [tx + ww - 8, yy + 4], [tx, yy - hh + 10], [tx - ww + 8, yy + 4]], '#fff6e0', .8);
+    for (let j = 0; j < 3; j++) {
+      const ox = (j - 1) * ww * .45, oy = yy - 7 - (j % 2) * 5;
+      circ(tx + ox, oy, 2.5, ['#ff6b6b', '#ffd23f', '#7fe0d0'][(i + j) % 3], .9);
+    }
   }
   star5(tx, ty - 82, 7, 3, st.accent, 1.4, T * .2);
-  for (let i = 0; i < 9; i++) {
-    const a = i * 2.4, yy = ty - 20 - (i % 4) * 14, xx = tx + Math.sin(a) * (20 - (i % 3) * 4);
-    circ(xx, yy, 2.8, ['#ff6b6b', '#ffd23f', '#7fe0d0'][i % 3], 1);
-  }
-  for (let i = 0; i < 4; i++) {
-    seg(tx - 20 + i * 10, ty - 22 - i * 12, tx - 10 + i * 10, ty - 28 - i * 12, 1.2, st.trim);
-  }
+  for (let i = 0; i < 4; i++) seg(tx - 22 + i * 11, ty - 20 - i * 13, tx - 11 + i * 11, ty - 26 - i * 13, 1.2, st.trim);
+  v2ChristmasGift(cx - .28, cy + .18, 0, '#ff6b6b'); v2ChristmasGift(cx + .1, cy + .22, 0, '#5ea8ff');
   if (lit) light(tx, ty - 45, 110, st.accent, .45);
 }
 function v2ChristmasCottage(b, st) {
-  v2Cottage(b, st);
-  const d = b.def || {}, x = b.x + .12, y = b.y + .12, w = (b.w || 2) - .24, h = (b.h || 2) - .24;
-  const body = Math.min(46, (d.zmax || 110) * .43), Y = y + h, lit = NIGHT > .3;
-  const [dx, dy] = P(x + w * .18 + .21, Y, body * .32);
-  circ(dx, dy, 8, '#2f9e62', 2); circ(dx, dy, 4, st.wall, 1);
-  poly([[dx - 5, dy + 5], [dx, dy + 1], [dx + 5, dy + 5], [dx, dy + 8]], st.accent, 1);
-  const a = P(x + .1, Y, body * .75), c = P(x + w - .1, Y, body * .75);
-  seg(a[0], a[1], c[0], c[1], 1.4, st.accent);
-  for (let i = 0; i < 6; i++) {
-    const p = P(x + .14 + i * (w - .28) / 5, Y, body * .75), col = ['#ff6b6b', '#ffd23f', '#7fe0d0'][i % 3];
-    circ(p[0], p[1] + 3, 2.6, lit ? col : st.trim, 1);
-    if (lit) light(p[0], p[1] + 3, 24, col, .22);
-  }
-  const r1 = P(x - .02, y + h + .02, body + 2), r2 = P(x + w + .02, y + h + .02, body + 2);
-  seg(r1[0], r1[1], r2[0], r2[1], 3, '#fff');
-  const [sx, sy] = P(x + w / 2, y + h / 2, body + 42); star5(sx, sy, 6, 2.5, st.accent, 1.2, T * .2);
-  if (b.type === 'atelier_noel') {
-    for (let i = 0; i < 3; i++) {
-      const [gx, gy] = P(x + .35 + i * .45, Y + .08, 8), col = ['#ff6b6b', '#ffd23f', '#5ea8ff'][i];
-      poly([[gx - 6, gy], [gx + 6, gy], [gx + 6, gy - 12], [gx - 6, gy - 12]], col, 1.2);
-      seg(gx, gy - 12, gx, gy, 1.1, st.trim);
-    }
-  } else if (b.type === 'boulangerie_noel') {
-    for (let i = 0; i < 3; i++) { const [bx, by] = P(x + .4 + i * .45, Y + .08, 10); blob(bx, by, 7, 3, '#d99a5b', 1.2); seg(bx - 4, by - 2, bx + 4, by - 2, 1, st.trim); }
-  } else if (b.type === 'gite_noel') {
-    for (let i = 0; i < 3; i++) { const [hx, hy] = P(x + .35 + i * .5, y + .2, body + 12); poly([[hx - 7, hy], [hx + 7, hy], [hx, hy - 13]], ['#ff6b6b', '#ffd23f', '#5ea8ff'][i], 1.2); circ(hx, hy - 13, 2, '#fff', .8); }
-  }
+  const d = b.def || {}, x = b.x + .12, y = b.y + .12, w = (b.w || 2) - .24, h = (b.h || 2) - .24, Y = y + h, X = x + w;
+  const zmax = d.zmax || 110, body = Math.min(48, zmax * .42), roof = Math.min(30, zmax * .25), roofTop = body + roof, lit = NIGHT > .3;
+  v2Base(b, st.trim);
+  box(x - .03, y - .03, w + .06, h + .06, 0, 5, shade(st.wall, -.25), 2);
+  box(x, y, w, h, 5, body, st.wall, 2.6);
+  planksL(x, x + w, Y, 5, body, 5, 'rgba(80,45,70,.22)'); planksR(X, y, y + h, 5, body, 5, 'rgba(80,45,70,.28)');
+  [[x, y], [X, y], [x, Y], [X, Y]].forEach(([px, py]) => { const a = P(px, py, 5), c = P(px, py, body); seg(a[0], a[1], c[0], c[1], 2.2, st.roof); });
+  const doorX = x + w * .18, doorW = Math.min(.42, w * .28);
+  poly(fL(doorX - .04, doorX + doorW + .04, Y, 5, body * .62), st.trim, 1.8);
+  poly(fL(doorX, doorX + doorW, Y, 5, body * .55), shade(st.roof, -.45), 2.1);
+  const [kx, ky] = P(doorX + doorW * .78, Y, body * .3); circ(kx, ky, 1.5, st.accent, 1);
+  if (w > .65) { v2WindowL(x + w * .58, x + w * .9, Y, body * .3, body * .72, lit); v2WindowR(X, y + h * .2, y + h * .58, body * .3, body * .72, lit); }
+  if (st.roofStyle === 'dome') v2Dome(x + w / 2, y + h / 2, body + roof * .25, Math.min(38, w * 20), st, false);
+  else { gable(x, y, w, h, body, body + roof, st.roof, shade(st.roof, -.25), .05, shade(st.wall, -.25)); v2RoofSeams(x, y, w, h, body, roof); }
+  const r1 = P(x - .04, Y + .04, body + 2), r2 = P(X + .04, Y + .04, body + 2); seg(r1[0], r1[1], r2[0], r2[1], 3, '#fff');
+  const [sx, sy] = P(x + w / 2, y + h / 2, roofTop + 2); blob(sx, sy, 28, 6, '#fff', 1);
+  v2Chimney(x + w * .75, y + h * .18, body + roof * .45, st);
+  if (st.awning) v2Awning(b, st, body * .72);
+  v2Sign(st.sign || d.short || d.name, x + w / 2, y + h / 2, roofTop + 10, st.trim, st.accent, 8);
+  v2ChristmasLights(b, st, body * .75);
+  const [dx, dy] = P(doorX + doorW / 2, Y, body * .32); circ(dx, dy, 8, '#2f9e62', 2); circ(dx, dy, 4, st.wall, 1); poly([[dx - 5, dy + 5], [dx, dy + 1], [dx + 5, dy + 5], [dx, dy + 8]], st.accent, 1);
+  if (b.type === 'atelier_noel') for (let i = 0; i < 3; i++) v2ChristmasGift(x + .35 + i * .45, Y + .08, 8, ['#ff6b6b', '#ffd23f', '#5ea8ff'][i]);
+  else if (b.type === 'boulangerie_noel') for (let i = 0; i < 3; i++) { const [bx, by] = P(x + .4 + i * .45, Y + .08, 10); blob(bx, by, 7, 3, '#d99a5b', 1.2); seg(bx - 4, by - 2, bx + 4, by - 2, 1, st.trim); }
+  else if (b.type === 'gite_noel') for (let i = 0; i < 3; i++) { const [hx, hy] = P(x + .35 + i * .5, y + .2, body + 12); poly([[hx - 7, hy], [hx + 7, hy], [hx, hy - 13]], ['#ff6b6b', '#ffd23f', '#5ea8ff'][i], 1.2); circ(hx, hy - 13, 2, '#fff', .8); }
+  if (lit) light(sx, sy + 12, 70, st.accent, .22);
 }
 function v2ChristmasStand(b, st) {
   const x = b.x + .08, y = b.y + .1, w = (b.w || 2) - .16, h = (b.h || 1) - .16, Y = y + h, lit = NIGHT > .3;
   v2Base(b, st.trim);
-  const r1 = P(x + .1, Y + .12, 2), r2 = P(x + w - .1, Y + .12, 2);
-  seg(r1[0], r1[1], r2[0], r2[1], 4, OUT); seg(r1[0], r1[1], r2[0], r2[1], 2, st.accent);
-  box(x + .12, y + .28, w - .24, h * .5, 5, 25, st.roof, 2.5);
-  box(x + .18, y + .12, w * .52, h * .42, 25, 48, st.wall, 2.4);
-  box(x + .12, y + h * .55, w - .24, h * .25, 20, 28, st.trim, 2);
-  v2Awning(b, st, 42);
-  for (let i = 0; i < 3; i++) {
-    const gx = x + .35 + i * .42, col = ['#ff6b6b', '#2f9e62', '#ffd23f'][i];
-    box(gx, y + h * .58, .22, .18, 28, 36, col, 1.2);
-    const a = P(gx + .11, y + h * .58, 36), c = P(gx + .11, y + h * .58 + .18, 28);
-    seg(a[0], a[1], c[0], c[1], 1.2, st.trim);
+  if (b.type === 'marche_noel') {
+    for (let i = 0; i < 2; i++) {
+      const sx = x + i * w / 2, sw = w / 2 - .06;
+      box(sx + .03, y + .25, sw, h * .55, 0, 22, i ? st.roof : shade(st.roof, -.1), 2.2);
+      box(sx + .03, y + h * .55, sw, h * .22, 18, 26, st.trim, 1.8);
+      const fake = Object.assign({}, b, { x: sx, w: sw }); v2Awning(fake, st, 38);
+      for (let j = 0; j < 2; j++) v2ChristmasGift(sx + .12 + j * .22, y + h * .58, 27, ['#ff6b6b', '#ffd23f', '#5ea8ff'][(i + j) % 3]);
+    }
+  } else {
+    const r1 = P(x + .1, Y + .12, 2), r2 = P(x + w - .1, Y + .12, 2);
+    seg(r1[0], r1[1], r2[0], r2[1], 4, OUT); seg(r1[0], r1[1], r2[0], r2[1], 2, st.accent);
+    box(x + .12, y + .28, w - .24, h * .5, 5, 25, st.roof, 2.5);
+    box(x + .18, y + .12, w * .52, h * .42, 25, 48, st.wall, 2.4);
+    box(x + .12, y + h * .55, w - .24, h * .25, 20, 28, st.trim, 2);
+    v2Awning(b, st, 42);
+    poly(fR(x + .18 + w * .52, y + .12, y + .54, 30, 43), '#bff2ff', 1.4);
+    for (let i = 0; i < 3; i++) v2ChristmasGift(x + .35 + i * .42, y + h * .58, 28, ['#ff6b6b', '#2f9e62', '#ffd23f'][i]);
   }
-  v2Sign('NOËL', x + w / 2, y + h / 2, 58, st.trim, st.accent, 8);
+  v2Sign(b.type === 'marche_noel' ? 'MARCHÉ' : 'NOËL', x + w / 2, y + h / 2, 58, st.trim, st.accent, 8);
+  v2ChristmasLights(b, st, 34);
   const [sx, sy] = P(x + w * .72, y + .2, 62); star5(sx, sy, 6, 2.5, st.accent, 1.2, T * .2);
   if (lit) light(sx, sy, 70, st.accent, .35);
 }
-
 function v2ChristmasRink(b, st) {
   const cx = b.x + 1, cy = b.y + 1, [ix, iy] = P(cx, cy, 0), lit = NIGHT > .3;
   v2Base(b, st.trim);
   cyl(cx, cy, .9, 0, 5, '#d8f6ff', 2, '#fff');
   blob(ix, iy - 5, 58, 27, st.wall, 2.2);
   blob(ix, iy - 7, 50, 21, lg(ix - 45, iy - 25, ix + 45, iy + 15, ['#e8fbff', '#8fd8ff']), 1.4);
+  const pts = [];
+  for (let i = 0; i < 12; i++) { const a = i / 12 * TAU; pts.push([ix + Math.cos(a) * 54, iy - 5 + Math.sin(a) * 24]); }
+  pts.forEach(([x, y], i) => {
+    seg(x, y - 4, x, y - 18, 1.5, st.roof); circ(x, y - 20, 2.2, lit ? st.accent : st.trim, .8);
+    if (i) { const [px, py] = pts[i - 1]; seg(px, py - 14, x, y - 14, 1.1, st.trim); }
+  });
   for (let i = 0; i < 5; i++) {
     const a = i / 5 * TAU + T * .15, x = ix + Math.cos(a) * 35, y = iy - 7 + Math.sin(a) * 14;
     seg(x - 8, y, x + 8, y + 3, 1.2, 'rgba(255,255,255,.75)');
   }
-  for (let i = 0; i < 8; i++) {
-    const a = i / 8 * TAU, x = ix + Math.cos(a) * 54, y = iy - 5 + Math.sin(a) * 24;
-    seg(x, y - 5, x, y - 18, 1.5, st.roof); circ(x, y - 20, 2.2, lit ? st.accent : st.trim, .8);
-  }
   poly([[ix + 38, iy - 12], [ix + 28, iy - 42], [ix + 48, iy - 42]], st.roof, 1.5);
+  poly([[ix + 34, iy - 25], [ix + 28, iy - 42], [ix + 40, iy - 42]], '#fff6e0', .8);
   star5(ix + 38, iy - 47, 4, 1.8, st.accent, 1, T * .2);
   if (lit) light(ix, iy - 12, 130, st.wall, .4);
 }
 function v2ChristmasSlope(b, st) {
-  const x = b.x + .1, y = b.y + .1, w = (b.w || 2) - .2, h = (b.h || 2) - .2, Y = y + h, lit = NIGHT > .3;
+  const x = b.x + .1, y = b.y + .1, w = (b.w || 2) - .2, h = (b.h || 2) - .2, lit = NIGHT > .3;
   v2Base(b, st.trim);
-  poly([P(x, Y, 0), P(x + w, Y, 0), P(x + w, y + .3, 55), P(x, y + .3, 55)], st.wall, 2.5);
-  poly([P(x + w, Y, 0), P(x + w, y + .3, 55), P(x + w, y + .3, 43), P(x + w, Y, -10)], shade(st.wall, -.25), 2);
   for (let i = 0; i < 4; i++) {
-    const a = P(x + .25 + i * .42, Y - .08, 5), c = P(x + .25 + i * .42, y + .38, 50);
-    seg(a[0], a[1], c[0], c[1], 1.5, '#bff2ff');
+    const inset = i * .12;
+    poly(diamond(x + inset, y + inset, w - inset * 2, h - inset * 2, i * 9), i % 2 ? '#e8f8ff' : '#fff', 2);
+  }
+  for (let i = 0; i < 3; i++) {
+    const a = P(x + .3 + i * .5, y + h - .15, 4), c = P(x + .3 + i * .5, y + .35, 38);
+    ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.quadraticCurveTo((a[0] + c[0]) / 2 + 12, (a[1] + c[1]) / 2, c[0], c[1]); ctx.lineWidth = 1.5; ctx.strokeStyle = '#8fd8ff'; ctx.stroke();
   }
   for (let i = 0; i < 4; i++) {
-    const [fx, fy] = P(x + .3 + i * .45, y + .25, 55);
+    const [fx, fy] = P(x + .3 + i * .45, y + .25, 42);
     seg(fx, fy, fx, fy - 18, 1.5, OUT); poly([[fx, fy - 18], [fx + 12, fy - 14], [fx, fy - 10]], i % 2 ? st.roof : st.accent, 1);
   }
+  const [sx, sy] = P(x + w / 2, y + h / 2, 48); star5(sx, sy, 5, 2, st.accent, 1, T * .2);
   if (lit) light(...P(x + w / 2, y + h / 2, 45), 100, st.roof, .3);
 }
 function v2ChristmasReindeer(b, st) {
@@ -3175,12 +3207,11 @@ function v2ChristmasReindeer(b, st) {
   box(x, y, w, h * .55, 0, 38, st.wall, 2.4);
   poly([P(x - .05, y + h * .55, 38), P(x + w + .05, y + h * .55, 38), P(x + w / 2, y + h * .2, 58)], st.roof, 2.2);
   seg(...P(x, y + h * .55, 40).concat(P(x + w, y + h * .55, 40)), 3, '#fff');
+  for (let i = 0; i < 5; i++) { const a = P(x + .1 + i * (w - .2) / 4, y + h + .08, 0), c = P(x + .1 + i * (w - .2) / 4, y + h + .08, 15); seg(a[0], a[1], c[0], c[1], 2, '#8a5a3a'); }
   blob(rx - 10, ry - 28, 24, 12, '#a8693a', 2.2);
   [[-22, -18], [-8, -16], [5, -17]].forEach(([ox, oy]) => seg(rx + ox, ry + oy, rx + ox - 2, ry + 2, 3, '#8a5a3a'));
-  seg(rx + 8, ry - 34, rx + 18, ry - 50, 8, '#a8693a');
-  circ(rx + 20, ry - 53, 10, '#a8693a', 2);
-  poly([[rx + 27, ry - 55], [rx + 38, ry - 51], [rx + 27, ry - 47]], '#5a3a2a', 1.4);
-  circ(rx + 23, ry - 56, 1.8, OUT, 0);
+  seg(rx + 8, ry - 34, rx + 18, ry - 50, 8, '#a8693a'); circ(rx + 20, ry - 53, 10, '#a8693a', 2);
+  poly([[rx + 27, ry - 55], [rx + 38, ry - 51], [rx + 27, ry - 47]], '#5a3a2a', 1.4); circ(rx + 23, ry - 56, 1.8, OUT, 0);
   seg(rx + 17, ry - 62, rx + 10, ry - 76, 2, '#5a3a2a'); seg(rx + 12, ry - 72, rx + 4, ry - 75, 1.5, '#5a3a2a');
   seg(rx + 23, ry - 62, rx + 30, ry - 76, 2, '#5a3a2a'); seg(rx + 28, ry - 72, rx + 36, ry - 75, 1.5, '#5a3a2a');
   for (let i = 0; i < 3; i++) blob(rx - 30 + i * 12, ry - 4, 8, 3, '#ffd37a', 1);
@@ -3189,7 +3220,10 @@ function v2ChristmasReindeer(b, st) {
 function v2ChristmasSnowman(b, st) {
   const cx = b.x + 1, cy = b.y + 1, [sx, sy] = P(cx, cy, 0), lit = NIGHT > .3;
   v2Base(b, st.trim);
-  circ(sx, sy - 18, 25, st.wall, 2.5); circ(sx, sy - 49, 20, st.wall, 2.5); circ(sx, sy - 74, 15, st.wall, 2.5);
+  blob(sx, sy, 34, 9, '#d8f6ff', 1.5);
+  blob(sx, sy - 18, 25, 25, lg(sx - 20, sy - 40, sx + 20, sy + 5, ['#fff', '#f4f8ff', '#bff2ff']), 2.5);
+  blob(sx, sy - 49, 20, 20, lg(sx - 15, sy - 65, sx + 15, sy - 35, ['#fff', '#f4f8ff', '#bff2ff']), 2.5);
+  circ(sx, sy - 74, 15, '#f4f8ff', 2.5);
   blob(sx - 8, sy - 23, 12, 5, '#d8f6ff', 0); blob(sx + 7, sy - 53, 9, 4, '#d8f6ff', 0);
   seg(sx - 18, sy - 52, sx - 38, sy - 72, 3, '#8a5a3a'); seg(sx - 38, sy - 72, sx - 45, sy - 80, 2, '#8a5a3a');
   seg(sx + 18, sy - 52, sx + 38, sy - 72, 3, '#8a5a3a'); seg(sx + 38, sy - 72, sx + 45, sy - 80, 2, '#8a5a3a');
@@ -3198,8 +3232,8 @@ function v2ChristmasSnowman(b, st) {
   for (let i = 0; i < 3; i++) circ(sx, sy - 42 + i * 10, 2, OUT, 0);
   poly([[sx - 17, sy - 61], [sx + 17, sy - 61], [sx + 14, sy - 53], [sx - 14, sy - 53]], st.accent, 1.5);
   poly([[sx + 10, sy - 56], [sx + 24, sy - 43], [sx + 15, sy - 40], [sx + 5, sy - 54]], st.accent, 1.2);
-  poly([[sx - 13, sy - 87], [sx + 13, sy - 87], [sx + 10, sy - 105], [sx - 10, sy - 105]], st.roof, 2);
-  seg(sx - 17, sy - 87, sx + 17, sy - 87, 3, st.roof);
+  poly([[sx - 13, sy - 87], [sx + 13, sy - 87], [sx + 10, sy - 105], [sx - 10, sy - 105]], st.roof, 2); seg(sx - 17, sy - 87, sx + 17, sy - 87, 3, st.roof);
+  v2ChristmasGift(cx - .3, cy + .25, 0, st.accent);
   if (lit) light(sx, sy - 55, 80, st.roof, .25);
 }
 function v2ChristmasGarland(b, st) {
@@ -3213,6 +3247,7 @@ function v2ChristmasGarland(b, st) {
     circ(x, y + 4, 2.8, lit ? ['#ff6b6b', '#ffd23f', '#7fe0d0'][i % 3] : st.trim, .8);
   }
   star5(gx, gy - 94, 6, 2.5, st.accent, 1.2, T * .2);
+  v2ChristmasGift(cx - .25, cy + .2, 0, st.roof); v2ChristmasGift(cx + .08, cy + .22, 0, st.wall);
   if (lit) light(gx, gy - 65, 120, st.accent, .45);
 }
 
@@ -3254,7 +3289,7 @@ function smile(cx, cy, w, mood, open) {
   } else { ctx.quadraticCurveTo(cx, cy + w * 1.3 * k, cx + w, cy); ctx.stroke(); }
 }
 const SPART = {};
-const CR_IRIS = { gloumpi: '#2f6b3c', moumoute: '#6b4a78', grognon: '#7a2e2e', plouf: '#225a9a', frimas: '#397aa8', chouchou: '#8a5a12', gaston: '#5a3a22', canard: '#5a3a12', marmotte: '#5a3a22', gardien: '#354a6a', chef: '#5a4a3a', animateur: '#354a6a', axolotl: '#9a4a78', pingouin: '#25253a', licorne: '#7a4aa0', fee: '#6a4a9a', salamandre: '#9a3a22', gobelin: '#246a62', elfe: '#6a3a9a', dragonnet: '#247a68', renard: '#8a4a2a', lapin: '#7a5aa0', chauve_souris: '#5a3a8a', phoenix: '#a84a22' };
+const CR_IRIS = { gloumpi: '#2f6b3c', moumoute: '#6b4a78', grognon: '#7a2e2e', plouf: '#225a9a', frimas: '#397aa8', chouchou: '#8a5a12', gaston: '#5a3a22', canard: '#5a3a12', marmotte: '#5a3a22', gardien: '#354a6a', chef: '#5a4a3a', animateur: '#354a6a', axolotl: '#9a4a78', pingouin: '#25253a', licorne: '#7a4aa0', fee: '#6a4a9a', salamandre: '#9a3a22', gobelin: '#246a62', elfe: '#6a3a9a', dragonnet: '#247a68', renard: '#8a4a2a', lapin: '#7a5aa0', chauve_souris: '#5a3a8a', phoenix: '#a84a22', pere_noel: '#8a2f3f', elfe_cadeaux: '#1f7a4d', renne_guide: '#6b4a2a', bonhomme_gardien: '#397aa8' };
 
 function crLimb(x0, y0, x1, y1, w, color) {
   seg(x0, y0, x1, y1, w + 2, OUT); seg(x0, y0, x1, y1, w, color); circ(x1, y1, w * .48, color, 0);
@@ -3573,6 +3608,10 @@ const CHARACTER_STYLES = {
   jardinier: { shape: 'human', color: '#4fa66a', dark: '#398a58', light: '#79c98a', accent: '#ffd23f', skin: '#f6dfc6', pants: '#6b4a2a', head: [2, -29, 10, 10], eyes: [0, 6, -29, 2.7], mouth: [2, -23, 3] },
   magicien: { shape: 'human', color: '#7a5bb5', dark: '#5e4496', light: '#a98be8', accent: '#ffd23f', skin: '#f6dfc6', pants: '#3a2a5a', head: [2, -29, 10, 10], eyes: [0, 6, -29, 2.7], mouth: [2, -23, 2.5] },
   serveuse: { shape: 'human', color: '#e87aaa', dark: '#c95a8a', light: '#ff9ec8', accent: '#35c4bb', skin: '#f6dfc6', pants: '#4a3a5a', head: [2, -29, 10, 10], eyes: [0, 6, -29, 2.7], mouth: [2, -23, 3] },
+  pere_noel: { shape: 'human', color: '#c94f4f', dark: '#8a2f3f', light: '#fff6e0', accent: '#ffd23f', skin: '#f6dfc6', pants: '#3a2a4a', head: [2, -29, 10, 10], eyes: [0, 6, -29, 2.7], mouth: [2, -23, 3] },
+  elfe_cadeaux: { shape: 'human', color: '#2f9e62', dark: '#1f7a4d', light: '#bff2ff', accent: '#ff6b6b', skin: '#ffe8f5', pants: '#2f9e62', head: [2, -29, 10, 10], eyes: [0, 6, -29, 2.7], mouth: [2, -23, 3] },
+  renne_guide: { shape: 'animal', color: '#a8693a', dark: '#6b4a2a', light: '#f6dfc6', accent: '#ffd23f', body: [12, 13], head: [3, -28, 10, 10], eyes: [1, 7, -29, 3], mouth: [10, -23, 3] },
+  bonhomme_gardien: { shape: 'human', color: '#f4f8ff', dark: '#bff2ff', light: '#ffffff', accent: '#ff6b6b', skin: '#f4f8ff', pants: '#5ea8ff', head: [2, -29, 10, 10], eyes: [0, 6, -29, 2.7], mouth: [2, -23, 3] },
 };
 function chStyle(sp) { return Object.assign({}, CHARACTER_DEFAULT, CHARACTER_STYLES[sp] || {}); }
 function chBodyY(c) { return c.bodyY === undefined ? -15 : c.bodyY; }
@@ -3696,6 +3735,33 @@ function chFront(sp, c, o) {
     blob(hx, hy - hry + 2, 10, 5, '#6b4a2a', 1.6); poly([[hx - 6, by - 3], [hx + 6, by - 3], [hx + 8, by + 10], [hx - 8, by + 10]], '#fff0f8', 1.6);
     ctx.save(); ctx.translate(rx + 5, by - 2); ctx.rotate(-.12 + Math.sin(t * 3) * .06); ctx.beginPath(); ctx.ellipse(0, 0, 9, 3, 0, 0, TAU); ctx.lineWidth = 2; ctx.strokeStyle = OUT; ctx.stroke(); ctx.lineWidth = 1.2; ctx.strokeStyle = c.accent; ctx.stroke(); blob(-3, -5, 2.5, 4, '#7fd0ff', 1.1); blob(4, -5, 2.5, 4, '#ff9ec8', 1.1); ctx.restore();
   }
+
+  if (sp === 'pere_noel') {
+    blob(hx, hy + 7, 8, 10, '#fff', 1.4);
+    poly([[hx - 9, hy - hry + 2], [hx + 9, hy - hry + 2], [hx + 2, hy - hry - 17]], c.color, 2);
+    blob(hx + 2, hy - hry - 17, 3, 3, '#fff', 1);
+    seg(-rx * .8, by + 4, rx * .8, by + 4, 3, '#3a2a4a'); blob(0, by + 4, 2.5, 2, c.accent, 1);
+    ctx.save(); ctx.translate(rx + 5, by + 2); ctx.rotate(-.2 + Math.sin(t * 2) * .08);
+    blob(4, 2, 8, 10, '#8a5a3a', 1.8); poly([[0, -5], [8, -5], [8, 2], [0, 2]], c.accent, 1.2); ctx.restore();
+  }
+  if (sp === 'elfe_cadeaux') {
+    poly([[hx - 8, hy - hry + 3], [hx + 1, hy - hry - 16], [hx + 9, hy - hry + 3]], c.color, 1.8);
+    poly([[hx - 8, hy - 1], [hx - 15, hy - 4], [hx - 8, hy + 4]], c.light, 1.2); poly([[hx + 8, hy - 1], [hx + 15, hy - 4], [hx + 8, hy + 4]], c.light, 1.2);
+    seg(-rx * .8, by + 4, rx * .8, by + 4, 2.5, c.accent); blob(0, by + 4, 2, 2, c.accent, 1);
+    ctx.save(); ctx.translate(rx + 5, by + 2); ctx.rotate(-.15 + Math.sin(t * 3) * .08); blob(3, 2, 7, 9, c.accent, 1.6); star5(3, 0, 3, 1.3, c.light, .8, t); ctx.restore();
+  }
+  if (sp === 'renne_guide') {
+    seg(hx - 5, hy - hry + 2, hx - 11, hy - hry - 13, 2, c.dark); seg(hx - 9, hy - hry - 8, hx - 16, hy - hry - 11, 1.5, c.dark);
+    seg(hx + 5, hy - hry + 2, hx + 11, hy - hry - 13, 2, c.dark); seg(hx + 9, hy - hry - 8, hx + 16, hy - hry - 11, 1.5, c.dark);
+    blob(hx + 10, hy + 3, 4, 3, '#ff8a8a', 1.2); seg(-rx * .7, by - 2, rx * .7, by - 2, 3, c.accent);
+    poly([[rx * .4, by - 2], [rx * .9, by + 7], [rx * .4, by + 9]], c.accent, 1.2);
+  }
+  if (sp === 'bonhomme_gardien') {
+    for (let i = 0; i < 3; i++) circ(0, by - 5 + i * 6, 1.8, c.dark, 0);
+    seg(-rx * .8, by - 3, rx * .8, by - 3, 3, c.accent); poly([[rx * .4, by - 3], [rx * .9, by + 6], [rx * .4, by + 8]], c.accent, 1.2);
+    poly([[hx - 8, hy - hry + 2], [hx + 8, hy - hry + 2], [hx + 5, hy - hry - 10], [hx - 5, hy - hry - 10]], c.pants, 1.8);
+    poly([[hx + 7, hy + 2], [hx + 18, hy + 4], [hx + 7, hy + 6]], '#ff9a3c', 1.3);
+  }
 }
 function chBlob(sp, c, o, bob) {
   const t = o.t || 0, squish = o.moving ? Math.sin((o.phase || 0) * 2) * .07 : Math.sin(t * 2.2) * .035, rx = c.body[0] * (1 + squish), ry = c.body[1] * (1 - squish);
@@ -3749,7 +3815,7 @@ Object.keys(CHARACTER_STYLES).forEach(sp => { const c = chStyle(sp), h = c.head;
 CHARACTER_ANCHORS.gaston = { x: 12, y: -32, r: 7 };
 
 function drawSpeciesFinish(sp, o, bob) {
-  const magical = ['fee', 'elfe', 'licorne', 'dragonnet', 'lapin', 'chauve_souris', 'phoenix'].includes(sp), aquatic = ['plouf', 'axolotl', 'gobelin'].includes(sp), icy = sp === 'frimas';
+  const magical = ['fee', 'elfe', 'licorne', 'dragonnet', 'lapin', 'chauve_souris', 'phoenix', 'pere_noel', 'elfe_cadeaux'].includes(sp), aquatic = ['plouf', 'axolotl', 'gobelin'].includes(sp), icy = ['frimas', 'renne_guide', 'bonhomme_gardien'].includes(sp);
   if (!magical && !aquatic && !icy) return;
   const t = o.t, seed = o.seed || 0;
   ctx.save(); ctx.translate(0, sp === 'gloumpi' || sp === 'gaston' ? 0 : -bob);
@@ -3886,6 +3952,7 @@ const isUnlocked = id => {
   if (d.promo) return !!S.unlocked[id];
   return requirementMet(id) && (!!S.unlocked[id] || rating() >= d.tier);
 };
+const christmasUnlocked = () => Object.values(PROMO_CODES).some(p => p.buildings.some(id => !!(S.unlocked && S.unlocked[id])));
 function sfx(n) { if (typeof SFXF !== 'undefined' && SFXF[n]) SFXF[n](); }
 
 function newState() {
@@ -4087,7 +4154,7 @@ function makeGuest(spId) {
     ox: rnd(-.17, .17), oy: rnd(-.17, .17), priceMood: 0, comfort: 0, spent: 0, tipped: false, born: S.t, unmetT: 0, cheerT: -99 };
 }
 function makeStaff(kind) {
-  return { id: S.nextId++, kind: 'staff', sp: kind, name: (STAFF[kind] && STAFF[kind].name) || kind, custom: defaultCustom('#a98be8'), x: 1.6, y: 1.6, z: 5, face: 1, phase: 0, moving: false, st: 'idle', stT: 1, path: [], pi: 0, onArrive: null,
+  return { id: S.nextId++, kind: 'staff', sp: kind, name: (STAFF[kind] && STAFF[kind].name) || kind, custom: defaultCustom((STAFF[kind] && STAFF[kind].color) || '#a98be8'), x: 1.6, y: 1.6, z: 5, face: 1, phase: 0, moving: false, st: 'idle', stT: 1, path: [], pi: 0, onArrive: null,
     vis: true, act: '', bubble: null, cool: rnd(2, 6), ox: rnd(-.12, .12), oy: rnd(-.12, .12), mood: 90, target: null, cheerT: 0 };
 }
 function say(c, text, dur, force) {
@@ -4437,7 +4504,7 @@ function settle(c) {
 
 // ───────── mise à jour générale des créatures et du personnel ─────────
 function staffAura(c) {
-  const radius = c.sp === 'magicien' ? 4.2 : 3.4;
+  const radius = c.sp === 'magicien' || c.sp === 'pere_noel' ? 4.5 : 3.4;
   S.creatures.forEach(g => {
     if (!g.vis || g.st === 'hop' || Math.hypot(g.x - c.x, g.y - c.y) > radius) return;
     g.cheerT = S.t;
@@ -4446,7 +4513,10 @@ function staffAura(c) {
     else if (c.sp === 'serveuse') { g.needs.food = Math.min(100, g.needs.food + 3); g.needs.fun = Math.min(100, g.needs.fun + 2); }
     else if (c.sp === 'chef') g.needs.food = Math.min(100, g.needs.food + 3);
     else if (c.sp === 'animateur') { g.needs.fun = Math.min(100, g.needs.fun + 3); if (g.act === 'swim' || g.act === 'bounce') g.needs.energy = Math.min(100, g.needs.energy + 2); }
-    else if (c.sp === 'gardien') g.hit = Math.max(0, g.hit - 1);
+    else if (c.sp === 'gardien' || c.sp === 'bonhomme_gardien') g.hit = Math.max(0, g.hit - 1);
+    else if (c.sp === 'pere_noel') { g.needs.energy = Math.min(100, g.needs.energy + 3); if (g.needs.magic !== undefined) g.needs.magic = Math.min(100, g.needs.magic + 3); g.needs.fun = Math.min(100, g.needs.fun + 2); g.hit = Math.max(0, g.hit - 1); }
+    else if (c.sp === 'elfe_cadeaux') { g.needs.fun = Math.min(100, g.needs.fun + 4); g.needs.energy = Math.min(100, g.needs.energy + 2); }
+    else if (c.sp === 'renne_guide') { g.needs.warmth = Math.min(100, g.needs.warmth + 4); g.needs.energy = Math.min(100, g.needs.energy + 2); }
   });
   if (Math.random() < .12) { const [x, y] = wpos(c); if (c.sp === 'serveuse' || c.sp === 'animateur') FX.heart(x, y - 36); else FX.star(x, y - 36); }
 }
@@ -4484,7 +4554,7 @@ function step(dt) {
   if (S.theftT <= 0) {
     S.theftT = 75;
     const hr = hourOf();
-    if ((hr >= 22 || hr < 5) && S.money > 150 && staffCount('gardien') + staffCount('magicien') === 0 && S.day >= 3) {
+    if ((hr >= 22 || hr < 5) && S.money > 150 && staffCount('gardien') + staffCount('magicien') + staffCount('bonhomme_gardien') === 0 && S.day >= 3) {
       const stolen = Math.max(5, Math.round(S.money * .08));
       spend(stolen, 'vol');
       toast(`Des voleurs ont dérobé ${stolen} noisettes pendant la nuit ! Engage un Gardien de Nuit pour les repousser.`, 'bad');
@@ -4785,7 +4855,9 @@ function startFrom(d) {
   S.arrT = 4; SEL = null; parts.length = 0;
 }
 function hireStaff(kind) {
-  const d = STAFF[kind]; if (staffCount(kind) >= d.max) { toast('Effectif maximal atteint pour ce poste.', 'bad'); sfx('bad'); return; }
+  const d = STAFF[kind];
+  if (d.promo && !christmasUnlocked()) { toast('Ce personnel secret nécessite l’activation du code.', 'info'); return; }
+  if (staffCount(kind) >= d.max) { toast('Effectif maximal atteint pour ce poste.', 'bad'); sfx('bad'); return; }
   if (S.money < d.cost) { toast('Pas assez de noisettes pour embaucher.', 'bad'); sfx('bad'); return; }
   spend(d.cost, 'construction'); const s = makeStaff(kind); S.staff.push(s); const [x, y] = P(s.x, s.y, 10); FX.puff(x, y, 8); sfx('pop');
   toast(`${d.name} embauché(e). Salaire : ${d.salary} 🌰 par jour.`, 'good');
@@ -5708,7 +5780,7 @@ const isFeaturedBuilding = id => id === 'recharge' || id === 'jardin_medicinal';
 function buildCards() {
   UI.cards.textContent = ''; UI.cardEls = [];
   if (UI.cat === 'equipe') {
-    Object.keys(STAFF).forEach(k => {
+    Object.keys(STAFF).filter(k => !STAFF[k].promo || christmasUnlocked()).forEach(k => {
       const d = STAFF[k], cost = h('b', {}, d.cost), badge = h('span', { class: 'cnt' });
       const el = h('button', { class: 'card staff', type: 'button', role: 'listitem', title: `${d.name} : ${d.desc} Salaire : ${d.salary} noisettes par jour.`, onclick: () => { hireStaff(k); refreshHUD(true); } }, iconEl('@' + k, 28), h('span', { class: 'nm' }, d.name.split(' ')[0]), h('span', { class: 'pr' }, icEl('nut'), cost), badge);
       UI.cardEls.push({ staff: k, el, cost, badge }); UI.cards.appendChild(el);
@@ -5936,7 +6008,13 @@ function updateInspector() {
     INS.budget.textContent = fmt(c.budget); INS.nights.textContent = c.lodging ? ` · reste ${Math.max(0, c.nights)} nuit${c.nights > 1 ? 's' : ''}` : '';
     const a = activityOf(c); if (INS._a !== a) { INS._a = a; INS.act.textContent = a; }
   } else if (SEL.kind === 'staff') {
-    const s = SEL.ref, a = s.st === 'clean' ? 'Ramasse (et juge en silence)' : s.st === 'walk' ? 'En patrouille' : s.sp === 'marmotte' ? 'Chauffe l\'ambiance' : 'Cherche des chaussettes';
+    const s = SEL.ref;
+    let a = s.st === 'clean' ? 'Ramasse (et juge en silence)' : s.st === 'walk' ? 'En patrouille' : 'Cherche des chaussettes';
+    if (s.sp === 'pere_noel') a = 'Distribue des cadeaux magiques';
+    else if (s.sp === 'elfe_cadeaux') a = 'Emballe des surprises scintillantes';
+    else if (s.sp === 'renne_guide') a = 'Guide les visiteurs sur la piste';
+    else if (s.sp === 'bonhomme_gardien') a = 'Veille sur le camping';
+    else if (s.sp === 'marmotte') a = 'Chauffe l\'ambiance';
     if (INS._a !== a) { INS._a = a; INS.act.textContent = a; }
   } else if (SEL.kind === 'building') {
     const b = SEL.ref, d = b.def, e = eff(b); let t = '';
