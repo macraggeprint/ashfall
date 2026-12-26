@@ -325,6 +325,7 @@ button.chip:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--line)
   .chip { height: 32px; padding: 0 8px 0 6px; font-size: 14px; }
   .chip .ic { width: 17px; height: 17px; }
   .chip-label, .chip.guests { display: none !important; }
+  .chip.weather .day { display: none; }
   .ibtn { width: 32px; height: 30px; }
   .st, .st .ic { width: 15px; height: 15px; }
   .d-long { display: none; } .d-short { display: inline; }
@@ -344,6 +345,7 @@ button.chip:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--line)
 @media (max-height: 560px) {
   .brand-name { display: none !important; }
   .chip-label, .chip.guests { display: none !important; }
+  .chip.weather .day { display: none; }
   #quests { display: none; }
   #dock { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "tabs fee" "cards cards"; align-items: center; gap: 4px 12px; padding: 6px 10px 6px; }
   #tabs { grid-area: tabs; } #fee { grid-area: fee; } #cards { grid-area: cards; }
@@ -585,18 +587,18 @@ const BD = {
   resto: { name: 'Resto du Chef Poulpe', short: 'Restaurant', cat: 'manger', w: 2, h: 2, cost: 640, upkeep: 9, tier: 3.5, zmax: 96,
     desc: 'Huit bras, zéro pause. Tous les plats arrivent en même temps.', serve: { food: 92, fun: 12 }, dur: 7, price: 26, cap: 4, mode: 'enter', light: { r: 110, c: '#ffd37a', a: .4 } },
 
-  feu: { name: 'Feu de Camp', short: 'Feu de camp', cat: 'jouer', w: 1, h: 1, cost: 70, upkeep: 1, tier: 0, zmax: 50,
-    desc: 'Ambiance garantie. Les guimauves ne sont pas comptées dans l\'inventaire.', serve: { fun: 34, energy: 5, warmth: 55 }, dur: 8, price: 0, cap: 4, mode: 'sit', light: { r: 140, c: '#ff9a3c', a: .62 }, appeal: { r: 3, v: 2 } },
-  trampo: { name: 'Trampoline Anti-Gravité', short: 'Trampoline', cat: 'jouer', w: 1, h: 1, cost: 170, upkeep: 2, tier: 1.5, zmax: 40,
-    desc: 'Monte, redescend, regrette son repas.', serve: { fun: 42 }, dur: 6, price: 3, cap: 1, mode: 'bounce' },
-  boue: { name: 'Mare de Boue Thérapeutique', short: 'Mare de boue', cat: 'jouer', w: 2, h: 2, cost: 210, upkeep: 2, tier: 1.5, zmax: 30,
-    desc: 'Détente, soins de peau et gros câlins de boue.', serve: { fun: 36 }, dur: 9, price: 5, cap: 3, mode: 'swim' },
-  piscine: { name: 'Piscine à Bulles', short: 'Piscine', cat: 'jouer', w: 2, h: 2, cost: 340, upkeep: 4, tier: 2.5, zmax: 40,
-    desc: 'Chlore remplacé par des bulles de savon. Ça marche, personne ne sait pourquoi.', serve: { fun: 42, energy: 6, hydration: 45 }, dur: 9, price: 5, cap: 4, mode: 'swim' },
-  carrousel: { name: 'Carrousel à Canards', short: 'Carrousel', cat: 'jouer', w: 2, h: 2, cost: 520, upkeep: 6, tier: 3.4, zmax: 100,
-    desc: 'Les canards tournent. Le canard comptable pleure.', serve: { fun: 64 }, dur: 9, price: 8, cap: 4, mode: 'ride', appeal: { r: 3.5, v: 1.5 } },
-  spa: { name: 'Spa du Nuage', short: 'Spa', cat: 'jouer', w: 2, h: 2, cost: 820, upkeep: 10, tier: 4, zmax: 64,
-    desc: 'Massages par mini-nuages. Peignoirs trop petits pour les dragons.', serve: { fun: 62, energy: 30 }, dur: 10, price: 22, cap: 2, mode: 'swim' },
+  feu: { name: 'Feu de Camp', short: 'Feu de camp', cat: 'jouer', w: 1, h: 1, cost: 60, upkeep: 1, tier: 0, zmax: 50,
+    desc: 'Ambiance garantie. Les guimauves ne sont pas comptées dans l\'inventaire.', serve: { fun: 34, energy: 5, warmth: 55 }, dur: 8, price: 0, cap: 5, mode: 'sit', light: { r: 140, c: '#ff9a3c', a: .62 }, appeal: { r: 3, v: 2 } },
+  trampo: { name: 'Trampoline Anti-Gravité', short: 'Trampoline', cat: 'jouer', w: 1, h: 1, cost: 130, upkeep: 2, tier: 1.5, zmax: 40,
+    desc: 'Monte, redescend, regrette son repas.', serve: { fun: 42 }, dur: 6, price: 2, cap: 2, mode: 'bounce' },
+  boue: { name: 'Mare de Boue Thérapeutique', short: 'Mare de boue', cat: 'jouer', w: 2, h: 2, cost: 160, upkeep: 2, tier: 1.5, zmax: 30,
+    desc: 'Détente, soins de peau et gros câlins de boue.', serve: { fun: 36 }, dur: 9, price: 3, cap: 4, mode: 'swim' },
+  piscine: { name: 'Piscine à Bulles', short: 'Piscine', cat: 'jouer', w: 2, h: 2, cost: 260, upkeep: 4, tier: 2.5, zmax: 40,
+    desc: 'Chlore remplacé par des bulles de savon. Ça marche, personne ne sait pourquoi.', serve: { fun: 42, energy: 6, hydration: 45 }, dur: 9, price: 3, cap: 5, mode: 'swim' },
+  carrousel: { name: 'Carrousel à Canards', short: 'Carrousel', cat: 'jouer', w: 2, h: 2, cost: 400, upkeep: 6, tier: 3.4, zmax: 100,
+    desc: 'Les canards tournent. Le canard comptable pleure.', serve: { fun: 64 }, dur: 9, price: 5, cap: 5, mode: 'ride', appeal: { r: 3.5, v: 1.5 } },
+  spa: { name: 'Spa du Nuage', short: 'Spa', cat: 'jouer', w: 2, h: 2, cost: 620, upkeep: 10, tier: 4, zmax: 64,
+    desc: 'Massages par mini-nuages. Peignoirs trop petits pour les dragons.', serve: { fun: 62, energy: 30 }, dur: 10, price: 12, cap: 3, mode: 'swim' },
 
   wc: { name: 'Toilettes Sèches', short: 'Toilettes', cat: 'services', w: 1, h: 1, cost: 80, upkeep: 1, tier: 0, zmax: 52,
     desc: 'Très sèches. Presque trop. Un indispensable discret.', serve: { bladder: 100 }, dur: 3, price: 0, cap: 1, mode: 'enter' },
@@ -618,8 +620,8 @@ const BD = {
   canard: { name: 'Statue de Canard Géant', short: 'Canard géant', cat: 'deco', w: 2, h: 2, cost: 480, upkeep: 2, tier: 3.2, zmax: 100,
     desc: 'Symbole du camping. Personne ne sait pourquoi. Tout le monde adore.', appeal: { r: 5, v: 5 } },
 
-  toboggan: { name: 'Toboggan Nuage-Foilant', short: 'Toboggan', cat: 'jouer', w: 2, h: 2, cost: 450, upkeep: 5, tier: 2.8, zmax: 90,
-    desc: 'Glissez sur un nuage et terminez en douceur (presque). Les cris sont inclus gratuitement.', serve: { fun: 55, energy: 8 }, dur: 7, price: 7, cap: 2, mode: 'ride', appeal: { r: 3, v: 2 } },
+  toboggan: { name: 'Toboggan Nuage-Foilant', short: 'Toboggan', cat: 'jouer', w: 2, h: 2, cost: 340, upkeep: 5, tier: 2.8, zmax: 90,
+    desc: 'Glissez sur un nuage et terminez en douceur (presque). Les cris sont inclus gratuitement.', serve: { fun: 55, energy: 8 }, dur: 7, price: 4, cap: 3, mode: 'ride', appeal: { r: 3, v: 2 } },
 
   buvette: { name: 'Buvette Tropicale', short: 'Buvette', cat: 'manger', w: 1, h: 1, cost: 120, upkeep: 2, tier: 1.2, zmax: 70,
     desc: 'Cocktails sans alcool, jus pressés et parasols miniatures. L\'addition pique un peu.', serve: { food: 35, fun: 18 }, dur: 4, price: 9, cap: 2, mode: 'stand', light: { r: 60, c: '#ffd37a', a: .35 } },
@@ -648,11 +650,11 @@ const BD = {
   cabane_arbre: { name: 'Cabane dans les Nuages', short: 'Cabane arbre', cat: 'dormir', w: 2, h: 2, cost: 380, upkeep: 5, tier: 2.4, zmax: 130,
     desc: 'Perchée entre deux nuages avec pont de singe. Les écureuils paient loyer en glands.', sleep: { beds: 3, comfort: 3 }, appeal: { r: 3, v: 2.5 } },
 
-  karaoke: { name: 'Karaoké Stratosphérique', short: 'Karaoké', cat: 'jouer', w: 2, h: 2, cost: 390, upkeep: 5, tier: 2.7, zmax: 95,
-    desc: 'Micro en lévitation et écran géant. Les fausses notes font léviter les chandelles.', serve: { fun: 48 }, dur: 6, price: 6, cap: 4, mode: 'stand', appeal: { r: 3, v: 2 }, light: { r: 100, c: '#ff6bd6', a: .5 } },
+  karaoke: { name: 'Karaoké Stratosphérique', short: 'Karaoké', cat: 'jouer', w: 2, h: 2, cost: 300, upkeep: 5, tier: 2.7, zmax: 95,
+    desc: 'Micro en lévitation et écran géant. Les fausses notes font léviter les chandelles.', serve: { fun: 48 }, dur: 6, price: 4, cap: 5, mode: 'stand', appeal: { r: 3, v: 2 }, light: { r: 100, c: '#ff6bd6', a: .5 } },
 
-  sauna_glace: { name: 'Sauna Glacé Arctique', short: 'Sauna Glacé', cat: 'jouer', w: 2, h: 2, cost: 480, upkeep: 6, tier: 3.0, zmax: 85,
-    desc: 'Chaud dehors, glacial dedans. Contraste garanti pour les creatures qui aiment le shock thermique.', serve: { fun: 40, energy: 20 }, dur: 8, price: 9, cap: 2, mode: 'sit', light: { r: 90, c: '#7fd0ff', a: .5 } },
+  sauna_glace: { name: 'Sauna Glacé Arctique', short: 'Sauna Glacé', cat: 'jouer', w: 2, h: 2, cost: 370, upkeep: 6, tier: 3.0, zmax: 85,
+    desc: 'Chaud dehors, glacial dedans. Contraste garanti pour les creatures qui aiment le shock thermique.', serve: { fun: 40, energy: 20 }, dur: 8, price: 5, cap: 3, mode: 'sit', light: { r: 90, c: '#7fd0ff', a: .5 } },
 
   serre_carnivore: { name: 'Serre Carnivore', short: 'Serre carnivore', cat: 'deco', w: 2, h: 2, cost: 320, upkeep: 3, tier: 2.5, zmax: 80,
     desc: 'Des plantes qui mangent les mauvaises herbes… et parfois les doigts. Arrosage automatique.', appeal: { r: 4, v: 3 }, light: { r: 60, c: '#9ad36a', a: .3 } },
@@ -661,14 +663,14 @@ const BD = {
     desc: 'Télescope géant pointé sur les étoiles filantes. Parfait pour les romantiques et les hiboux.', serve: { magic: 60, fun: 15 }, dur: 6, price: 4, cap: 2, mode: 'sit', appeal: { r: 5, v: 4 }, light: { r: 120, c: '#a8c8ff', a: .5 } },
   creperie: { name: "Crêperie des Étoiles", short: "Crêperie", cat: "manger", w: 2, h: 2, cost: 460, upkeep: 6, tier: 2.9, zmax: 88,
     desc: "Des crêpes pliées en montgolfière et une pâte qui ne tombe jamais. Parfaite pour les ventres affamés.", serve: { food: 72, fun: 16 }, dur: 6, price: 16, cap: 4, mode: "enter", light: { r: 100, c: "#ffd37a", a: .4 } },
-  escalade: { name: "Mur d'Escalade Céleste", short: "Escalade", cat: "jouer", w: 2, h: 2, cost: 560, upkeep: 6, tier: 3.1, zmax: 105,
-    desc: "Des prises colorées et une vue vertigineuse. À descendre, c'est facultatif mais fortement recommandé.", serve: { fun: 62, energy: -4 }, dur: 7, price: 8, cap: 2, mode: "sit", appeal: { r: 3, v: 2 } },
+  escalade: { name: "Mur d'Escalade Céleste", short: "Escalade", cat: "jouer", w: 2, h: 2, cost: 420, upkeep: 6, tier: 3.1, zmax: 105,
+    desc: "Des prises colorées et une vue vertigineuse. À descendre, c'est facultatif mais fortement recommandé.", serve: { fun: 62, energy: -4 }, dur: 7, price: 5, cap: 3, mode: "sit", appeal: { r: 3, v: 2 } },
   laverie: { name: "Laverie des Nuages", short: "Laverie", cat: "services", w: 1, h: 1, cost: 140, upkeep: 2, tier: 1.4, zmax: 62,
     desc: "Lave les chaussettes orphelines et sèche les peignoirs de dragon. Tambour inclus.", serve: { energy: 22, fun: 8 }, dur: 5, price: 5, cap: 2, mode: "enter" },
   coiffeur: { name: "Coiffeur des Cieux", short: "Coiffeur", cat: "services", w: 1, h: 1, cost: 170, upkeep: 2, tier: 1.8, zmax: 68,
     desc: "Coupe, brushing et petite mèche anti-gravité. Les poils flottants sont offerts.", serve: { fun: 24, energy: 8 }, dur: 4, price: 8, cap: 2, mode: "sit", appeal: { r: 2, v: 1 } },
   secours: { name: "Centre de Soins Céleste", short: "Soins", cat: "services", w: 2, h: 2, cost: 300, upkeep: 3, tier: 2.1, zmax: 72,
-    desc: "Soigne les incidents, réduit les coups et redonne le moral. Des pansements en nuage et un thermomètre toujours rassurant.", serve: { energy: 38, fun: 8 }, care: { hit: 30 }, dur: 4, price: 0, cap: 2, mode: "enter", light: { r: 70, c: "#ff8a8a", a: .35 } },
+    desc: "Soigne les incidents, réduit les coups et redonne le moral. Des pansements en nuage et un thermomètre toujours rassurant.", serve: { energy: 38, fun: 8 }, care: { hit: 36 }, dur: 4, price: 0, cap: 4, mode: "enter", light: { r: 70, c: "#ff8a8a", a: .35 } },
   recharge: { name: 'Borne de Recharge Céleste', short: 'Recharge', cat: 'services', w: 1, h: 1, cost: 220, upkeep: 2, tier: 1, zmax: 76,
     desc: "Une borne céleste qui rend de l’énergie et recharge la magie des créatures fatiguées.", serve: { energy: 58, magic: 30 }, recharge: true, dur: 4, price: 0, cap: 2, mode: 'stand', light: { r: 80, c: '#bff2ff', a: .4 } },
   jardin_medicinal: { name: 'Jardin Médicinal Céleste', short: 'Jardin médical', cat: 'services', w: 2, h: 2, cost: 340, upkeep: 3, tier: 1, zmax: 64,
@@ -693,8 +695,8 @@ const BD = {
     desc: 'Les elfes préparent des cadeaux magiques qui remontent le moral et apaisent les incidents.', serve: { magic: 28, fun: 22 }, care: { hit: 12 }, dur: 5, price: 5, cap: 3, mode: 'enter', light: { r: 100, c: '#ffd37a', a: .45 } },
   boulangerie_noel: { name: 'Boulangerie du Flocon', short: 'Boulangerie de Noël', cat: 'manger', w: 2, h: 2, cost: 390, upkeep: 5, tier: 0, promo: true, zmax: 100,
     desc: 'Pains d’épiphanie, biscuits et chocolat chaud pour réchauffer les visiteurs.', serve: { food: 68, fun: 18, warmth: 12 }, dur: 6, price: 14, cap: 4, mode: 'enter', light: { r: 110, c: '#ffd37a', a: .45 } },
-  patinoire_noel: { name: 'Patinoire des Étoiles', short: 'Patinoire de Noël', cat: 'jouer', w: 2, h: 2, cost: 560, upkeep: 6, tier: 0, promo: true, zmax: 48,
-    desc: 'Une patinoire illuminée avec des pistes scintillantes et des guirlandes.', serve: { fun: 58, energy: 8 }, dur: 8, price: 6, cap: 4, mode: 'ride', appeal: { r: 4, v: 3 }, light: { r: 130, c: '#bff2ff', a: .5 } },
+  patinoire_noel: { name: 'Patinoire des Étoiles', short: 'Patinoire de Noël', cat: 'jouer', w: 2, h: 2, cost: 430, upkeep: 6, tier: 0, promo: true, zmax: 48,
+    desc: 'Une patinoire illuminée avec des pistes scintillantes et des guirlandes.', serve: { fun: 58, energy: 8 }, dur: 8, price: 4, cap: 5, mode: 'ride', appeal: { r: 4, v: 3 }, light: { r: 130, c: '#bff2ff', a: .5 } },
   renne_noel: { name: 'Écurie des Rennes', short: 'Écurie de Noël', cat: 'deco', w: 2, h: 2, cost: 330, upkeep: 3, tier: 0, promo: true, zmax: 96,
     desc: 'Des rennes célestes et leur écurie en bois, avec foin et lanternes.', serve: { fun: 24, warmth: 20 }, dur: 5, price: 0, cap: 2, mode: 'stand', appeal: { r: 4, v: 3 }, light: { r: 90, c: '#ff9a6b', a: .4 } },
   bonhomme_noel: { name: 'Bonhomme de Neige Géant', short: 'Bonhomme de neige', cat: 'deco', w: 2, h: 2, cost: 280, upkeep: 1, tier: 0, promo: true, zmax: 104,
@@ -705,8 +707,8 @@ const BD = {
     desc: 'Une chaumière de Noël avec cinq couchages douillets et des décorations d’elfes.', sleep: { beds: 5, comfort: 4 }, appeal: { r: 4, v: 3 }, light: { r: 120, c: '#ffd0f0', a: .45 } },
   marche_noel: { name: 'Marché de Noël Céleste', short: 'Marché de Noël', cat: 'services', w: 2, h: 2, cost: 430, upkeep: 5, tier: 0, promo: true, zmax: 96,
     desc: 'Des stands de souvenirs, de friandises et de petits cadeaux magiques.', serve: { fun: 20 }, dur: 4.5, price: 12, cap: 3, mode: 'stand', shop: true, appeal: { r: 3, v: 2 }, light: { r: 100, c: '#ff8fb8', a: .4 } },
-  piste_noel: { name: 'Piste de Ski Céleste', short: 'Piste de Noël', cat: 'jouer', w: 2, h: 2, cost: 620, upkeep: 7, tier: 0, promo: true, zmax: 72,
-    desc: 'Une pente enneigée avec skis, drapeaux et des descentes en douceur.', serve: { fun: 52, energy: 10, warmth: 15 }, dur: 7, price: 7, cap: 3, mode: 'ride', appeal: { r: 3, v: 2 }, light: { r: 100, c: '#bff2ff', a: .4 } },
+  piste_noel: { name: 'Piste de Ski Céleste', short: 'Piste de Noël', cat: 'jouer', w: 2, h: 2, cost: 470, upkeep: 7, tier: 0, promo: true, zmax: 72,
+    desc: 'Une pente enneigée avec skis, drapeaux et des descentes en douceur.', serve: { fun: 52, energy: 10, warmth: 15 }, dur: 7, price: 4, cap: 4, mode: 'ride', appeal: { r: 3, v: 2 }, light: { r: 100, c: '#bff2ff', a: .4 } },
 };
 const BUILDING_REQUIREMENTS = {
   suite_royale: { type: 'suite', level: 3, label: 'Suite Nuage niveau 3' },
@@ -2110,6 +2112,12 @@ ART.coiffeur = b => {
   if (NIGHT > .3) light(tx, ty - 25, 55, "#ffb3d9", .35);
 };
 
+function drawCarePatient(c, x, y, s, flip) {
+  if (!c || !SPART[c.sp]) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * (flip ? -1 : 1), s);
+  drawSpeciesAt(c.sp, 0, 0, Object.assign(creatureO(c), { facing: 1, moving: false, sleep: false, act: 'care' }));
+  ctx.restore();
+}
 ART.secours = b => {
   const x = b.x + .18, y = b.y + .18, w = 1.64, h = 1.64, body = 38, Y = y + h, X = x + w;
   shadowAt(x + w / 2, y + h / 2, 1.08, 1);
@@ -2125,6 +2133,15 @@ ART.secours = b => {
   blob(mx - 7, my - 3, 4, 3, '#5a5373', 1.5); blob(mx + 7, my - 3, 4, 3, '#5a5373', 1.5);
   poly([[mx - 11, my - 5], [mx + 11, my - 5], [mx + 9, my - 20], [mx - 9, my - 20]], '#ffffff', 1.8);
   seg(mx - 8, my - 20, mx - 14, my - 30, 1.5, OUT); seg(mx, my - 13, mx, my - 7, 3, '#ff6b6b'); seg(mx - 3, my - 10, mx + 3, my - 10, 3, '#ff6b6b');
+  const patients = (b.users || []).concat(b.queue || []).slice(0, 5);
+  const slots = [
+    [P(x + 1.16, Y, 18), .30, 1],
+    [P(X, y + .65, 18), .30, -1],
+    [P(x + .48, Y, 13), .34, 1],
+    [P(x + w - .18, Y + .08, 5), .38, -1],
+    [P(x + .18, y + .65, 12), .30, 1]
+  ];
+  patients.forEach((c, i) => { const slot = slots[i]; drawCarePatient(c, slot[0][0], slot[0][1], slot[1], slot[2] < 0); });
   if (NIGHT > .3) light(...P(x + w / 2, y + h / 2, 35), 90, '#ff8a8a', .42);
 };
 ART.jardin_magique = b => {
@@ -2621,41 +2638,73 @@ function v2Grill(b, st) {
 }
 function v2Pool(b, st) {
   const mud = b.type === 'boue', spa = b.type === 'spa', cascade = b.type === 'piscine' || mud, lvl = b.lvl || 1;
-  const x = b.x + .06, y = b.y + .06, w = (b.w || 2) - .12, h = (b.h || 2) - .12;
+  const x = b.x + .06, y = b.y + .06, w = (b.w || 2) - .12, h = (b.h || 2) - .12, wallH = 16 + lvl * 3;
   const water = mud ? ['#c0845a', '#8a5a35', '#e0b07a'] : spa ? ['#9ff6ee', '#35c4bb', '#d8fff8'] : ['#9af0ff', '#33b0ee', '#d8f6ff'];
   v2Base(b, st.trim);
   if (cascade) {
-    const rock = mud ? '#8a6a4a' : '#b8b0c8', wallH = 16 + lvl * 3;
+    const rock = mud ? '#8a6a4a' : '#b8b0c8';
     box(x + .18, y + .02, w - .36, .22, 0, wallH, rock, 2.2);
     box(x + .3, y + .02, w - .6, .18, wallH, wallH + 4, shade(rock, .15), 1.8);
     const [cx, cy] = P(x + w / 2, y + .11, wallH + 4); blob(cx, cy, Math.max(12, w * 12), 5, water[0], 1.4);
     blob(...P(x + .22, y + .18, 4), 10, 6, shade(rock, -.12), 1.4); blob(...P(x + w - .22, y + .18, 4), 10, 6, shade(rock, .1), 1.4);
+    for (let i = 0; i < 4; i++) { const [px, py] = P(x + .35 + i * (w - .7) / 3, y + .08, wallH + 5); blob(px, py, 4, 2, i % 2 ? shade(rock, .2) : shade(rock, -.15), .8); }
   }
   pit(x, y, w, h, { rim: st.trim, inset: .18, depth: 9, rimH: 7, water, wall: shade(st.wall, -.35), draw: (wat, zw) => {
-    for (let i = 0; i < 9; i++) {
-      const ph = (T * .3 + i * .17) % 1, [px, py] = P(x + .3 + (i * .37 % 1) * Math.max(.2, w - .6), y + .3 + (i * .61 % 1) * Math.max(.2, h - .6), zw);
-      ctx.globalAlpha = Math.sin(ph * Math.PI) * .75;
-      if (mud) blob(px, py, 3 + ph * 5, 1.5 + ph * 2, i % 2 ? '#c0845a' : '#e0b07a', 1.2);
-      else bubble(px, py - ph * 24, 2.5 + (i % 3), Math.sin(ph * Math.PI) * .8);
-      ctx.globalAlpha = 1;
+    for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) {
+      const tx = x + .3 + i * (w - .6) / 4, ty = y + .3 + j * (h - .6) / 4;
+      poly(diamond(tx, ty, (w - .6) / 4 - .025, (h - .6) / 4 - .025, zw + .15), (i + j) % 2 ? 'rgba(255,255,255,.11)' : 'rgba(20,100,150,.08)', 0);
+    }
+    for (let i = 0; i < 6; i++) {
+      const ux = x + .35 + (i % 3) * (w - .7) / 3, uy = y + .42 + Math.floor(i / 3) * (h - .84) / 2;
+      const [ax, ay] = P(ux, uy, zw + .3), [bx, by] = P(ux + .38, uy + .08, zw + .3);
+      ctx.beginPath(); ctx.moveTo(ax, ay); ctx.quadraticCurveTo((ax + bx) / 2, ay - 2.2, bx, by); ctx.lineWidth = 1.1 * (buildingDetail ? .62 : 1); ctx.strokeStyle = mud ? 'rgba(255,230,180,.5)' : 'rgba(255,255,255,.68)'; ctx.stroke();
+    }
+    for (let i = 0; i < 12; i++) {
+      const ph = (T * (mud ? .22 : .32) + i * .13) % 1, ux = x + .28 + (i * .37 % 1) * Math.max(.2, w - .56), uy = y + .28 + (i * .61 % 1) * Math.max(.2, h - .56), [px, py] = P(ux, uy, zw);
+      ctx.save(); ctx.globalAlpha = Math.sin(ph * Math.PI) * (mud ? .55 : .75);
+      if (mud) blob(px, py - ph * 5, 3 + ph * 5, 1.5 + ph * 2, i % 2 ? '#c0845a' : '#e0b07a', 1);
+      else bubble(px, py - ph * (spa ? 18 : 26), 2 + (i % 3), Math.sin(ph * Math.PI) * .75);
+      ctx.restore();
     }
   } });
-  for (let i = 0; i < 6; i++) {
-    const px = x + .15 + i * (w - .3) / 5, a = P(px, y + h + .03, 7), c = P(px, y + h - .12, 7); seg(a[0], a[1], c[0], c[1], 1, 'rgba(43,26,61,.22)');
+  for (let i = 0; i < 8; i++) {
+    const t = (i + .5) / 8, a = P(x + t * w, y + h + .025, 7.3), c = P(x + t * w, y + h - .13, 7.3);
+    seg(a[0], a[1], c[0], c[1], .8, i % 2 ? 'rgba(255,255,255,.55)' : 'rgba(43,26,61,.18)');
+  }
+  for (let i = 0; i < 5; i++) {
+    const t = (i + .5) / 5, a = P(x + w + .025, y + t * h, 7.3), c = P(x + w - .13, y + t * h, 7.3);
+    seg(a[0], a[1], c[0], c[1], .8, i % 2 ? 'rgba(255,255,255,.45)' : 'rgba(43,26,61,.16)');
   }
   const lx = x + w - .18, ly = y + h - .25, [l0x, l0y] = P(lx, ly, 0), [l1x, l1y] = P(lx, ly, 20);
   seg(l0x - 4, l0y, l1x - 4, l1y, 2, OUT); seg(l0x + 4, l0y, l1x + 4, l1y, 2, OUT);
   for (let i = 1; i < 5; i++) { const [rx, ry] = P(lx, ly, i * 4); seg(rx - 4, ry, rx + 4, ry, 1.4, st.accent); }
-  if (cascade) {
-    const wallH = 16 + lvl * 3, [sx, sy] = P(x + w / 2, y + .2, wallH + 4), [ex, ey] = P(x + w / 2, y + h * .45, 7), qx = (sx + ex) / 2 + 8, qy = (sy + ey) / 2 + 8;
-    ctx.beginPath(); ctx.moveTo(sx, sy); ctx.quadraticCurveTo(qx, qy, ex, ey); ctx.lineWidth = 4; ctx.strokeStyle = water[0]; ctx.stroke(); ctx.lineWidth = 1.4; ctx.strokeStyle = '#e8fbff'; ctx.stroke();
-    for (let j = 0; j < 5; j++) {
-      const ph = (T * .8 + j * .19) % 1, u = 1 - ph, px = u * u * sx + 2 * u * ph * qx + ph * ph * ex, py = u * u * sy + 2 * u * ph * qy + ph * ph * ey;
-      circ(px, py, 2, j % 2 ? water[0] : '#e8fbff', 0);
-    }
-    blob(ex, ey, 13, 4, water[0], 1); blob(ex, ey - 2, 7, 2, '#e8fbff', 0);
+  if (!mud) {
+    const [rx, ry] = P(x + w * .63, y + h * .58, 10 + Math.sin(T * 2) * 1.2);
+    ctx.save(); ctx.translate(rx, ry); ctx.rotate(Math.sin(T * .8) * .12);
+    ctx.beginPath(); ctx.ellipse(0, 0, 11, 5, 0, 0, TAU); ctx.lineWidth = 4 * (buildingDetail ? .62 : 1); ctx.strokeStyle = OUT; ctx.stroke();
+    ctx.lineWidth = 2.4 * (buildingDetail ? .62 : 1); ctx.strokeStyle = spa ? '#ff8fb8' : '#ffd23f'; ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(0, 0, 6, 2.5, 0, 0, TAU); ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(255,255,255,.8)'; ctx.stroke(); ctx.restore();
+  } else {
+    [[.28, .3], [.72, .68]].forEach(([ux, uy], i) => { const [px, py] = P(x + ux * w, y + uy * h, 8); blob(px, py, 7, 3.5, i ? '#79e06a' : '#4fb85a', 1.2, i ? .3 : -.3); circ(px + 2, py - 1, 1.2, '#ffb3d9', 0); });
   }
-  if (spa) { const [sx, sy] = P(x + w / 2, y + h / 2, 18); smoke(sx, sy, 4, '#fff', 36, 8); }
+  if (b.type === 'piscine') {
+    const [jx, jy] = P(x + w * .42, y + h * .42, 10), jet = 8 + Math.sin(T * 4) * 3;
+    ctx.beginPath(); ctx.moveTo(jx, jy); ctx.quadraticCurveTo(jx - 8, jy - jet - 12, jx, jy - jet - 20); ctx.quadraticCurveTo(jx + 8, jy - jet - 12, jx, jy); ctx.fillStyle = 'rgba(216,250,255,.75)'; ctx.fill();
+    for (let i = 0; i < 4; i++) { const ph = (T * .8 + i * .25) % 1; ctx.save(); ctx.globalAlpha = 1 - ph; circ(jx + Math.sin(i * 2 + T) * 9, jy - jet - ph * 22, 1.8, '#e8fbff', 0); ctx.restore(); }
+  }
+  if (spa) {
+    for (let i = 0; i < 3; i++) { const [px, py] = P(x + .45 + i * (w - .9) / 2, y + h * .5, 10), ph = (T * .7 + i * .3) % 1; ctx.save(); ctx.globalAlpha = .35 + .35 * Math.sin(ph * Math.PI); bubble(px, py - ph * 18, 2 + i * .4, .7); ctx.restore(); }
+    const [sx, sy] = P(x + w / 2, y + h / 2, 18); smoke(sx, sy, 4, '#fff', 36, 8);
+  }
+  if (cascade) {
+    const [sx, sy] = P(x + w / 2, y + .2, wallH + 4), [ex, ey] = P(x + w / 2, y + h * .45, 7), qx = (sx + ex) / 2 + 8, qy = (sy + ey) / 2 + 8;
+    ctx.beginPath(); ctx.moveTo(sx, sy); ctx.quadraticCurveTo(qx, qy, ex, ey); ctx.lineWidth = 4; ctx.strokeStyle = water[0]; ctx.stroke(); ctx.lineWidth = 1.4; ctx.strokeStyle = '#e8fbff'; ctx.stroke();
+    for (let j = 0; j < 7; j++) {
+      const ph = (T * .8 + j * .14) % 1, u = 1 - ph, px = u * u * sx + 2 * u * ph * qx + ph * ph * ex, py = u * u * sy + 2 * u * ph * qy + ph * ph * ey;
+      circ(px, py, 1.5 + (j % 2), j % 2 ? water[0] : '#e8fbff', 0);
+    }
+    blob(ex, ey, 16, 5, water[0], 1); blob(ex, ey - 2, 9, 2.5, mud ? '#e0b07a' : '#e8fbff', 0);
+  }
   if (mud) {
     [[x + .25, y + h - .25], [x + w - .25, y + .3]].forEach(([px, py], i) => { const [rx, ry] = P(px, py, 7); seg(rx, ry, rx + (i ? 5 : -5), ry - 17, 2, '#4a7a3a'); blob(rx + (i ? 5 : -5), ry - 17, 6, 3, '#79e06a', 1, i ? .4 : -.4); });
   }
@@ -2677,7 +2726,7 @@ function v2Trampoline(b, st) {
 function v2Carousel(b, st) {
   const cx = b.x + 1, cy = b.y + 1, [sx, sy] = P(cx, cy, 0); v2Base(b, st.trim); cyl(cx, cy, .9, 0, 7, st.wall, 2.4, st.accent); cyl(cx, cy, .13, 7, 72, st.trim, 2.2, '#fff3c8');
   const spin = T * .5 + (b.id || 0);
-  for (let i = 0; i < 4; i++) { const a = spin + i * TAU / 4, [dx, dy] = P(cx + Math.cos(a) * .58, cy + Math.sin(a) * .58, 20 + Math.sin(T * 3 + i) * 3); seg(dx, dy + 18, dx, dy - 22, 3, st.accent); blob(dx, dy, 10, 6, '#ffd83a', 1.8); circ(dx - 8, dy - 5, 5, '#ffd83a', 1.5); blob(dx - 13, dy - 4, 3, 1.5, '#ff9a3c', 1.2); }
+  for (let i = 0; i < 5; i++) { const a = spin + i * TAU / 5, [dx, dy] = P(cx + Math.cos(a) * .58, cy + Math.sin(a) * .58, 20 + Math.sin(T * 3 + i) * 3); seg(dx, dy + 18, dx, dy - 22, 3, st.accent); blob(dx, dy, 10, 6, '#ffd83a', 1.8); circ(dx - 8, dy - 5, 5, '#ffd83a', 1.5); blob(dx - 13, dy - 4, 3, 1.5, '#ff9a3c', 1.2); drawRiderAt((b.users || [])[i], dx, dy - 8, .42); }
   const [ax, ay] = P(cx, cy, 92), [bx, by] = P(cx, cy, 66), R = .95 * HW * 1.414, Ry = .95 * HH * 1.414;
   for (let i = 0; i < 10; i++) { const a0 = i / 10 * Math.PI, a1 = (i + 1) / 10 * Math.PI; ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx + Math.cos(a0) * R, by + Math.sin(a0) * Ry); ctx.lineTo(bx + Math.cos(a1) * R, by + Math.sin(a1) * Ry); ctx.closePath(); ctx.fillStyle = i % 2 ? st.trim : st.roof; ctx.fill(); ctx.lineWidth = 1.4; ctx.strokeStyle = OUT; ctx.stroke(); }
   star5(ax, ay - 5, 7, 3, st.accent, 1.8, T * .2);
@@ -2687,6 +2736,7 @@ function v2Slide(b, st) {
   [[.2, .2], [1.5, .2], [.2, 1.5], [1.5, 1.5]].forEach(([px, py]) => box(x + px, y + py, .25, .25, 0, 56, st.wall, 2));
   box(x + .1, y + .1, 1.8, 1.8, 54, 62, st.roof, 2.4);
   for (let i = 0; i < 9; i++) { const t = i / 9, a = t * Math.PI * 1.6, [px, py] = P(cx + Math.cos(a) * (1 - t * .45), cy + Math.sin(a) * (1 - t * .45), 56 - t * 48); blob(px, py, 12 - t * 4, 6 - t * 2, i % 2 ? st.roof : '#9af0ff', 1.8); }
+  (b.users || []).slice(0, 3).forEach((rider, i) => { const t = (T * .16 + i * .31) % 1, a = t * Math.PI * 1.6, [px, py] = P(cx + Math.cos(a) * (1 - t * .45), cy + Math.sin(a) * (1 - t * .45), 56 - t * 48); drawRiderAt(rider, px, py, .42); });
   const [ex, ey] = P(x + .3, y + 1.7, 8); cluster([[ex - 8, ey, 9], [ex + 8, ey, 9], [ex, ey - 6, 11]], '#fff', 2); star5(...P(cx, cy, 72), 7, 3, st.accent, 1.6, T * .2);
 }
 function v2Climbing(b, st) {
@@ -3264,6 +3314,7 @@ function v2ChristmasRink(b, st) {
   }
   ctx.restore();
   path(ice); fs(null, 1.2, '#e8fbff');
+  (b.users || []).slice(0, 5).forEach((rider, i) => { const a = T * (.35 + i * .07) + i * TAU / 5, rr = .25 + (i % 2) * .18, [px, py] = P(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr, 8); drawRiderAt(rider, px, py, .34); });
   let entry = 0, entryY = -Infinity;
   for (let i = 0; i < rim.length; i++) { const j = (i + 1) % rim.length, my = (rim[i][1] + rim[j][1]) / 2; if (my > entryY) { entryY = my; entry = i; } }
   for (let i = 0; i < rim.length; i++) {
@@ -3336,6 +3387,7 @@ function v2ChristmasSlope(b, st) {
   seg(-10, 2, 10, 2, 1.5, OUT); seg(-9, 5, 11, 5, 1.3, OUT); seg(-8, 2, 8, 2, .7, st.accent); seg(-7, 5, 9, 5, .7, st.roof);
   seg(0, -11, 0, -2, 3.2, st.accent); circ(0, -16, 3.2, '#f4c7a1', 1); circ(0, -18, 3.4, st.roof, 1); seg(0, -9, -7, -4, 1.4, OUT); seg(0, -9, 7, -5, 1.4, OUT); seg(0, -2, -5, 3, 1.8, OUT); seg(0, -2, 5, 4, 1.8, OUT);
   ctx.restore();
+  (b.users || []).slice(0, 4).forEach((rider, i) => { const tt = (T * .12 + i * .23) % 1, lane = i % 3, px = x + .38 + lane * .48 + Math.sin(tt * Math.PI) * .025, py = lerp(y + .3, Y - .14, tt), pz = lerp(high - 4, low + 3, tt), [rx, ry] = P(px, py, pz); drawRiderAt(rider, rx, ry, .34); });
   for (let i = 0; i < 3; i++) { ctx.globalAlpha = .45 - i * .1; circ(sx - 12 - i * 4, sy + 4 + i * 2, 2 - i * .4, '#fff', 0); } ctx.globalAlpha = 1;
   if (lit) { light(...P(x + w / 2, y + h / 2, 35), 100, st.roof, .3); light(gx, gy, 45, st.accent, .3); }
 }
@@ -4035,6 +4087,10 @@ function drawCreatureAt(c, x, y) {
   drawSpeciesAt(c.sp, x, y, o);
   if (o.sleep) zzz(x + 4, y - 36, 3);
 }
+function drawRiderAt(c, x, y, s, angle) {
+  if (!c) return;
+  ctx.save(); ctx.translate(x, y); if (angle) ctx.rotate(angle); ctx.scale(s, s); drawCreatureAt(c, 0, 0); ctx.restore();
+}
 function drawStaffAt(kind, x, y, o) { drawSpeciesAt(kind, x, y, Object.assign({ t: T, phase: 0, facing: 1, mood: 90, blink: 0, moving: false, sleep: false }, o || {})); }
 
 const SPECIES_ICON = {};
@@ -4093,6 +4149,47 @@ const isUnlocked = id => {
 const christmasUnlocked = () => Object.values(PROMO_CODES).some(p => p.buildings.some(id => !!(S.unlocked && S.unlocked[id])));
 function sfx(n) { if (typeof SFXF !== 'undefined' && SFXF[n]) SFXF[n](); }
 
+const WEATHER_TYPES = {
+  clear: { name: 'Ensoleillé', short: 'Clair', icon: 'sun', min: 35, max: 55 },
+  cloudy: { name: 'Nuageux', short: 'Nuages', icon: 'cloud', min: 28, max: 45 },
+  rain: { name: 'Pluie douce', short: 'Pluie', icon: 'rain', min: 24, max: 38 },
+  snow: { name: 'Neige céleste', short: 'Neige', icon: 'snow', min: 22, max: 36 },
+  fog: { name: 'Brume féerique', short: 'Brume', icon: 'fog', min: 20, max: 34 },
+  storm: { name: 'Orage de nuages', short: 'Orage', icon: 'storm', min: 18, max: 30 },
+};
+const WEATHER_ORDER = ['clear', 'cloudy', 'rain', 'snow', 'fog', 'storm'];
+const weatherDuration = id => { const d = WEATHER_TYPES[id] || WEATHER_TYPES.clear; return rnd(d.min, d.max); };
+function setWeather(id, announce) {
+  if (!S || !WEATHER_TYPES[id]) return;
+  if (S.weather === id) { S.weatherT = weatherDuration(id); return; }
+  S.weatherPrev = S.weather || 'clear'; S.weather = id; S.weatherBlend = 0; S.weatherT = weatherDuration(id); S.weatherFlash = 0;
+  if (announce) toast(`${WEATHER_TYPES[id].name} arrive sur le camping.`, id === 'storm' ? 'warn' : 'info');
+}
+function updateWeather(dt) {
+  if (!S) return;
+  if (!WEATHER_TYPES[S.weather]) S.weather = 'clear';
+  if (!WEATHER_TYPES[S.weatherPrev]) S.weatherPrev = S.weather;
+  S.weatherBlend = clamp((typeof S.weatherBlend === 'number' ? S.weatherBlend : 1) + dt / 3, 0, 1);
+  S.weatherT = (typeof S.weatherT === 'number' ? S.weatherT : weatherDuration(S.weather)) - dt;
+  S.weatherFlash = Math.max(0, (S.weatherFlash || 0) - dt * 1.8);
+  if (S.weatherT <= 0) {
+    const i = Math.max(0, WEATHER_ORDER.indexOf(S.weather)), next = WEATHER_ORDER[(i + 1 + rint(0, 2)) % WEATHER_ORDER.length];
+    setWeather(next, false); if (next === 'storm') toast('Un orage de nuages gronde au-dessus du camping !', 'warn');
+  }
+  if (S.weather === 'storm' && S.weatherBlend > .65 && Math.random() < dt * .18) S.weatherFlash = 1;
+}
+function weatherAmount(id) {
+  if (!S) return 0;
+  const blend = clamp(typeof S.weatherBlend === 'number' ? S.weatherBlend : 1, 0, 1);
+  if (S.weather === id) return blend;
+  if (S.weatherPrev === id) return 1 - blend;
+  return 0;
+}
+function cycleWeather() {
+  if (!S) return;
+  const i = Math.max(0, WEATHER_ORDER.indexOf(S.weather)); setWeather(WEATHER_ORDER[(i + 1) % WEATHER_ORDER.length], true); refreshHUD(true);
+}
+
 function newState() {
   return {
     v: 1, t: 0, anim: 0, day: 1, tod: .03, speed: 1, paused: false,
@@ -4104,6 +4201,7 @@ function newState() {
     reception: Object.assign({}, DEFAULT_RECEPTION), settings: Object.assign({}, DEFAULT_SETTINGS), tradeCrystals: 1, tradeCrystalProgress: 0, tradeDay: 1, tradesToday: 0,
     fin: { cur: { in: {}, out: {} }, hist: [] },
     buff: { mood: 0, until: 0 }, arrT: 6, eventT: 0, lastEvent: '', strike: 0, advT: 20, qT: 0, moodAvg: 70, satHist: [], noroomT: 0,
+    weather: 'clear', weatherPrev: 'clear', weatherBlend: 1, weatherT: 38, weatherFlash: 0,
   };
 }
 
@@ -4369,6 +4467,10 @@ function updateGuest(c, dt) {
     else { n.energy += dt * 2.5; n.food -= dt * .25; n.bladder -= dt * .2; n.fun -= dt * .1; }
     (sp.extraNeeds || []).forEach(k => { n[k] -= dt * (sleeping ? .18 : .65) * ((sp.needDecay && sp.needDecay[k]) || 1); });
     for (const k in n) n[k] = clamp(n[k], 0, 100);
+    const rain = weatherAmount('rain') + weatherAmount('storm') * .65, snow = weatherAmount('snow'), storm = weatherAmount('storm');
+    if (rain && n.hydration !== undefined) n.hydration = clamp(n.hydration + dt * .45 * rain, 0, 100);
+    if (snow && n.warmth !== undefined) n.warmth = clamp(n.warmth - dt * .35 * snow, 0, 100);
+    if (storm) n.energy = clamp(n.energy - dt * .12 * storm, 0, 100);
   }
   c.moodT -= dt; if (c.moodT <= 0) { c.moodT = .5; computeMood(c); }
   c.sat += (c.mood - c.sat) * Math.min(1, dt * .08);
@@ -4433,7 +4535,7 @@ function decide(c) {
   (sp.extraNeeds || []).forEach(k => { thr[k] = 50; });
   let key = null, best = 0;
   for (const k in thr) { const u = (thr[k] - n[k]) / thr[k]; if (u > best) { best = u; key = k; } }
-  if (c.hit > 0 || c.mood < 32) {
+  if (c.hit > 0 || c.mood < 42 || n.energy < 28) {
     const b = pickBuilding(c, 'care');
     if (b && goUse(c, b)) return;
   }
@@ -4447,7 +4549,8 @@ function decide(c) {
     if (c.unmetT <= 0) { say(c, pick(Q[key]), 3.4); c.unmetT = 12; S.unmet = S.unmet || {}; S.unmet[key] = (S.unmet[key] || 0) + 1; }
   }
   c.unmetT -= 1;
-  if (Math.random() < .55 && n.fun < 92) {
+  const funChance = S.buildings.some(b => b.def.cat === 'jouer') ? .72 : .55;
+  if (Math.random() < funChance && n.fun < 92) {
     const b = pickBuilding(c, Math.random() < .25 && c.budget > 60 ? 'shop' : 'fun'); if (b && goUse(c, b)) return;
   }
   wander(c);
@@ -4474,14 +4577,15 @@ function pickBuilding(c, key) {
     const ap = approach(c, b, dm); if (!ap) continue;
     let sc;
     if (key === 'care') {
-      const need = (c.hit || 0) * 2.5 + Math.max(0, 45 - (c.mood || 0)) * .6;
-      sc = need * e.mult - ap.d * 2.2 - (b.users.length + b.queue.length) * 9 + rnd(0, 8);
+      const need = (c.hit || 0) * 2.5 + Math.max(0, 45 - (c.mood || 0)) * .6 + Math.max(0, 45 - n.energy) * .35;
+      sc = need * e.mult - ap.d * 1.8 - (b.users.length + b.queue.length) * 6 + rnd(0, 8);
     } else if (key === 'recharge') {
       const need = Math.max(0, 72 - n.energy) * 1.8 + (n.magic === undefined ? 0 : Math.max(0, 55 - n.magic) * .5);
       sc = need * e.mult - ap.d * 2.2 - (b.users.length + b.queue.length) * 9 + rnd(0, 8);
     } else {
       const kk = key === 'shop' ? 'fun' : key, current = n[kk] === undefined ? 100 : n[kk];
-      sc = Math.min(100 - current, (d.serve[kk] || 0) * e.mult) * (kk === 'fun' ? 1 : 1.2) - ap.d * 2.2 - e.price * .35 - (b.users.length + b.queue.length) * 9 + rnd(0, 8);
+      const attraction = d.cat === 'jouer';
+      sc = Math.min(100 - current, (d.serve[kk] || 0) * e.mult) * (kk === 'fun' ? 1 : 1.2) - ap.d * (attraction ? 1.8 : 2.2) - e.price * (attraction ? .2 : .35) - (b.users.length + b.queue.length) * (attraction ? 6 : 9) + (attraction ? 8 : 0) + rnd(0, 8);
     }
     if (sp.likes.indexOf(b.type) >= 0) sc += 24;
     if (sc > bs) { bs = sc; best = b; }
@@ -4686,6 +4790,7 @@ function updateStaff(c, dt) {
 function step(dt) {
   S.t += dt; S.tod += dt / DAY_LEN;
   if (S.tod >= 1) { S.tod -= 1; newDay(); }
+  updateWeather(dt);
   S.advT -= dt; if (S.advT <= 0) { S.advT = 34; advice(); }
   // Vols nightly: si pas de gardien et assez d'argent, des voleurs volent progressivement
   S.theftT = (S.theftT || 0) - dt;
@@ -4950,7 +5055,8 @@ const SAVE_KEY = 'camping-cumulus-v3';
 function serialize() {
   return { v: 1, money: S.money, stars: S.stars, rep: S.rep, day: S.day, tod: S.tod, fee: S.fee, N: S.N, speed: S.speed, up: S.up, unlocked: S.unlocked, codes: S.codes, discovered: S.discovered, quests: S.quests, stats: S.stats,
     settings: S.settings, reception: S.reception, tradeCrystals: S.tradeCrystals, tradeCrystalProgress: S.tradeCrystalProgress, tradeDay: S.tradeDay, tradesToday: S.tradesToday,
-    hist: S.fin.hist, buildings: S.buildings.filter(b => !b.def.fixed).map(b => [b.type, b.x, b.y, b.lvl, b.var]), staff: S.staff.map(s => ({ kind: s.sp, name: s.name, custom: s.custom })), strike: S.strike, satHist: S.satHist };
+    hist: S.fin.hist, buildings: S.buildings.filter(b => !b.def.fixed).map(b => [b.type, b.x, b.y, b.lvl, b.var]), staff: S.staff.map(s => ({ kind: s.sp, name: s.name, custom: s.custom })), strike: S.strike, satHist: S.satHist,
+    weather: S.weather, weatherPrev: S.weatherPrev, weatherBlend: S.weatherBlend, weatherT: S.weatherT, weatherFlash: S.weatherFlash };
 }
 function saveLocal() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(serialize())); } catch (e) { /* stockage indisponible : on joue quand même */ } }
 function loadLocal() { try { const r = localStorage.getItem(SAVE_KEY); return r ? JSON.parse(r) : null; } catch (e) { return null; } }
@@ -4976,6 +5082,12 @@ function startFrom(d) {
   S = newState(); initWorld();
   ['money', 'stars', 'rep', 'day', 'tod', 'fee', 'N', 'speed', 'strike'].forEach(k => { if (typeof d[k] === 'number' && isFinite(d[k])) S[k] = d[k]; });
   S.N = clamp(Math.round(S.N), START_N, MAXN); S.speed = clamp(Math.round(S.speed) || 1, 1, 3);
+  if (WEATHER_TYPES[d.weather]) {
+    S.weather = d.weather; S.weatherPrev = WEATHER_TYPES[d.weatherPrev] ? d.weatherPrev : S.weather;
+    S.weatherBlend = typeof d.weatherBlend === 'number' && isFinite(d.weatherBlend) ? clamp(d.weatherBlend, 0, 1) : 1;
+    S.weatherT = typeof d.weatherT === 'number' && isFinite(d.weatherT) ? Math.max(1, d.weatherT) : weatherDuration(S.weather);
+    S.weatherFlash = typeof d.weatherFlash === 'number' && isFinite(d.weatherFlash) ? clamp(d.weatherFlash, 0, 1) : 0;
+  }
   S.up = d.up || {}; S.unlocked = d.unlocked || {}; S.codes = d.codes || {}; S.discovered = d.discovered || {}; S.quests = d.quests || {}; Object.assign(S.stats, d.stats || {}); S.fin.hist = d.hist || []; S.satHist = d.satHist || [];
   S.settings = Object.assign({}, DEFAULT_SETTINGS, d.settings || {}); S.reception = normalizeReception(d.reception);
   const legacyCrystals = d.inventory && typeof d.inventory === 'object' ? Object.values(d.inventory).reduce((n, v) => n + (Number(v) || 0), 0) : 0;
@@ -5087,6 +5199,9 @@ function tintAt(h) {
 }
 const CLOUDS = Array.from({ length: 9 }, (_, i) => ({ x: hash2(i, 1, 5), y: .05 + hash2(i, 2, 5) * .62, s: .6 + hash2(i, 3, 5) * 1.0, sp: 4 + hash2(i, 4, 5) * 9, l: i % 3 }));
 const ISLAND_CLOUDS = Array.from({ length: 8 }, (_, i) => ({ side: i % 2 ? 1 : -1, t: .12 + hash2(i, 61, 7) * .76, out: 30 + hash2(i, 62, 7) * 42, drop: 8 + hash2(i, 63, 7) * 38, s: .42 + hash2(i, 64, 7) * .34, phase: hash2(i, 65, 7) * TAU, speed: .12 + hash2(i, 66, 7) * .16, alpha: .3 + hash2(i, 67, 7) * .16 }));
+const ROCK_CLOUDS = Array.from({ length: 6 }, (_, i) => ({ edge: i % 3, t: .16 + hash2(i, 71, 9) * .68, out: (hash2(i, 72, 9) - .5) * 18, drop: -4 + hash2(i, 73, 9) * 16, s: .28 + hash2(i, 74, 9) * .22, phase: hash2(i, 75, 9) * TAU, speed: .16 + hash2(i, 76, 9) * .18, alpha: .42 + hash2(i, 77, 9) * .16 }));
+const WEATHER_DROPS = Array.from({ length: 84 }, (_, i) => ({ x: hash2(i, 81, 4), y: hash2(i, 82, 4), speed: .65 + hash2(i, 83, 4) * .8, drift: .7 + hash2(i, 84, 4) * .6, len: .7 + hash2(i, 85, 4) * .7 }));
+const WEATHER_FLAKES = Array.from({ length: 64 }, (_, i) => ({ x: hash2(i, 86, 5), y: hash2(i, 87, 5), speed: .35 + hash2(i, 88, 5) * .55, drift: .5 + hash2(i, 89, 5) * .8, size: 1.2 + hash2(i, 90, 5) * 2.2, alpha: .35 + hash2(i, 91, 5) * .55 }));
 const STARS = Array.from({ length: 90 }, (_, i) => ({ x: hash2(i, 7, 9), y: hash2(i, 8, 9) * .75, s: .6 + hash2(i, 9, 9) * 1.6, p: hash2(i, 10, 9) * TAU }));
 const FAIRY_MOTES = Array.from({ length: 36 }, (_, i) => ({ x: hash2(i, 31, 4), y: hash2(i, 32, 4), z: 18 + hash2(i, 33, 4) * 85, phase: hash2(i, 34, 4) * TAU, speed: .25 + hash2(i, 35, 4) * .45, size: 1.2 + hash2(i, 36, 4) * 1.8, color: ['#ffe8a3', '#f4c7ff', '#c9f7ff', '#ffd0e8'][i % 4] }));
 const SKY_LANTERNS = Array.from({ length: 7 }, (_, i) => ({ x: hash2(i, 41, 7), y: hash2(i, 42, 7), phase: hash2(i, 43, 7) * TAU, speed: .18 + hash2(i, 44, 7) * .22, color: ['#ffd37a', '#ff9ec8', '#c9f7ff'][i % 3] }));
@@ -5110,6 +5225,51 @@ function drawSkyAurora(hr, na) {
     c.bezierCurveTo(W * .85, y - 60, W * .95, y + 20, W + 40, y - 10);
     c.lineTo(W + 40, y + 35); c.bezierCurveTo(W * .8, y + 70, W * .55, y - 10, W * .3, y + 45);
     c.bezierCurveTo(W * .15, y + 70, -20, y + 20, -40, y + 30); c.closePath(); c.fill();
+  }
+  c.restore();
+}
+function drawWeatherSky(hr, na) {
+  const amount = Math.max(weatherAmount('cloudy'), weatherAmount('rain') * .85, weatherAmount('storm'), weatherAmount('fog') * .65);
+  if (amount <= .01) return;
+  const c = ctx, W = view.w, H = view.h, main = lerpHex('#f4f1ff', '#788bb8', Math.max(na * .5, amount * .65)), under = lerpHex('#d8e4ff', '#536588', Math.max(na * .5, amount * .65));
+  c.save();
+  CLOUDS.slice(0, 6).forEach((cl, i) => {
+    const x = ((cl.x * (W + 220) + T * (3 + i * .4)) % (W + 220)) - 110, y = H * (.08 + i * .075) + Math.sin(T * .2 + i) * 5;
+    c.globalAlpha = amount * (.22 + (i % 3) * .06); softCloud(x, y, .75 + cl.s * .45, main, under);
+  });
+  c.restore();
+}
+function drawWeatherOverlay(c) {
+  if (!S) return;
+  const rain = weatherAmount('rain'), snow = weatherAmount('snow'), fog = weatherAmount('fog'), storm = weatherAmount('storm'), wet = Math.max(rain, storm * .8);
+  const W = view.w, H = view.h, motion = reducedMotion() ? .35 : 1, fewer = S.settings && S.settings.fewerParticles ? .55 : 1;
+  c.save(); c.setTransform(view.dpr, 0, 0, view.dpr, 0, 0); c.globalAlpha = 1;
+  if (fog > .01) {
+    c.globalAlpha = fog * .13; c.fillStyle = '#d8e4ff'; c.fillRect(0, 0, W, H);
+    c.globalAlpha = fog * .17; c.fillStyle = '#eef4ff';
+    for (let i = 0; i < 4; i++) { const x = ((i * .27 * W + T * 8 * motion) % (W + 240)) - 120, y = H * (.25 + i * .14); c.beginPath(); c.ellipse(x, y, 130, 24, 0, 0, TAU); c.fill(); }
+  }
+  if (wet > .01) {
+    c.globalAlpha = 1;
+    const count = Math.min(WEATHER_DROPS.length, Math.floor(WEATHER_DROPS.length * fewer * (storm > rain ? 1.15 : 1)));
+    c.lineWidth = storm > rain ? 1.5 : 1.1; c.strokeStyle = storm > rain ? 'rgba(180,220,255,.65)' : 'rgba(190,235,255,.55)'; c.beginPath();
+    for (let i = 0; i < count; i++) {
+      const d = WEATHER_DROPS[i], x = ((d.x * (W + 100) + T * 18 * motion * d.drift) % (W + 100)) - 50, y = ((d.y * (H + 100) + T * 160 * motion * d.speed) % (H + 100)) - 50;
+      c.moveTo(x, y); c.lineTo(x - 4 * motion, y + 13 * d.len);
+    }
+    c.stroke();
+  }
+  if (snow > .01) {
+    c.globalAlpha = 1;
+    const count = Math.floor(WEATHER_FLAKES.length * fewer);
+    for (let i = 0; i < count; i++) {
+      const d = WEATHER_FLAKES[i], x = ((d.x * (W + 60) + Math.sin(T * d.drift + i) * 18 * motion) % (W + 60)) - 30, y = ((d.y * (H + 60) + T * 42 * motion * d.speed) % (H + 60)) - 30;
+      c.globalAlpha = snow * d.alpha; c.beginPath(); c.arc(x, y, d.size, 0, TAU); c.fillStyle = '#fff'; c.fill();
+    }
+  }
+  if (storm > .01 && S.weatherFlash > 0) {
+    c.globalAlpha = S.weatherFlash * .28 * storm; c.fillStyle = '#fff'; c.fillRect(0, 0, W, H);
+    const x = W * (.2 + hash2(S.day, 3, 4) * .6); c.globalAlpha = S.weatherFlash * .8 * storm; c.strokeStyle = '#fff6c8'; c.lineWidth = 3; c.beginPath(); c.moveTo(x, 0); c.lineTo(x - 20, H * .22); c.lineTo(x + 5, H * .22); c.lineTo(x - 25, H * .48); c.stroke();
   }
   c.restore();
 }
@@ -5251,6 +5411,7 @@ const mg = c.createRadialGradient(mx - R * .3, my - R * .3, R * .2, mx, my, R);
   // nuages
   const cm = lerpHex('#fff7ff', '#b7a5e8', na * .85), cu = lerpHex('#e2d8ff', '#756bb9', na * .85);
   CLOUDS.forEach(cl => { const sp = (.5 + cl.l * .4); const x = ((cl.x * (W + 260) + T * cl.sp * (.6 + cl.l * .3)) % (W + 260)) - 130 + px * sp, y = cl.y * H + py * sp; c.globalAlpha = .55 + cl.l * .15; softCloud(x, y, cl.s * (.8 + cl.l * .2) * sc, cm, cu); }); c.globalAlpha = 1;
+  drawWeatherSky(hr, na);
 }
 
 // ───────── île ─────────
@@ -5302,6 +5463,15 @@ function drawIslandClouds() {
     const edge = cl.side < 0 ? I.leftEdge : I.rightEdge, f = cl.t * (edge.length - 1), idx = Math.min(edge.length - 2, Math.floor(f)), k = f - idx, p = edge[idx], q = edge[idx + 1];
     const x = lerp(p[0], q[0], k) + cl.side * cl.out + Math.sin(T * cl.speed + cl.phase) * 8, y = lerp(p[1], q[1], k) + cl.drop + Math.cos(T * cl.speed * .8 + cl.phase) * 4, s = cl.s * clamp(I.N / 24, .75, 1.35);
     ctx.save(); ctx.globalAlpha = cl.alpha * (1 - NIGHT * .25); softCloud(x, y, s, main, under); ctx.restore();
+  });
+}
+function drawRockClouds() {
+  if (!ISL) return;
+  const I = ISL, main = lerpHex('#fff7ff', '#b7a5e8', NIGHT * .75), under = lerpHex('#e2d8ff', '#756bb9', NIGHT * .75);
+  ROCK_CLOUDS.forEach(cl => {
+    const edge = cl.edge === 0 ? I.leftEdge : cl.edge === 1 ? I.rightEdge : I.ridge, f = cl.t * (edge.length - 1), idx = Math.min(edge.length - 2, Math.floor(f)), k = f - idx, p = edge[idx], q = edge[idx + 1];
+    const inward = cl.edge === 0 ? 7 : cl.edge === 1 ? -7 : 0, x = lerp(p[0], q[0], k) + inward + cl.out + Math.sin(T * cl.speed + cl.phase) * 4, y = lerp(p[1], q[1], k) + cl.drop + Math.cos(T * cl.speed * .8 + cl.phase) * 2, s = cl.s * clamp(I.N / 24, .8, 1.25);
+    ctx.save(); ctx.globalAlpha = cl.alpha * (1 - NIGHT * .2); softCloud(x, y, s, main, under); ctx.restore();
   });
 }
 function drawIslandTop() {
@@ -5661,7 +5831,7 @@ function drawWorld() {
   c.setTransform(view.dpr * view.zoom, 0, 0, view.dpr * view.zoom, view.dpr * view.x, view.dpr * (view.y + bobY * view.zoom));
   LIGHTS.length = 0;
   if (!ISL || ISL.N !== S.N) buildIsland(S.N);
-  drawIslandClouds(); drawRocks(); drawUnderside(); drawIslandTop();
+  drawIslandClouds(); drawRocks(); drawUnderside(); drawRockClouds(); drawIslandTop();
   drawAmbientAnimations();
   drawFairyMotes(false);
   if (TOOL) drawGrid();
@@ -5688,7 +5858,7 @@ function drawWorld() {
   S.buildings.forEach(b => { if (b.bubble) drawBubble({ x: bcx(b), y: bcy(b), z: Math.max(0, (b.def.zmax || 40) - 50), bubble: b.bubble, sp: '' }); });
   if (SEL && (SEL.kind === 'creature' || SEL.kind === 'staff') && SEL.ref.vis !== false && !SEL.ref.dead) drawNameTag(SEL.ref);
   // nuit
-  applyNight(c);
+  applyNight(c); drawWeatherOverlay(c);
 }
 function applyNight(c) {
   const hr = hourOf(), tint = tintAt(hr), a = tint[3]; if (a < .012) return;
@@ -5772,6 +5942,7 @@ const fmtR = n => n.toFixed(1).replace('.', ',');
 const starPts = (cx, cy, R, r) => { let d = ''; for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r : R; d += (i ? 'L' : 'M') + (cx + Math.cos(a) * rr).toFixed(2) + ' ' + (cy + Math.sin(a) * rr).toFixed(2); } return d + 'Z'; };
 const outlined = (shapes, fill, sw) => `<g fill="#2b1a3d" stroke="#2b1a3d" stroke-width="${sw || 3.4}" stroke-linejoin="round" stroke-linecap="round">${shapes}</g><g fill="${fill}">${shapes}</g>`;
 const STAR_D = starPts(12, 12.9, 10.7, 4.7);
+const CLOUD_ICON = '<path d="M6.2 18h11.2a4 4 0 0 0 .5-8 6 6 0 0 0-11.5-1.2A4.7 4.7 0 0 0 6.2 18Z" fill="#d8f6ff" stroke="#2b1a3d" stroke-width="1.8" stroke-linejoin="round"/>';
 const SYM = {
   nut: '<path d="M12 21.4c-4 0-6.4-3-6.4-6.8 0-1.4.7-2.4 1.8-2.9h9.2c1.1.5 1.8 1.5 1.8 2.9 0 3.8-2.4 6.8-6.4 6.8z" fill="#e0a65c" stroke="#2b1a3d" stroke-width="1.8" stroke-linejoin="round"/><path d="M4.6 12.4c0-3.4 3.3-5.8 7.4-5.8s7.4 2.4 7.4 5.8c0 .8-.6 1.4-1.4 1.4H6c-.8 0-1.4-.6-1.4-1.4z" fill="#8c5a2b" stroke="#2b1a3d" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 6.6V3.4" stroke="#2b1a3d" stroke-width="1.9" stroke-linecap="round"/><path d="M9.3 16c.2 1.5 1 2.6 2.1 3.2" stroke="#fff" stroke-opacity=".6" stroke-width="1.5" stroke-linecap="round" fill="none"/>',
   star: `<path d="${STAR_D}" fill="#ffd23f" stroke="#2b1a3d" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.2 9.6l1.6-3" stroke="#fff" stroke-opacity=".7" stroke-width="1.5" stroke-linecap="round"/>`,
@@ -5780,6 +5951,11 @@ const SYM = {
   logo: '<path d="M12 2.4l5.6 8.8H6.4z" fill="#ff7a59" stroke="#2b1a3d" stroke-width="1.8" stroke-linejoin="round"/>' + outlined('<circle cx="7.6" cy="16" r="3.9"/><circle cx="12.6" cy="14.4" r="5"/><circle cx="17.6" cy="16.6" r="3.5"/><rect x="7.6" y="16" width="10" height="3.9"/>', '#fff', 3.2),
   sun: '<path d="M12 2.4v2.6M12 19v2.6M2.4 12H5M19 12h2.6M5.2 5.2l1.8 1.8M17 17l1.8 1.8M18.8 5.2L17 7M7 17l-1.8 1.8" stroke="#ffb020" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="12" r="4.6" fill="#ffd23f" stroke="#2b1a3d" stroke-width="1.8"/>',
   moon: '<path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z" fill="#f6f1d2" stroke="#2b1a3d" stroke-width="1.8" stroke-linejoin="round"/>',
+  cloud: CLOUD_ICON,
+  rain: CLOUD_ICON + '<path d="m8 20-1 2m5-2-1 2m5-2-1 2" stroke="#5ea8ff" stroke-width="2" stroke-linecap="round"/>',
+  snow: CLOUD_ICON + '<path d="M8 20v3m-1.5-1.5h3M16 20v3m-1.5-1.5h3" stroke="#5ea8ff" stroke-width="1.5" stroke-linecap="round"/>',
+  fog: CLOUD_ICON + '<path d="M4 20h16M7 22h10" stroke="#a79bc0" stroke-width="1.8" stroke-linecap="round"/>',
+  storm: CLOUD_ICON + '<path d="m12 17-3 4h3l-1 3 5-5h-3l2-2z" fill="#ffd23f" stroke="#2b1a3d" stroke-width="1.2" stroke-linejoin="round"/>',
   pause: '<rect x="5.6" y="4.6" width="4.6" height="14.8" rx="1.6" fill="currentColor"/><rect x="13.8" y="4.6" width="4.6" height="14.8" rx="1.6" fill="currentColor"/>',
   play: '<path d="M7.5 4.8v14.4c0 .8.9 1.3 1.6.9l10.6-7.2c.6-.4.6-1.4 0-1.8L9.1 3.9c-.7-.4-1.6.1-1.6.9z" fill="currentColor"/>',
   menu: '<path d="M4.6 7h14.8M4.6 12h14.8M4.6 17h14.8" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>',
@@ -5833,10 +6009,12 @@ function buildHUD() {
   // rangée B : heure, vitesse, boutons
   UI.clockIcon = icEl('sun'); UI.clockTxt = h('b', { class: 'num' }, '06:00'); UI.dayTxt = h('span', { class: 'day' });
   const clock = h('div', { class: 'chip clock', role: 'timer', 'aria-label': 'Jour et heure', title: 'Jour et heure' }, UI.clockIcon, UI.dayTxt, UI.clockTxt);
+  UI.weatherIcon = icEl('sun'); UI.weatherTxt = h('span', { class: 'day' }, 'Clair');
+  UI.weatherChip = h('button', { class: 'chip weather', type: 'button', 'aria-label': 'Météo : cliquer pour changer', title: 'Météo : cliquer pour changer', onclick: cycleWeather }, UI.weatherIcon, UI.weatherTxt);
   UI.speedBtns = [[0, h('span', {}, icEl('pause')), 'Pause (espace)'], [1, '×1', 'Vitesse normale (1)'], [2, '×2', 'Vitesse double (2)'], [3, '×3', 'Vitesse triple (3)']].map(([n, lab, aria]) =>
     ({ n, el: h('button', { type: 'button', 'aria-label': aria, title: aria, 'aria-pressed': 'false', onclick: () => setSpeed(n) }, lab) }));
   UI.muteBtn = ibtn('vol', 'Couper le son', () => toggleMute(), 'hide-sm');
-  const rowB = h('div', { class: 'tb-row' }, clock, h('span', { class: 'sp' }), h('div', { class: 'seg', role: 'group', 'aria-label': 'Vitesse du jeu' }, UI.speedBtns.map(s => s.el)),
+  const rowB = h('div', { class: 'tb-row' }, clock, UI.weatherChip, h('span', { class: 'sp' }), h('div', { class: 'seg', role: 'group', 'aria-label': 'Vitesse du jeu' }, UI.speedBtns.map(s => s.el)),
     ibtn('flag', 'Quêtes', () => openQuests(), 'hide-sm'), ibtn('book', 'Créaturopédie', () => openBook(), 'hide-sm'), ibtn('chart', 'Comptabilité', () => openFinance(), 'hide-sm'), UI.muteBtn, ibtn('menu', 'Menu', () => openMenu()));
   UI.topbar = h('header', { id: 'topbar' }, rowA, rowB);
 
@@ -6071,6 +6249,11 @@ function refreshHUD(force) {
   const hr = hourOf(), hh = Math.floor(hr), mm = Math.floor((hr - hh) * 12) * 5, cs = String(hh).padStart(2, '0') + ':' + String(mm).padStart(2, '0');
   if (UI._clock !== cs) { UI._clock = cs; UI.clockTxt.textContent = cs; }
   const night = isNightHr(hr); if (UI._night !== night) { UI._night = night; UI.clockIcon.firstChild.setAttribute('href', night ? '#i-moon' : '#i-sun'); }
+  if (UI.weatherIcon && UI.weatherTxt && UI._weather !== S.weather) {
+    const wd = WEATHER_TYPES[S.weather] || WEATHER_TYPES.clear; UI._weather = S.weather; UI.weatherTxt.textContent = wd.short;
+    if (UI.weatherIcon.firstChild) UI.weatherIcon.firstChild.setAttribute('href', '#i-' + wd.icon);
+    UI.weatherChip.setAttribute('aria-label', `Météo : ${wd.name}. Cliquer pour changer.`); UI.weatherChip.title = `Météo : ${wd.name} — cliquer pour changer`;
+  }
   if (UI._day !== S.day) { UI._day = S.day; UI.dayTxt.textContent = ''; UI.dayTxt.append(h('span', { class: 'd-long' }, 'Jour ' + S.day), h('span', { class: 'd-short' }, 'J' + S.day)); }
   if (UI._stars !== S.stars) { if (UI._stars != null && S.stars > UI._stars) bump(UI.chipStars); UI._stars = S.stars; UI.starsN.textContent = fmt(S.stars); }
   if (UI._crystals !== S.tradeCrystals) { if (UI._crystals != null && S.tradeCrystals > UI._crystals) bump(UI.chipCrystals); UI._crystals = S.tradeCrystals; UI.crystals.textContent = fmt(S.tradeCrystals); }
