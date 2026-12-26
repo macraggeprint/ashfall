@@ -163,8 +163,6 @@ button.chip:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--line)
 .card.maxed { opacity: .55; }
 .card .cnt { position: absolute; top: 2px; right: 5px; font: 600 11px var(--f-display); color: var(--muted); }
 .card.featured { border-color: var(--accent); }
-.card.promo { border-color: #2f9e62; }
-.card.promo .new-badge { background: #ff9a9a; }
 .card .new-badge { position: absolute; top: 1px; right: 1px; pointer-events: none; padding: 1px 3px; border: 1px solid var(--line); border-radius: 5px; background: var(--gold); color: #2b1a3d; font: 700 7px/1.2 var(--f-display); }
 
 #placebar { position: absolute; left: 0; right: 0; bottom: calc(100% + 10px); margin-inline: auto; width: min(640px, 100%); display: flex; align-items: center; gap: 10px; padding: 8px 10px; }
@@ -684,12 +682,31 @@ const BD = {
   garage: { name: "Garage des Montgolfières", short: "Garage", cat: "services", w: 2, h: 2, cost: 360, upkeep: 4, tier: 2.4, zmax: 82,
     desc: "Répare les voiles, gonfle les réservoirs et range les parachutes un peu trop colorés.", serve: { energy: 20, fun: 12 }, dur: 5, price: 7, cap: 2, mode: "enter", light: { r: 80, c: "#a8c8ff", a: .35 } },
 
-  sapin_noel: { name: 'Sapin de Noël Céleste', short: 'Sapin de Noël', cat: 'deco', w: 1, h: 1, cost: 90, upkeep: 1, tier: 0, promo: 'Christmas01', zmax: 92,
+  sapin_noel: { name: 'Sapin de Noël Céleste', short: 'Sapin de Noël', cat: 'deco', w: 1, h: 1, cost: 90, upkeep: 1, tier: 0, promo: true, zmax: 92,
     desc: 'Un sapin illuminé qui apporte de la magie et de la joie à tout le camping.', appeal: { r: 4, v: 3 }, light: { r: 110, c: '#ff6b6b', a: .45 } },
-  chalet_noel: { name: 'Chalet du Père Nuage', short: 'Chalet de Noël', cat: 'dormir', w: 2, h: 2, cost: 520, upkeep: 7, tier: 0, promo: 'Christmas01', zmax: 110,
+  chalet_noel: { name: 'Chalet du Père Nuage', short: 'Chalet de Noël', cat: 'dormir', w: 2, h: 2, cost: 520, upkeep: 7, tier: 0, promo: true, zmax: 110,
     desc: 'Un chalet douillet avec lits en plume de nuage, guirlandes et service de chambre féerique.', sleep: { beds: 4, comfort: 4 }, appeal: { r: 3, v: 2 }, light: { r: 120, c: '#ffd37a', a: .5 } },
-  traineau_noel: { name: 'Traîneau aux Friandises', short: 'Traîneau de Noël', cat: 'manger', w: 2, h: 1, cost: 240, upkeep: 4, tier: 0, promo: 'Christmas01', zmax: 76,
+  traineau_noel: { name: 'Traîneau aux Friandises', short: 'Traîneau de Noël', cat: 'manger', w: 2, h: 1, cost: 240, upkeep: 4, tier: 0, promo: true, zmax: 76,
     desc: 'Des friandises, des biscuits et un peu de chaleur pour réchauffer les visiteurs.', serve: { food: 48, fun: 14, warmth: 18 }, dur: 4.5, price: 10, cap: 3, mode: 'stand', light: { r: 90, c: '#ff8a5c', a: .4 } },
+
+  atelier_noel: { name: 'Atelier des Cadeaux de Noël', short: 'Atelier de Noël', cat: 'services', w: 2, h: 2, cost: 460, upkeep: 5, tier: 0, promo: true, zmax: 104,
+    desc: 'Les elfes préparent des cadeaux magiques qui remontent le moral et apaisent les incidents.', serve: { magic: 28, fun: 22 }, care: { hit: 12 }, dur: 5, price: 5, cap: 3, mode: 'enter', light: { r: 100, c: '#ffd37a', a: .45 } },
+  boulangerie_noel: { name: 'Boulangerie du Flocon', short: 'Boulangerie de Noël', cat: 'manger', w: 2, h: 2, cost: 390, upkeep: 5, tier: 0, promo: true, zmax: 100,
+    desc: 'Pains d’épiphanie, biscuits et chocolat chaud pour réchauffer les visiteurs.', serve: { food: 68, fun: 18, warmth: 12 }, dur: 6, price: 14, cap: 4, mode: 'enter', light: { r: 110, c: '#ffd37a', a: .45 } },
+  patinoire_noel: { name: 'Patinoire des Étoiles', short: 'Patinoire de Noël', cat: 'jouer', w: 2, h: 2, cost: 560, upkeep: 6, tier: 0, promo: true, zmax: 48,
+    desc: 'Une patinoire illuminée avec des pistes scintillantes et des guirlandes.', serve: { fun: 58, energy: 8 }, dur: 8, price: 6, cap: 4, mode: 'ride', appeal: { r: 4, v: 3 }, light: { r: 130, c: '#bff2ff', a: .5 } },
+  renne_noel: { name: 'Écurie des Rennes', short: 'Écurie de Noël', cat: 'deco', w: 2, h: 2, cost: 330, upkeep: 3, tier: 0, promo: true, zmax: 96,
+    desc: 'Des rennes célestes et leur écurie en bois, avec foin et lanternes.', serve: { fun: 24, warmth: 20 }, dur: 5, price: 0, cap: 2, mode: 'stand', appeal: { r: 4, v: 3 }, light: { r: 90, c: '#ff9a6b', a: .4 } },
+  bonhomme_noel: { name: 'Bonhomme de Neige Géant', short: 'Bonhomme de neige', cat: 'deco', w: 2, h: 2, cost: 280, upkeep: 1, tier: 0, promo: true, zmax: 104,
+    desc: 'Un bonhomme de neige majestueux avec écharpe, chapeau et bras en bois.', appeal: { r: 5, v: 4 }, light: { r: 80, c: '#bff2ff', a: .3 } },
+  guirlande_noel: { name: 'Arbor des Guirlandes', short: 'Guirlandes', cat: 'deco', w: 1, h: 1, cost: 70, upkeep: 0, tier: 0, promo: true, zmax: 86,
+    desc: 'Une arche de lumières colorées qui éclaire la nuit.', appeal: { r: 3, v: 2 }, light: { r: 120, c: '#ff8fb8', a: .55 } },
+  gite_noel: { name: 'Gîte des Elfes de Noël', short: 'Gîte de Noël', cat: 'dormir', w: 2, h: 2, cost: 700, upkeep: 9, tier: 0, promo: true, zmax: 116,
+    desc: 'Une chaumière de Noël avec cinq couchages douillets et des décorations d’elfes.', sleep: { beds: 5, comfort: 4 }, appeal: { r: 4, v: 3 }, light: { r: 120, c: '#ffd0f0', a: .45 } },
+  marche_noel: { name: 'Marché de Noël Céleste', short: 'Marché de Noël', cat: 'services', w: 2, h: 2, cost: 430, upkeep: 5, tier: 0, promo: true, zmax: 96,
+    desc: 'Des stands de souvenirs, de friandises et de petits cadeaux magiques.', serve: { fun: 20 }, dur: 4.5, price: 12, cap: 3, mode: 'stand', shop: true, appeal: { r: 3, v: 2 }, light: { r: 100, c: '#ff8fb8', a: .4 } },
+  piste_noel: { name: 'Piste de Ski Céleste', short: 'Piste de Noël', cat: 'jouer', w: 2, h: 2, cost: 620, upkeep: 7, tier: 0, promo: true, zmax: 72,
+    desc: 'Une pente enneigée avec skis, drapeaux et des descentes en douceur.', serve: { fun: 52, energy: 10, warmth: 15 }, dur: 7, price: 7, cap: 3, mode: 'ride', appeal: { r: 3, v: 2 }, light: { r: 100, c: '#bff2ff', a: .4 } },
 };
 const BUILDING_REQUIREMENTS = {
   suite_royale: { type: 'suite', level: 3, label: 'Suite Nuage niveau 3' },
@@ -702,7 +719,7 @@ const BUILDING_REQUIREMENTS = {
 };
 Object.entries(BUILDING_REQUIREMENTS).forEach(([id, req]) => { BD[id].req = req; });
 const PROMO_CODES = {
-  Christmas01: { name: 'Noël Céleste', buildings: ['sapin_noel', 'chalet_noel', 'traineau_noel'] },
+  Christmas01: { name: 'Noël Céleste', buildings: ['sapin_noel', 'chalet_noel', 'traineau_noel', 'atelier_noel', 'boulangerie_noel', 'patinoire_noel', 'renne_noel', 'bonhomme_noel', 'guirlande_noel', 'gite_noel', 'marche_noel', 'piste_noel'] },
 };
 const BKEYS = Object.keys(BD);
 BKEYS.forEach(k => { BD[k].id = k; });
@@ -2259,7 +2276,7 @@ const BUILDING_STYLES = {
   sc_fleurs: { kind: 'flowers', wall: '#5fc24f', roof: '#ff8fc7', accent: '#ffe59a', trim: '#f7f0ff' },
   banc: { kind: 'bench', wall: '#e8b27a', roof: '#cf8f4f', accent: '#7a5a4a', trim: '#fff0d8' },
   fontaine: { kind: 'fountain', wall: '#d6cde8', roof: '#8fe0ff', accent: '#e8fbff', trim: '#fff' },
-  canard: { kind: 'statue', wall: '#d8d0ea', roof: '#ffd23a', accent: '#ff9a3c', trim: '#fff07a' },
+  canard: { kind: 'statue', wall: '#c9c0d8', roof: '#c68a32', accent: '#e0a34a', trim: '#f4e4b0' },
   toboggan: { kind: 'slide', wall: '#8b7aa8', roof: '#7fe0ff', accent: '#ff4f6d', trim: '#fff' },
   buvette: { kind: 'stand', wall: '#7fe0d0', roof: '#ff6b6b', accent: '#ffd23f', trim: '#fffaf0', awning: true },
   jardinzen: { kind: 'garden', wall: '#f4e4c1', roof: '#4a7a3a', accent: '#a89ec4', trim: '#7fd0ff' },
@@ -2288,6 +2305,15 @@ const BUILDING_STYLES = {
   sapin_noel: { kind: 'christmasTree', wall: '#2f9e62', roof: '#1f7a4d', accent: '#ffd23f', trim: '#fff6e0' },
   chalet_noel: { kind: 'christmasCottage', wall: '#fff0d8', roof: '#c94f4f', accent: '#ffd23f', trim: '#fff6e0', roofStyle: 'gable', awning: true, sign: 'NOËL' },
   traineau_noel: { kind: 'christmasStand', wall: '#fff0d8', roof: '#c94f4f', accent: '#2f9e62', trim: '#fff6e0', awning: true, sign: 'NOËL' },
+  atelier_noel: { kind: 'christmasCottage', wall: '#bff2ff', roof: '#2f9e62', accent: '#ff6b6b', trim: '#fff6e0', roofStyle: 'gable', awning: true, sign: 'CADEAUX' },
+  boulangerie_noel: { kind: 'christmasCottage', wall: '#fff0d8', roof: '#5ea8ff', accent: '#ffd23f', trim: '#fff6e0', roofStyle: 'gable', awning: true, sign: 'FLOCON' },
+  patinoire_noel: { kind: 'christmasRink', wall: '#bff2ff', roof: '#5ea8ff', accent: '#ff8fb8', trim: '#fff' },
+  renne_noel: { kind: 'christmasReindeer', wall: '#d99a5b', roof: '#a8693a', accent: '#ffd23f', trim: '#fff0d8' },
+  bonhomme_noel: { kind: 'christmasSnowman', wall: '#f4f8ff', roof: '#5ea8ff', accent: '#ff6b6b', trim: '#fff' },
+  guirlande_noel: { kind: 'christmasGarland', wall: '#2f9e62', roof: '#ff6b6b', accent: '#ffd23f', trim: '#fff6e0' },
+  gite_noel: { kind: 'christmasCottage', wall: '#f2b777', roof: '#2f9e62', accent: '#ffd0f0', trim: '#fff0d8', roofStyle: 'dome', awning: true, sign: 'ELFES' },
+  marche_noel: { kind: 'christmasStand', wall: '#fff0d8', roof: '#2f9e62', accent: '#ff6b6b', trim: '#fff6e0', awning: true, sign: 'MARCHÉ' },
+  piste_noel: { kind: 'christmasSlope', wall: '#f4f8ff', roof: '#5ea8ff', accent: '#ff6b6b', trim: '#fff' },
   accueil: { kind: 'reception', wall: '#ffd9a0', roof: '#35c4bb', accent: '#e0554f', trim: '#fff6e0', sign: 'ACCUEIL' },
   quai: { kind: 'quay', wall: '#d9a066', roof: '#fff6e0', accent: '#ff6b6b', trim: '#ffd37a' },
 };
@@ -2712,42 +2738,43 @@ function v2Fountain(b, st) {
 }
 function v2Statue(b, st) {
   const cx = b.x + 1, cy = b.y + 1, Y = b.y + 1.82, lit = NIGHT > .3;
-  const gold = st.roof, dark = shade(gold, -.32), lightGold = shade(gold, .32);
+  const bronze = st.roof, dark = shade(bronze, -.35), lightBronze = shade(bronze, .25), patina = '#5f9e8a';
   v2Base(b, st.trim);
-  cyl(cx, cy, .92, 0, 8, '#a8a0b8', 2.5, '#e8e0f0');
-  cyl(cx, cy, .74, 8, 14, st.wall, 2.3, '#f0e8f8');
-  cyl(cx, cy, .58, 14, 18, shade(st.wall, .12), 2, st.trim);
+  const [wx, wy] = P(cx, cy, 3);
+  blob(wx, wy, 62, 28, '#bff2ff', 2);
+  blob(wx, wy - 1, 51, 21, lg(wx - 45, wy - 20, wx + 45, wy + 20, ['#e8fbff', '#8fd8ff']), 1.4);
+  for (let i = 0; i < 3; i++) { ctx.beginPath(); ctx.ellipse(wx, wy, 28 + i * 12, 10 + i * 4, 0, 0, TAU); ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(255,255,255,.65)'; ctx.stroke(); }
+  cyl(cx, cy, .92, 0, 7, '#a8a0b8', 2.5, '#e8e0f0');
+  cyl(cx, cy, .74, 7, 13, st.wall, 2.3, '#f0e8f8');
+  cyl(cx, cy, .58, 13, 17, shade(st.wall, .12), 2, st.trim);
   const [px, py] = P(cx, Y, 8);
   poly([[px - 25, py - 7], [px + 25, py - 7], [px + 25, py + 5], [px - 25, py + 5]], st.trim, 1.4);
   ctx.font = `700 8px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = dark; ctx.fillText('CANARD', px, py - 1);
-  const [bx, by] = P(cx, cy, 18);
+  const [bx, by] = P(cx, cy, 17);
   ctx.save(); ctx.translate(bx, by);
   const foot = ox => {
-    blob(ox, 0, 11, 3.8, st.accent, 1.5);
-    for (let i = -1; i <= 1; i++) seg(ox + i * 4, 1, ox + i * 5, 6, 1.3, st.accent);
+    poly([[ox - 10, 0], [ox + 10, 0], [ox + 14, 5], [ox + 3, 3], [ox, 7], [ox - 4, 3], [ox - 14, 5]], st.accent, 1.4);
+    for (let i = -1; i <= 1; i++) seg(ox + i * 4, 1, ox + i * 5, 5, 1, dark);
   };
   foot(-15); foot(15);
-  poly([[25, -39], [52, -51], [46, -35], [57, -32], [36, -20], [23, -26]], dark, 2.3);
-  poly([[29, -39], [45, -45], [39, -34], [48, -32], [34, -26]], lightGold, 1.2);
-  blob(0, -38, 43, 25, lg(-35, -60, 32, -18, [lightGold, gold, dark]), 2.8);
-  blob(8, -41, 27, 16, shade(gold, -.1), 2.1);
-  for (let i = 0; i < 5; i++) {
-    ctx.beginPath(); ctx.moveTo(-7 + i * 7, -51); ctx.quadraticCurveTo(5 + i * 6, -42, 23 + i * 2, -32);
-    ctx.lineWidth = 1.25; ctx.strokeStyle = dark; ctx.stroke();
+  poly([[24, -38], [52, -48], [45, -34], [57, -30], [35, -20], [22, -26]], dark, 2.3);
+  for (let i = 0; i < 4; i++) seg(29 + i * 5, -37 + i * 2, 45 + i * 3, -31 + i * 2, 1.1, lightBronze);
+  blob(0, -39, 44, 25, lg(-35, -62, 32, -18, [lightBronze, bronze, dark]), 2.8);
+  poly([[-20, -48], [-12, -66], [-8, -82], [-22, -91], [-36, -80], [-34, -60]], bronze, 2.4);
+  blob(8, -42, 28, 16, shade(bronze, -.08), 2.1);
+  for (let i = 0; i < 6; i++) {
+    ctx.beginPath(); ctx.moveTo(-8 + i * 6, -52); ctx.quadraticCurveTo(4 + i * 6, -43, 24 + i * 2, -32);
+    ctx.lineWidth = 1.2; ctx.strokeStyle = dark; ctx.stroke();
   }
-  poly([[-19, -48], [-8, -61], [-5, -79], [-17, -88], [-31, -79], [-34, -61]], gold, 2.4);
-  circ(-27, -84, 20, gold, 2.6);
-  blob(-47, -80, 18, 7, st.accent, 2);
-  poly([[-65, -80], [-43, -87], [-43, -73]], st.accent, 1.8);
-  circ(-32, -90, 5.2, '#fff6e0', 1.4); circ(-33, -90, 2.3, OUT, 0); circ(-34, -92, 1.2, '#fff', 0);
-  seg(-39, -72, -18, -72, 1.5, dark);
-  circ(-43, -76, 2.2, lightGold, 0);
-  for (let i = 0; i < 3; i++) {
-    const a = T * .7 + i * TAU / 3, sx = Math.cos(a) * 48, sy = -48 + Math.sin(a) * 18;
-    star5(sx, sy, 3.2, 1.3, i % 2 ? st.trim : lightGold, .8, a);
-  }
+  circ(-28, -84, 19, bronze, 2.6);
+  poly([[-45, -87], [-68, -82], [-45, -76]], st.accent, 1.8);
+  poly([[-45, -76], [-65, -76], [-45, -70]], shade(st.accent, -.2), 1.4);
+  circ(-33, -89, 4.8, '#fff6e0', 1.3); circ(-34, -89, 2.1, OUT, 0); circ(-35, -91, 1, '#fff', 0);
+  blob(12, -30, 8, 3, patina, 0); circ(-12, -52, 3, patina, 0); blob(28, -39, 6, 2, patina, 0);
+  seg(-8, -58, 12, -62, 1.2, lightBronze); seg(-39, -96, -25, -101, 1.1, lightBronze);
+  star5(43, -58, 3, 1.2, lightBronze, .7, T * .2);
   ctx.restore();
-  if (lit) light(bx, by - 50, 90, gold, .3);
+  if (lit) light(bx, by - 50, 90, bronze, .28);
 }
 function v2Bench(b, st) {
   const x = b.x + .04, y = b.y + .1, w = .92, h = .78, Y = y + .68;
@@ -2766,33 +2793,35 @@ function v2Bench(b, st) {
 }
 function v2Bin(b, st) {
   const cx = b.x + .5, cy = b.y + .5, [sx, sy] = P(cx, cy, 0), flash = b.flash || 0;
-  const ch = flash > 0 ? Math.abs(Math.sin(T * 14)) : .15 + .1 * Math.sin(T * 2 + b.id);
-  const [rx, ry] = P(cx, cy, 24), lit = NIGHT > .3;
+  const ch = flash > 0 ? Math.abs(Math.sin(T * 14)) : .15 + .1 * Math.sin(T * 2 + b.id), lit = NIGHT > .3;
   v2Base(b, st.trim);
-  [-11, 11].forEach(ox => blob(sx + ox, sy + 2, 5, 2.4, st.roof, 1.4));
-  cyl(cx, cy, .34, 0, 24, st.wall, 2.6, st.roof);
-  for (let i = -2; i <= 2; i++) {
-    const a = P(cx + i * .11, cy + .29, 3), c = P(cx + i * .11, cy + .29, 21);
-    seg(a[0], a[1], c[0], c[1], 1, 'rgba(43,26,61,.25)');
-  }
-  blob(rx, ry, 15, 7, st.roof, 2.2);
-  blob(rx, ry - 1, 11, 4, '#2a1b38', 1.4);
-  for (let i = -2; i <= 2; i++) poly([[rx + i * 4 - 2, ry - 3], [rx + i * 4 + 2, ry - 3], [rx + i * 4, ry + 1]], '#fff', .8);
-  seg(rx - 14, ry - 8, rx - 22, ry - 16, 2.2, OUT); seg(rx - 14, ry - 8, rx - 22, ry - 16, 1.2, st.wall);
-  seg(rx + 14, ry - 8, rx + 22, ry - 16, 2.2, OUT); seg(rx + 14, ry - 8, rx + 22, ry - 16, 1.2, st.wall);
-  [-6, 6].forEach((ex, i) => {
-    const ey = ry - 18, look = Math.sin(T * .7 + b.id) * 1.3;
-    circ(rx + ex, ey, 5.8, '#fff', 2); circ(rx + ex + look, ey + 1, 2.5, OUT, 0); circ(rx + ex - 1 + look, ey - 1, 1, '#fff', 0);
-    seg(rx + ex - 5, ey - 8 - i, rx + ex + 5, ey - 9 + i, 1.3, OUT);
+  ctx.save(); ctx.translate(sx, sy);
+  circ(-13, -3, 6, OUT, 1.5); circ(-13, -3, 3, st.roof, 1);
+  circ(13, -3, 6, OUT, 1.5); circ(13, -3, 3, st.roof, 1);
+  poly([[18, -54], [26, -47], [21, -7], [14, -10]], shade(st.wall, -.28), 2.4);
+  poly([[-18, -54], [18, -54], [14, -10], [-14, -10]], lg(-18, -54, 18, -10, [shade(st.wall, .18), st.wall, shade(st.wall, -.18)]), 2.6);
+  for (let i = -2; i <= 2; i++) seg(i * 6, -48, i * 5, -14, 1, 'rgba(43,26,61,.25)');
+  blob(0, -54, 19, 7, st.roof, 2.2);
+  blob(0, -55, 14, 4, '#2a1b38', 1.2);
+  blob(-4, -59, 9, 4, '#3b2552', 1);
+  ctx.save(); ctx.translate(18, -58); ctx.rotate(-.12 - ch * .3);
+  poly([[0, 0], [-36, -5], [-36, 3], [0, 7]], st.wall, 2.2);
+  poly([[-36, -5], [-30, -10], [-4, -8], [0, -3]], shade(st.wall, .18), 1.5);
+  seg(-30, -2, -8, -2, 1.2, st.trim); ctx.restore();
+  [-7, 7].forEach((ex, i) => {
+    const look = Math.sin(T * .7 + b.id) * 1.2;
+    circ(ex, -34, 5.2, '#fff', 1.8); circ(ex + look, -33, 2.2, OUT, 0); circ(ex - 1 + look, -35, .9, '#fff', 0);
+    seg(ex - 4, -42 - i, ex + 4, -43 + i, 1.2, OUT);
   });
-  ctx.save(); ctx.translate(rx + 13, ry - 4); ctx.rotate(-.65 - ch * .45);
-  poly([[0, 0], [-15, -5], [-15, 3], [0, 5]], st.wall, 2); seg(-12, -2, -3, -2, 1.2, st.trim); ctx.restore();
-  if (flash > .2) blob(rx + 2, ry + 5, 5, 2.5, st.accent, 1);
-  poly([[sx - 7, sy - 9], [sx + 7, sy - 9], [sx, sy - 20]], st.trim, 1.1);
-  poly([[sx - 3, sy - 11], [sx + 3, sy - 11], [sx, sy - 16]], st.wall, .7);
-  seg(sx - 8, sy - 10, sx - 12, sy - 15, 1.4, st.trim); poly([[sx - 13, sy - 15], [sx - 8, sy - 16], [sx - 10, sy - 11]], st.trim, .8);
-  if (flash > .4) curlyText('BRRP', rx, ry - 34 - (1 - flash) * 10, 8, '#fff', 3);
-  if (lit) light(rx, ry - 12, 42, st.accent, .18);
+  ctx.beginPath(); ctx.arc(0, -27, 7, .15 * Math.PI, .85 * Math.PI); ctx.lineWidth = 1.5; ctx.strokeStyle = OUT; ctx.stroke();
+  if (flash > .2) blob(2, -23, 4, 2, st.accent, 1);
+  poly([[-6, -17], [6, -17], [0, -27]], st.trim, 1);
+  poly([[-2, -18], [2, -18], [0, -22]], st.wall, .6);
+  seg(-8, -17, -12, -22, 1.2, st.trim); poly([[-13, -22], [-8, -23], [-10, -18]], st.trim, .8);
+  poly([[14, -10], [25, -6], [25, -1], [14, -4]], st.accent, 1.4);
+  if (flash > .4) curlyText('BRRP', 0, -78 - (1 - flash) * 10, 8, '#fff', 3);
+  ctx.restore();
+  if (lit) light(sx, sy - 35, 45, st.accent, .18);
 }
 function v2Lamp(b, st) {
   const cx = b.x + .5, cy = b.y + .5, [sx, sy] = P(cx, cy, 0), lit = NIGHT > .3;
@@ -3075,6 +3104,17 @@ function v2ChristmasCottage(b, st) {
   const r1 = P(x - .02, y + h + .02, body + 2), r2 = P(x + w + .02, y + h + .02, body + 2);
   seg(r1[0], r1[1], r2[0], r2[1], 3, '#fff');
   const [sx, sy] = P(x + w / 2, y + h / 2, body + 42); star5(sx, sy, 6, 2.5, st.accent, 1.2, T * .2);
+  if (b.type === 'atelier_noel') {
+    for (let i = 0; i < 3; i++) {
+      const [gx, gy] = P(x + .35 + i * .45, Y + .08, 8), col = ['#ff6b6b', '#ffd23f', '#5ea8ff'][i];
+      poly([[gx - 6, gy], [gx + 6, gy], [gx + 6, gy - 12], [gx - 6, gy - 12]], col, 1.2);
+      seg(gx, gy - 12, gx, gy, 1.1, st.trim);
+    }
+  } else if (b.type === 'boulangerie_noel') {
+    for (let i = 0; i < 3; i++) { const [bx, by] = P(x + .4 + i * .45, Y + .08, 10); blob(bx, by, 7, 3, '#d99a5b', 1.2); seg(bx - 4, by - 2, bx + 4, by - 2, 1, st.trim); }
+  } else if (b.type === 'gite_noel') {
+    for (let i = 0; i < 3; i++) { const [hx, hy] = P(x + .35 + i * .5, y + .2, body + 12); poly([[hx - 7, hy], [hx + 7, hy], [hx, hy - 13]], ['#ff6b6b', '#ffd23f', '#5ea8ff'][i], 1.2); circ(hx, hy - 13, 2, '#fff', .8); }
+  }
 }
 function v2ChristmasStand(b, st) {
   const x = b.x + .08, y = b.y + .1, w = (b.w || 2) - .16, h = (b.h || 1) - .16, Y = y + h, lit = NIGHT > .3;
@@ -3096,7 +3136,87 @@ function v2ChristmasStand(b, st) {
   if (lit) light(sx, sy, 70, st.accent, .35);
 }
 
-const V2_RENDERERS = { toilet: v2Toilet,  treehouse: v2Treehouse, royal: v2RoyalSuite, carnivore: v2CarnivoreSerre, icecream: v2IceCreamTruck, recharge: v2RechargeStation, medicinal: v2MedicinalGarden, cottage: v2Cottage, stand: v2Stand, tent: v2Tent, grill: v2Grill, pool: v2Pool, fire: v2Fire, trampoline: v2Trampoline, carousel: v2Carousel, slide: v2Slide, climbing: v2Climbing, karaoke: v2Karaoke, tree: v2Tree, treecabin: v2TreeCabin, flowers: v2Flowers, garden: v2Garden, fountain: v2Fountain, statue: v2Statue, bench: v2Bench, bin: v2Bin, lamp: v2Lamp, yurt: v2Yurt, greenhouse: v2Greenhouse, observatory: v2Observatory, foodtruck: v2FoodTruck, reception: v2Reception, quay: v2Quay, christmasTree: v2ChristmasTree, christmasCottage: v2ChristmasCottage, christmasStand: v2ChristmasStand };
+function v2ChristmasRink(b, st) {
+  const cx = b.x + 1, cy = b.y + 1, [ix, iy] = P(cx, cy, 0), lit = NIGHT > .3;
+  v2Base(b, st.trim);
+  cyl(cx, cy, .9, 0, 5, '#d8f6ff', 2, '#fff');
+  blob(ix, iy - 5, 58, 27, st.wall, 2.2);
+  blob(ix, iy - 7, 50, 21, lg(ix - 45, iy - 25, ix + 45, iy + 15, ['#e8fbff', '#8fd8ff']), 1.4);
+  for (let i = 0; i < 5; i++) {
+    const a = i / 5 * TAU + T * .15, x = ix + Math.cos(a) * 35, y = iy - 7 + Math.sin(a) * 14;
+    seg(x - 8, y, x + 8, y + 3, 1.2, 'rgba(255,255,255,.75)');
+  }
+  for (let i = 0; i < 8; i++) {
+    const a = i / 8 * TAU, x = ix + Math.cos(a) * 54, y = iy - 5 + Math.sin(a) * 24;
+    seg(x, y - 5, x, y - 18, 1.5, st.roof); circ(x, y - 20, 2.2, lit ? st.accent : st.trim, .8);
+  }
+  poly([[ix + 38, iy - 12], [ix + 28, iy - 42], [ix + 48, iy - 42]], st.roof, 1.5);
+  star5(ix + 38, iy - 47, 4, 1.8, st.accent, 1, T * .2);
+  if (lit) light(ix, iy - 12, 130, st.wall, .4);
+}
+function v2ChristmasSlope(b, st) {
+  const x = b.x + .1, y = b.y + .1, w = (b.w || 2) - .2, h = (b.h || 2) - .2, Y = y + h, lit = NIGHT > .3;
+  v2Base(b, st.trim);
+  poly([P(x, Y, 0), P(x + w, Y, 0), P(x + w, y + .3, 55), P(x, y + .3, 55)], st.wall, 2.5);
+  poly([P(x + w, Y, 0), P(x + w, y + .3, 55), P(x + w, y + .3, 43), P(x + w, Y, -10)], shade(st.wall, -.25), 2);
+  for (let i = 0; i < 4; i++) {
+    const a = P(x + .25 + i * .42, Y - .08, 5), c = P(x + .25 + i * .42, y + .38, 50);
+    seg(a[0], a[1], c[0], c[1], 1.5, '#bff2ff');
+  }
+  for (let i = 0; i < 4; i++) {
+    const [fx, fy] = P(x + .3 + i * .45, y + .25, 55);
+    seg(fx, fy, fx, fy - 18, 1.5, OUT); poly([[fx, fy - 18], [fx + 12, fy - 14], [fx, fy - 10]], i % 2 ? st.roof : st.accent, 1);
+  }
+  if (lit) light(...P(x + w / 2, y + h / 2, 45), 100, st.roof, .3);
+}
+function v2ChristmasReindeer(b, st) {
+  const x = b.x + .15, y = b.y + .15, w = (b.w || 2) - .3, h = (b.h || 2) - .3, [rx, ry] = P(b.x + 1, b.y + 1, 0), lit = NIGHT > .3;
+  v2Base(b, st.trim);
+  box(x, y, w, h * .55, 0, 38, st.wall, 2.4);
+  poly([P(x - .05, y + h * .55, 38), P(x + w + .05, y + h * .55, 38), P(x + w / 2, y + h * .2, 58)], st.roof, 2.2);
+  seg(...P(x, y + h * .55, 40).concat(P(x + w, y + h * .55, 40)), 3, '#fff');
+  blob(rx - 10, ry - 28, 24, 12, '#a8693a', 2.2);
+  [[-22, -18], [-8, -16], [5, -17]].forEach(([ox, oy]) => seg(rx + ox, ry + oy, rx + ox - 2, ry + 2, 3, '#8a5a3a'));
+  seg(rx + 8, ry - 34, rx + 18, ry - 50, 8, '#a8693a');
+  circ(rx + 20, ry - 53, 10, '#a8693a', 2);
+  poly([[rx + 27, ry - 55], [rx + 38, ry - 51], [rx + 27, ry - 47]], '#5a3a2a', 1.4);
+  circ(rx + 23, ry - 56, 1.8, OUT, 0);
+  seg(rx + 17, ry - 62, rx + 10, ry - 76, 2, '#5a3a2a'); seg(rx + 12, ry - 72, rx + 4, ry - 75, 1.5, '#5a3a2a');
+  seg(rx + 23, ry - 62, rx + 30, ry - 76, 2, '#5a3a2a'); seg(rx + 28, ry - 72, rx + 36, ry - 75, 1.5, '#5a3a2a');
+  for (let i = 0; i < 3; i++) blob(rx - 30 + i * 12, ry - 4, 8, 3, '#ffd37a', 1);
+  const [lx, ly] = P(x + w * .8, y + h * .55, 28); circ(lx, ly, 4, lit ? st.accent : st.trim, 1.2); if (lit) light(lx, ly, 55, st.accent, .35);
+}
+function v2ChristmasSnowman(b, st) {
+  const cx = b.x + 1, cy = b.y + 1, [sx, sy] = P(cx, cy, 0), lit = NIGHT > .3;
+  v2Base(b, st.trim);
+  circ(sx, sy - 18, 25, st.wall, 2.5); circ(sx, sy - 49, 20, st.wall, 2.5); circ(sx, sy - 74, 15, st.wall, 2.5);
+  blob(sx - 8, sy - 23, 12, 5, '#d8f6ff', 0); blob(sx + 7, sy - 53, 9, 4, '#d8f6ff', 0);
+  seg(sx - 18, sy - 52, sx - 38, sy - 72, 3, '#8a5a3a'); seg(sx - 38, sy - 72, sx - 45, sy - 80, 2, '#8a5a3a');
+  seg(sx + 18, sy - 52, sx + 38, sy - 72, 3, '#8a5a3a'); seg(sx + 38, sy - 72, sx + 45, sy - 80, 2, '#8a5a3a');
+  circ(sx - 5, sy - 78, 2, OUT, 0); circ(sx + 5, sy - 78, 2, OUT, 0);
+  poly([[sx, sy - 73], [sx + 18, sy - 69], [sx, sy - 66]], '#ff9a3c', 1.4);
+  for (let i = 0; i < 3; i++) circ(sx, sy - 42 + i * 10, 2, OUT, 0);
+  poly([[sx - 17, sy - 61], [sx + 17, sy - 61], [sx + 14, sy - 53], [sx - 14, sy - 53]], st.accent, 1.5);
+  poly([[sx + 10, sy - 56], [sx + 24, sy - 43], [sx + 15, sy - 40], [sx + 5, sy - 54]], st.accent, 1.2);
+  poly([[sx - 13, sy - 87], [sx + 13, sy - 87], [sx + 10, sy - 105], [sx - 10, sy - 105]], st.roof, 2);
+  seg(sx - 17, sy - 87, sx + 17, sy - 87, 3, st.roof);
+  if (lit) light(sx, sy - 55, 80, st.roof, .25);
+}
+function v2ChristmasGarland(b, st) {
+  const cx = b.x + .5, cy = b.y + .5, [gx, gy] = P(cx, cy, 0), lit = NIGHT > .3;
+  v2Base(b, st.trim);
+  seg(gx - 23, gy, gx - 23, gy - 65, 3, OUT); seg(gx + 23, gy, gx + 23, gy - 65, 3, OUT);
+  seg(gx - 23, gy, gx - 23, gy - 65, 1.4, st.wall); seg(gx + 23, gy, gx + 23, gy - 65, 1.4, st.wall);
+  ctx.beginPath(); ctx.moveTo(gx - 23, gy - 65); ctx.quadraticCurveTo(gx, gy - 105, gx + 23, gy - 65); ctx.lineWidth = 4; ctx.strokeStyle = OUT; ctx.stroke(); ctx.lineWidth = 2; ctx.strokeStyle = st.wall; ctx.stroke();
+  for (let i = 0; i < 7; i++) {
+    const u = i / 6, x = gx - 23 + 46 * u, y = gy - 65 - Math.sin(u * Math.PI) * 27;
+    circ(x, y + 4, 2.8, lit ? ['#ff6b6b', '#ffd23f', '#7fe0d0'][i % 3] : st.trim, .8);
+  }
+  star5(gx, gy - 94, 6, 2.5, st.accent, 1.2, T * .2);
+  if (lit) light(gx, gy - 65, 120, st.accent, .45);
+}
+
+const V2_RENDERERS = { toilet: v2Toilet,  treehouse: v2Treehouse, royal: v2RoyalSuite, carnivore: v2CarnivoreSerre, icecream: v2IceCreamTruck, recharge: v2RechargeStation, medicinal: v2MedicinalGarden, cottage: v2Cottage, stand: v2Stand, tent: v2Tent, grill: v2Grill, pool: v2Pool, fire: v2Fire, trampoline: v2Trampoline, carousel: v2Carousel, slide: v2Slide, climbing: v2Climbing, karaoke: v2Karaoke, tree: v2Tree, treecabin: v2TreeCabin, flowers: v2Flowers, garden: v2Garden, fountain: v2Fountain, statue: v2Statue, bench: v2Bench, bin: v2Bin, lamp: v2Lamp, yurt: v2Yurt, greenhouse: v2Greenhouse, observatory: v2Observatory, foodtruck: v2FoodTruck, reception: v2Reception, quay: v2Quay, christmasTree: v2ChristmasTree, christmasCottage: v2ChristmasCottage, christmasStand: v2ChristmasStand, christmasRink: v2ChristmasRink, christmasSlope: v2ChristmasSlope, christmasReindeer: v2ChristmasReindeer, christmasSnowman: v2ChristmasSnowman, christmasGarland: v2ChristmasGarland };
 function drawBuildingV2(b, id) {
   const def = b.def || BD[id] || FIXED[id] || BD.arbre, st = BUILDING_STYLES[id] || V2_DEFAULT_STYLE, view = Object.assign({}, b, { type: id, def });
   v2Shadow(view); const renderer = V2_RENDERERS[st.kind] || v2Cottage; renderer(view, st); v2DetailPass(view, st); v2Level(view, st);
@@ -4684,7 +4804,7 @@ function buyExpansion(i) {
 function redeemCode(raw) {
   const normalized = String(raw || '').trim().toLowerCase();
   const entry = Object.entries(PROMO_CODES).find(([code]) => code.toLowerCase() === normalized);
-  if (!entry) { toast('Code incorrect. Essaie Christmas01 pour débloquer Noël.', 'bad'); sfx('bad'); return false; }
+  if (!entry) { toast('Code secret incorrect.', 'bad'); sfx('bad'); return false; }
   const [code, promo] = entry;
   if (!S.codes) S.codes = {};
   const already = !!S.codes[code];
@@ -4694,11 +4814,11 @@ function redeemCode(raw) {
   if (UI.cards) buildCards();
   refreshHUD(true);
   if (already) toast('Ce code est déjà activé.', 'info');
-  else { toast(`Code ${code} activé : ${promo.buildings.map(id => BD[id].short).join(', ')} débloqués !`, 'good'); sfx('star'); celebrate(); }
+  else { toast('Code secret activé : de nouveaux bâtiments sont disponibles !', 'good'); sfx('star'); celebrate(); }
   return true;
 }
 function unlockWithStars(id) {
-  if (BD[id].promo) { toast(`Ce bâtiment se débloque avec le code ${BD[id].promo}.`, 'info'); sfx('bad'); return false; }
+  if (BD[id].promo) { toast('Ce bâtiment secret nécessite un code.', 'info'); sfx('bad'); return false; }
   if (!requirementMet(id)) { toast(`Il faut d’abord : ${requirementText(id)}.`, 'bad'); sfx('bad'); return false; }
   const c = Math.max(2, Math.ceil(BD[id].tier * 1.2)); if (S.stars < c) { toast(`Il faut ${c} étoiles filantes, ou une note de ${BD[id].tier} étoiles.`, 'bad'); sfx('bad'); return false; }
   S.stars -= c; S.unlocked[id] = true; sfx('star'); toast(`${BD[id].name} débloqué !`, 'good'); return true;
@@ -5594,9 +5714,9 @@ function buildCards() {
       UI.cardEls.push({ staff: k, el, cost, badge }); UI.cards.appendChild(el);
     });
   } else {
-    BKEYS.filter(k => BD[k].cat === UI.cat).sort((a, b) => Number(isFeaturedBuilding(b) || !!BD[b].promo) - Number(isFeaturedBuilding(a) || !!BD[a].promo)).forEach(k => {
-      const d = BD[k], featured = isFeaturedBuilding(k), promo = !!d.promo, cost = h('b', {}, costOf(k)), tier = h('span', { class: 'lk' }, icEl('lock'), h('b', {}, d.promo || fmtR(d.tier).replace(',0', '')), d.promo ? null : icEl('star', 'inl'));
-      const el = h('button', { class: 'card' + (featured ? ' featured' : '') + (promo ? ' promo' : ''), type: 'button', role: 'listitem', 'aria-pressed': 'false', 'data-id': k, title: `${d.name} : ${d.desc}${d.req ? ` Prérequis : ${d.req.label}.` : ''}${promo ? ` Code : ${d.promo}.` : ''}`, onclick: () => onCardClick(k) }, iconEl(k, 28), h('span', { class: 'nm' }, d.short || d.name), h('span', { class: 'pr' }, icEl('nut'), cost), (featured || promo) ? h('span', { class: 'new-badge' }, promo ? 'NOËL' : 'NEW') : null, tier);
+    BKEYS.filter(k => BD[k].cat === UI.cat && (!BD[k].promo || isUnlocked(k))).sort((a, b) => Number(isFeaturedBuilding(b)) - Number(isFeaturedBuilding(a))).forEach(k => {
+      const d = BD[k], featured = isFeaturedBuilding(k), cost = h('b', {}, costOf(k)), tier = h('span', { class: 'lk' }, icEl('lock'), h('b', {}, fmtR(d.tier).replace(',0', '')), icEl('star', 'inl'));
+      const el = h('button', { class: 'card' + (featured ? ' featured' : ''), type: 'button', role: 'listitem', 'aria-pressed': 'false', 'data-id': k, title: `${d.name} : ${d.desc}${d.req ? ` Prérequis : ${d.req.label}.` : ''}`, onclick: () => onCardClick(k) }, iconEl(k, 28), h('span', { class: 'nm' }, d.short || d.name), h('span', { class: 'pr' }, icEl('nut'), cost), featured ? h('span', { class: 'new-badge' }, 'NEW') : null, tier);
       UI.cardEls.push({ id: k, el, cost }); UI.cards.appendChild(el);
     });
   }
@@ -6103,23 +6223,23 @@ function openAccessibility() {
 // ───────── menu, aide, accueil ─────────
 function mbtn(icon, label, fn) { return h('button', { class: 'btn mbtn', type: 'button', onclick: fn }, typeof icon === 'string' ? icEl(icon) : icon, h('span', {}, label)); }
 function openPromoCode() {
-  const input = h('input', { class: 'text-input', type: 'text', maxlength: '32', autocomplete: 'off', autocapitalize: 'characters', spellcheck: 'false', placeholder: 'Christmas01', 'aria-label': 'Code de déblocage', 'data-autofocus': '1' });
+  const input = h('input', { class: 'text-input', type: 'password', maxlength: '32', autocomplete: 'off', 'aria-label': 'Code secret', 'data-autofocus': '1' });
   const status = h('p', { class: 'dim', role: 'status' }, 'Le code est sauvegardé avec ton camping.');
   const activate = () => {
     if (redeemCode(input.value)) { closeModal(); setCat('deco'); }
-    else { status.textContent = 'Code invalide. Essaie Christmas01.'; status.style.color = 'var(--bad)'; input.focus(); input.select(); }
+    else { status.textContent = 'Code secret incorrect.'; status.style.color = 'var(--bad)'; input.focus(); input.select(); }
   };
   input.addEventListener('input', () => { status.textContent = 'Le code est sauvegardé avec ton camping.'; status.style.color = ''; });
   input.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); activate(); } });
-  const body = h('div', { class: 'code-box' }, h('p', {}, 'Entre un code pour débloquer des bâtiments exclusifs.'), input, status, h('p', { class: 'dim' }, 'Essaye Christmas01 : sapin, chalet et traîneau de Noël.'));
-  showModal({ title: 'Codes & Noël', kicker: 'Promotion du camping', body, actions: [{ label: 'Activer le code', kind: 'primary', close: false, run: activate }, { label: 'Fermer' }] }, true);
+  const body = h('div', { class: 'code-box' }, h('p', {}, 'Entre le code secret pour débloquer du contenu exclusif.'), input, status);
+  showModal({ title: 'Codes secrets', kicker: 'Accès réservé', body, actions: [{ label: 'Activer le code', kind: 'primary', close: false, run: activate }, { label: 'Fermer' }] }, true);
   setTimeout(() => { try { input.focus(); } catch (e) { } }, 0);
 }
 function openMenu() {
   const soundBtn = h('button', { class: 'btn mbtn', type: 'button' }); const paintSound = () => { soundBtn.textContent = ''; soundBtn.append(icEl(SFXF.isMuted() ? 'mute' : 'vol'), h('span', {}, SFXF.isMuted() ? 'Son : coupé' : 'Son : activé')); };
   soundBtn.addEventListener('click', () => { toggleMute(); paintSound(); }); paintSound();
   const body = h('div', { class: 'm-grid' }, mbtn('flag', 'Objectifs', () => openQuests()), mbtn('book', 'Créaturopédie', () => openBook()), mbtn('star', 'Personnaliser', () => openCustomization()), mbtn('logo', 'Personnaliser l’accueil', () => openReceptionCustomization()), mbtn('crystal', 'Cristaux', () => openTrading()), mbtn('menu', 'Accessibilité', () => openAccessibility()), mbtn(getFullscreenElement() ? 'fullscreenExit' : 'fullscreen', getFullscreenElement() ? 'Quitter le plein écran' : 'Plein écran', () => toggleFullscreen()), mbtn('chart', 'Comptabilité', () => openFinance()), mbtn('bag', 'Bazar des étoiles', () => openBazar()),
-    mbtn('star', 'Réputation', () => openReputation()), mbtn('star', 'Codes & Noël', () => openPromoCode()), mbtn(h('span', { class: 'qm' }, '?'), 'Comment jouer', () => openHelp()), soundBtn,
+    mbtn('star', 'Réputation', () => openReputation()), mbtn('star', 'Codes secrets', () => openPromoCode()), mbtn(h('span', { class: 'qm' }, '?'), 'Comment jouer', () => openHelp()), soundBtn,
     twoStep('Recommencer', 'Sûr ? Tout effacer', () => resetGame(), 'mbtn wide-b'));
   body.append(h('p', { class: 'dim', style: 'grid-column:1/-1;font-size:11px;margin:4px 0 0' }, 'Musique principale : “The Enchanted Forest” by Laurastanley'));
   body.append(h('p', { class: 'dim', style: 'grid-column:1/-1;font-size:11px;margin:4px 0 0' }, 'Accompagnement : “Enchanted Forest Open” by Eric Matyas — www.soundimage.org'));
@@ -6136,7 +6256,7 @@ function helpBody() {
     h('h3', {}, 'Pour bien démarrer'), h('ul', {}, li('Pose quelques tentes, des toilettes et un barbecue. Ajoute un feu de camp : les créatures adorent s\'y asseoir.'),
       li('Le prix de la nuit se règle en bas. Trop cher : elles râlent et viennent moins. Trop bas : tu perds de l\'argent. Le petit repère montre le prix « juste ».'),
       li('Les poubelles et un Canard Cantonnier (onglet Équipe) gardent le camping propre. Tu peux aussi toucher les déchets pour les ramasser.'),
-      li('Le bouton Déplacer permet de repositionner un bâtiment sans le vendre. Menu → Codes & Noël accepte le code Christmas01.')),
+      li('Le bouton Déplacer permet de repositionner un bâtiment sans le vendre. Menu → Codes secrets accepte un code secret.')),
     h('h3', {}, 'Étoiles et réputation'), h('ul', {}, li('Les quêtes, les nouvelles espèces et les clients ravis rapportent des étoiles filantes ⭐ à dépenser au Bazar.'),
       li('Ta note dépend de la satisfaction des clients, mais aussi de la variété de tes bâtiments. Les notes élevées débloquent de nouveaux bâtiments et attirent les hiboux snobs.')),
     h('h3', {}, 'Commandes'), h('ul', {}, li('Glisser : déplacer la vue. Molette ou pincement : zoomer. Toucher : sélectionner une créature, un bâtiment ou un déchet.'),
@@ -6169,7 +6289,7 @@ function showWelcome() {
       li("Engage du personnel (onglet Équipe) pour automatiser."),
       li("Agrandis ton nuage au Bazar des étoiles ⭐.")));
   showModal({ title: "Bienvenue au Camping Cumulus !", kicker: "Direction : le ciel", cls: "welcome-modal", body, actions: [
-    { label: "Codes & Noël", run: () => openPromoCode() },
+    { label: "Codes secrets", run: () => openPromoCode() },
     { label: "Comment jouer", run: () => openHelp() },
     { label: "C\u2019est parti en plein écran !", kind: "primary", focus: true, run: () => { enterFullscreen().then(ok => { if (!ok) toast('Clique sur le bouton Plein écran du menu si ton navigateur bloque la demande.', 'info'); }); } }
   ] }, true);
@@ -6266,8 +6386,8 @@ function openBazar() { showModal({ title: 'Bazar des étoiles', kicker: 'Ici, to
 function showUnlock(id) {
   const d = BD[id];
   if (d.promo) {
-    const body = h('div', { class: 'unlock' }, h('div', { class: 'ul-pic' }, iconEl(id, 96)), h('div', {}, h('p', {}, d.desc), h('p', { class: 'dim' }, `Ce bâtiment est réservé à la promotion ${d.promo}. Ouvre Menu → Codes & Noël pour l’activer.`)));
-    showModal({ title: d.name, kicker: 'Bâtiment de promotion', body, actions: [{ label: 'Ouvrir les codes', kind: 'primary', run: () => openPromoCode() }, { label: 'Plus tard' }] }, true);
+    const body = h('div', { class: 'unlock' }, h('p', {}, 'Ce bâtiment est secret. Entre le code secret dans Codes secrets.'));
+    showModal({ title: 'Bâtiment secret', kicker: 'Accès réservé', body, actions: [{ label: 'Codes secrets', kind: 'primary', run: () => openPromoCode() }, { label: 'Plus tard' }] }, true);
     return;
   }
   const c = Math.max(2, Math.ceil(d.tier * 1.2)), reqOk = requirementMet(id), can = reqOk && S.stars >= c, req = requirementText(id);
