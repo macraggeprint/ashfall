@@ -968,17 +968,17 @@ const UPGRADES = [
   { id: 'build', name: 'Mère Poule du Chantier', desc: '-10 % sur toutes les constructions par niveau. Elle couve les briques.', costs: [6, 10] },
 ];
 const EXPANSIONS = [
-  { n: 20, cost: 2800, stars: 4, name: 'Rallonge de nuage L' },
-  { n: 22, cost: 5200, stars: 7, name: 'Rallonge de nuage XL' },
-  { n: 24, cost: 8500, stars: 10, name: 'Rallonge de nuage XXL' },
-  { n: 26, cost: 12500, stars: 13, name: 'Rallonge de nuage XXXL' },
-  { n: 28, cost: 17000, stars: 17, name: 'Rallonge de nuage XXXXL' },
-  { n: 30, cost: 22000, stars: 21, name: 'Rallonge de nuage XXXXXL' },
-  { n: 32, cost: 30000, stars: 26, name: 'Nuage Céleste Final' },
-  { n: 34, cost: 38000, stars: 31, name: 'Rallonge céleste XL' },
-  { n: 36, cost: 47000, stars: 36, name: 'Rallonge céleste XXL' },
-  { n: 38, cost: 57000, stars: 42, name: 'Rallonge céleste XXXL' },
-  { n: 40, cost: 68000, stars: 50, name: 'Nuage Infini Final' },
+  { n: 20, cost: 2200, stars: 4, name: 'Rallonge de nuage L' },
+  { n: 22, cost: 4200, stars: 6, name: 'Rallonge de nuage XL' },
+  { n: 24, cost: 6800, stars: 9, name: 'Rallonge de nuage XXL' },
+  { n: 26, cost: 10000, stars: 12, name: 'Rallonge de nuage XXXL' },
+  { n: 28, cost: 13600, stars: 15, name: 'Rallonge de nuage XXXXL' },
+  { n: 30, cost: 17600, stars: 19, name: 'Rallonge de nuage XXXXXL' },
+  { n: 32, cost: 24000, stars: 23, name: 'Nuage Céleste Final' },
+  { n: 34, cost: 30400, stars: 28, name: 'Rallonge céleste XL' },
+  { n: 36, cost: 37600, stars: 32, name: 'Rallonge céleste XXL' },
+  { n: 38, cost: 45600, stars: 38, name: 'Rallonge céleste XXXL' },
+  { n: 40, cost: 54400, stars: 45, name: 'Nuage Infini Final' },
 ];
 
 // ── 03-art-buildings.js ──
@@ -2638,16 +2638,19 @@ function v2Grill(b, st) {
 }
 function v2Pool(b, st) {
   const mud = b.type === 'boue', spa = b.type === 'spa', cascade = b.type === 'piscine' || mud, lvl = b.lvl || 1;
-  const x = b.x + .06, y = b.y + .06, w = (b.w || 2) - .12, h = (b.h || 2) - .12, wallH = 16 + lvl * 3;
+  const x = b.x + .06, y = b.y + .06, w = (b.w || 2) - .12, h = (b.h || 2) - .12, wallH = 16 + lvl * 3, cascadeTop = wallH + (lvl >= 3 ? 14 : 9);
   const water = mud ? ['#c0845a', '#8a5a35', '#e0b07a'] : spa ? ['#9ff6ee', '#35c4bb', '#d8fff8'] : ['#9af0ff', '#33b0ee', '#d8f6ff'];
   v2Base(b, st.trim);
   if (cascade) {
-    const rock = mud ? '#8a6a4a' : '#b8b0c8';
-    box(x + .18, y + .02, w - .36, .22, 0, wallH, rock, 2.2);
-    box(x + .3, y + .02, w - .6, .18, wallH, wallH + 4, shade(rock, .15), 1.8);
-    const [cx, cy] = P(x + w / 2, y + .11, wallH + 4); blob(cx, cy, Math.max(12, w * 12), 5, water[0], 1.4);
-    blob(...P(x + .22, y + .18, 4), 10, 6, shade(rock, -.12), 1.4); blob(...P(x + w - .22, y + .18, 4), 10, 6, shade(rock, .1), 1.4);
-    for (let i = 0; i < 4; i++) { const [px, py] = P(x + .35 + i * (w - .7) / 3, y + .08, wallH + 5); blob(px, py, 4, 2, i % 2 ? shade(rock, .2) : shade(rock, -.15), .8); }
+    const rock = mud ? '#8a6a4a' : '#b8b0c8', rockX = x + .14, rockW = w - .28;
+    box(rockX, y + .02, rockW, .28, 0, wallH, rock, 2.4);
+    box(rockX + .08, y + .04, rockW - .16, .22, wallH, wallH + 4, shade(rock, .15), 2);
+    box(rockX + .18, y + .06, rockW - .36, .16, wallH + 4, cascadeTop, shade(rock, -.08), 1.8);
+    const [lx, ly] = P(rockX + rockW / 2, y + .14, cascadeTop);
+    blob(lx, ly, Math.max(18, rockW * 15), 6, water[0], 1.5); blob(lx, ly - 2, Math.max(12, rockW * 10), 3, mud ? '#e0b07a' : '#e8fbff', 0);
+    const [mx, my] = P(rockX + rockW / 2, y + .16, wallH + 4); blob(mx, my, Math.max(14, rockW * 11), 4, water[0], 1.2);
+    blob(...P(rockX + .08, y + .28, 4), 11, 7, shade(rock, -.12), 1.4); blob(...P(rockX + rockW - .08, y + .28, 4), 11, 7, shade(rock, .1), 1.4);
+    for (let i = 0; i < 5; i++) { const [px, py] = P(rockX + .18 + i * (rockW - .36) / 4, y + .3, 5 + (i % 2) * 5); blob(px, py, 4, 2, i % 2 ? shade(rock, .2) : shade(rock, -.15), .8); }
   }
   pit(x, y, w, h, { rim: st.trim, inset: .18, depth: 9, rimH: 7, water, wall: shade(st.wall, -.35), draw: (wat, zw) => {
     for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) {
@@ -2697,13 +2700,22 @@ function v2Pool(b, st) {
     const [sx, sy] = P(x + w / 2, y + h / 2, 18); smoke(sx, sy, 4, '#fff', 36, 8);
   }
   if (cascade) {
-    const [sx, sy] = P(x + w / 2, y + .2, wallH + 4), [ex, ey] = P(x + w / 2, y + h * .45, 7), qx = (sx + ex) / 2 + 8, qy = (sy + ey) / 2 + 8;
-    ctx.beginPath(); ctx.moveTo(sx, sy); ctx.quadraticCurveTo(qx, qy, ex, ey); ctx.lineWidth = 4; ctx.strokeStyle = water[0]; ctx.stroke(); ctx.lineWidth = 1.4; ctx.strokeStyle = '#e8fbff'; ctx.stroke();
-    for (let j = 0; j < 7; j++) {
-      const ph = (T * .8 + j * .14) % 1, u = 1 - ph, px = u * u * sx + 2 * u * ph * qx + ph * ph * ex, py = u * u * sy + 2 * u * ph * qy + ph * ph * ey;
-      circ(px, py, 1.5 + (j % 2), j % 2 ? water[0] : '#e8fbff', 0);
-    }
-    blob(ex, ey, 16, 5, water[0], 1); blob(ex, ey - 2, 9, 2.5, mud ? '#e0b07a' : '#e8fbff', 0);
+    const offsets = lvl >= 3 ? [-.22, 0, .22] : [-.16, .16], foam = mud ? '#e0b07a' : '#e8fbff';
+    offsets.forEach((offset, j) => {
+      const [sx, sy] = P(x + w / 2 + offset, y + .16, cascadeTop), [mx, my] = P(x + w / 2 + offset * 1.35, y + h * .28, cascadeTop * .52), [ex, ey] = P(x + w / 2 + offset * .8, y + h * .48, 7), qx = (sx + ex) / 2 + (j % 2 ? 7 : -7), qy = (sy + ey) / 2 + 8;
+      const stream = () => { ctx.beginPath(); ctx.moveTo(sx, sy); ctx.quadraticCurveTo(qx, qy, ex, ey); };
+      ctx.lineCap = 'round'; stream(); ctx.lineWidth = j === 1 ? 11 : 8; ctx.strokeStyle = shade(water[1], -.35); ctx.stroke();
+      stream(); ctx.lineWidth = j === 1 ? 7 : 5; ctx.strokeStyle = water[0]; ctx.stroke();
+      stream(); ctx.lineWidth = 1.8; ctx.strokeStyle = foam; ctx.setLineDash([10, 8]); ctx.lineDashOffset = -T * 34; ctx.stroke(); ctx.setLineDash([]); ctx.lineDashOffset = 0;
+      for (let k = 0; k < 6; k++) {
+        const ph = (T * (.65 + j * .08) + k * .17) % 1, u = 1 - ph, px = u * u * sx + 2 * u * ph * qx + ph * ph * ex, py = u * u * sy + 2 * u * ph * qy + ph * ph * ey;
+        ctx.save(); ctx.globalAlpha = Math.sin(ph * Math.PI) * .85; circ(px + Math.sin(k + T) * 3, py, 1.5 + (k % 2), k % 2 ? water[0] : foam, 0); ctx.restore();
+      }
+    });
+    const [ex, ey] = P(x + w / 2, y + h * .48, 7);
+    for (let i = 0; i < 7; i++) { const a = i / 7 * TAU, px = ex + Math.cos(a) * (10 + i % 3 * 4), py = ey + Math.sin(a) * 4; blob(px, py, 5 + i % 2 * 2, 2.5, i % 2 ? water[0] : foam, .8, a); }
+    blob(ex, ey, 22, 6, water[0], 1.2); blob(ex, ey - 2, 13, 3, foam, 0);
+    for (let i = 0; i < 10; i++) { const ph = (T * .9 + i * .11) % 1; ctx.save(); ctx.globalAlpha = (1 - ph) * .65; circ(ex + Math.sin(i * 2.3 + T) * (12 + ph * 18), ey - ph * 24, 1.5 + ph * 2, foam, 0); ctx.restore(); }
   }
   if (mud) {
     [[x + .25, y + h - .25], [x + w - .25, y + .3]].forEach(([px, py], i) => { const [rx, ry] = P(px, py, 7); seg(rx, ry, rx + (i ? 5 : -5), ry - 17, 2, '#4a7a3a'); blob(rx + (i ? 5 : -5), ry - 17, 6, 3, '#79e06a', 1, i ? .4 : -.4); });
@@ -3053,45 +3065,39 @@ function v2Treehouse(b, st) {
   if (b.sleepers) zzz(tx + 6, ty - 116, 3);
 }
 function v2RoyalSuite(b, st) {
-  const x = b.x + .1, y = b.y + .1, w = (b.w || 2) - .2, h = (b.h || 2) - .2, cx = x + w / 2, cy = y + h / 2;
-  const [tx, ty] = P(cx, cy, 0), body = 44, lit = NIGHT > .3, Y = y + h - .06, X = x + w - .06;
+  const x = b.x + .12, y = b.y + .12, w = (b.w || 2) - .24, h = (b.h || 2) - .24, cx = x + w / 2, cy = y + h / 2;
+  const [tx, ty] = P(cx, cy, 0), body = 46, lit = NIGHT > .3, Y = y + h - .16, X = x + w - .16;
   v2Base(b, st.trim);
-  v2Cloud(tx - 48, ty + 8, 15, '#f6f2ff'); v2Cloud(tx + 48, ty + 8, 15, '#fff0f8'); v2Cloud(tx, ty + 17, 18, '#fff');
-  const tower = (px, py) => {
-    cyl(px, py, .22, 0, 56, shade(st.wall, -.06), 2.2, st.trim);
-    const [dx, dy] = P(px, py, 56); v2Dome(px, py, 56, 19, st, false);
-    const [bx, by] = P(px, py, 42); seg(bx - 13, by, bx + 13, by, 2, st.accent);
-    seg(dx, dy - 19, dx, dy - 29, 1.8, st.accent); star5(dx, dy - 33, 4, 1.8, st.accent, 1, T * .2);
-  };
-  tower(x + .25, y + .25); tower(x + w - .25, y + .25);
-  box(x + .12, y + .18, w - .24, h - .3, 0, body, st.wall, 2.7);
-  box(x + .08, y + .14, w - .16, h - .22, 0, 5, st.accent, 2);
-  planksL(x + .12, x + w - .12, Y, 5, body, 6, 'rgba(255,180,220,.28)'); planksR(X, y + .18, y + h - .12, 5, body, 6, 'rgba(255,180,220,.32)');
-  [x + .16, x + w - .16].forEach(px => { const a = P(px, Y, 5), c = P(px, Y, body); seg(a[0], a[1], c[0], c[1], 2.2, st.accent); });
-  poly([P(x + .68, Y, 5), P(x + 1.32, Y, 5), P(x + 1.32, Y, 29), P(x + 1.22, Y, 36), P(x + 1, Y, 40), P(x + .78, Y, 36), P(x + .68, Y, 29)], st.accent, 2.4);
-  poly([P(x + .76, Y, 5), P(x + 1.24, Y, 5), P(x + 1.24, Y, 28), P(x + 1.16, Y, 33), P(x + 1, Y, 36), P(x + .84, Y, 33), P(x + .76, Y, 28)], '#6b4a7a', 2);
-  seg(...P(x + 1, Y, 5).concat(P(x + 1, Y, 34)), 1.4, st.accent); fcircL(Y, x + 1.14, 18, 1.6, '#fff6c8', 0); fcircL(Y, x + .86, 18, 1.6, '#fff6c8', 0);
-  v2WindowL(x + .28, x + .58, Y, 15, 34, lit); v2WindowL(x + 1.42, x + w - .18, Y, 15, 34, lit);
-  v2WindowR(X, y + .3, y + .72, 15, 34, lit); v2WindowR(X, y + .92, y + h - .28, 15, 34, lit);
-  box(x + .04, y + h - .02, w - .08, .2, 27, 31, st.trim, 1.8);
+  v2Cloud(tx - 42, ty + 10, 14, '#f6f2ff'); v2Cloud(tx + 42, ty + 10, 14, '#fff0f8'); v2Cloud(tx, ty + 18, 17, '#fff');
+  box(x + .08, y + .1, w - .16, h - .2, 0, 6, st.accent, 2);
+  box(x + .16, y + .16, w - .32, h - .32, 6, body, st.wall, 2.8);
+  planksL(x + .16, x + w - .16, Y, 6, body, 6, 'rgba(255,180,220,.28)'); planksR(X, y + .16, y + h - .16, 6, body, 6, 'rgba(255,180,220,.32)');
+  [x + .2, x + w - .2].forEach(px => { const a = P(px, Y, 6), c = P(px, Y, body); seg(a[0], a[1], c[0], c[1], 2.4, st.accent); });
+  const doorX = cx - .28;
+  poly([P(doorX, Y, 6), P(doorX + .56, Y, 6), P(doorX + .56, Y, 30), P(cx, Y, 38), P(doorX, Y, 30)], st.accent, 2.4);
+  poly([P(doorX + .07, Y, 6), P(doorX + .49, Y, 6), P(doorX + .49, Y, 29), P(cx, Y, 35), P(doorX + .07, Y, 29)], '#6b4a7a', 1.8);
+  seg(...P(cx, Y, 6).concat(P(cx, Y, 33)), 1.3, st.accent); fcircL(Y, doorX + .45, 18, 1.5, '#fff6c8', 0); fcircL(Y, doorX + .11, 18, 1.5, '#fff6c8', 0);
+  v2WindowL(x + .25, cx - .42, Y, 16, 35, lit); v2WindowL(cx + .42, x + w - .25, Y, 16, 35, lit); v2WindowR(X, y + .3, y + h - .3, 16, 35, lit);
+  box(x + .06, y + h - .02, w - .12, .18, 30, 33, st.trim, 1.8);
   const balconyY = y + h + .18;
-  [[x + .08, x + .62], [x + 1.38, x + w - .08]].forEach(([x0, x1]) => {
-    for (let i = 0; i < 3; i++) { const px = lerp(x0, x1, i / 2), a = P(px, balconyY, 31), c = P(px, balconyY, 41); seg(a[0], a[1], c[0], c[1], 1.5, st.accent); }
-    seg(...P(x0, balconyY, 41).concat(P(x1, balconyY, 41)), 2, st.accent);
+  [[x + .08, cx - .34], [cx + .34, x + w - .08]].forEach(([x0, x1]) => {
+    for (let i = 0; i < 3; i++) { const px = lerp(x0, x1, i / 2), a = P(px, balconyY, 33), c = P(px, balconyY, 43); seg(a[0], a[1], c[0], c[1], 1.5, st.accent); }
+    seg(...P(x0, balconyY, 43).concat(P(x1, balconyY, 43)), 2, st.accent);
   });
-  [x + .12, x + w - .12].forEach(px => { const a = P(px, balconyY, 27), c = P(px, Y, 17); seg(a[0], a[1], c[0], c[1], 1.8, st.accent); });
-  cyl(cx, cy, .68, body, body + 7, shade(st.wall, -.08), 2.2, st.trim);
-  const [dx, dy] = P(cx, cy, body + 7), r = Math.min(42, w * 21); v2Dome(cx, cy, body + 7, r, st, false);
+  [x + .12, x + w - .12].forEach(px => { const a = P(px, balconyY, 30), c = P(px, Y, 18); seg(a[0], a[1], c[0], c[1], 1.8, st.accent); });
+  cyl(cx, cy, .72, body, body + 6, shade(st.wall, -.08), 2.2, st.trim);
+  const [dx, dy] = P(cx, cy, body + 6), r = Math.min(40, w * 20);
+  v2Dome(cx, cy, body + 6, r, st, false);
   seg(dx - r, dy, dx + r, dy, 2, st.accent);
   for (let i = 1; i < 5; i++) { const a = Math.PI + i * Math.PI / 5; seg(dx, dy - r, dx + Math.cos(a) * r, dy + Math.sin(a) * r, .8, 'rgba(255,210,63,.55)'); }
-  v2Cloud(dx - r * .72, dy + 3, 10, '#fff0f8'); v2Cloud(dx + r * .72, dy + 3, 10, '#f6f2ff');
-  seg(dx, dy - r, dx, dy - r - 17, 2, st.accent); star5(dx, dy - r - 24, 9, 4, st.accent, 1.8, Math.sin(T) * .1);
-  const [sx, sy] = P(cx, Y, 39); poly([[sx - 30, sy - 10], [sx + 30, sy - 10], [sx + 30, sy + 5], [sx - 30, sy + 5]], st.trim, 1.5); ctx.font = `700 8px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = st.accent; ctx.fillText('ROYALE', sx, sy - 3);
-  box(x + .72, y + h - .02, .56, .16, 0, 4, st.trim, 1.4); box(x + .66, y + h + .12, .68, .16, 0, 7, st.wall, 1.4);
+  v2Cloud(dx - r * .72, dy + 3, 9, '#fff0f8'); v2Cloud(dx + r * .72, dy + 3, 9, '#f6f2ff');
+  seg(dx, dy - r, dx, dy - r - 16, 2, st.accent); star5(dx, dy - r - 23, 9, 4, st.accent, 1.8, Math.sin(T) * .1);
+  [x + .24, x + w - .24].forEach(px => { const [fx, fy] = P(px, y + .24, body + 3); seg(fx, fy, fx, fy - 12, 1.5, st.accent); star5(fx, fy - 16, 4, 1.8, st.accent, 1, T * .2); });
+  v2Sign('ROYALE', cx, Y, 42, st.trim, st.accent, 7);
   [x + .3, x + w - .3].forEach(px => { const [lx, ly] = P(px, Y, 32); seg(lx, ly, lx, ly - 9, 1.5, OUT); blob(lx, ly - 13, 4, 5, lit ? '#fff0a8' : st.trim, 1.2); if (lit) light(lx, ly - 13, 35, '#ffd37a', .35); });
   for (let i = 0; i < 3; i++) { const a = T * .45 + i * TAU / 3, px = dx + Math.cos(a) * (r + 10), py = dy - r * .55 + Math.sin(a) * 12; ctx.globalAlpha = .45 + .35 * Math.sin(T * 2 + i); star5(px, py, 3.5, 1.5, '#fff6a8', .8, a); ctx.globalAlpha = 1; }
   if (lit) { light(tx, ty - 40, 170, '#ffd37a', .52); light(dx, dy - r * .5, 80, '#ff9ec8', .35); }
-  if (b.sleepers) zzz(tx + 20, ty - 100, 3);
+  if (b.sleepers) zzz(tx + 20, ty - 118, 3);
 }
 function v2CarnivoreSerre(b, st) {
   const x = b.x + .12, y = b.y + .12, w = (b.w || 2) - .24, h = (b.h || 2) - .24;
@@ -4832,7 +4838,7 @@ function arrivalInterval() {
   const decor = Math.min(.6, S.buildings.reduce((n, b) => n + (eff(b).appeal ? eff(b).appeal.v : 0), 0) * .04);
   const appeal = .6 + rating() * .35 + decor + .15 * (S.up.sign || 0);
   const priceF = clamp(1.6 - (S.fee / fairFee()) * .75, .1, 1.3);
-  return 15 / (appeal * priceF);
+  return 12 / (appeal * priceF);
 }
 function pickSpecies(maxComfort) {
   const pool = []; let tot = 0;
@@ -4845,7 +4851,7 @@ function trySpawnGroup() {
   const free = bedsFree();
   if (free <= 0) { S.fullFlag = true; return; }
   let maxC = 0; S.buildings.forEach(b => { if (b.def.sleep && b.guests.length < eff(b).beds) maxC = Math.max(maxC, eff(b).comfort); });
-  const r = Math.random(), size = Math.min(free, r < .55 ? 1 : r < .88 ? 2 : 3), list = [];
+  const r = Math.random(), size = Math.min(free, r < .45 ? 1 : r < .8 ? 2 : 3), list = [];
   for (let i = 0; i < size; i++) { const k = pickSpecies(maxC); if (k) list.push(makeGuest(k)); }
   if (list.length) startBalloon(list);
 }
