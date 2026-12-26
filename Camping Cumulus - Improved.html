@@ -5192,7 +5192,7 @@ function trySpawnGroup() {
   if (list.length) startBalloon(list);
 }
 function startBalloon(unload) {
-  const broken = Math.random() < .18;
+  const broken = S.stars >= 3 && Math.random() < .18;
   S.balloon = { st: 'down', z: 430, t: 0, unload, riders: 0, waited: 0, hue: rint(0, 4), broken, repairT: broken ? 25 : 0, incidentShown: false };
   if (broken) {
     setTimeout(() => {
@@ -5433,6 +5433,7 @@ function loadLocal() { try { const r = localStorage.getItem(SAVE_KEY); return r 
 function wipeLocal() { try { localStorage.removeItem(SAVE_KEY); } catch (e) { } }
 function initWorld() {
   addBuilding('quai', 0, 0, FIXED.quai); addBuilding('accueil', 2, 2, FIXED.accueil);
+  addBuilding('generateur_petit', 5, 0);
   SCENERY.forEach(([t, x, y]) => { const b = addBuilding(t, x, y, FIXED[t]); b.var = (x * 7 + y * 3) % 6; });
 }
 function startNew() { S = newState(); initWorld(); updatePower(); SEL = null; parts.length = 0; }
