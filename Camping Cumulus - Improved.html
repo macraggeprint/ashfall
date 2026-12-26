@@ -574,42 +574,42 @@ const CATS = [
 
 // tier = note du camping (étoiles) nécessaire pour débloquer sans payer d'étoiles filantes
 const BD = {
-  tente: { name: 'Tente Trois Étoiles Filantes', short: 'Tente', cat: 'dormir', w: 1, h: 1, cost: 45, upkeep: 1, tier: 0, zmax: 44,
+  tente: { name: 'Tente Trois Étoiles Filantes', short: 'Tente', cat: 'dormir', w: 1, h: 1, cost: 45, upkeep: 1, tier: 0, zmax: 44, power: { demand: 3 },
     desc: 'Un lit, un toit de toile et trois étoiles… visibles par les trous.', sleep: { beds: 1, comfort: 1 } },
-  cabane: { name: 'Cabane Perchée', short: 'Cabane', cat: 'dormir', w: 2, h: 2, cost: 260, upkeep: 4, tier: 2.5, zmax: 112,
+  cabane: { name: 'Cabane Perchée', short: 'Cabane', cat: 'dormir', w: 2, h: 2, cost: 260, upkeep: 4, tier: 2.5, zmax: 112, power: { demand: 6 },
     desc: 'Vue imprenable sur le vide. Escalier fourni, rampe en option.', sleep: { beds: 3, comfort: 2 } },
-  suite: { name: 'Suite Nuage', short: 'Suite Nuage', cat: 'dormir', w: 2, h: 2, cost: 780, upkeep: 10, tier: 4.2, zmax: 96,
+  suite: { name: 'Suite Nuage', short: 'Suite Nuage', cat: 'dormir', w: 2, h: 2, cost: 780, upkeep: 10, tier: 4.2, zmax: 96, power: { demand: 10 },
     desc: "Matelas en vrai nuage. Oui, on s'enfonce un peu.", sleep: { beds: 4, comfort: 4 } },
 
-  bbq: { name: 'Barbecue du Grognon', short: 'Barbecue', cat: 'manger', w: 1, h: 1, cost: 100, upkeep: 2, tier: 0, zmax: 62,
+  bbq: { name: 'Barbecue du Grognon', short: 'Barbecue', cat: 'manger', w: 1, h: 1, cost: 100, upkeep: 2, tier: 0, zmax: 62, power: { demand: 4 },
     desc: "Saucisses d'origine inconnue. Allumage par dragon.", serve: { food: 46, fun: 4 }, dur: 4.5, price: 10, cap: 2, mode: 'stand', light: { r: 80, c: '#ff9a3c', a: .45 } },
-  smoothie: { name: 'Bar à Smoothies', short: 'Smoothies', cat: 'manger', w: 1, h: 1, cost: 150, upkeep: 3, tier: 1.5, zmax: 92,
+  smoothie: { name: 'Bar à Smoothies', short: 'Smoothies', cat: 'manger', w: 1, h: 1, cost: 150, upkeep: 3, tier: 1.5, zmax: 92, power: { demand: 6 },
     desc: 'Fruits mixés, secrets bien gardés. Pas de questions sur les noyaux.', serve: { food: 28, fun: 12 }, dur: 3.5, price: 7, cap: 2, mode: 'stand' },
-  glace: { name: 'Glacier Givré', short: 'Glacier', cat: 'manger', w: 2, h: 1, cost: 190, upkeep: 3, tier: 2.2, zmax: 104,
+  glace: { name: 'Glacier Givré', short: 'Glacier', cat: 'manger', w: 2, h: 1, cost: 190, upkeep: 3, tier: 2.2, zmax: 104, power: { demand: 8 },
     desc: 'Le camion à boules glacées et cornets fondants. Le yéti adore. Le soleil, moins.', serve: { food: 22, fun: 16 }, dur: 3.5, price: 6, cap: 2, mode: 'stand' },
-  resto: { name: 'Resto du Chef Poulpe', short: 'Restaurant', cat: 'manger', w: 2, h: 2, cost: 640, upkeep: 9, tier: 3.5, zmax: 96,
+  resto: { name: 'Resto du Chef Poulpe', short: 'Restaurant', cat: 'manger', w: 2, h: 2, cost: 640, upkeep: 9, tier: 3.5, zmax: 96, power: { demand: 15 },
     desc: 'Huit bras, zéro pause. Tous les plats arrivent en même temps.', serve: { food: 92, fun: 12 }, dur: 7, price: 26, cap: 4, mode: 'enter', light: { r: 110, c: '#ffd37a', a: .4 } },
 
   feu: { name: 'Feu de Camp', short: 'Feu de camp', cat: 'jouer', w: 1, h: 1, cost: 60, upkeep: 1, tier: 0, zmax: 50,
     desc: 'Ambiance garantie. Les guimauves ne sont pas comptées dans l\'inventaire.', serve: { fun: 34, energy: 5, warmth: 55 }, dur: 8, price: 0, cap: 5, mode: 'sit', light: { r: 140, c: '#ff9a3c', a: .62 }, appeal: { r: 3, v: 2 } },
-  trampo: { name: 'Trampoline Anti-Gravité', short: 'Trampoline', cat: 'jouer', w: 1, h: 1, cost: 130, upkeep: 2, tier: 1.5, zmax: 40,
+  trampo: { name: 'Trampoline Anti-Gravité', short: 'Trampoline', cat: 'jouer', w: 1, h: 1, cost: 130, upkeep: 2, tier: 1.5, zmax: 40, power: { demand: 4 },
     desc: 'Monte, redescend, regrette son repas.', serve: { fun: 42 }, dur: 6, price: 2, cap: 2, mode: 'bounce' },
   boue: { name: 'Mare de Boue Thérapeutique', short: 'Mare de boue', cat: 'jouer', w: 2, h: 2, cost: 160, upkeep: 2, tier: 1.5, zmax: 30,
     desc: 'Détente, soins de peau et gros câlins de boue.', serve: { fun: 36 }, dur: 9, price: 3, cap: 4, mode: 'swim' },
-  piscine: { name: 'Piscine à Bulles', short: 'Piscine', cat: 'jouer', w: 2, h: 2, cost: 260, upkeep: 4, tier: 2.5, zmax: 40,
+  piscine: { name: 'Piscine à Bulles', short: 'Piscine', cat: 'jouer', w: 2, h: 2, cost: 260, upkeep: 4, tier: 2.5, zmax: 40, power: { demand: 8 },
     desc: 'Chlore remplacé par des bulles de savon. Ça marche, personne ne sait pourquoi.', serve: { fun: 42, energy: 6, hydration: 45 }, dur: 9, price: 3, cap: 5, mode: 'swim' },
-  carrousel: { name: 'Carrousel à Canards', short: 'Carrousel', cat: 'jouer', w: 2, h: 2, cost: 400, upkeep: 6, tier: 3.4, zmax: 100,
+  carrousel: { name: 'Carrousel à Canards', short: 'Carrousel', cat: 'jouer', w: 2, h: 2, cost: 400, upkeep: 6, tier: 3.4, zmax: 100, power: { demand: 12 },
     desc: 'Les canards tournent. Le canard comptable pleure.', serve: { fun: 64 }, dur: 9, price: 5, cap: 5, mode: 'ride', appeal: { r: 3.5, v: 1.5 } },
-  spa: { name: 'Spa du Nuage', short: 'Spa', cat: 'jouer', w: 2, h: 2, cost: 620, upkeep: 10, tier: 4, zmax: 64,
+  spa: { name: 'Spa du Nuage', short: 'Spa', cat: 'jouer', w: 2, h: 2, cost: 620, upkeep: 10, tier: 4, zmax: 64, power: { demand: 12 },
     desc: 'Massages par mini-nuages. Peignoirs trop petits pour les dragons.', serve: { fun: 62, energy: 30 }, dur: 10, price: 12, cap: 3, mode: 'swim' },
 
-  wc: { name: 'Toilettes Sèches', short: 'Toilettes', cat: 'services', w: 1, h: 1, cost: 80, upkeep: 1, tier: 0, zmax: 52,
+  wc: { name: 'Toilettes Sèches', short: 'Toilettes', cat: 'services', w: 1, h: 1, cost: 80, upkeep: 1, tier: 0, zmax: 52, power: { demand: 3 },
     desc: 'Très sèches. Presque trop. Un indispensable discret.', serve: { bladder: 100 }, dur: 3, price: 0, cap: 1, mode: 'enter' },
   poubelle: { name: 'Poubelle Gloutonne', short: 'Poubelle', cat: 'services', w: 1, h: 1, cost: 25, upkeep: 0, tier: 0, zmax: 34,
     desc: 'Mange tout. Ne pose pas de questions. Rote parfois.', bin: 4.5 },
-  boutique: { name: 'Boutique de Souvenirs', short: 'Boutique', cat: 'services', w: 2, h: 2, cost: 380, upkeep: 5, tier: 2.3, zmax: 90,
+  boutique: { name: 'Boutique de Souvenirs', short: 'Boutique', cat: 'services', w: 2, h: 2, cost: 380, upkeep: 5, tier: 2.3, zmax: 90, power: { demand: 8 },
     desc: 'Aimant à frigo en forme de nuage. En plastique, évidemment.', serve: { fun: 14 }, dur: 4.5, price: 18, cap: 3, mode: 'stand', shop: true },
-  lampadaire: { name: 'Lampadaire à Lucioles', short: 'Lampadaire', cat: 'services', w: 1, h: 1, cost: 30, upkeep: 0, tier: 1.2, zmax: 70,
+  lampadaire: { name: 'Lampadaire à Lucioles', short: 'Lampadaire', cat: 'services', w: 1, h: 1, cost: 30, upkeep: 0, tier: 1.2, zmax: 70, power: { demand: 2 },
     desc: 'Les lucioles travaillent de nuit. Elles refusent les heures sup.', light: { r: 150, c: '#ffe08a', a: .7 }, appeal: { r: 3, v: 1 } },
 
   arbre: { name: 'Arbre (pas ministériel)', short: 'Arbre', cat: 'deco', w: 1, h: 1, cost: 15, upkeep: 0, tier: 0, zmax: 78,
@@ -618,75 +618,75 @@ const BD = {
     desc: 'Elles disent bonjour. Parfois des choses gênantes.', appeal: { r: 2.6, v: 1.2 } },
   banc: { name: 'Banc de Repos', short: 'Banc', cat: 'deco', w: 1, h: 1, cost: 30, upkeep: 0, tier: 0, zmax: 34,
     desc: 'Pour reprendre son souffle et juger les passants.', serve: { energy: 26, fun: 6 }, dur: 6, price: 0, cap: 1, mode: 'sit', appeal: { r: 2, v: .6 } },
-  fontaine: { name: 'Fontaine Pas Potable', short: 'Fontaine', cat: 'deco', w: 2, h: 2, cost: 290, upkeep: 2, tier: 2.3, zmax: 70,
+  fontaine: { name: 'Fontaine Pas Potable', short: 'Fontaine', cat: 'deco', w: 2, h: 2, cost: 290, upkeep: 2, tier: 2.3, zmax: 70, power: { demand: 4 },
     desc: 'Jolie, mouillée, déconseillée à la boisson.', serve: { hydration: 65 }, dur: 4, price: 0, cap: 4, mode: 'stand', appeal: { r: 4, v: 3 } },
-  canard: { name: 'Statue de Canard Géant', short: 'Canard géant', cat: 'deco', w: 2, h: 2, cost: 480, upkeep: 2, tier: 3.2, zmax: 100,
+  canard: { name: 'Statue de Canard Géant', short: 'Canard géant', cat: 'deco', w: 2, h: 2, cost: 480, upkeep: 2, tier: 3.2, zmax: 100, power: { demand: 5 },
     desc: 'Symbole du camping. Personne ne sait pourquoi. Tout le monde adore.', appeal: { r: 5, v: 5 } },
 
-  toboggan: { name: 'Toboggan Nuage-Foilant', short: 'Toboggan', cat: 'jouer', w: 2, h: 2, cost: 340, upkeep: 5, tier: 2.8, zmax: 90,
+  toboggan: { name: 'Toboggan Nuage-Foilant', short: 'Toboggan', cat: 'jouer', w: 2, h: 2, cost: 340, upkeep: 5, tier: 2.8, zmax: 90, power: { demand: 8 },
     desc: 'Glissez sur un nuage et terminez en douceur (presque). Les cris sont inclus gratuitement.', serve: { fun: 55, energy: 8 }, dur: 7, price: 4, cap: 3, mode: 'ride', appeal: { r: 3, v: 2 } },
 
-  buvette: { name: 'Buvette Tropicale', short: 'Buvette', cat: 'manger', w: 1, h: 1, cost: 120, upkeep: 2, tier: 1.2, zmax: 70,
+  buvette: { name: 'Buvette Tropicale', short: 'Buvette', cat: 'manger', w: 1, h: 1, cost: 120, upkeep: 2, tier: 1.2, zmax: 70, power: { demand: 5 },
     desc: 'Cocktails sans alcool, jus pressés et parasols miniatures. L\'addition pique un peu.', serve: { food: 35, fun: 18 }, dur: 4, price: 9, cap: 2, mode: 'stand', light: { r: 60, c: '#ffd37a', a: .35 } },
 
   jardinzen: { name: 'Jardin Zen Flottant', short: 'Jardin Zen', cat: 'deco', w: 2, h: 2, cost: 250, upkeep: 1, tier: 2.0, zmax: 40,
     desc: 'Des cailloux bien alignés et un bol d\'eau qui ne bout jamais. La sérénité en isométrique.', appeal: { r: 4, v: 3.5 } },
 
-  biblio: { name: 'Bibliothèque de Nuages', short: 'Bibliothèque', cat: 'services', w: 2, h: 2, cost: 350, upkeep: 4, tier: 2.6, zmax: 85,
+  biblio: { name: 'Bibliothèque de Nuages', short: 'Bibliothèque', cat: 'services', w: 2, h: 2, cost: 350, upkeep: 4, tier: 2.6, zmax: 85, power: { demand: 8 },
     desc: 'Des livres qui flottent et se lisent tout seuls. Chut… ou pas, ils sont muets.', serve: { fun: 28, energy: 12 }, dur: 6, price: 4, cap: 3, mode: 'sit', appeal: { r: 2.5, v: 1.5 } },
 
-  suite_royale: { name: 'Suite Royale Céleste', short: 'Suite Royale', cat: 'dormir', w: 2, h: 2, cost: 1200, upkeep: 15, tier: 4.5, zmax: 120,
+  suite_royale: { name: 'Suite Royale Céleste', short: 'Suite Royale', cat: 'dormir', w: 2, h: 2, cost: 1200, upkeep: 15, tier: 4.5, zmax: 120, power: { demand: 18 },
     desc: 'Lit en plume de nuage, balcons privatifs et SERVICE DE CHAMBRE 24/7 (livré par canard).', sleep: { beds: 6, comfort: 5 }, appeal: { r: 4, v: 4 }, light: { r: 140, c: '#ffd37a', a: .6 } },
-  hotel_royal: { name: 'Hôtel Royal Céleste', short: 'Hôtel Royal', cat: 'dormir', w: 3, h: 3, cost: 1700, upkeep: 18, tier: 4.7, zmax: 150,
+  hotel_royal: { name: 'Hôtel Royal Céleste', short: 'Hôtel Royal', cat: 'dormir', w: 3, h: 3, cost: 1700, upkeep: 18, tier: 4.7, zmax: 150, power: { demand: 25 },
     desc: 'Un grand hôtel céleste avec huit couchages, balcons dorés et service de chambre pour les voyageurs les plus exigeants.', sleep: { beds: 8, comfort: 5 }, appeal: { r: 5, v: 5 }, light: { r: 180, c: '#ffd37a', a: .55 } },
 
-  loft_stellaire: { name: 'Loft Stellaire', short: 'Loft Stellaire', cat: 'dormir', w: 2, h: 2, cost: 850, upkeep: 10, tier: 3.8, zmax: 110,
+  loft_stellaire: { name: 'Loft Stellaire', short: 'Loft Stellaire', cat: 'dormir', w: 2, h: 2, cost: 850, upkeep: 10, tier: 3.8, zmax: 110, power: { demand: 12 },
     desc: 'Toit transparent pour contempler les étoiles en se couchant. Réveil garanti à 3h du mat par une étoile filante.', sleep: { beds: 4, comfort: 4 }, appeal: { r: 3.5, v: 3 }, light: { r: 100, c: '#a8c8ff', a: .5 } },
 
-  yourte_aurora: { name: 'Yourte Aurora', short: 'Yourte Aurora', cat: 'dormir', w: 2, h: 2, cost: 550, upkeep: 6, tier: 3.0, zmax: 95,
+  yourte_aurora: { name: 'Yourte Aurora', short: 'Yourte Aurora', cat: 'dormir', w: 2, h: 2, cost: 550, upkeep: 6, tier: 3.0, zmax: 95, power: { demand: 8 },
     desc: 'Yourte mongole avec poêle à bois et vue sur l\'aurore boréale (fabriquée en interne). Chaleur garantie.', sleep: { beds: 5, comfort: 3 }, appeal: { r: 3, v: 2.5 }, light: { r: 90, c: '#ff9a6b', a: .55 } },
 
-  bar_nuit: { name: 'Bar Lunaire', short: 'Bar Lunaire', cat: 'manger', w: 2, h: 2, cost: 420, upkeep: 6, tier: 3.2, zmax: 100,
+  bar_nuit: { name: 'Bar Lunaire', short: 'Bar Lunaire', cat: 'manger', w: 2, h: 2, cost: 420, upkeep: 6, tier: 3.2, zmax: 100, power: { demand: 10 },
     desc: 'Cocktails au clair de lune, DJ sets ambient et guinguette les nuits d\'été. Ouvert jusqu\'à ce que la lune se couche.', serve: { food: 45, fun: 38, energy: -5 }, dur: 5, price: 14, cap: 4, mode: 'stand', light: { r: 160, c: '#b48cff', a: .7 }, appeal: { r: 3, v: 2 } },
 
-  foodtruck: { name: 'Food Truck Comète', short: 'Food Truck', cat: 'manger', w: 2, h: 1, cost: 280, upkeep: 4, tier: 2.2, zmax: 75,
+  foodtruck: { name: 'Food Truck Comète', short: 'Food Truck', cat: 'manger', w: 2, h: 1, cost: 280, upkeep: 4, tier: 2.2, zmax: 75, power: { demand: 8 },
     desc: 'Des tacos volante et des burgers fusée. Le menus change selon la direction du vent.', serve: { food: 52, fun: 10 }, dur: 4, price: 11, cap: 3, mode: 'stand', appeal: { r: 2, v: 1 } },
 
-  cabane_arbre: { name: 'Cabane dans les Nuages', short: 'Cabane arbre', cat: 'dormir', w: 2, h: 2, cost: 380, upkeep: 5, tier: 2.4, zmax: 130,
+  cabane_arbre: { name: 'Cabane dans les Nuages', short: 'Cabane arbre', cat: 'dormir', w: 2, h: 2, cost: 380, upkeep: 5, tier: 2.4, zmax: 130, power: { demand: 6 },
     desc: 'Perchée entre deux nuages avec pont de singe. Les écureuils paient loyer en glands.', sleep: { beds: 3, comfort: 3 }, appeal: { r: 3, v: 2.5 } },
 
-  karaoke: { name: 'Karaoké Stratosphérique', short: 'Karaoké', cat: 'jouer', w: 2, h: 2, cost: 300, upkeep: 5, tier: 2.7, zmax: 95,
+  karaoke: { name: 'Karaoké Stratosphérique', short: 'Karaoké', cat: 'jouer', w: 2, h: 2, cost: 300, upkeep: 5, tier: 2.7, zmax: 95, power: { demand: 10 },
     desc: 'Micro en lévitation et écran géant. Les fausses notes font léviter les chandelles.', serve: { fun: 48 }, dur: 6, price: 4, cap: 5, mode: 'stand', appeal: { r: 3, v: 2 }, light: { r: 100, c: '#ff6bd6', a: .5 } },
 
-  sauna_glace: { name: 'Sauna Glacé Arctique', short: 'Sauna Glacé', cat: 'jouer', w: 2, h: 2, cost: 370, upkeep: 6, tier: 3.0, zmax: 85,
+  sauna_glace: { name: 'Sauna Glacé Arctique', short: 'Sauna Glacé', cat: 'jouer', w: 2, h: 2, cost: 370, upkeep: 6, tier: 3.0, zmax: 85, power: { demand: 10 },
     desc: 'Chaud dehors, glacial dedans. Contraste garanti pour les creatures qui aiment le shock thermique.', serve: { fun: 40, energy: 20 }, dur: 8, price: 5, cap: 3, mode: 'sit', light: { r: 90, c: '#7fd0ff', a: .5 } },
 
-  serre_carnivore: { name: 'Serre Carnivore', short: 'Serre carnivore', cat: 'deco', w: 2, h: 2, cost: 320, upkeep: 3, tier: 2.5, zmax: 80,
+  serre_carnivore: { name: 'Serre Carnivore', short: 'Serre carnivore', cat: 'deco', w: 2, h: 2, cost: 320, upkeep: 3, tier: 2.5, zmax: 80, power: { demand: 6 },
     desc: 'Des plantes qui mangent les mauvaises herbes… et parfois les doigts. Arrosage automatique.', appeal: { r: 4, v: 3 }, light: { r: 60, c: '#9ad36a', a: .3 } },
 
-  observatoire: { name: 'Observatoire Stellaire', short: 'Observatoire', cat: 'deco', w: 2, h: 2, cost: 550, upkeep: 5, tier: 3.5, zmax: 140,
+  observatoire: { name: 'Observatoire Stellaire', short: 'Observatoire', cat: 'deco', w: 2, h: 2, cost: 550, upkeep: 5, tier: 3.5, zmax: 140, power: { demand: 10 },
     desc: 'Télescope géant pointé sur les étoiles filantes. Parfait pour les romantiques et les hiboux.', serve: { magic: 60, fun: 15 }, dur: 6, price: 4, cap: 2, mode: 'sit', appeal: { r: 5, v: 4 }, light: { r: 120, c: '#a8c8ff', a: .5 } },
-  creperie: { name: "Crêperie des Étoiles", short: "Crêperie", cat: "manger", w: 2, h: 2, cost: 460, upkeep: 6, tier: 2.9, zmax: 88,
+  creperie: { name: "Crêperie des Étoiles", short: "Crêperie", cat: "manger", w: 2, h: 2, cost: 460, upkeep: 6, tier: 2.9, zmax: 88, power: { demand: 10 },
     desc: "Des crêpes pliées en montgolfière et une pâte qui ne tombe jamais. Parfaite pour les ventres affamés.", serve: { food: 72, fun: 16 }, dur: 6, price: 16, cap: 4, mode: "enter", light: { r: 100, c: "#ffd37a", a: .4 } },
-  escalade: { name: "Mur d'Escalade Céleste", short: "Escalade", cat: "jouer", w: 2, h: 2, cost: 420, upkeep: 6, tier: 3.1, zmax: 105,
+  escalade: { name: "Mur d'Escalade Céleste", short: "Escalade", cat: "jouer", w: 2, h: 2, cost: 420, upkeep: 6, tier: 3.1, zmax: 105, power: { demand: 8 },
     desc: "Des prises colorées et une vue vertigineuse. À descendre, c'est facultatif mais fortement recommandé.", serve: { fun: 62, energy: -4 }, dur: 7, price: 5, cap: 3, mode: "sit", appeal: { r: 3, v: 2 } },
-  laverie: { name: "Laverie des Nuages", short: "Laverie", cat: "services", w: 1, h: 1, cost: 140, upkeep: 2, tier: 1.4, zmax: 62,
+  laverie: { name: "Laverie des Nuages", short: "Laverie", cat: "services", w: 1, h: 1, cost: 140, upkeep: 2, tier: 1.4, zmax: 62, power: { demand: 8 },
     desc: "Lave les chaussettes orphelines et sèche les peignoirs de dragon. Tambour inclus.", serve: { energy: 22, fun: 8 }, dur: 5, price: 5, cap: 2, mode: "enter" },
-  coiffeur: { name: "Coiffeur des Cieux", short: "Coiffeur", cat: "services", w: 1, h: 1, cost: 170, upkeep: 2, tier: 1.8, zmax: 68,
+  coiffeur: { name: "Coiffeur des Cieux", short: "Coiffeur", cat: "services", w: 1, h: 1, cost: 170, upkeep: 2, tier: 1.8, zmax: 68, power: { demand: 6 },
     desc: "Coupe, brushing et petite mèche anti-gravité. Les poils flottants sont offerts.", serve: { fun: 24, energy: 8 }, dur: 4, price: 8, cap: 2, mode: "sit", appeal: { r: 2, v: 1 } },
-  secours: { name: "Centre de Soins Céleste", short: "Soins", cat: "services", w: 2, h: 2, cost: 300, upkeep: 3, tier: 2.1, zmax: 72,
+  secours: { name: "Centre de Soins Céleste", short: "Soins", cat: "services", w: 2, h: 2, cost: 300, upkeep: 3, tier: 2.1, zmax: 72, power: { demand: 8 },
     desc: "Soigne les incidents, réduit les coups et redonne le moral. Des pansements en nuage et un thermomètre toujours rassurant.", serve: { energy: 38, fun: 8 }, care: { hit: 36 }, dur: 4, price: 0, cap: 4, mode: "enter", light: { r: 70, c: "#ff8a8a", a: .35 } },
-  recharge: { name: 'Borne de Recharge Céleste', short: 'Recharge', cat: 'services', w: 1, h: 1, cost: 220, upkeep: 2, tier: 1, zmax: 76,
+  recharge: { name: 'Borne de Recharge Céleste', short: 'Recharge', cat: 'services', w: 1, h: 1, cost: 220, upkeep: 2, tier: 1, zmax: 76, power: { demand: 6 },
     desc: "Une borne céleste qui rend de l’énergie et recharge la magie des créatures fatiguées.", serve: { energy: 58, magic: 30 }, recharge: true, dur: 4, price: 0, cap: 2, mode: 'stand', light: { r: 80, c: '#bff2ff', a: .4 } },
-  jardin_medicinal: { name: 'Jardin Médicinal Céleste', short: 'Jardin médical', cat: 'services', w: 2, h: 2, cost: 340, upkeep: 3, tier: 1, zmax: 64,
+  jardin_medicinal: { name: 'Jardin Médicinal Céleste', short: 'Jardin médical', cat: 'services', w: 2, h: 2, cost: 340, upkeep: 3, tier: 1, zmax: 64, power: { demand: 4 },
     desc: "Des plantes soignantes qui apaisent les incidents et soignent doucement les créatures proches.", serve: { magic: 26, fun: 12 }, care: { hit: 18 }, heal: { radius: 3.4, rate: .8 }, dur: 5, price: 0, cap: 3, mode: 'stand', appeal: { r: 3, v: 2 }, light: { r: 90, c: '#9de8d0', a: .4 } },
-  jardin_magique: { name: 'Jardin des Fées', short: 'Jardin féerique', cat: 'deco', w: 2, h: 2, cost: 420, upkeep: 3, tier: 2.2, zmax: 64,
+  jardin_magique: { name: 'Jardin des Fées', short: 'Jardin féerique', cat: 'deco', w: 2, h: 2, cost: 420, upkeep: 3, tier: 2.2, zmax: 64, power: { demand: 5 },
     desc: 'Un jardin de fleurs lumineuses qui recharge la magie et apaise les âmes fatiguées.', serve: { magic: 38, fun: 20, hydration: 12 }, dur: 5, price: 3, cap: 3, mode: 'stand', appeal: { r: 4, v: 3 }, light: { r: 100, c: '#f4c7ff', a: .45 } },
-  atelier_elixirs: { name: 'Atelier des Élixirs', short: 'Élixirs', cat: 'services', w: 2, h: 2, cost: 520, upkeep: 5, tier: 2.8, zmax: 92,
+  atelier_elixirs: { name: 'Atelier des Élixirs', short: 'Élixirs', cat: 'services', w: 2, h: 2, cost: 520, upkeep: 5, tier: 2.8, zmax: 92, power: { demand: 10 },
     desc: 'Des fioles qui sentent la menthe, les étoiles et un peu de pluie liquide.', serve: { magic: 28, hydration: 32, energy: 12 }, dur: 5, price: 8, cap: 2, mode: 'enter', light: { r: 90, c: '#9de8d0', a: .4 } },
-  gite_elfique: { name: 'Gîte des Elfes', short: 'Gîte elfique', cat: 'dormir', w: 2, h: 2, cost: 760, upkeep: 8, tier: 3.2, zmax: 104,
+  gite_elfique: { name: 'Gîte des Elfes', short: 'Gîte elfique', cat: 'dormir', w: 2, h: 2, cost: 760, upkeep: 8, tier: 3.2, zmax: 104, power: { demand: 10 },
     desc: 'Une chaumière champignon douillette pour les rêves les plus enchantés.', sleep: { beds: 6, comfort: 4 }, appeal: { r: 4, v: 3 }, light: { r: 120, c: '#ffd0f0', a: .45 } },
-  garage: { name: "Garage des Montgolfières", short: "Garage", cat: "services", w: 2, h: 2, cost: 360, upkeep: 4, tier: 2.4, zmax: 82,
+  garage: { name: "Garage des Montgolfières", short: "Garage", cat: "services", w: 2, h: 2, cost: 360, upkeep: 4, tier: 2.4, zmax: 82, power: { demand: 8 },
     desc: "Répare les voiles, gonfle les réservoirs et range les parachutes un peu trop colorés.", serve: { energy: 20, fun: 12 }, dur: 5, price: 7, cap: 2, mode: "enter", light: { r: 80, c: "#a8c8ff", a: .35 } },
 
   generateur_petit: { name: 'Générateur Brin', short: 'Générateur petit', cat: 'electricite', w: 1, h: 1, cost: 180, upkeep: 2, tier: 0, zmax: 76,
@@ -704,30 +704,30 @@ const BD = {
   paratonnerre_grand: { name: 'Paratonnerre Géant des Nuages', short: 'Paratonnerre géant', cat: 'electricite', w: 3, h: 3, cost: 300, upkeep: 0, tier: 2, zmax: 116,
     desc: 'Le grand paratonnerre du camping : une protection étendue pour les générateurs et les bornes pendant les orages.', rod: { radius: 6.5, size: 3 } },
 
-  sapin_noel: { name: 'Sapin de Noël Céleste', short: 'Sapin de Noël', cat: 'deco', w: 1, h: 1, cost: 90, upkeep: 1, tier: 0, promo: true, zmax: 92,
+  sapin_noel: { name: 'Sapin de Noël Céleste', short: 'Sapin de Noël', cat: 'deco', w: 1, h: 1, cost: 90, upkeep: 1, tier: 0, promo: true, zmax: 92, power: { demand: 4 },
     desc: 'Un sapin illuminé qui apporte de la magie et de la joie à tout le camping.', appeal: { r: 4, v: 3 }, light: { r: 110, c: '#ff6b6b', a: .45 } },
-  chalet_noel: { name: 'Chalet du Père Nuage', short: 'Chalet de Noël', cat: 'dormir', w: 2, h: 2, cost: 520, upkeep: 7, tier: 0, promo: true, zmax: 110,
+  chalet_noel: { name: 'Chalet du Père Nuage', short: 'Chalet de Noël', cat: 'dormir', w: 2, h: 2, cost: 520, upkeep: 7, tier: 0, promo: true, zmax: 110, power: { demand: 12 },
     desc: 'Un chalet douillet avec lits en plume de nuage, guirlandes et service de chambre féerique.', sleep: { beds: 4, comfort: 4 }, appeal: { r: 3, v: 2 }, light: { r: 120, c: '#ffd37a', a: .5 } },
-  traineau_noel: { name: 'Traîneau aux Friandises', short: 'Traîneau de Noël', cat: 'manger', w: 2, h: 1, cost: 240, upkeep: 4, tier: 0, promo: true, zmax: 76,
+  traineau_noel: { name: 'Traîneau aux Friandises', short: 'Traîneau de Noël', cat: 'manger', w: 2, h: 1, cost: 240, upkeep: 4, tier: 0, promo: true, zmax: 76, power: { demand: 8 },
     desc: 'Des friandises, des biscuits et un peu de chaleur pour réchauffer les visiteurs.', serve: { food: 48, fun: 14, warmth: 18 }, dur: 4.5, price: 10, cap: 3, mode: 'stand', light: { r: 90, c: '#ff8a5c', a: .4 } },
 
-  atelier_noel: { name: 'Atelier des Cadeaux de Noël', short: 'Atelier de Noël', cat: 'services', w: 2, h: 2, cost: 460, upkeep: 5, tier: 0, promo: true, zmax: 104,
+  atelier_noel: { name: 'Atelier des Cadeaux de Noël', short: 'Atelier de Noël', cat: 'services', w: 2, h: 2, cost: 460, upkeep: 5, tier: 0, promo: true, zmax: 104, power: { demand: 10 },
     desc: 'Les elfes préparent des cadeaux magiques qui remontent le moral et apaisent les incidents.', serve: { magic: 28, fun: 22 }, care: { hit: 12 }, dur: 5, price: 5, cap: 3, mode: 'enter', light: { r: 100, c: '#ffd37a', a: .45 } },
-  boulangerie_noel: { name: 'Boulangerie du Flocon', short: 'Boulangerie de Noël', cat: 'manger', w: 2, h: 2, cost: 390, upkeep: 5, tier: 0, promo: true, zmax: 100,
+  boulangerie_noel: { name: 'Boulangerie du Flocon', short: 'Boulangerie de Noël', cat: 'manger', w: 2, h: 2, cost: 390, upkeep: 5, tier: 0, promo: true, zmax: 100, power: { demand: 10 },
     desc: 'Pains d’épiphanie, biscuits et chocolat chaud pour réchauffer les visiteurs.', serve: { food: 68, fun: 18, warmth: 12 }, dur: 6, price: 14, cap: 4, mode: 'enter', light: { r: 110, c: '#ffd37a', a: .45 } },
-  patinoire_noel: { name: 'Patinoire des Étoiles', short: 'Patinoire de Noël', cat: 'jouer', w: 2, h: 2, cost: 430, upkeep: 6, tier: 0, promo: true, zmax: 48,
+  patinoire_noel: { name: 'Patinoire des Étoiles', short: 'Patinoire de Noël', cat: 'jouer', w: 2, h: 2, cost: 430, upkeep: 6, tier: 0, promo: true, zmax: 48, power: { demand: 12 },
     desc: 'Une patinoire illuminée avec des pistes scintillantes et des guirlandes.', serve: { fun: 58, energy: 8 }, dur: 8, price: 4, cap: 5, mode: 'ride', appeal: { r: 4, v: 3 }, light: { r: 130, c: '#bff2ff', a: .5 } },
-  renne_noel: { name: 'Écurie des Rennes', short: 'Écurie de Noël', cat: 'deco', w: 2, h: 2, cost: 330, upkeep: 3, tier: 0, promo: true, zmax: 96,
+  renne_noel: { name: 'Écurie des Rennes', short: 'Écurie de Noël', cat: 'deco', w: 2, h: 2, cost: 330, upkeep: 3, tier: 0, promo: true, zmax: 96, power: { demand: 5 },
     desc: 'Des rennes célestes et leur écurie en bois, avec foin et lanternes.', serve: { fun: 24, warmth: 20 }, dur: 5, price: 0, cap: 2, mode: 'stand', appeal: { r: 4, v: 3 }, light: { r: 90, c: '#ff9a6b', a: .4 } },
-  bonhomme_noel: { name: 'Bonhomme de Neige Géant', short: 'Bonhomme de neige', cat: 'deco', w: 2, h: 2, cost: 280, upkeep: 1, tier: 0, promo: true, zmax: 104,
+  bonhomme_noel: { name: 'Bonhomme de Neige Géant', short: 'Bonhomme de neige', cat: 'deco', w: 2, h: 2, cost: 280, upkeep: 1, tier: 0, promo: true, zmax: 104, power: { demand: 3 },
     desc: 'Un bonhomme de neige majestueux avec écharpe, chapeau et bras en bois.', appeal: { r: 5, v: 4 }, light: { r: 80, c: '#bff2ff', a: .3 } },
-  guirlande_noel: { name: 'Arbor des Guirlandes', short: 'Guirlandes', cat: 'deco', w: 1, h: 1, cost: 70, upkeep: 0, tier: 0, promo: true, zmax: 86,
+  guirlande_noel: { name: 'Arbor des Guirlandes', short: 'Guirlandes', cat: 'deco', w: 1, h: 1, cost: 70, upkeep: 0, tier: 0, promo: true, zmax: 86, power: { demand: 3 },
     desc: 'Une arche de lumières colorées qui éclaire la nuit.', appeal: { r: 3, v: 2 }, light: { r: 120, c: '#ff8fb8', a: .55 } },
-  gite_noel: { name: 'Gîte des Elfes de Noël', short: 'Gîte de Noël', cat: 'dormir', w: 2, h: 2, cost: 700, upkeep: 9, tier: 0, promo: true, zmax: 116,
+  gite_noel: { name: 'Gîte des Elfes de Noël', short: 'Gîte de Noël', cat: 'dormir', w: 2, h: 2, cost: 700, upkeep: 9, tier: 0, promo: true, zmax: 116, power: { demand: 12 },
     desc: 'Une chaumière de Noël avec cinq couchages douillets et des décorations d’elfes.', sleep: { beds: 5, comfort: 4 }, appeal: { r: 4, v: 3 }, light: { r: 120, c: '#ffd0f0', a: .45 } },
-  marche_noel: { name: 'Marché de Noël Céleste', short: 'Marché de Noël', cat: 'services', w: 2, h: 2, cost: 430, upkeep: 5, tier: 0, promo: true, zmax: 96,
+  marche_noel: { name: 'Marché de Noël Céleste', short: 'Marché de Noël', cat: 'services', w: 2, h: 2, cost: 430, upkeep: 5, tier: 0, promo: true, zmax: 96, power: { demand: 10 },
     desc: 'Des stands de souvenirs, de friandises et de petits cadeaux magiques.', serve: { fun: 20 }, dur: 4.5, price: 12, cap: 3, mode: 'stand', shop: true, appeal: { r: 3, v: 2 }, light: { r: 100, c: '#ff8fb8', a: .4 } },
-  piste_noel: { name: 'Piste de Ski Céleste', short: 'Piste de Noël', cat: 'jouer', w: 2, h: 2, cost: 470, upkeep: 7, tier: 0, promo: true, zmax: 72,
+  piste_noel: { name: 'Piste de Ski Céleste', short: 'Piste de Noël', cat: 'jouer', w: 2, h: 2, cost: 470, upkeep: 7, tier: 0, promo: true, zmax: 72, power: { demand: 10 },
     desc: 'Une pente enneigée avec skis, drapeaux et des descentes en douceur.', serve: { fun: 52, energy: 10, warmth: 15 }, dur: 7, price: 4, cap: 4, mode: 'ride', appeal: { r: 3, v: 2 }, light: { r: 100, c: '#bff2ff', a: .4 } },
 };
 const BUILDING_REQUIREMENTS = {
@@ -3606,23 +3606,55 @@ function v2LightningRod(b, st) {
   if (stormy) light(tx, ty, 55 + size * 15, '#fff6a8', .24);
 }
 function v2ChristmasSled(b, st) {
-  const x = b.x + .08, y = b.y + .12, w = (b.w || 2) - .16, h = (b.h || 1) - .2, Y = y + h, lit = NIGHT > .3;
+  const x = b.x + .06, y = b.y + .1, w = (b.w || 2) - .12, h = (b.h || 1) - .16, Y = y + h, lit = NIGHT > .3;
+  const powered = typeof renderingPowerActive === 'function' ? renderingPowerActive(b) : true;
   v2Base(b, st.trim);
+  // Patins métalliques avec supports verticaux
   const runner = yy => {
-    const a = P(x + .04, yy, 3), c = P(x + w - .12, yy, 3), d = P(x + w + .04, yy, 12);
-    ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(c[0], c[1]); ctx.quadraticCurveTo(d[0] + 7, d[1] - 2, d[0] + 3, d[1] - 13); ctx.lineWidth = 4; ctx.strokeStyle = OUT; ctx.stroke(); ctx.lineWidth = 2; ctx.strokeStyle = '#d8f6ff'; ctx.stroke();
+    const a = P(x + .02, yy, 2), c = P(x + w - .1, yy, 2), d = P(x + w + .06, yy, 14);
+    ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(c[0], c[1]); ctx.quadraticCurveTo(d[0] + 8, d[1] - 3, d[0] + 4, d[1] - 16);
+    ctx.lineWidth = 5; ctx.strokeStyle = OUT; ctx.stroke();
+    ctx.lineWidth = 2.5; ctx.strokeStyle = powered ? '#e8f4ff' : '#a79bc0'; ctx.stroke();
+    // Supports verticaux reliant les patins au plateau
+    for (let sx = x + .18; sx < x + w - .14; sx += .22) {
+      const [p1x, p1y] = P(sx, yy, 2), [p2x, p2y] = P(sx, yy, 10);
+      seg(p1x, p1y, p2x, p2y, 2, OUT); seg(p1x, p1y, p2x, p2y, 1, powered ? '#c0c8d8' : '#7c688e');
+    }
   };
-  runner(y + .16); runner(Y - .12);
-  box(x + .12, y + .22, w - .24, h * .46, 7, 27, st.roof, 2.5);
-  box(x + .18, y + .16, w * .46, h * .32, 27, 38, st.wall, 2.2);
-  planksL(x + .16, x + w - .16, Y - .12, 9, 25, 4, 'rgba(80,45,70,.28)');
-  const [dx, dy] = P(x + w - .18, y + .22, 29); poly([[dx - 9, dy + 4], [dx + 9, dy + 4], [dx + 5, dy - 17], [dx - 4, dy - 17]], st.accent, 1.8); seg(dx - 5, dy - 13, dx + 5, dy - 13, 1.4, st.trim);
-  for (let i = 0; i < 3; i++) { const [fx, fy] = P(x + .28 + i * .28, y + .28, 31); blob(fx, fy, 7, 4, '#d99a5b', 1.2); circ(fx - 2, fy - 1, 1, '#6b4a2a', 0); circ(fx + 2, fy + 1, 1, '#6b4a2a', 0); }
-  v2ChristmasGift(x + .2, Y + .02, 8, '#2f9e62'); v2ChristmasGift(x + .48, Y + .04, 8, '#5ea8ff');
-  const [mx, my] = P(x + w * .7, y + .18, 39); blob(mx, my, 6, 4, '#fff6e0', 1.2); seg(mx + 5, my - 2, mx + 10, my - 5, 1.5, st.trim); smoke(mx, my - 8, 3, '#fff6e0', 25, 3);
-  for (let i = 0; i < 6; i++) { const [lx, ly] = P(x + .18 + i * (w - .36) / 5, Y - .1, 29), col = ['#ff6b6b', '#ffd23f', '#7fe0d0'][i % 3]; circ(lx, ly, 2.2, lit ? col : st.trim, .8); if (lit) light(lx, ly, 24, col, .2); }
-  const [sx, sy] = P(x + w * .82, y + .18, 62); star5(sx, sy, 5, 2, st.accent, 1, T * .2);
-  if (lit) light(sx, sy, 65, st.accent, .28);
+  runner(y + .14); runner(Y - .1);
+  // Plateau en bois avec planches
+  box(x + .08, y + .18, w - .16, h * .5, 9, 26, st.roof, 2.8);
+  planksL(x + .1, x + w - .1, Y - .14, 7, 22, 5, 'rgba(60,35,50,.35)');
+  // Cairn en bois à l'avant (releve)
+  const [rx, ry] = P(x + w - .06, y + .2, 26);
+  poly([[rx - 10, ry + 5], [rx + 10, ry + 5], [rx + 6, ry - 20], [rx - 6, ry - 20]], st.accent, 2);
+  seg(rx - 6, ry - 16, rx + 6, ry - 16, 1.6, st.trim);
+  // Chargement : sac de friandises, biscuits, cadeaux empilés
+  const [bx1, by1] = P(x + .22, y + .26, 28); blob(bx1, by1, 9, 6, '#d99a5b', 1.4); circ(bx1 - 3, by1 - 2, 1.2, '#6b4a2a', 0); circ(bx1 + 3, by1 + 1, 1.2, '#6b4a2a', 0);
+  const [bx2, by2] = P(x + .42, y + .22, 28); blob(bx2, by2, 8, 5, '#e8b87a', 1.2); circ(bx2 - 2, by2 - 1, 1, '#6b4a2a', 0); circ(bx2 + 2, by2 + 1, 1, '#6b4a2a', 0);
+  v2ChristmasGift(x + .18, Y - .06, 9, '#2f9e62'); v2ChristmasGift(x + .4, Y - .04, 9, '#5ea8ff'); v2ChristmasGift(x + .58, Y - .08, 7, '#ff6b6b');
+  // Hotte à friandises à l'arrière
+  const [hx, hy] = P(x + .14, y + .2, 30); blob(hx, hy, 10, 7, '#c94f4f', 1.6); seg(hx + 6, hy - 4, hx + 12, hy - 8, 2, st.trim);
+  // Lanterne à l'arrière avec lumière
+  const [lx, ly] = P(x + .1, y + .16, 42);
+  seg(lx, ly + 8, lx, ly - 4, 2, OUT);
+  circ(lx, ly - 6, 4, powered && lit ? '#fff6a8' : '#a79bc0', 1.4);
+  if (powered && lit) light(lx, ly - 6, 45, '#ffd23f', .35);
+  // Guirlande lumineuse le long du plateau
+  for (let i = 0; i < 7; i++) {
+    const [glx, gly] = P(x + .14 + i * (w - .28) / 6, Y - .12, 27);
+    const col = ['#ff6b6b', '#ffd23f', '#7fe0d0', '#5ea8ff'][i % 4];
+    circ(glx, gly, 2.4, powered && lit ? col : st.trim, .9);
+    if (powered && lit) light(glx, gly, 22, col, .18);
+  }
+  // Étoile au sommet du cairn
+  const [sx, sy] = P(x + w - .06, y + .2, 52); star5(sx, sy, 5, 2.5, powered ? st.accent : '#a79bc0', 1.1, T * .2);
+  if (powered && lit) light(sx, sy, 60, st.accent, .3);
+  // Flocons decoratifs flottants
+  for (let i = 0; i < 3; i++) {
+    const [fx, fy] = P(x + .3 + i * .5, y + .1, 48 + i * 6);
+    circ(fx, fy, 1.5, powered && lit ? '#fff' : st.trim, .6);
+  }
 }
 
 const V2_RENDERERS = { toilet: v2Toilet, generator: v2Generator, electricRecharge: v2ElectricRecharge, lightningRod: v2LightningRod, christmasSled: v2ChristmasSled,  treehouse: v2Treehouse, royal: v2RoyalSuite, royalHotel: v2RoyalHotel, carnivore: v2CarnivoreSerre, icecream: v2IceCreamTruck, recharge: v2RechargeStation, medicinal: v2MedicinalGarden, cottage: v2Cottage, stand: v2Stand, tent: v2Tent, grill: v2Grill, pool: v2Pool, fire: v2Fire, trampoline: v2Trampoline, carousel: v2Carousel, slide: v2Slide, climbing: v2Climbing, karaoke: v2Karaoke, tree: v2Tree, treecabin: v2TreeCabin, flowers: v2Flowers, garden: v2Garden, fountain: v2Fountain, statue: v2Statue, bench: v2Bench, bin: v2Bin, lamp: v2Lamp, yurt: v2Yurt, greenhouse: v2Greenhouse, observatory: v2Observatory, foodtruck: v2FoodTruck, reception: v2Reception, quay: v2Quay, christmasTree: v2ChristmasTree, christmasCottage: v2ChristmasCottage, christmasStand: v2ChristmasStand, christmasRink: v2ChristmasRink, christmasSlope: v2ChristmasSlope, christmasReindeer: v2ChristmasReindeer, christmasSnowman: v2ChristmasSnowman, christmasGarland: v2ChristmasGarland };
