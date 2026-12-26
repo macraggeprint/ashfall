@@ -5192,17 +5192,12 @@ function trySpawnGroup() {
   if (list.length) startBalloon(list);
 }
 function startBalloon(unload) {
-  const broken = S.stars >= 3 && Math.random() < .18;
+  const broken = rating() >= 3 && Math.random() < .18;
   S.balloon = { st: 'down', z: 430, t: 0, unload, riders: 0, waited: 0, hue: rint(0, 4), broken, repairT: broken ? 25 : 0, incidentShown: false };
   if (broken) {
-    setTimeout(() => {
-      if (S.balloon && S.balloon.broken && !S.balloon.incidentShown) {
-        S.balloon.incidentShown = true;
-        S.stats.incidents = (S.stats.incidents || 0) + 1;
-        toast('🔧 Panne de montgolfière ! Le garage doit réparer.', 'bad');
-        sfx('bell');
-      }
-    }, 800);
+    S.stats.incidents = (S.stats.incidents || 0) + 1;
+    toast('🔧 Panne de montgolfière ! Le garage doit la réparer.', 'bad');
+    sfx('bell');
   }
 }
 function goReception(c) {
