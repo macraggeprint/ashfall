@@ -72,6 +72,8 @@ button.chip:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--line)
 .chip .ic { width: 17px; height: 17px; }
 .chip-label { display: none; color: var(--muted); font-size: 11px; }
 .chip.clock, .chip.guests { background: var(--panel2); }
+.chip.power { background: #e8f4ff; color: #26334f; }
+.chip.power.out { background: #ffe0e8; color: #7a2e4a; }
 .chip.rating .num { margin-left: 2px; }
 .chip .num { font-variant-numeric: tabular-nums; }
 .chip.bump { animation: bump .35s; }
@@ -131,7 +133,7 @@ button.chip:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--line)
 .fee-word { min-width: 64px; padding: 3px 9px; border: 2px solid var(--line); border-radius: 99px; text-align: center; font: 600 12px/1.2 var(--f-display); background: var(--panel2); color: #2b1a3d; }
 .fee-word.good { background: #b8efce; color: #12482b; } .fee-word.warn { background: #ffe08a; color: #4a3300; } .fee-word.bad { background: #ffb3bf; color: #5a0f1e; } .fee-word.info { background: #bfe0ff; color: #0f3a66; }
 
-#tabs { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+#tabs { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
 .tab { all: unset; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 2px 1px; border: 2px solid transparent; border-radius: 9px; cursor: pointer; color: var(--muted); font: 600 9px/1.2 var(--f-display); min-width: 0; }
 .tab canvas { width: 20px; height: 20px; display: block; }
 .tab span { max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -565,6 +567,7 @@ const CATS = [
   { id: 'manger', name: 'Manger', icon: 'bbq' },
   { id: 'jouer', name: 'Jeux', icon: 'trampo' },
   { id: 'services', name: 'Services', icon: 'wc' },
+  { id: 'electricite', name: 'Électricité', icon: 'generateur' },
   { id: 'deco', name: 'Déco', icon: 'arbre' },
   { id: 'equipe', name: 'Équipe', icon: '@canard' },
 ];
@@ -685,6 +688,17 @@ const BD = {
     desc: 'Une chaumière champignon douillette pour les rêves les plus enchantés.', sleep: { beds: 6, comfort: 4 }, appeal: { r: 4, v: 3 }, light: { r: 120, c: '#ffd0f0', a: .45 } },
   garage: { name: "Garage des Montgolfières", short: "Garage", cat: "services", w: 2, h: 2, cost: 360, upkeep: 4, tier: 2.4, zmax: 82,
     desc: "Répare les voiles, gonfle les réservoirs et range les parachutes un peu trop colorés.", serve: { energy: 20, fun: 12 }, dur: 5, price: 7, cap: 2, mode: "enter", light: { r: 80, c: "#a8c8ff", a: .35 } },
+
+  generateur: { name: 'Générateur Céleste', short: 'Générateur', cat: 'electricite', w: 2, h: 2, cost: 320, upkeep: 4, tier: 0, zmax: 96,
+    desc: 'Un générateur féérique qui fournit de l’électricité aux bornes et aux appareils du camping. À protéger des orages.', power: { supply: 60 }, electrical: true, light: { r: 100, c: '#7fd0ff', a: .38 } },
+  recharge_electrique: { name: 'Borne Électrique Céleste', short: 'Borne électrique', cat: 'electricite', w: 1, h: 1, cost: 180, upkeep: 2, tier: 0, zmax: 76,
+    desc: 'Une borne qui recharge l’énergie et la magie des créatures, mais qui a besoin d’un générateur pour fonctionner.', serve: { energy: 58, magic: 30 }, recharge: true, power: { demand: 20 }, electrical: true, dur: 4, price: 0, cap: 2, mode: 'stand', light: { r: 80, c: '#bff2ff', a: .4 } },
+  paratonnerre_petit: { name: 'Paratonnerre Brin', short: 'Paratonnerre petit', cat: 'electricite', w: 1, h: 1, cost: 80, upkeep: 0, tier: 0, zmax: 56,
+    desc: 'Un petit paratonnerre céleste qui protège les bâtiments électriques proches pendant les orages.', rod: { radius: 2.5, size: 1 } },
+  paratonnerre_moyen: { name: 'Paratonnerre Céleste', short: 'Paratonnerre moyen', cat: 'electricite', w: 2, h: 2, cost: 170, upkeep: 0, tier: 1, zmax: 84,
+    desc: 'Un paratonnerre de taille moyenne avec un rayon de protection plus large pour le réseau électrique.', rod: { radius: 4.5, size: 2 } },
+  paratonnerre_grand: { name: 'Paratonnerre Géant des Nuages', short: 'Paratonnerre géant', cat: 'electricite', w: 3, h: 3, cost: 300, upkeep: 0, tier: 2, zmax: 116,
+    desc: 'Le grand paratonnerre du camping : une protection étendue pour les générateurs et les bornes pendant les orages.', rod: { radius: 6.5, size: 3 } },
 
   sapin_noel: { name: 'Sapin de Noël Céleste', short: 'Sapin de Noël', cat: 'deco', w: 1, h: 1, cost: 90, upkeep: 1, tier: 0, promo: true, zmax: 92,
     desc: 'Un sapin illuminé qui apporte de la magie et de la joie à tout le camping.', appeal: { r: 4, v: 3 }, light: { r: 110, c: '#ff6b6b', a: .45 } },
@@ -876,6 +890,16 @@ const SP = {
     desc: 'Une renarde de cristal très riche et hyper exigeante. Elle veut de l’eau pure, de la magie et une chambre digne d’un palais.',
     names: ['Dame Prisme', 'Comtesse Cristal', 'Lady Lumière', 'Dame Aurore', 'Marquise Éclat', 'Princesse Prisme'],
     say: ['Mon eau doit être parfaitement pure.', 'Cette chambre manque de cristal.', 'Je veux de la magie et de la chaleur.', 'Ce camping n’est pas assez somptueux.'] },
+  vigueur: { name: 'Voltou Éclair', color: '#ffd23f', budget: [220, 320], tip: 24, stay: [1, 2], speed: 1.25, hunger: 1, fun: 1.2, w: 1.2,
+    likes: ['generateur', 'recharge_electrique', 'paratonnerre_moyen'], hates: ['boue', 'feu'], req: () => hasB('generateur') && rating() >= 1.2, minComfort: 1,
+    desc: 'Une petite créature d’étincelles qui adore les générateurs et recharge son énergie près des bornes électriques.',
+    names: ['Volt', 'Éclair', 'Ampère', 'Scintille', 'Voltou', 'Bzz', 'Foudre', 'Petite Étincelle'],
+    say: ['Bzz ! J’adore les générateurs.', 'Mon queue fait des étincelles.', 'Une borne électrique, s’il vous plaît !', 'Je recharge mes batteries avec vous.'] },
+  brume_orage: { name: 'Brume d’Orage', color: '#a8c8ff', budget: [320, 460], tip: 32, stay: [1, 3], speed: 1.1, hunger: .9, fun: 1.25, w: .9,
+    likes: ['recharge_electrique', 'paratonnerre_grand', 'observatoire'], hates: ['feu', 'boue'], req: () => hasB('recharge_electrique') && rating() >= 2, minComfort: 2, extraNeeds: ['magic'], needDecay: { magic: .7 },
+    desc: 'Une brume joyeuse qui collectionne les éclairs et a besoin de magie pour rester légère pendant les orages.',
+    names: ['Nimbus', 'Brume', 'Orage', 'Nuage', 'Tonnerre', 'Pluie', 'Éclaircie', 'Cumulus'],
+    say: ['J’aime les orages… sans les gros bruits !', 'Ma magie a besoin d’un peu d’électricité.', 'Un paratonnerre pour mon nuage, s’il vous plaît !', 'Je fais des éclairs dans ma tasse.'] },
 };
 const SPKEYS = Object.keys(SP);
 SPKEYS.forEach(k => { SP[k].id = k; });
@@ -2320,9 +2344,14 @@ const BUILDING_STYLES = {
   atelier_elixirs: { kind: 'cottage', wall: '#9de8d0', roof: '#5ea8ff', accent: '#a77bff', trim: '#fff6e0', roofStyle: 'flat', awning: true, sign: 'ÉLIXIRS' },
   gite_elfique: { kind: 'cottage', wall: '#f2b777', roof: '#a77bff', accent: '#ffd0f0', trim: '#fff0d8', roofStyle: 'dome', awning: true, sign: 'ELFES' },
   garage: { kind: 'cottage', wall: '#a8c8ff', roof: '#6b5a86', accent: '#ffd23f', trim: '#fff6e0', roofStyle: 'flat', sign: 'GARAGE' },
+  generateur: { kind: 'generator', wall: '#5ea8ff', roof: '#3a5a8a', accent: '#ffd23f', trim: '#d8f6ff' },
+  recharge_electrique: { kind: 'electricRecharge', wall: '#bff2ff', roof: '#5ea8ff', accent: '#ffd23f', trim: '#fff6e0' },
+  paratonnerre_petit: { kind: 'lightningRod', wall: '#d8f6ff', roof: '#5ea8ff', accent: '#ffd23f', trim: '#fff6e0' },
+  paratonnerre_moyen: { kind: 'lightningRod', wall: '#bff2ff', roof: '#6b5a86', accent: '#ffd23f', trim: '#fff6e0' },
+  paratonnerre_grand: { kind: 'lightningRod', wall: '#d8f6ff', roof: '#3a5a8a', accent: '#ffd23f', trim: '#fff6e0' },
   sapin_noel: { kind: 'christmasTree', wall: '#2f9e62', roof: '#1f7a4d', accent: '#ffd23f', trim: '#fff6e0' },
   chalet_noel: { kind: 'christmasCottage', wall: '#fff0d8', roof: '#c94f4f', accent: '#ffd23f', trim: '#fff6e0', roofStyle: 'gable', awning: true, sign: 'NOËL' },
-  traineau_noel: { kind: 'christmasStand', wall: '#fff0d8', roof: '#c94f4f', accent: '#2f9e62', trim: '#fff6e0', awning: true, sign: 'NOËL' },
+  traineau_noel: { kind: 'christmasSled', wall: '#fff0d8', roof: '#c94f4f', accent: '#2f9e62', trim: '#fff6e0' },
   atelier_noel: { kind: 'christmasCottage', wall: '#bff2ff', roof: '#2f9e62', accent: '#ff6b6b', trim: '#fff6e0', roofStyle: 'gable', awning: true, sign: 'CADEAUX' },
   boulangerie_noel: { kind: 'christmasCottage', wall: '#fff0d8', roof: '#5ea8ff', accent: '#ffd23f', trim: '#fff6e0', roofStyle: 'gable', awning: true, sign: 'FLOCON' },
   patinoire_noel: { kind: 'christmasRink', wall: '#bff2ff', roof: '#5ea8ff', accent: '#ff8fb8', trim: '#fff' },
@@ -3528,7 +3557,69 @@ function v2ChristmasGarland(b, st) {
   if (lit) light(gx, gy - 65, 120, st.accent, .45);
 }
 
-const V2_RENDERERS = { toilet: v2Toilet,  treehouse: v2Treehouse, royal: v2RoyalSuite, royalHotel: v2RoyalHotel, carnivore: v2CarnivoreSerre, icecream: v2IceCreamTruck, recharge: v2RechargeStation, medicinal: v2MedicinalGarden, cottage: v2Cottage, stand: v2Stand, tent: v2Tent, grill: v2Grill, pool: v2Pool, fire: v2Fire, trampoline: v2Trampoline, carousel: v2Carousel, slide: v2Slide, climbing: v2Climbing, karaoke: v2Karaoke, tree: v2Tree, treecabin: v2TreeCabin, flowers: v2Flowers, garden: v2Garden, fountain: v2Fountain, statue: v2Statue, bench: v2Bench, bin: v2Bin, lamp: v2Lamp, yurt: v2Yurt, greenhouse: v2Greenhouse, observatory: v2Observatory, foodtruck: v2FoodTruck, reception: v2Reception, quay: v2Quay, christmasTree: v2ChristmasTree, christmasCottage: v2ChristmasCottage, christmasStand: v2ChristmasStand, christmasRink: v2ChristmasRink, christmasSlope: v2ChristmasSlope, christmasReindeer: v2ChristmasReindeer, christmasSnowman: v2ChristmasSnowman, christmasGarland: v2ChristmasGarland };
+function v2Generator(b, st) {
+  const x = b.x + .14, y = b.y + .14, w = (b.w || 2) - .28, h = (b.h || 2) - .28, cx = x + w / 2, cy = y + h / 2, active = renderingPowerActive(b), lit = NIGHT > .3 && active;
+  v2Base(b, st.trim);
+  box(x, y + h * .18, w, h * .72, 0, 12, shade(st.roof, -.28), 2.4);
+  box(x + .08, y + .08, w - .16, h - .16, 12, 43, st.roof, 2.6);
+  poly(fL(x + .16, x + w - .16, y + h - .08, 16, 36), '#26334f', 1.8);
+  for (let i = 0; i < 4; i++) { const a = P(x + .22 + i * .18, y + h - .08, 19), c = P(x + .22 + i * .18, y + h - .08, 33); seg(a[0], a[1], c[0], c[1], 1.2, i % 2 ? st.accent : '#7fd0ff'); }
+  cyl(cx, cy, .34, 43, 66, st.wall, 2.4, active ? st.accent : '#7c688e');
+  cyl(cx, cy, .23, 66, 72, active ? '#fff6a8' : '#a79bc0', 1.8, active ? '#fff' : '#d8f6ff');
+  for (let i = 0; i < 3; i++) { const a = T * (active ? 1.4 : .25) + i * TAU / 3, px = cx + Math.cos(a) * .48, py = cy + Math.sin(a) * .48, [qx, qy] = P(px, py, 52); circ(qx, qy, 4, active ? st.accent : '#7c688e', 1.2); }
+  const [bx, by] = P(cx, cy, 82), bolt = active ? st.accent : '#7c688e';
+  poly([[bx - 3, by - 15], [bx + 5, by - 15], [bx + 1, by - 5], [bx + 8, by - 5], [bx - 5, by + 10], [bx - 1, by], [bx - 8, by]], bolt, 1.4);
+  const [c1x, c1y] = P(x + .08, y + h * .5, 18), [c2x, c2y] = P(x - .18, y + h + .18, 4); seg(c1x, c1y, c2x, c2y, 3, OUT); seg(c1x, c1y, c2x, c2y, 1.4, active ? '#7fd0ff' : '#7c688e');
+  if (active) smoke(bx + 12, by - 20, 3, '#d8f6ff', 28, 4);
+  if (lit) light(bx, by, 105, '#7fd0ff', .42);
+}
+function v2ElectricRecharge(b, st) {
+  const x = b.x + .1, y = b.y + .1, w = .8, h = .8, cx = x + w / 2, cy = y + h / 2, Y = y + h, active = renderingPowerActive(b), lit = NIGHT > .3 && active;
+  v2Base(b, st.trim);
+  box(x, y, w, h, 0, 34, active ? st.wall : '#a79bc0', 2.4);
+  box(x - .03, y - .03, w + .06, h + .06, 34, 39, active ? st.roof : '#7c688e', 2.2);
+  poly(fL(x + .12, x + w - .12, Y, 8, 29), active ? '#26334f' : '#4b3678', 2);
+  const [px, py] = P(cx, Y, 19), bolt = active ? st.accent : '#7c688e';
+  poly([[px - 3, py - 11], [px + 4, py - 11], [px, py - 2], [px + 5, py - 2], [px - 4, py + 11], [px - 1, py + 2], [px - 6, py + 2]], bolt, 1.2);
+  cyl(x + w - .16, y + .18, .11, 5, 28, active ? '#bff2ff' : '#a79bc0', 1.8, active ? '#fff6e0' : '#d8f6ff');
+  const [ax, ay] = P(x + w, y + .25, 18), [ex, ey] = P(x + w + .25, y + .25, 3); seg(ax, ay, ex, ey, 2.4, OUT); seg(ax, ay, ex, ey, 1.2, active ? st.accent : '#7c688e');
+  for (let i = 0; i < 3; i++) { const a = T * (active ? .9 : .2) + i * TAU / 3; circ(px + Math.cos(a) * 15, py - 22 + Math.sin(a) * 8, 2, active && lit ? st.accent : '#d8f6ff', .7); }
+  if (lit) light(px, py - 15, 75, '#bff2ff', .38);
+}
+function v2LightningRod(b, st) {
+  const size = (b.def && b.def.rod && b.def.rod.size) || 1, cx = b.x + (b.w || 1) / 2, cy = b.y + (b.h || 1) / 2, height = 38 + size * 17 + ((b.lvl || 1) - 1) * 5, [gx, gy] = P(cx, cy, 0), stormy = typeof S !== 'undefined' && S && weatherAmount('storm') > .65;
+  v2Base(b, st.trim);
+  blob(gx, gy + 2, 17 + size * 5, 7 + size * 2, shade(st.roof, -.25), 1.8);
+  poly(diamond(cx - .18 * size, cy - .18 * size, .36 * size, .36 * size, 4), st.wall, 1.8);
+  cyl(cx, cy, .1 + size * .025, 4, height, st.roof, 2, st.trim);
+  const [tx, ty] = P(cx, cy, height + 8);
+  seg(tx, ty + 8, tx, ty - 10, 2.2, OUT); seg(tx, ty + 8, tx, ty - 10, 1.1, st.accent);
+  poly([[tx - 3, ty - 8], [tx + 4, ty - 8], [tx, ty], [tx + 5, ty], [tx - 4, ty + 12], [tx - 1, ty + 3], [tx - 6, ty + 3]], stormy ? '#fff6a8' : st.accent, 1.1);
+  if (size > 1) for (let side = -1; side <= 1; side += 2) { const [sx, sy] = P(cx + side * .28 * size, cy, 5), [ex, ey] = P(cx + side * .28 * size, cy, height * .62); seg(sx, sy, ex, ey, 1.6, st.roof); circ(ex, ey, 2.5, st.accent, .8); }
+  ctx.save(); ctx.globalAlpha = stormy ? .42 : .2; ctx.setLineDash([4, 5]); ctx.lineDashOffset = -T * 8; ctx.beginPath(); ctx.ellipse(gx, gy + 2, 19 + size * 8, 8 + size * 3, 0, 0, TAU); ctx.lineWidth = 1.4; ctx.strokeStyle = st.accent; ctx.stroke(); ctx.restore();
+  if (stormy) light(tx, ty, 55 + size * 15, '#fff6a8', .24);
+}
+function v2ChristmasSled(b, st) {
+  const x = b.x + .08, y = b.y + .12, w = (b.w || 2) - .16, h = (b.h || 1) - .2, Y = y + h, lit = NIGHT > .3;
+  v2Base(b, st.trim);
+  const runner = yy => {
+    const a = P(x + .04, yy, 3), c = P(x + w - .12, yy, 3), d = P(x + w + .04, yy, 12);
+    ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(c[0], c[1]); ctx.quadraticCurveTo(d[0] + 7, d[1] - 2, d[0] + 3, d[1] - 13); ctx.lineWidth = 4; ctx.strokeStyle = OUT; ctx.stroke(); ctx.lineWidth = 2; ctx.strokeStyle = '#d8f6ff'; ctx.stroke();
+  };
+  runner(y + .16); runner(Y - .12);
+  box(x + .12, y + .22, w - .24, h * .46, 7, 27, st.roof, 2.5);
+  box(x + .18, y + .16, w * .46, h * .32, 27, 38, st.wall, 2.2);
+  planksL(x + .16, x + w - .16, Y - .12, 9, 25, 4, 'rgba(80,45,70,.28)');
+  const [dx, dy] = P(x + w - .18, y + .22, 29); poly([[dx - 9, dy + 4], [dx + 9, dy + 4], [dx + 5, dy - 17], [dx - 4, dy - 17]], st.accent, 1.8); seg(dx - 5, dy - 13, dx + 5, dy - 13, 1.4, st.trim);
+  for (let i = 0; i < 3; i++) { const [fx, fy] = P(x + .28 + i * .28, y + .28, 31); blob(fx, fy, 7, 4, '#d99a5b', 1.2); circ(fx - 2, fy - 1, 1, '#6b4a2a', 0); circ(fx + 2, fy + 1, 1, '#6b4a2a', 0); }
+  v2ChristmasGift(x + .2, Y + .02, 8, '#2f9e62'); v2ChristmasGift(x + .48, Y + .04, 8, '#5ea8ff');
+  const [mx, my] = P(x + w * .7, y + .18, 39); blob(mx, my, 6, 4, '#fff6e0', 1.2); seg(mx + 5, my - 2, mx + 10, my - 5, 1.5, st.trim); smoke(mx, my - 8, 3, '#fff6e0', 25, 3);
+  for (let i = 0; i < 6; i++) { const [lx, ly] = P(x + .18 + i * (w - .36) / 5, Y - .1, 29), col = ['#ff6b6b', '#ffd23f', '#7fe0d0'][i % 3]; circ(lx, ly, 2.2, lit ? col : st.trim, .8); if (lit) light(lx, ly, 24, col, .2); }
+  const [sx, sy] = P(x + w * .82, y + .18, 62); star5(sx, sy, 5, 2, st.accent, 1, T * .2);
+  if (lit) light(sx, sy, 65, st.accent, .28);
+}
+
+const V2_RENDERERS = { toilet: v2Toilet, generator: v2Generator, electricRecharge: v2ElectricRecharge, lightningRod: v2LightningRod, christmasSled: v2ChristmasSled,  treehouse: v2Treehouse, royal: v2RoyalSuite, royalHotel: v2RoyalHotel, carnivore: v2CarnivoreSerre, icecream: v2IceCreamTruck, recharge: v2RechargeStation, medicinal: v2MedicinalGarden, cottage: v2Cottage, stand: v2Stand, tent: v2Tent, grill: v2Grill, pool: v2Pool, fire: v2Fire, trampoline: v2Trampoline, carousel: v2Carousel, slide: v2Slide, climbing: v2Climbing, karaoke: v2Karaoke, tree: v2Tree, treecabin: v2TreeCabin, flowers: v2Flowers, garden: v2Garden, fountain: v2Fountain, statue: v2Statue, bench: v2Bench, bin: v2Bin, lamp: v2Lamp, yurt: v2Yurt, greenhouse: v2Greenhouse, observatory: v2Observatory, foodtruck: v2FoodTruck, reception: v2Reception, quay: v2Quay, christmasTree: v2ChristmasTree, christmasCottage: v2ChristmasCottage, christmasStand: v2ChristmasStand, christmasRink: v2ChristmasRink, christmasSlope: v2ChristmasSlope, christmasReindeer: v2ChristmasReindeer, christmasSnowman: v2ChristmasSnowman, christmasGarland: v2ChristmasGarland };
 function drawBuildingV2(b, id) {
   const def = b.def || BD[id] || FIXED[id] || BD.arbre, st = BUILDING_STYLES[id] || V2_DEFAULT_STYLE, view = Object.assign({}, b, { type: id, def });
   v2Shadow(view); const renderer = V2_RENDERERS[st.kind] || v2Cottage; renderer(view, st); v2DetailPass(view, st); v2Level(view, st);
@@ -3566,7 +3657,7 @@ function smile(cx, cy, w, mood, open) {
   } else { ctx.quadraticCurveTo(cx, cy + w * 1.3 * k, cx + w, cy); ctx.stroke(); }
 }
 const SPART = {};
-const CR_IRIS = { gloumpi: '#2f6b3c', moumoute: '#6b4a78', grognon: '#7a2e2e', plouf: '#225a9a', frimas: '#397aa8', chouchou: '#8a5a12', gaston: '#5a3a22', canard: '#5a3a12', marmotte: '#5a3a22', gardien: '#354a6a', chef: '#5a4a3a', animateur: '#354a6a', axolotl: '#9a4a78', pingouin: '#25253a', licorne: '#7a4aa0', fee: '#6a4a9a', salamandre: '#9a3a22', gobelin: '#246a62', elfe: '#6a3a9a', dragonnet: '#247a68', renard: '#8a4a2a', lapin: '#7a5aa0', chauve_souris: '#5a3a8a', phoenix: '#a84a22', baron_brume: '#5a4a9a', dame_prisme: '#247a9a', pere_noel: '#8a2f3f', elfe_cadeaux: '#1f7a4d', renne_guide: '#6b4a2a', bonhomme_gardien: '#397aa8' };
+const CR_IRIS = { gloumpi: '#2f6b3c', moumoute: '#6b4a78', grognon: '#7a2e2e', plouf: '#225a9a', frimas: '#397aa8', chouchou: '#8a5a12', gaston: '#5a3a22', canard: '#5a3a12', marmotte: '#5a3a22', gardien: '#354a6a', chef: '#5a4a3a', animateur: '#354a6a', axolotl: '#9a4a78', pingouin: '#25253a', licorne: '#7a4aa0', fee: '#6a4a9a', salamandre: '#9a3a22', gobelin: '#246a62', elfe: '#6a3a9a', dragonnet: '#247a68', renard: '#8a4a2a', lapin: '#7a5aa0', chauve_souris: '#5a3a8a', phoenix: '#a84a22', baron_brume: '#5a4a9a', dame_prisme: '#247a9a', pere_noel: '#8a2f3f', elfe_cadeaux: '#1f7a4d', renne_guide: '#6b4a2a', bonhomme_gardien: '#397aa8', vigueur: '#9a6a12', brume_orage: '#4a5aa8' };
 
 function crLimb(x0, y0, x1, y1, w, color) {
   seg(x0, y0, x1, y1, w + 2, OUT); seg(x0, y0, x1, y1, w, color); circ(x1, y1, w * .48, color, 0);
@@ -3884,6 +3975,8 @@ const CHARACTER_STYLES = {
   phoenix: { shape: 'bird', color: '#ffb34f', dark: '#e86b32', light: '#fff0a8', accent: '#ff6b4a', body: [10, 12], head: [5, -28, 9, 9], eyes: [3, 9, -29, 2.6], mouth: [13, -25, 3] },
   baron_brume: { shape: 'dragon', color: '#b8a8e8', dark: '#6a5a9a', light: '#f0e8ff', accent: '#ffd23f', body: [12, 13], head: [3, -30, 11, 10], eyes: [-1, 7, -30, 3], mouth: [10, -23, 3] },
   dame_prisme: { shape: 'fox', color: '#9de8f0', dark: '#4fb8c8', light: '#e8ffff', accent: '#ffd23f', body: [11, 12], head: [3, -28, 10, 9], eyes: [-1, 6, -28, 2.8], mouth: [8, -21, 2.5] },
+  vigueur: { shape: 'bird', color: '#ffd23f', dark: '#5ea8ff', light: '#fff6a8', accent: '#5ea8ff', body: [10, 12], head: [4, -28, 9, 9], eyes: [1, 7, -29, 2.7], mouth: [12, -24, 3] },
+  brume_orage: { shape: 'fairy', color: '#a8c8ff', dark: '#6b5a9a', light: '#e8f4ff', accent: '#ffd23f', body: [9, 12], head: [2, -28, 10, 9], eyes: [-1, 5, -29, 2.6], mouth: [2, -22, 2.5] },
   jardinier: { shape: 'human', color: '#4fa66a', dark: '#398a58', light: '#79c98a', accent: '#ffd23f', skin: '#f6dfc6', pants: '#6b4a2a', head: [2, -29, 10, 10], eyes: [0, 6, -29, 2.7], mouth: [2, -23, 3] },
   magicien: { shape: 'human', color: '#7a5bb5', dark: '#5e4496', light: '#a98be8', accent: '#ffd23f', skin: '#f6dfc6', pants: '#3a2a5a', head: [2, -29, 10, 10], eyes: [0, 6, -29, 2.7], mouth: [2, -23, 2.5] },
   serveuse: { shape: 'human', color: '#e87aaa', dark: '#c95a8a', light: '#ff9ec8', accent: '#35c4bb', skin: '#f6dfc6', pants: '#4a3a5a', head: [2, -29, 10, 10], eyes: [0, 6, -29, 2.7], mouth: [2, -23, 3] },
@@ -3925,6 +4018,11 @@ function chBack(sp, c, o) {
   if (sp === 'grognon' || sp === 'dragonnet') {
     ctx.save(); ctx.translate(-c.body[0] * .55, chBodyY(c) - 5); ctx.rotate(-.35 + flap); poly([[0, 0], [-18, -14], [-14, -3], [-20, 1], [-9, 5], [-3, 8]], c.dark, 2.1); ctx.restore();
   }
+  if (sp === 'vigueur') {
+    crWing(-c.body[0] * .85, chBodyY(c) - 2, -1, flap, c.dark); crWing(c.body[0] * .85, chBodyY(c) - 2, 1, -flap, c.dark);
+    ctx.save(); ctx.translate(-c.body[0] * .8, chBodyY(c) + 2); ctx.rotate(-.3 + Math.sin(t * 5) * .12); poly([[0, 0], [-18, -8], [-14, 3], [-22, 7], [-7, 8]], c.dark, 1.8); poly([[-14, -3], [-20, -10], [-18, 1]], c.accent, 1.2); ctx.restore();
+  }
+  if (sp === 'brume_orage') { crWing(-c.body[0] * .75, chBodyY(c) - 4, -1, flap, 'rgba(220,240,255,.78)'); crWing(c.body[0] * .75, chBodyY(c) - 4, 1, -flap, 'rgba(220,240,255,.78)'); }
   if (sp === 'fee' || sp === 'elfe') { crWing(-c.body[0] * .7, chBodyY(c) - 4, -1, flap, 'rgba(220,240,255,.78)'); crWing(c.body[0] * .7, chBodyY(c) - 4, 1, -flap, 'rgba(220,240,255,.78)'); }
   if (sp === 'chauve_souris' || sp === 'phoenix') {
     const col = sp === 'phoenix' ? c.color : c.dark;
@@ -3950,6 +4048,15 @@ function chBack(sp, c, o) {
 }
 function chFront(sp, c, o) {
   const t = o.t || 0, [hx, hy, hrx, hry] = c.head, by = chBodyY(c), rx = c.body[0];
+  if (sp === 'vigueur') {
+    poly([[hx + 7, hy + 1], [hx + 17, hy + 4], [hx + 7, hy + 7]], '#ff9a3c', 1.6);
+    poly([[hx - 3, hy - hry + 2], [hx + 1, hy - hry - 13], [hx + 5, hy - hry + 2]], c.accent, 1.5);
+    seg(-rx * .7, by - 2, rx * .7, by - 2, 2.5, c.accent); star5(hx + 1, hy - hry - 15, 3, 1.3, c.light, .7, t);
+  }
+  if (sp === 'brume_orage') {
+    for (let i = 0; i < 4; i++) circ(hx - 8 + i * 5, hy - hry + 2 - (i % 2) * 3, 5, c.light, 1.2);
+    seg(rx + 2, by, rx + 10, by - 15, 2, c.accent); star5(rx + 11, by - 18, 4, 2, c.accent, 1, t);
+  }
   if (sp === 'grognon' || sp === 'dragonnet') {
     poly([[hx - 5, hy - hry + 2], [hx - 4, hy - hry - 8], [hx + 1, hy - hry + 1]], c.accent, 1.6); poly([[hx + 4, hy - hry + 1], [hx + 8, hy - hry - 7], [hx + 9, hy - hry + 3]], c.accent, 1.6);
     for (let i = 0; i < 3; i++) seg(-2, by - 3 + i * 4, rx * .55, by - 3 + i * 4, 1.1, 'rgba(120,60,40,.35)');
@@ -4113,7 +4220,7 @@ Object.keys(CHARACTER_STYLES).forEach(sp => { const c = chStyle(sp), h = c.head;
 CHARACTER_ANCHORS.gaston = { x: 12, y: -32, r: 7 };
 
 function drawSpeciesFinish(sp, o, bob) {
-  const magical = ['fee', 'elfe', 'licorne', 'dragonnet', 'lapin', 'chauve_souris', 'phoenix', 'baron_brume', 'dame_prisme', 'pere_noel', 'elfe_cadeaux'].includes(sp), aquatic = ['plouf', 'axolotl', 'gobelin'].includes(sp), icy = ['frimas', 'renne_guide', 'bonhomme_gardien'].includes(sp);
+  const magical = ['fee', 'elfe', 'licorne', 'dragonnet', 'lapin', 'chauve_souris', 'phoenix', 'baron_brume', 'dame_prisme', 'vigueur', 'brume_orage', 'pere_noel', 'elfe_cadeaux'].includes(sp), aquatic = ['plouf', 'axolotl', 'gobelin'].includes(sp), icy = ['frimas', 'renne_guide', 'bonhomme_gardien'].includes(sp);
   if (!magical && !aquatic && !icy) return;
   const t = o.t, seed = o.seed || 0;
   ctx.save(); ctx.translate(0, sp === 'gloumpi' || sp === 'gaston' ? 0 : -bob);
@@ -4270,7 +4377,7 @@ const weatherDuration = id => { const d = WEATHER_TYPES[id] || WEATHER_TYPES.cle
 function setWeather(id, announce) {
   if (!S || !WEATHER_TYPES[id]) return;
   if (S.weather === id) { S.weatherT = weatherDuration(id); return; }
-  S.weatherPrev = S.weather || 'clear'; S.weather = id; S.weatherBlend = 0; S.weatherT = weatherDuration(id); S.weatherFlash = 0;
+  S.weatherPrev = S.weather || 'clear'; S.weather = id; S.weatherBlend = 0; S.weatherT = weatherDuration(id); S.weatherFlash = 0; S.powerDirty = true;
   if (announce) toast(`${WEATHER_TYPES[id].name} arrive sur le camping.`, id === 'storm' ? 'warn' : 'info');
 }
 function updateWeather(dt) {
@@ -4293,6 +4400,90 @@ function weatherAmount(id) {
   if (S.weatherPrev === id) return 1 - blend;
   return 0;
 }
+function powerSupply(b) {
+  const d = b.def || BD[b.type];
+  return d && d.power && d.power.supply ? d.power.supply * (1 + .5 * ((b.lvl || 1) - 1)) : 0;
+}
+function powerDemand(b) {
+  const d = b.def || BD[b.type];
+  return d && d.power && d.power.demand ? d.power.demand * (1 + .25 * ((b.lvl || 1) - 1)) : 0;
+}
+function rodRadius(b) {
+  const d = b.def || BD[b.type];
+  return d && d.rod ? d.rod.radius + ((b.lvl || 1) - 1) * .6 : 0;
+}
+function buildingProtected(b) {
+  if (!S || !b) return false;
+  return S.buildings.some(r => {
+    const d = r.def || BD[r.type];
+    return d && d.rod && Math.hypot(bcx(b) - bcx(r), bcy(b) - bcy(r)) <= rodRadius(r) + .001;
+  });
+}
+function updatePower() {
+  if (!S) return null;
+  const storm = weatherAmount('storm') > .65;
+  const byIdOrder = (a, b) => (a.id || 0) - (b.id || 0);
+  const generators = S.buildings.filter(b => powerSupply(b) > 0).sort(byIdOrder);
+  const consumers = S.buildings.filter(b => powerDemand(b) > 0).sort(byIdOrder);
+  const generatorStates = generators.map(b => {
+    const protectedNow = buildingProtected(b), active = !storm || protectedNow;
+    return { b, supply: active ? powerSupply(b) : 0, active, protected: protectedNow, storm: storm && !protectedNow };
+  });
+  let remaining = generatorStates.reduce((n, st) => n + st.supply, 0);
+  const consumerStates = consumers.map(b => {
+    const protectedNow = buildingProtected(b), demand = powerDemand(b), exposed = storm && !protectedNow;
+    let supplied = 0;
+    if (!exposed && remaining + .001 >= demand) { supplied = demand; remaining = Math.max(0, remaining - demand); }
+    return { b, demand, supplied, powered: !exposed && supplied >= demand && demand > 0, protected: protectedNow, storm: exposed };
+  });
+  const byId = {};
+  generatorStates.concat(consumerStates).forEach(st => { byId[st.b.id] = st; });
+  S.power = {
+    storm,
+    supply: generatorStates.reduce((n, st) => n + st.supply, 0),
+    demand: consumerStates.reduce((n, st) => n + st.demand, 0),
+    allocated: consumerStates.reduce((n, st) => n + st.supplied, 0),
+    generators: generatorStates,
+    consumers: consumerStates,
+    byId,
+  };
+  S.powerDirty = false;
+  return S.power;
+}
+function ensurePower() {
+  if (!S) return null;
+  if (!S.power || S.powerDirty) updatePower();
+  return S.power;
+}
+function powerStatus(b) {
+  const grid = ensurePower();
+  if (!grid || !b) return { active: false, powered: false, protected: false, supply: 0, demand: 0, supplied: 0 };
+  return grid.byId[b.id] || { b, active: true, powered: true, protected: true, supply: 0, demand: 0, supplied: 0 };
+}
+function isBuildingPowered(b) {
+  const d = b && (b.def || BD[b.type]);
+  if (!d || !d.power || !d.power.demand) return true;
+  return !!powerStatus(b).powered;
+}
+function renderingPowerActive(b) {
+  if (typeof S === 'undefined' || !S || !S.buildings || S.buildings.indexOf(b) < 0) return true;
+  const d = b.def || BD[b.type];
+  if (d && d.power && d.power.supply) return powerStatus(b).active !== false;
+  return isBuildingPowered(b);
+}
+function powerLabel(b) {
+  const d = b.def || BD[b.type];
+  if (d && d.rod) return `paratonnerre · rayon ${Math.round(rodRadius(b) * 10) / 10} cases`;
+  const st = powerStatus(b);
+  if (d && d.power && d.power.supply) return st.active ? `fournit ${Math.round(st.supply)} électricité` : 'générateur hors service · paratonnerre requis';
+  if (d && d.power && d.power.demand) {
+    if (st.powered) return `alimenté · ${Math.round(st.supplied)}/${Math.round(st.demand)} électricité`;
+    if (st.storm) return 'orage · paratonnerre requis';
+    return 'sans électricité · installer un générateur';
+  }
+  return '';
+}
+
 function cycleWeather() {
   if (!S) return;
   const i = Math.max(0, WEATHER_ORDER.indexOf(S.weather)); setWeather(WEATHER_ORDER[(i + 1) % WEATHER_ORDER.length], true); refreshHUD(true);
@@ -4309,7 +4500,7 @@ function newState() {
     reception: Object.assign({}, DEFAULT_RECEPTION), settings: Object.assign({}, DEFAULT_SETTINGS), tradeCrystals: 1, tradeCrystalProgress: 0, tradeDay: 1, tradesToday: 0,
     fin: { cur: { in: {}, out: {} }, hist: [] },
     buff: { mood: 0, until: 0 }, arrT: 6, eventT: 0, lastEvent: '', strike: 0, advT: 20, qT: 0, moodAvg: 70, satHist: [], noroomT: 0,
-    weather: 'clear', weatherPrev: 'clear', weatherBlend: 1, weatherT: 38, weatherFlash: 0,
+    weather: 'clear', weatherPrev: 'clear', weatherBlend: 1, weatherT: 38, weatherFlash: 0, power: null, powerDirty: true,
   };
 }
 
@@ -4340,7 +4531,7 @@ const wpos = c => P(c.x, c.y, c.z || 0);
 function addBuilding(type, x, y, def) {
   def = def || BD[type];
   const b = { id: S.nextId++, type, x, y, w: def.w, h: def.h, def, lvl: 1, var: rint(0, 5), born: S.anim, users: [], queue: [], guests: [], sleepers: 0, flash: 0, earned: 0, taken: {} };
-  S.buildings.push(b); if (!def.walk) markGrid(b, b.id); return b;
+  S.buildings.push(b); S.powerDirty = true; if (!def.walk) markGrid(b, b.id); return b;
 }
 function markGrid(b, v) { for (let i = 0; i < b.w; i++) for (let j = 0; j < b.h; j++) S.grid[gi(b.x + i, b.y + j)] = v; }
 function poolExpands(b, lvl) { return (b.type === 'piscine' || b.type === 'boue') && (lvl === undefined ? b.lvl : lvl) >= 3; }
@@ -4390,7 +4581,7 @@ function moveBuilding(b, x, y) {
   b.guests.slice().forEach(c => {
     if (c.sleepAt === b || c.sleepCounted || c.st === 'sleep' || c.st === 'sleepIn' || c.st === 'sleepOut' || c.act === 'nap') cancelSleep(c, b);
   });
-  b.x = x; b.y = y; markGrid(b, b.id);
+  b.x = x; b.y = y; markGrid(b, b.id); S.powerDirty = true;
   nudgeCreatures(b); invalidatePaths(); b.born = S.anim;
   const [px, py] = P(bcx(b), bcy(b), 0); FX.puff(px, py, 8); sfx('pop');
   toast(`${b.def.short || b.def.name} déplacé.`, 'good');
@@ -4409,7 +4600,7 @@ function nearestFree(sx, sy) {
 function sellValue(b) { return Math.round(b.def.cost * .6 + (b.lvl - 1) * b.def.cost * .3); }
 function sellBuilding(b) {
   if (b.def.fixed) return;
-  S.buildings.splice(S.buildings.indexOf(b), 1); markGrid(b, 0);
+  S.buildings.splice(S.buildings.indexOf(b), 1); S.powerDirty = true; markGrid(b, 0);
   b.users.slice().forEach(c => releaseUse(c, true)); b.queue.slice().forEach(c => { c.st = 'idle'; c.stT = .5; c.useB = null; });
   b.guests.slice().forEach(c => { c.lodging = null; if (c.sleepAt === b || c.sleepCounted || c.st === 'sleep' || c.st === 'sleepIn' || c.st === 'sleepOut' || c.act === 'nap') cancelSleep(c, b); });
   const [px, py] = P(bcx(b), bcy(b), 0); FX.puff(px, py, 10); earn(sellValue(b), 'revente'); sfx('pop');
@@ -4418,7 +4609,7 @@ function sellBuilding(b) {
 }
 function destroyBuilding(b) {
   if (b.def.fixed && !b.type.startsWith('sc_')) return false;
-  S.buildings.splice(S.buildings.indexOf(b), 1); markGrid(b, 0);
+  S.buildings.splice(S.buildings.indexOf(b), 1); S.powerDirty = true; markGrid(b, 0);
   b.users.slice().forEach(c => releaseUse(c, true)); b.queue.slice().forEach(c => { c.st = 'idle'; c.stT = .5; c.useB = null; });
   b.guests.slice().forEach(c => { c.lodging = null; if (c.sleepAt === b || c.sleepCounted || c.st === 'sleep' || c.st === 'sleepIn' || c.st === 'sleepOut' || c.act === 'nap') cancelSleep(c, b); });
   const [px, py] = P(bcx(b), bcy(b), 0); FX.puff(px, py, 12); sfx('pop');
@@ -4432,7 +4623,7 @@ function upgradeBuilding(b) {
   if (!canUpgrade(b)) return false; const c = upgradeCost(b), expanding = poolExpands(b, 3) && b.lvl === 2;
   if (S.money < c) { toast('Pas assez de noisettes pour améliorer.', 'bad'); sfx('bad'); return false; }
   if (expanding && !canFitFootprint(b, 3)) { toast('Libère la rangée arrière pour agrandir la piscine.', 'bad'); sfx('bad'); return false; }
-  spend(c, 'construction'); b.lvl++;
+  spend(c, 'construction'); b.lvl++; S.powerDirty = true;
   if (expanding) { b.h = 3; markGrid(b, b.id); nudgeCreatures(b); }
   b.born = S.anim; const [px, py] = P(bcx(b), bcy(b), 20); FX.confetti(px, py - 20, 20); FX.puff(px, py + 10, 6); sfx('star');
   invalidatePaths(); toast(`${b.def.short || b.def.name} passe niveau ${b.lvl}${expanding ? ' et s’agrandit en 2×3' : ''} !`, 'good'); return true;
@@ -4604,6 +4795,7 @@ function updateGuest(c, dt) {
     case 'use': {
       const b = c.useB; if (!b) { c.st = 'idle'; break; }
       const d = b.def, e = eff(b), loved = sp.likes.indexOf(b.type) >= 0, k = (loved ? 1.5 : 1) * e.mult;
+      if (d.power && d.power.demand && !isBuildingPowered(b)) { say(c, 'Plus d’électricité…', 3, true); releaseUse(c); break; }
       for (const key in d.serve) if (n[key] !== undefined) n[key] = Math.min(100, n[key] + d.serve[key] * k / c.useDur * dt);
       c.stT -= dt;
       if (d.mode === 'bounce') c.z = Math.abs(Math.sin((c.useDur - c.stT) * 5)) * 34;
@@ -4675,6 +4867,7 @@ function pickBuilding(c, key) {
   let best = null, bs = -1e9;
   for (const b of S.buildings) {
     const d = b.def; if (!d.serve) continue;
+    if (d.power && d.power.demand && !isBuildingPowered(b)) continue;
     if (key === 'care') { if (!d.care) continue; }
     else if (key === 'recharge') { if (!d.recharge) continue; }
     else if (key === 'shop') { if (!d.shop) continue; }
@@ -4701,6 +4894,7 @@ function pickBuilding(c, key) {
   return best;
 }
 function goUse(c, b) {
+  if (b.def.power && b.def.power.demand && !isBuildingPowered(b)) return false;
   const dm = distMap(Math.floor(c.x), Math.floor(c.y)), ap = approach(c, b, dm); if (!ap) return false;
   b.taken[gi(ap.x, ap.y)] = c; c.useB = b; c.ap = ap;
   const ok = walkTo(c, ap.x, ap.y, () => arriveAt(c, b)); if (!ok) { releaseTaken(c, b); c.useB = null; }
@@ -4708,12 +4902,14 @@ function goUse(c, b) {
 }
 function releaseTaken(c, b) { for (const k in b.taken) if (b.taken[k] === c) delete b.taken[k]; }
 function arriveAt(c, b) {
+  if (b.def.power && b.def.power.demand && !isBuildingPowered(b)) { releaseTaken(c, b); c.useB = null; c.st = 'idle'; c.stT = 1; say(c, 'Plus d’électricité… il faut un générateur.', 3, true); return; }
   if (S.buildings.indexOf(b) < 0) { c.st = 'idle'; c.stT = .3; return; }
   if (b.users.length < eff(b).cap && b.queue.length === 0) startUse(c, b);
   else { b.queue.push(c); c.st = 'queue'; c.qT = rnd(9, 15) * (c.sp === 'grognon' || SP[c.sp].demanding ? .65 : 1); c.moving = false; }
 }
 function startUse(c, b) {
   const d = b.def, e = eff(b), price = Math.round(e.price);
+  if (d.power && d.power.demand && !isBuildingPowered(b)) { say(c, 'Plus d’électricité… il faut un générateur.', 3, true); releaseTaken(c, b); c.useB = null; c.st = 'idle'; c.stT = 1; c.moving = false; return; }
   if (price > 0) {
     if (c.budget < price) { say(c, pick(Q.poor), 3, true); c.hit += 4; releaseTaken(c, b); c.useB = null; c.st = 'idle'; c.stT = 1; return; }
     c.budget -= price; c.spent += price; earn(price, d.shop ? 'boutique' : d.serve.food ? 'repas' : 'loisirs', b);
@@ -4898,7 +5094,7 @@ function updateStaff(c, dt) {
 function step(dt) {
   S.t += dt; S.tod += dt / DAY_LEN;
   if (S.tod >= 1) { S.tod -= 1; newDay(); }
-  updateWeather(dt);
+  updateWeather(dt); updatePower();
   S.advT -= dt; if (S.advT <= 0) { S.advT = 34; advice(); }
   // Vols nightly: si pas de gardien et assez d'argent, des voleurs volent progressivement
   S.theftT = (S.theftT || 0) - dt;
@@ -5173,7 +5369,7 @@ function initWorld() {
   addBuilding('quai', 0, 0, FIXED.quai); addBuilding('accueil', 2, 2, FIXED.accueil);
   SCENERY.forEach(([t, x, y]) => { const b = addBuilding(t, x, y, FIXED[t]); b.var = (x * 7 + y * 3) % 6; });
 }
-function startNew() { S = newState(); initWorld(); SEL = null; parts.length = 0; }
+function startNew() { S = newState(); initWorld(); updatePower(); SEL = null; parts.length = 0; }
 function savedBuildingSpot(type, x, y, lvl) {
   const expandingPool = (type === 'piscine' || type === 'boue') && (lvl | 0) >= 3, height = expandingPool ? 3 : BD[type].h;
   if (canPlace(type, x, y, height) === true) return { x, y };
@@ -5210,7 +5406,7 @@ function startFrom(d) {
     if (poolExpands(b)) { b.h = 3; markGrid(b, b.id); }
   });
   (d.staff || []).forEach(entry => { const kind = typeof entry === 'string' ? entry : entry && entry.kind; if (!STAFF[kind]) return; const member = makeStaff(kind); if (entry && typeof entry === 'object') { if (entry.name) member.name = String(entry.name).slice(0, 24); member.custom = normalizeCustom(entry.custom); member.custom.customized = !!(entry.custom && entry.custom.customized); } S.staff.push(member); });
-  S.arrT = 4; SEL = null; parts.length = 0;
+  updatePower(); S.arrT = 4; SEL = null; parts.length = 0;
 }
 function hireStaff(kind) {
   const d = STAFF[kind];
@@ -6064,6 +6260,7 @@ const SYM = {
   snow: CLOUD_ICON + '<path d="M8 20v3m-1.5-1.5h3M16 20v3m-1.5-1.5h3" stroke="#5ea8ff" stroke-width="1.5" stroke-linecap="round"/>',
   fog: CLOUD_ICON + '<path d="M4 20h16M7 22h10" stroke="#a79bc0" stroke-width="1.8" stroke-linecap="round"/>',
   storm: CLOUD_ICON + '<path d="m12 17-3 4h3l-1 3 5-5h-3l2-2z" fill="#ffd23f" stroke="#2b1a3d" stroke-width="1.2" stroke-linejoin="round"/>',
+  bolt: '<path d="M13.4 2.4 5.8 13h5.1l-1.2 8.6L18.2 10h-5.4z" fill="#ffd23f" stroke="#2b1a3d" stroke-width="1.8" stroke-linejoin="round"/>',
   pause: '<rect x="5.6" y="4.6" width="4.6" height="14.8" rx="1.6" fill="currentColor"/><rect x="13.8" y="4.6" width="4.6" height="14.8" rx="1.6" fill="currentColor"/>',
   play: '<path d="M7.5 4.8v14.4c0 .8.9 1.3 1.6.9l10.6-7.2c.6-.4.6-1.4 0-1.8L9.1 3.9c-.7-.4-1.6.1-1.6.9z" fill="currentColor"/>',
   menu: '<path d="M4.6 7h14.8M4.6 12h14.8M4.6 17h14.8" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>',
@@ -6119,10 +6316,12 @@ function buildHUD() {
   const clock = h('div', { class: 'chip clock', role: 'timer', 'aria-label': 'Jour et heure', title: 'Jour et heure' }, UI.clockIcon, UI.dayTxt, UI.clockTxt);
   UI.weatherIcon = icEl('sun'); UI.weatherTxt = h('span', { class: 'day' }, 'Clair');
   UI.weatherChip = h('button', { class: 'chip weather', type: 'button', 'aria-label': 'Météo : cliquer pour changer', title: 'Météo : cliquer pour changer', onclick: cycleWeather }, UI.weatherIcon, UI.weatherTxt);
+  UI.powerTxt = h('b', { class: 'num' }, '0/0');
+  UI.powerChip = h('div', { class: 'chip power', role: 'status', hidden: true, 'aria-label': 'Électricité du camping', title: 'Production et consommation électrique' }, icEl('bolt'), UI.powerTxt);
   UI.speedBtns = [[0, h('span', {}, icEl('pause')), 'Pause (espace)'], [1, '×1', 'Vitesse normale (1)'], [2, '×2', 'Vitesse double (2)'], [3, '×3', 'Vitesse triple (3)']].map(([n, lab, aria]) =>
     ({ n, el: h('button', { type: 'button', 'aria-label': aria, title: aria, 'aria-pressed': 'false', onclick: () => setSpeed(n) }, lab) }));
   UI.muteBtn = ibtn('vol', 'Couper le son', () => toggleMute(), 'hide-sm');
-  const rowB = h('div', { class: 'tb-row' }, clock, UI.weatherChip, h('span', { class: 'sp' }), h('div', { class: 'seg', role: 'group', 'aria-label': 'Vitesse du jeu' }, UI.speedBtns.map(s => s.el)),
+  const rowB = h('div', { class: 'tb-row' }, clock, UI.weatherChip, UI.powerChip, h('span', { class: 'sp' }), h('div', { class: 'seg', role: 'group', 'aria-label': 'Vitesse du jeu' }, UI.speedBtns.map(s => s.el)),
     ibtn('flag', 'Quêtes', () => openQuests(), 'hide-sm'), ibtn('book', 'Créaturopédie', () => openBook(), 'hide-sm'), ibtn('chart', 'Comptabilité', () => openFinance(), 'hide-sm'), UI.muteBtn, ibtn('menu', 'Menu', () => openMenu()));
   UI.topbar = h('header', { id: 'topbar' }, rowA, rowB);
 
@@ -6206,6 +6405,9 @@ function statsLine(d) {
   if (d.id === 'piscine' || d.id === 'boue') out.push('cascade · format 2×3 au niveau 3');
   if (d.id === 'hotel_royal') out.push('format 3×3 · rentable avec les voyageurs aisés');
   if (d.recharge) out.push('recharge l’énergie et la magie');
+  if (d.power && d.power.supply) out.push(`fournit ${d.power.supply} électricité`);
+  if (d.power && d.power.demand) out.push(`consomme ${d.power.demand} · générateur requis`);
+  if (d.rod) out.push(`paratonnerre · rayon ${d.rod.radius} cases`);
   if (d.heal) out.push('soin progressif des créatures proches');
   if (d.bin) out.push('ramasse les déchets alentour');
   if (d.light && !d.serve) out.push('éclaire la nuit');
@@ -6355,6 +6557,14 @@ function tickMoney(dt) {
 }
 function refreshHUD(force) {
   if (!S || !UI.money) return;
+  if (UI.powerChip) {
+    const grid = ensurePower(), hasElectrical = S.buildings.some(b => b.def.power);
+    UI.powerChip.hidden = !hasElectrical;
+    if (hasElectrical && grid) {
+      const label = `${Math.round(grid.allocated)}/${Math.round(grid.supply)}`;
+      if (UI._power !== label + grid.storm) { UI._power = label + grid.storm; UI.powerTxt.textContent = label; UI.powerChip.classList.toggle('out', grid.storm || grid.allocated < grid.demand); UI.powerChip.setAttribute('aria-label', `Électricité : ${label}, production ${Math.round(grid.supply)}, consommation ${Math.round(grid.demand)}${grid.storm ? ', orage' : ''}`); }
+    }
+  }
   const hr = hourOf(), hh = Math.floor(hr), mm = Math.floor((hr - hh) * 12) * 5, cs = String(hh).padStart(2, '0') + ':' + String(mm).padStart(2, '0');
   if (UI._clock !== cs) { UI._clock = cs; UI.clockTxt.textContent = cs; }
   const night = isNightHr(hr); if (UI._night !== night) { UI._night = night; UI.clockIcon.firstChild.setAttribute('href', night ? '#i-moon' : '#i-sun'); }
@@ -6421,6 +6631,9 @@ function buildInspector() {
     INS.occ = h('div', { class: 'i-row' }); INS.earn = h('div', { class: 'i-row' });
     const info = [];
     if (d.sleep) info.push(`${e.beds} couchage${e.beds > 1 ? 's' : ''}`, `confort ${e.comfort}`);
+    if (d.power && d.power.supply) info.push(`production ${powerSupply(b)} électricité`);
+    if (d.power && d.power.demand) info.push(`consommation ${powerDemand(b)} électricité`);
+    if (d.rod) info.push(`protection foudre · rayon ${rodRadius(b)} cases`);
     if (d.serve) { const k = Object.keys(d.serve).filter(x => d.serve[x] >= 10).map(x => NEED_EASE[x]); if (k.length) info.push('soulage ' + k.join(' et ')); info.push(`${e.cap} place${e.cap > 1 ? 's' : ''}`); if (e.price) info.push(`${Math.round(e.price)} 🌰 par visite`); }
     if (poolExpands(b)) info.push('format 2×3 et cascade au niveau 3'); if (d.care) info.push('soigne les incidents et redonne le moral'); if (d.recharge) info.push('recharge l’énergie et la magie'); if (d.heal) info.push('soin progressif des créatures proches'); if (d.bin) info.push('ramasse les déchets alentour'); if (d.light && !d.serve) info.push('éclaire la nuit'); if (d.appeal) info.push('embellit les environs');
     if (d.upkeep) info.push(`entretien ${(d.upkeep * (1 + .5 * (b.lvl - 1))).toFixed(1).replace('.0', '')} 🌰 par jour`);
@@ -6462,6 +6675,7 @@ function updateInspector() {
     const b = SEL.ref, d = b.def, e = eff(b); let t = '';
     if (d.sleep) t = `${b.guests.length} / ${e.beds} occupé${e.beds > 1 ? 's' : ''}` + (b.sleepers ? ` · ${b.sleepers} qui dort${b.sleepers > 1 ? 'ent' : ''}` : '');
     else if (d.serve) t = `${b.users.length} / ${e.cap} en cours` + (b.queue.length ? ` · ${b.queue.length} en file` : '');
+    if (d.power || d.rod) t = (t ? t + ' · ' : '') + powerLabel(b);
     if (INS._o !== t) { INS._o = t; INS.occ.textContent = t; INS.occ.hidden = !t; }
     const er = (b.earned || 0) > 0 ? `A rapporté ${fmt(b.earned)} 🌰 depuis son ouverture` : ''; if (INS._e !== er) { INS._e = er; INS.earn.textContent = ''; if (er) INS.earn.append(iconize(er)); INS.earn.hidden = !er; }
   }
@@ -6514,6 +6728,8 @@ const SP_HINT = {
   lapin: 'Lunaire et magique : un Jardin des Fées ou une Bibliothèque, avec une note de 2 étoiles.',
   chauve_souris: 'Nocturne : un Observatoire Stellaire et une note de 3 étoiles.',
   phoenix: 'Braise céleste : un Feu de Camp et une note de 3,5 étoiles.',
+  vigueur: 'Électrique : construis un Générateur Céleste et atteins une note de 1,2 étoile.',
+  brume_orage: 'Orageuse : installe une Borne Électrique et atteins une note de 2 étoiles.',
 };
 
 function svgEl(tag, attrs, ...kids) {
@@ -7219,7 +7435,7 @@ window.addEventListener('unhandledrejection', e => { window.__errors.push('promi
 let lastN = 0, errCount = 0, lastT = 0, hudT = 0, booted = false;
 
 function afterStateReady() {
-  UI.moneyShown = null; setTool(null); SEL = null; lastN = S.N; modalQ.length = 0; applyAccessibility();
+  UI.moneyShown = null; setTool(null); SEL = null; lastN = S.N; modalQ.length = 0; updatePower(); applyAccessibility();
   buildCards(); refreshQuests(); refreshHUD(true); syncFee(); refreshInspector();
 }
 
