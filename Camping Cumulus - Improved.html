@@ -2746,43 +2746,56 @@ function v2Fountain(b, st) {
 }
 function v2Statue(b, st) {
   const cx = b.x + 1, cy = b.y + 1, Y = b.y + 1.82, lit = NIGHT > .3;
-  const bronze = st.roof, dark = shade(bronze, -.35), lightBronze = shade(bronze, .25), patina = '#5f9e8a';
+  const bronze = st.roof, dark = shade(bronze, -.42), mid = shade(bronze, -.12), lightBronze = shade(bronze, .28), patina = '#5f9e8a';
   v2Base(b, st.trim);
   const [wx, wy] = P(cx, cy, 3);
-  blob(wx, wy, 62, 28, '#bff2ff', 2);
-  blob(wx, wy - 1, 51, 21, lg(wx - 45, wy - 20, wx + 45, wy + 20, ['#e8fbff', '#8fd8ff']), 1.4);
-  for (let i = 0; i < 3; i++) { ctx.beginPath(); ctx.ellipse(wx, wy, 28 + i * 12, 10 + i * 4, 0, 0, TAU); ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(255,255,255,.65)'; ctx.stroke(); }
-  cyl(cx, cy, .92, 0, 7, '#a8a0b8', 2.5, '#e8e0f0');
-  cyl(cx, cy, .74, 7, 13, st.wall, 2.3, '#f0e8f8');
-  cyl(cx, cy, .58, 13, 17, shade(st.wall, .12), 2, st.trim);
-  const [px, py] = P(cx, Y, 8);
-  poly([[px - 25, py - 7], [px + 25, py - 7], [px + 25, py + 5], [px - 25, py + 5]], st.trim, 1.4);
-  ctx.font = `700 8px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = dark; ctx.fillText('CANARD', px, py - 1);
-  const [bx, by] = P(cx, cy, 17);
-  ctx.save(); ctx.translate(bx, by);
-  const foot = ox => {
-    poly([[ox - 10, 0], [ox + 10, 0], [ox + 14, 5], [ox + 3, 3], [ox, 7], [ox - 4, 3], [ox - 14, 5]], st.accent, 1.4);
-    for (let i = -1; i <= 1; i++) seg(ox + i * 4, 1, ox + i * 5, 5, 1, dark);
-  };
-  foot(-15); foot(15);
-  poly([[24, -38], [52, -48], [45, -34], [57, -30], [35, -20], [22, -26]], dark, 2.3);
-  for (let i = 0; i < 4; i++) seg(29 + i * 5, -37 + i * 2, 45 + i * 3, -31 + i * 2, 1.1, lightBronze);
-  blob(0, -39, 44, 25, lg(-35, -62, 32, -18, [lightBronze, bronze, dark]), 2.8);
-  poly([[-20, -48], [-12, -66], [-8, -82], [-22, -91], [-36, -80], [-34, -60]], bronze, 2.4);
-  blob(8, -42, 28, 16, shade(bronze, -.08), 2.1);
-  for (let i = 0; i < 6; i++) {
-    ctx.beginPath(); ctx.moveTo(-8 + i * 6, -52); ctx.quadraticCurveTo(4 + i * 6, -43, 24 + i * 2, -32);
-    ctx.lineWidth = 1.2; ctx.strokeStyle = dark; ctx.stroke();
+  blob(wx, wy + 2, 64, 29, '#9fa8b8', 2.2);
+  blob(wx, wy, 58, 25, lg(wx - 52, wy - 22, wx + 52, wy + 22, ['#e8f4f4', '#a8c8d0', '#789aa8']), 1.8);
+  blob(wx, wy - 2, 49, 19, lg(wx - 42, wy - 18, wx + 42, wy + 18, ['#e8fbff', '#8fd8ff', '#5ea8c8']), 1.2);
+  for (let i = 0; i < 3; i++) {
+    const ph = (T * .22 + i / 3) % 1;
+    ctx.save(); ctx.globalAlpha = (1 - ph) * .55; ctx.beginPath(); ctx.ellipse(wx, wy - 2, 12 + ph * 38, 4 + ph * 14, 0, 0, TAU); ctx.lineWidth = 1; ctx.strokeStyle = '#fff'; ctx.stroke(); ctx.restore();
   }
-  circ(-28, -84, 19, bronze, 2.6);
-  poly([[-45, -87], [-68, -82], [-45, -76]], st.accent, 1.8);
-  poly([[-45, -76], [-65, -76], [-45, -70]], shade(st.accent, -.2), 1.4);
-  circ(-33, -89, 4.8, '#fff6e0', 1.3); circ(-34, -89, 2.1, OUT, 0); circ(-35, -91, 1, '#fff', 0);
-  blob(12, -30, 8, 3, patina, 0); circ(-12, -52, 3, patina, 0); blob(28, -39, 6, 2, patina, 0);
-  seg(-8, -58, 12, -62, 1.2, lightBronze); seg(-39, -96, -25, -101, 1.1, lightBronze);
-  star5(43, -58, 3, 1.2, lightBronze, .7, T * .2);
+  cyl(cx, cy, .92, 0, 6, '#9d96ad', 2.2, '#d8d0e0');
+  cyl(cx, cy, .76, 6, 12, st.wall, 2, '#eee8f2');
+  cyl(cx, cy, .62, 12, 16, shade(st.wall, .12), 1.8, st.trim);
+  for (let i = -2; i <= 2; i++) {
+    const a = P(cx + i * .12, cy + .68, 7), c = P(cx + i * .12, cy + .68, 13);
+    seg(a[0], a[1], c[0], c[1], .8, 'rgba(80,65,100,.22)');
+  }
+  const [px, py] = P(cx, Y, 8);
+  poly([[px - 27, py - 8], [px + 27, py - 8], [px + 27, py + 6], [px - 27, py + 6]], dark, 1.4);
+  poly([[px - 24, py - 6], [px + 24, py - 6], [px + 24, py + 3], [px - 24, py + 3]], mid, .8, lightBronze);
+  ctx.font = `700 7px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = st.trim; ctx.fillText('CANARD', px, py - 1.5);
+  const [bx, by] = P(cx, cy, 16);
+  ctx.save(); ctx.translate(bx, by);
+  const leg = ox => {
+    seg(ox, -19, ox - 2, -3, 4, dark); seg(ox - 1, -18, ox - 3, -4, 1.2, lightBronze);
+    ctx.beginPath(); ctx.moveTo(ox - 8, -3); ctx.quadraticCurveTo(ox - 2, -7, ox + 5, -3); ctx.lineTo(ox + 13, 2); ctx.lineTo(ox + 3, 1); ctx.lineTo(ox, 6); ctx.lineTo(ox - 4, 1); ctx.lineTo(ox - 13, 3); ctx.closePath(); fs(mid, 1.2);
+    for (let i = -1; i <= 1; i++) seg(ox + i * 4, 0, ox + i * 5, 4, .8, dark);
+  };
+  leg(-14); leg(14);
+  ctx.beginPath(); ctx.moveTo(24, -43); ctx.bezierCurveTo(38, -52, 49, -57, 58, -54); ctx.lineTo(48, -43); ctx.lineTo(59, -39); ctx.lineTo(43, -30); ctx.lineTo(50, -25); ctx.bezierCurveTo(38, -22, 29, -25, 22, -31); ctx.closePath(); fs(dark, 1.8);
+  for (let i = 0; i < 4; i++) seg(31 + i * 5, -42 + i * 2, 49 + i * 2, -37 + i * 2, .9, lightBronze);
+  ctx.beginPath(); ctx.moveTo(-24, -42); ctx.bezierCurveTo(-28, -55, -29, -67, -34, -77); ctx.bezierCurveTo(-38, -87, -27, -94, -17, -88); ctx.bezierCurveTo(-8, -82, -12, -68, -7, -56); ctx.bezierCurveTo(-3, -47, -12, -39, -24, -42); ctx.closePath(); fs(lg(-35, -90, -5, -40, [lightBronze, bronze, mid]), 1.8);
+  ctx.beginPath(); ctx.moveTo(-35, -42); ctx.bezierCurveTo(-28, -59, -4, -66, 20, -55); ctx.bezierCurveTo(39, -47, 43, -31, 29, -20); ctx.bezierCurveTo(12, -8, -17, -12, -34, -25); ctx.bezierCurveTo(-43, -32, -43, -38, -35, -42); ctx.closePath(); fs(lg(-35, -60, 35, -15, [lightBronze, bronze, mid, dark]), 2.2);
+  ctx.beginPath(); ctx.moveTo(-9, -51); ctx.bezierCurveTo(4, -59, 25, -53, 31, -41); ctx.bezierCurveTo(25, -28, 8, -23, -10, -30); ctx.bezierCurveTo(-18, -35, -18, -45, -9, -51); ctx.closePath(); fs(lg(-12, -55, 28, -25, [lightBronze, mid, dark]), 1.6);
+  for (let i = 0; i < 5; i++) {
+    ctx.beginPath(); ctx.moveTo(-7 + i * 5, -49 + i * 1.5); ctx.quadraticCurveTo(8 + i * 3, -42 + i * 2, 25 - i * 2, -34 + i * 2); ctx.lineWidth = 1; ctx.strokeStyle = i % 2 ? lightBronze : dark; ctx.stroke();
+  }
+  for (let i = 0; i < 4; i++) {
+    ctx.beginPath(); ctx.moveTo(-25 + i * 9, -24); ctx.quadraticCurveTo(-18 + i * 8, -18, -7 + i * 7, -20); ctx.lineWidth = .8; ctx.strokeStyle = 'rgba(70,45,35,.35)'; ctx.stroke();
+  }
+  ctx.beginPath(); ctx.moveTo(-43, -86); ctx.bezierCurveTo(-40, -97, -23, -101, -14, -93); ctx.bezierCurveTo(-7, -86, -11, -76, -21, -73); ctx.bezierCurveTo(-33, -69, -46, -75, -43, -86); ctx.closePath(); fs(lg(-42, -98, -12, -73, [lightBronze, bronze, mid]), 2);
+  ctx.beginPath(); ctx.moveTo(-40, -86); ctx.quadraticCurveTo(-55, -88, -69, -82); ctx.quadraticCurveTo(-72, -79, -66, -77); ctx.lineTo(-40, -78); ctx.closePath(); fs(lg(-68, -86, -40, -77, [st.accent, shade(st.accent, .18), shade(st.accent, -.2)]), 1.4);
+  ctx.beginPath(); ctx.moveTo(-40, -78); ctx.lineTo(-65, -77); ctx.quadraticCurveTo(-57, -72, -42, -73); ctx.closePath(); fs(shade(st.accent, -.25), 1.1);
+  seg(-65, -80, -43, -81, .9, dark); circ(-57, -83, 1.1, dark, 0);
+  circ(-28, -87, 2.6, lightBronze, .8); circ(-29, -87, 1.3, OUT, 0); circ(-30, -88, .55, '#fff', 0); seg(-35, -92, -23, -93, 1, dark);
+  ctx.save(); ctx.globalAlpha = .55; blob(18, -35, 7, 3, patina, 0); blob(-18, -54, 4, 2, patina, 0); ctx.restore();
+  seg(-20, -57, 2, -61, 1, lightBronze); seg(-36, -91, -25, -96, .9, lightBronze);
+  ctx.globalAlpha = .35 + .25 * Math.sin(T * 2); star5(25, -45, 2.5, 1, lightBronze, .5, T * .2); ctx.globalAlpha = 1;
   ctx.restore();
-  if (lit) light(bx, by - 50, 90, bronze, .28);
+  if (lit) light(bx, by - 45, 90, bronze, .28);
 }
 function v2Bench(b, st) {
   const x = b.x + .04, y = b.y + .1, w = .92, h = .78, Y = y + .68;
@@ -3163,43 +3176,110 @@ function v2ChristmasStand(b, st) {
   if (lit) light(sx, sy, 70, st.accent, .35);
 }
 function v2ChristmasRink(b, st) {
-  const cx = b.x + 1, cy = b.y + 1, [ix, iy] = P(cx, cy, 0), lit = NIGHT > .3;
+  const cx = b.x + 1, cy = b.y + 1, x = b.x + .12, y = b.y + .12, w = (b.w || 2) - .24, h = (b.h || 2) - .24, r = .28, lit = NIGHT > .3;
+  const ring = (z, inset = 0) => {
+    const xx = x + inset, yy = y + inset, ww = w - inset * 2, hh = h - inset * 2, rr = Math.max(.08, r - inset), pts = [];
+    const corner = (ax, ay, a0) => { for (let i = 0; i <= 4; i++) { const a = a0 + i / 4 * Math.PI / 2; pts.push(P(ax + Math.cos(a) * rr, ay + Math.sin(a) * rr, z)); } };
+    corner(xx + ww - rr, yy + rr, -Math.PI / 2); corner(xx + ww - rr, yy + hh - rr, 0); corner(xx + rr, yy + hh - rr, Math.PI / 2); corner(xx + rr, yy + rr, Math.PI);
+    return pts;
+  };
+  const base0 = ring(0), rim = ring(5), ice = ring(6, .13), boards = ring(17), glass = ring(29), [ix, iy] = P(cx, cy, 6);
   v2Base(b, st.trim);
-  cyl(cx, cy, .9, 0, 5, '#d8f6ff', 2, '#fff');
-  blob(ix, iy - 5, 58, 27, st.wall, 2.2);
-  blob(ix, iy - 7, 50, 21, lg(ix - 45, iy - 25, ix + 45, iy + 15, ['#e8fbff', '#8fd8ff']), 1.4);
-  const pts = [];
-  for (let i = 0; i < 12; i++) { const a = i / 12 * TAU; pts.push([ix + Math.cos(a) * 54, iy - 5 + Math.sin(a) * 24]); }
-  pts.forEach(([x, y], i) => {
-    seg(x, y - 4, x, y - 18, 1.5, st.roof); circ(x, y - 20, 2.2, lit ? st.accent : st.trim, .8);
-    if (i) { const [px, py] = pts[i - 1]; seg(px, py - 14, x, y - 14, 1.1, st.trim); }
-  });
-  for (let i = 0; i < 5; i++) {
-    const a = i / 5 * TAU + T * .15, x = ix + Math.cos(a) * 35, y = iy - 7 + Math.sin(a) * 14;
-    seg(x - 8, y, x + 8, y + 3, 1.2, 'rgba(255,255,255,.75)');
+  poly(base0, shade(st.wall, -.45), 2);
+  for (let i = 0; i < base0.length; i++) {
+    const j = (i + 1) % base0.length;
+    poly([base0[i], base0[j], rim[j], rim[i]], i % 2 ? shade(st.wall, -.25) : shade(st.wall, -.38), .8);
   }
-  poly([[ix + 38, iy - 12], [ix + 28, iy - 42], [ix + 48, iy - 42]], st.roof, 1.5);
-  poly([[ix + 34, iy - 25], [ix + 28, iy - 42], [ix + 40, iy - 42]], '#fff6e0', .8);
-  star5(ix + 38, iy - 47, 4, 1.8, st.accent, 1, T * .2);
+  poly(rim, st.wall, 1.8);
+  poly(ice, lg(ix - 60, iy - 30, ix + 60, iy + 30, ['#f4fdff', '#c9f4ff', '#8fd8ff']), 1.4);
+  ctx.save(); path(ice); ctx.clip();
+  blob(ix - 18, iy - 8, 28, 10, 'rgba(255,255,255,.22)', 0, -.15);
+  blob(ix + 22, iy + 5, 20, 7, 'rgba(255,255,255,.16)', 0, .2);
+  const centerA = P(x + .18, cy, 7), centerB = P(x + w - .18, cy, 7);
+  seg(centerA[0], centerA[1], centerB[0], centerB[1], 1.1, 'rgba(94,168,255,.45)');
+  ctx.beginPath();
+  for (let i = 0; i <= 24; i++) { const a = i / 24 * TAU, p = P(cx + Math.cos(a) * .32, cy + Math.sin(a) * .32, 7); if (i) ctx.lineTo(p[0], p[1]); else ctx.moveTo(p[0], p[1]); }
+  ctx.closePath(); ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(255,111,145,.5)'; ctx.stroke();
+  for (let i = 0; i < 8; i++) {
+    const px = ix - 35 + (i * 17 % 70), py = iy - 10 + (i * 11 % 20);
+    ctx.beginPath(); ctx.moveTo(px - 8, py); ctx.quadraticCurveTo(px, py - 5, px + 9, py + 2); ctx.lineWidth = .9; ctx.strokeStyle = i % 2 ? 'rgba(255,255,255,.7)' : 'rgba(94,168,255,.38)'; ctx.stroke();
+  }
+  ctx.restore();
+  path(ice); fs(null, 1.2, '#e8fbff');
+  let entry = 0, entryY = -Infinity;
+  for (let i = 0; i < rim.length; i++) { const j = (i + 1) % rim.length, my = (rim[i][1] + rim[j][1]) / 2; if (my > entryY) { entryY = my; entry = i; } }
+  for (let i = 0; i < rim.length; i++) {
+    const j = (i + 1) % rim.length;
+    if (i === entry) continue;
+    poly([rim[i], rim[j], boards[j], boards[i]], i % 3 === 0 ? st.roof : (i % 2 ? '#e8f8ff' : '#fff'), .9);
+    seg(boards[i][0], boards[i][1], boards[j][0], boards[j][1], 1.4, st.roof);
+    if (i % 2 === 0) poly([boards[i], boards[j], glass[j], glass[i]], 'rgba(191,242,255,.16)', .7, 'rgba(255,255,255,.65)');
+    if (i % 3 === 0) {
+      const p1 = [lerp(rim[i][0], boards[i][0], .35), lerp(rim[i][1], boards[i][1], .35)], p2 = [lerp(rim[j][0], boards[j][0], .35), lerp(rim[j][1], boards[j][1], .35)], p3 = [lerp(rim[j][0], boards[j][0], .72), lerp(rim[j][1], boards[j][1], .72)], p4 = [lerp(rim[i][0], boards[i][0], .72), lerp(rim[i][1], boards[i][1], .72)];
+      poly([p1, p2, p3, p4], i % 2 ? st.accent : st.roof, .5);
+    }
+  }
+  for (let i = 0; i < rim.length; i += 2) {
+    if (i === entry || i === (entry + 1) % rim.length) continue;
+    seg(rim[i][0], rim[i][1], glass[i][0], glass[i][1], 1.2, st.roof); circ(glass[i][0], glass[i][1], 2, lit ? ['#ff6b6b', '#ffd23f', '#7fe0d0'][i % 3] : st.trim, .7);
+    if (lit) light(glass[i][0], glass[i][1], 24, st.accent, .2);
+  }
+  const ea = rim[entry], eb = rim[(entry + 1) % rim.length], ex = (ea[0] + eb[0]) / 2, ey = (ea[1] + eb[1]) / 2;
+  poly([[ex - 14, ey + 5], [ex + 14, ey + 5], [ex + 10, ey - 3], [ex - 10, ey - 3]], '#d8f6ff', 1.2);
+  seg(ex - 10, ey - 3, ex - 10, ey - 16, 1.4, OUT); seg(ex + 10, ey - 3, ex + 10, ey - 16, 1.4, OUT); star5(ex, ey - 20, 3.5, 1.5, st.accent, 1, T * .2);
+  const tx = x + w - .18, ty = y + .18;
+  cyl(tx, ty, .07, 5, 15, '#8a5530', 1.2, '#c98a55');
+  const [txs, tys] = P(tx, ty, 15);
+  for (let i = 0; i < 3; i++) {
+    const yy = tys - i * 6, ww = 13 - i * 3;
+    poly([[txs, yy - 11], [txs - ww, yy + 2], [txs + ww, yy + 2]], i % 2 ? '#2f9e62' : '#247a52', 1);
+    poly([[txs - ww + 2, yy], [txs, yy - 9], [txs + ww - 2, yy], [txs + ww - 4, yy + 2], [txs, yy - 5], [txs - ww + 4, yy + 2]], '#fff', .5);
+  }
+  star5(txs, tys - 29, 4, 1.8, st.accent, 1, T * .2);
   if (lit) light(ix, iy - 12, 130, st.wall, .4);
 }
 function v2ChristmasSlope(b, st) {
-  const x = b.x + .1, y = b.y + .1, w = (b.w || 2) - .2, h = (b.h || 2) - .2, lit = NIGHT > .3;
+  const x = b.x + .12, y = b.y + .12, w = (b.w || 2) - .24, h = (b.h || 2) - .24, Y = y + h, high = 54, low = 5, lit = NIGHT > .3;
   v2Base(b, st.trim);
-  for (let i = 0; i < 4; i++) {
-    const inset = i * .12;
-    poly(diamond(x + inset, y + inset, w - inset * 2, h - inset * 2, i * 9), i % 2 ? '#e8f8ff' : '#fff', 2);
+  const A = P(x, y + .18, high), B = P(x + w, y + .18, high), C = P(x + w, Y, low), D = P(x, Y, low);
+  poly([P(x, y + .18, 0), P(x + w, y + .18, 0), B, A], shade(st.wall, -.28), 2);
+  poly([P(x, y + .18, 0), P(x, Y, 0), D, A], shade(st.wall, -.36), 2);
+  poly([P(x + w, y + .18, 0), P(x + w, Y, 0), C, B], shade(st.wall, -.42), 2);
+  poly([P(x, Y, 0), P(x + w, Y, 0), C, D], shade(st.wall, -.2), 2.2);
+  poly([A, B, C, D], lg(A[0], A[1], D[0], D[1], ['#f8fdff', '#e8f8ff', '#bff2ff']), 2.4);
+  for (let i = 1; i < 9; i++) {
+    const t = i / 9, yy = lerp(y + .22, Y - .08, t), zz = lerp(high - 3, low + 2, t), a = P(x + .08, yy, zz), c = P(x + w - .08, yy, zz);
+    seg(a[0], a[1], c[0], c[1], .7, i % 2 ? 'rgba(255,255,255,.65)' : 'rgba(143,216,255,.45)');
   }
-  for (let i = 0; i < 3; i++) {
-    const a = P(x + .3 + i * .5, y + h - .15, 4), c = P(x + .3 + i * .5, y + .35, 38);
-    ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.quadraticCurveTo((a[0] + c[0]) / 2 + 12, (a[1] + c[1]) / 2, c[0], c[1]); ctx.lineWidth = 1.5; ctx.strokeStyle = '#8fd8ff'; ctx.stroke();
+  for (let lane = 0; lane < 3; lane++) for (let rail = 0; rail < 2; rail++) {
+    const xx = x + .38 + lane * .48 + rail * .07;
+    ctx.beginPath();
+    for (let j = 0; j <= 10; j++) {
+      const t = j / 10, px = xx + Math.sin(t * Math.PI) * .025, py = lerp(y + .3, Y - .14, t), pz = lerp(high - 4, low + 3, t), p = P(px, py, pz);
+      if (j) ctx.lineTo(p[0], p[1]); else ctx.moveTo(p[0], p[1]);
+    }
+    ctx.lineWidth = 1.1 * (buildingDetail ? .62 : 1); ctx.strokeStyle = 'rgba(77,145,190,.55)'; ctx.lineCap = 'round'; ctx.stroke();
   }
-  for (let i = 0; i < 4; i++) {
-    const [fx, fy] = P(x + .3 + i * .45, y + .25, 42);
-    seg(fx, fy, fx, fy - 18, 1.5, OUT); poly([[fx, fy - 18], [fx + 12, fy - 14], [fx, fy - 10]], i % 2 ? st.roof : st.accent, 1);
+  for (let i = 0; i < 6; i++) {
+    const t = i / 5, yy = lerp(y + .25, Y - .1, t), zz = lerp(high - 2, low + 2, t);
+    [[x + .03, 1], [x + w - .03, -1]].forEach(([xx]) => { const [px, py] = P(xx, yy, zz + 1); blob(px, py, 6, 3, i % 2 ? '#fff' : '#e8f8ff', .7); });
   }
-  const [sx, sy] = P(x + w / 2, y + h / 2, 48); star5(sx, sy, 5, 2, st.accent, 1, T * .2);
-  if (lit) light(...P(x + w / 2, y + h / 2, 45), 100, st.roof, .3);
+  for (let side = 0; side < 2; side++) for (let i = 0; i < 3; i++) {
+    const t = .16 + i * .28, px = side ? x + w - .06 : x + .06, py = lerp(y + .3, Y - .16, t), pz = lerp(high - 2, low + 2, t), [fx, fy] = P(px, py, pz), wave = Math.sin(T * 3 + i + side) * 2;
+    seg(fx, fy, fx, fy - 16, 1.4, OUT); poly([[fx, fy - 16], [fx + (side ? -11 : 11), fy - 13 + wave], [fx, fy - 9]], (i + side) % 2 ? st.roof : st.accent, 1);
+    if (lit) light(fx, fy - 13, 28, st.accent, .22);
+  }
+  const g1 = P(x + .25, y + .2, high), g2 = P(x + w - .25, y + .2, high), t1 = P(x + .25, y + .2, high + 18), t2 = P(x + w - .25, y + .2, high + 18);
+  seg(g1[0], g1[1], t1[0], t1[1], 1.8, OUT); seg(g2[0], g2[1], t2[0], t2[1], 1.8, OUT);
+  poly([t1, t2, P(x + w - .25, y + .2, high + 10), P(x + .25, y + .2, high + 10)], st.roof, 1.2);
+  const [gx, gy] = P(x + w / 2, y + .2, high + 14); ctx.font = `700 7px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = st.trim; ctx.fillText('SKI', gx, gy);
+  const t = (T * .09 + .18) % 1, px = x + w * .5 + Math.sin(t * TAU) * .22, py = lerp(y + .35, Y - .18, t), pz = lerp(high - 4, low + 4, t), [sx, sy] = P(px, py, pz), ahead = P(px, py + .05, pz - 2), angle = Math.atan2(ahead[1] - sy, ahead[0] - sx);
+  ctx.save(); ctx.translate(sx, sy); ctx.rotate(angle);
+  seg(-10, 2, 10, 2, 1.5, OUT); seg(-9, 5, 11, 5, 1.3, OUT); seg(-8, 2, 8, 2, .7, st.accent); seg(-7, 5, 9, 5, .7, st.roof);
+  seg(0, -11, 0, -2, 3.2, st.accent); circ(0, -16, 3.2, '#f4c7a1', 1); circ(0, -18, 3.4, st.roof, 1); seg(0, -9, -7, -4, 1.4, OUT); seg(0, -9, 7, -5, 1.4, OUT); seg(0, -2, -5, 3, 1.8, OUT); seg(0, -2, 5, 4, 1.8, OUT);
+  ctx.restore();
+  for (let i = 0; i < 3; i++) { ctx.globalAlpha = .45 - i * .1; circ(sx - 12 - i * 4, sy + 4 + i * 2, 2 - i * .4, '#fff', 0); } ctx.globalAlpha = 1;
+  if (lit) { light(...P(x + w / 2, y + h / 2, 35), 100, st.roof, .3); light(gx, gy, 45, st.accent, .3); }
 }
 function v2ChristmasReindeer(b, st) {
   const x = b.x + .15, y = b.y + .15, w = (b.w || 2) - .3, h = (b.h || 2) - .3, [rx, ry] = P(b.x + 1, b.y + 1, 0), lit = NIGHT > .3;
