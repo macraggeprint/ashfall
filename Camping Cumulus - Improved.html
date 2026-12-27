@@ -2399,17 +2399,17 @@ const BUILDING_STYLES = {
   gite_noel: { kind: 'christmasCottage', wall: '#f2b777', roof: '#2f9e62', accent: '#ffd0f0', trim: '#fff0d8', roofStyle: 'dome', awning: true, sign: 'ELFES' },
   marche_noel: { kind: 'christmasStand', wall: '#fff0d8', roof: '#2f9e62', accent: '#ff6b6b', trim: '#fff6e0', awning: true, sign: 'MARCHÉ' },
   piste_noel: { kind: 'christmasSlope', wall: '#f4f8ff', roof: '#5ea8ff', accent: '#ff6b6b', trim: '#fff' },
-  citrouille_halloween: { kind: 'statue', wall: '#ff9a3c', roof: '#c95a1e', accent: '#ffd23f', trim: '#fff0d8' },
+  citrouille_halloween: { kind: 'pumpkin', wall: '#ff9a3c', roof: '#e0701e', accent: '#ffd23f', trim: '#fff0d8' },
   bonbons_halloween: { kind: 'stand', wall: '#a77bff', roof: '#6b4a9e', accent: '#ffd23f', trim: '#fff0d8', awning: true, sign: 'BONBONS' },
   maison_hantee: { kind: 'cottage', wall: '#6b5a86', roof: '#3a2d4d', accent: '#a77bff', trim: '#d8c4ff', roofStyle: 'gable' },
-  oeuf_paques: { kind: 'statue', wall: '#fff0f8', roof: '#ffb3d9', accent: '#ffd23f', trim: '#fff' },
+  oeuf_paques: { kind: 'giantEgg', wall: '#fff0f8', roof: '#ffb3d9', accent: '#5ea8ff', trim: '#fff' },
   lapin_paques: { kind: 'garden', wall: '#ffb3d9', roof: '#79e06a', accent: '#fff', trim: '#fff0f8' },
   chocolaterie_paques: { kind: 'foodtruck', wall: '#a86b3c', roof: '#ffb3d9', accent: '#ffd23f', trim: '#fff0d8' },
-  trefle_geant: { kind: 'statue', wall: '#2f9e62', roof: '#1f7a4d', accent: '#ffd23f', trim: '#d8f6e0' },
-  pot_or_celeste: { kind: 'fountain', wall: '#ffd23f', roof: '#c9a227', accent: '#fff6a8', trim: '#fff6e0' },
+  trefle_geant: { kind: 'shamrock', wall: '#2f9e62', roof: '#1f7a4d', accent: '#ffd23f', trim: '#d8f6e0' },
+  pot_or_celeste: { kind: 'potOfGold', wall: '#ffd23f', roof: '#c9a227', accent: '#fff6a8', trim: '#fff6e0' },
   pub_irlandais: { kind: 'cottage', wall: '#2f9e62', roof: '#ff8a3c', accent: '#ffd23f', trim: '#fff0d8', roofStyle: 'gable', awning: true, sign: 'PUB' },
-  feux_artifice_2027: { kind: 'lamp', wall: '#5ea8ff', roof: '#a77bff', accent: '#ffd23f', trim: '#fff' },
-  horloge_minuit: { kind: 'statue', wall: '#ffd23f', roof: '#6b5a86', accent: '#fff6a8', trim: '#fff6e0' },
+  feux_artifice_2027: { kind: 'fireworks', wall: '#5ea8ff', roof: '#a77bff', accent: '#ffd23f', trim: '#fff' },
+  horloge_minuit: { kind: 'clock', wall: '#fff6e0', roof: '#c9a227', accent: '#ffd23f', trim: '#fff6e0' },
   confettis_2027: { kind: 'stand', wall: '#ff6b6b', roof: '#5ea8ff', accent: '#ffd23f', trim: '#fff', awning: true, sign: '2027' },
   accueil: { kind: 'reception', wall: '#ffd9a0', roof: '#35c4bb', accent: '#e0554f', trim: '#fff6e0', sign: 'ACCUEIL' },
   quai: { kind: 'quay', wall: '#d9a066', roof: '#fff6e0', accent: '#ff6b6b', trim: '#ffd37a' },
@@ -3701,7 +3701,126 @@ function v2ChristmasSled(b, st) {
   }
 }
 
-const V2_RENDERERS = { toilet: v2Toilet, generator: v2Generator, electricRecharge: v2ElectricRecharge, lightningRod: v2LightningRod, christmasSled: v2ChristmasSled,  treehouse: v2Treehouse, royal: v2RoyalSuite, royalHotel: v2RoyalHotel, carnivore: v2CarnivoreSerre, icecream: v2IceCreamTruck, recharge: v2RechargeStation, medicinal: v2MedicinalGarden, cottage: v2Cottage, stand: v2Stand, tent: v2Tent, grill: v2Grill, pool: v2Pool, fire: v2Fire, trampoline: v2Trampoline, carousel: v2Carousel, slide: v2Slide, climbing: v2Climbing, karaoke: v2Karaoke, tree: v2Tree, treecabin: v2TreeCabin, flowers: v2Flowers, garden: v2Garden, fountain: v2Fountain, statue: v2Statue, bench: v2Bench, bin: v2Bin, lamp: v2Lamp, yurt: v2Yurt, greenhouse: v2Greenhouse, observatory: v2Observatory, foodtruck: v2FoodTruck, reception: v2Reception, quay: v2Quay, christmasTree: v2ChristmasTree, christmasCottage: v2ChristmasCottage, christmasStand: v2ChristmasStand, christmasRink: v2ChristmasRink, christmasSlope: v2ChristmasSlope, christmasReindeer: v2ChristmasReindeer, christmasSnowman: v2ChristmasSnowman, christmasGarland: v2ChristmasGarland };
+function v2Pumpkin(b, st) {
+  const cx = b.x + 1, cy = b.y + 1, lit = NIGHT > .3;
+  v2Base(b, st.trim);
+  const [gx, gy] = P(cx, cy, 2);
+  blob(gx, gy + 2, 50, 21, shade(st.roof, -.32), 2);
+  const [bx, by] = P(cx, cy, 30);
+  blob(bx, by, 56, 40, st.roof, 2.6);
+  blob(bx, by - 5, 47, 32, st.wall, 2.2);
+  for (let i = -2; i <= 2; i++) {
+    if (!i) continue;
+    const a = P(cx + i * .2, cy + .52, 10), c = P(cx + i * .2, cy + .52, 48);
+    ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.quadraticCurveTo((a[0] + c[0]) / 2 + i * 5, (a[1] + c[1]) / 2, c[0], c[1]);
+    ctx.lineWidth = 1.6; ctx.strokeStyle = shade(st.roof, -.22); ctx.stroke();
+  }
+  const [tx, ty] = P(cx, cy, 60);
+  seg(tx, ty + 8, tx + 3, ty - 7, 4.5, OUT); seg(tx, ty + 8, tx + 3, ty - 7, 2.6, '#6b8a3a');
+  blob(tx + 10, ty - 3, 7, 3.5, '#79e06a', 1.2);
+  const [fx, fy] = P(cx, cy + .52, 32), glow = lit ? '#fff6a8' : '#c98a2e';
+  poly([[fx - 17, fy - 7], [fx - 6, fy - 7], [fx - 11.5, fy + 4]], glow, 1.4);
+  poly([[fx + 6, fy - 7], [fx + 17, fy - 7], [fx + 11.5, fy + 4]], glow, 1.4);
+  poly([[fx - 15, fy + 9], [fx - 7.5, fy + 16], [fx, fy + 9], [fx + 7.5, fy + 16], [fx + 15, fy + 9], [fx + 10, fy + 21], [fx - 10, fy + 21]], glow, 1.4);
+  if (lit) light(fx, fy + 6, 85, '#ff9a3c', .45);
+}
+function v2GiantEgg(b, st) {
+  const cx = b.x + 1, cy = b.y + 1, lit = NIGHT > .3;
+  v2Base(b, st.trim);
+  const [nx, ny] = P(cx, cy, 4);
+  blob(nx, ny + 4, 44, 17, '#c9a26b', 2.2);
+  for (let i = 0; i < 7; i++) {
+    const a = P(cx - .48 + i * .16, cy + .3, 3), c = P(cx - .42 + i * .16, cy + .44, 8);
+    seg(a[0], a[1], c[0], c[1], 1.4, i % 2 ? '#a8834e' : '#e0c48a');
+  }
+  const [ex, ey] = P(cx, cy, 44);
+  blob(ex, ey, 31, 45, st.roof, 2.6);
+  blob(ex, ey - 2, 26, 39, st.wall, 2);
+  ctx.beginPath();
+  for (let i = 0; i <= 6; i++) { const px = ex - 20 + i * 6.7, py = ey - 8 + (i % 2 ? -6 : 6); if (!i) ctx.moveTo(px, py); else ctx.lineTo(px, py); }
+  ctx.lineWidth = 3; ctx.strokeStyle = st.accent; ctx.stroke();
+  circ(ex - 10, ey - 24, 3, '#5ea8ff', 1); circ(ex + 9, ey - 20, 3, '#79e06a', 1); circ(ex + 3, ey + 15, 3, '#ff8fb8', 1);
+  circ(ex - 12, ey + 10, 2.4, '#a77bff', 1); circ(ex + 13, ey + 2, 2.4, '#ffd23f', 1);
+  blob(nx - 30, ny + 2, 6, 3, '#79e06a', 1); circ(nx - 30, ny - 1, 2, '#ff8fb8', .8);
+  if (lit) light(ex, ey, 70, st.roof, .3);
+}
+function v2Shamrock(b, st) {
+  const cx = b.x + 1, cy = b.y + 1, lit = NIGHT > .3;
+  v2Base(b, st.trim);
+  const [gx, gy] = P(cx, cy, 3);
+  blob(gx, gy + 2, 42, 17, '#3a7a4d', 2);
+  const [tx, ty] = P(cx, cy, 4), [hx, hy] = P(cx, cy, 42);
+  seg(tx, ty, hx, hy + 8, 4.5, OUT); seg(tx, ty, hx, hy + 8, 2.4, '#1f7a4d');
+  const leaves = [[0, -25, 1], [23, 2, 0], [0, 27, 1], [-23, 2, 0]];
+  leaves.forEach(([dx, dy, alt]) => {
+    blob(hx + dx, hy + dy, 18, 14, alt ? st.wall : st.roof, 2);
+    seg(hx + dx * .25, hy + dy * .25, hx + dx * .8, hy + dy * .8, 1.2, shade(st.roof, -.3));
+  });
+  circ(hx, hy, 5, shade(st.roof, -.2), 1.4);
+  star5(hx + 27, hy - 30, 5, 2.4, st.accent, 1.1, T * .3);
+  star5(hx - 28, hy - 16, 4, 1.8, st.accent, 1, -T * .25);
+  if (lit) light(hx, hy, 65, '#79e06a', .3);
+}
+function v2Clock(b, st) {
+  const cx = b.x + 1, cy = b.y + 1, lit = NIGHT > .3;
+  v2Base(b, st.trim);
+  cyl(cx, cy, .8, 0, 8, '#9d96ad', 2.2, '#d8d0e0');
+  cyl(cx, cy, .62, 8, 15, st.roof, 2, st.accent);
+  const [fx, fy] = P(cx, cy, 48);
+  circ(fx, fy, 34, OUT, 2.6);
+  circ(fx, fy, 31, st.wall, 2);
+  circ(fx, fy, 26, lg(fx - 24, fy - 24, fx + 24, fy + 24, [st.trim, st.wall]), 1.2);
+  for (let i = 0; i < 12; i++) {
+    const a = i / 12 * TAU - Math.PI / 2, r1 = i % 3 === 0 ? 19 : 22;
+    seg(fx + Math.cos(a) * r1, fy + Math.sin(a) * r1, fx + Math.cos(a) * 26, fy + Math.sin(a) * 26, i % 3 === 0 ? 2.4 : 1.2, st.roof);
+  }
+  const wob = Math.sin(T * 1.5) * .05;
+  seg(fx, fy, fx + Math.sin(wob) * 17, fy - Math.cos(wob) * 17, 3, OUT);
+  seg(fx, fy, fx + Math.sin(wob) * 17, fy - Math.cos(wob) * 17, 1.6, st.roof);
+  seg(fx, fy, fx + Math.sin(-wob) * 23, fy - Math.cos(-wob) * 23, 2, OUT);
+  seg(fx, fy, fx + Math.sin(-wob) * 23, fy - Math.cos(-wob) * 23, 1.1, st.roof);
+  circ(fx, fy, 3.5, st.accent, 1.2);
+  if (lit) light(fx, fy, 75, st.accent, .35);
+}
+function v2PotOfGold(b, st) {
+  const cx = b.x + .5, cy = b.y + .5, lit = NIGHT > .3;
+  v2Base(b, st.trim);
+  const [gx, gy] = P(cx, cy, 2);
+  blob(gx, gy + 2, 28, 11, shade(st.roof, -.32), 1.8);
+  const [tx, ty] = P(cx, cy, 26);
+  poly([[tx - 19, ty], [tx + 19, ty], [tx + 12, ty + 23], [tx - 12, ty + 23]], st.roof, 2.4);
+  seg(tx - 16, ty + 8, tx + 16, ty + 8, 2, st.accent);
+  const [ox, oy] = P(cx, cy, 26);
+  ctx.beginPath(); ctx.ellipse(ox, oy, 19, 7, 0, 0, TAU); ctx.fillStyle = st.wall; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = OUT; ctx.stroke();
+  for (let i = 0; i < 6; i++) {
+    const a = i / 6 * TAU;
+    circ(ox + Math.cos(a) * 11, oy - 4 + Math.sin(a) * 3 - (i % 2) * 3, 4, i % 2 ? st.accent : st.wall, 1.1);
+  }
+  star5(ox + 19, oy - 14, 4, 2, st.accent, 1, T * .3);
+  if (lit) light(ox, oy - 4, 60, '#ffd23f', .4);
+}
+function v2Fireworks(b, st) {
+  const cx = b.x + 1, cy = b.y + 1, lit = NIGHT > .3;
+  v2Base(b, st.trim);
+  cyl(cx, cy, .5, 0, 10, '#6b5a86', 2.2, '#a79bc0');
+  cyl(cx, cy, .34, 10, 52, st.wall, 2, st.trim);
+  const [tx, ty] = P(cx, cy, 56);
+  seg(tx, ty + 8, tx, ty - 6, 3, OUT); seg(tx, ty + 8, tx, ty - 6, 1.6, st.accent);
+  const cols = ['#ff6b6b', '#ffd23f', '#5ea8ff'];
+  for (let k = 0; k < 3; k++) {
+    const ph = (T * .35 + k / 3) % 1, cxx = tx + (k - 1) * 26, cyy = ty - 30 - k * 8;
+    if (ph < .75) {
+      const r = 6 + ph * 30;
+      ctx.save(); ctx.globalAlpha = 1 - ph / .75;
+      for (let i = 0; i < 8; i++) { const a = i / 8 * TAU; circ(cxx + Math.cos(a) * r, cyy + Math.sin(a) * r * .7, 2.2, cols[k], 0); }
+      ctx.restore();
+    }
+    if (lit) light(cxx, cyy, 40, cols[k], .18 * (1 - ph));
+  }
+  if (lit) light(tx, ty - 20, 90, st.roof, .3);
+}
+
+const V2_RENDERERS = { toilet: v2Toilet, generator: v2Generator, electricRecharge: v2ElectricRecharge, lightningRod: v2LightningRod, christmasSled: v2ChristmasSled, pumpkin: v2Pumpkin, giantEgg: v2GiantEgg, shamrock: v2Shamrock, clock: v2Clock, potOfGold: v2PotOfGold, fireworks: v2Fireworks,  treehouse: v2Treehouse, royal: v2RoyalSuite, royalHotel: v2RoyalHotel, carnivore: v2CarnivoreSerre, icecream: v2IceCreamTruck, recharge: v2RechargeStation, medicinal: v2MedicinalGarden, cottage: v2Cottage, stand: v2Stand, tent: v2Tent, grill: v2Grill, pool: v2Pool, fire: v2Fire, trampoline: v2Trampoline, carousel: v2Carousel, slide: v2Slide, climbing: v2Climbing, karaoke: v2Karaoke, tree: v2Tree, treecabin: v2TreeCabin, flowers: v2Flowers, garden: v2Garden, fountain: v2Fountain, statue: v2Statue, bench: v2Bench, bin: v2Bin, lamp: v2Lamp, yurt: v2Yurt, greenhouse: v2Greenhouse, observatory: v2Observatory, foodtruck: v2FoodTruck, reception: v2Reception, quay: v2Quay, christmasTree: v2ChristmasTree, christmasCottage: v2ChristmasCottage, christmasStand: v2ChristmasStand, christmasRink: v2ChristmasRink, christmasSlope: v2ChristmasSlope, christmasReindeer: v2ChristmasReindeer, christmasSnowman: v2ChristmasSnowman, christmasGarland: v2ChristmasGarland };
 function drawBuildingV2(b, id) {
   const def = b.def || BD[id] || FIXED[id] || BD.arbre, st = BUILDING_STYLES[id] || V2_DEFAULT_STYLE, view = Object.assign({}, b, { type: id, def });
   v2Shadow(view); const renderer = V2_RENDERERS[st.kind] || v2Cottage; renderer(view, st); v2DetailPass(view, st); v2Level(view, st);
