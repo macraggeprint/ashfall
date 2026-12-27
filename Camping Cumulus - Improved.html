@@ -729,6 +729,34 @@ const BD = {
     desc: 'Des stands de souvenirs, de friandises et de petits cadeaux magiques.', serve: { fun: 20 }, dur: 4.5, price: 12, cap: 3, mode: 'stand', shop: true, appeal: { r: 3, v: 2 }, light: { r: 100, c: '#ff8fb8', a: .4 } },
   piste_noel: { name: 'Piste de Ski Céleste', short: 'Piste de Noël', cat: 'jouer', w: 2, h: 2, cost: 470, upkeep: 7, tier: 0, promo: true, zmax: 72, power: { demand: 3 },
     desc: 'Une pente enneigée avec skis, drapeaux et des descentes en douceur.', serve: { fun: 52, energy: 10, warmth: 15 }, dur: 7, price: 4, cap: 4, mode: 'ride', appeal: { r: 3, v: 2 }, light: { r: 100, c: '#bff2ff', a: .4 } },
+
+  citrouille_halloween: { name: 'Lanterne Citrouille Géante', short: 'Citrouille', cat: 'deco', w: 2, h: 2, cost: 260, upkeep: 2, tier: 0, promo: true, zmax: 96, power: { demand: 1 },
+    desc: 'Une citrouille sculptée en jack-o-lantern qui veille sur le camping. Elle cligne des yeux.', appeal: { r: 5, v: 4 }, light: { r: 110, c: '#ff9a3c', a: .5 } },
+  bonbons_halloween: { name: 'Stand des Bonbons Effrayants', short: 'Bonbons', cat: 'manger', w: 1, h: 1, cost: 140, upkeep: 2, tier: 0, promo: true, zmax: 70, power: { demand: 1 },
+    desc: 'Des bonbons aux saveurs mystère : fantôme, chauve-souris et citrouille épicée.', serve: { food: 30, fun: 20 }, dur: 4, price: 6, cap: 2, mode: 'stand', light: { r: 80, c: '#a77bff', a: .4 } },
+  maison_hantee: { name: 'Maison Hantée des Nuages', short: 'Maison hantée', cat: 'jouer', w: 2, h: 2, cost: 420, upkeep: 5, tier: 0, promo: true, zmax: 110, power: { demand: 2 },
+    desc: 'Des grincements, des fantômes joyeux et des frayeurs sans danger. Les cris sont offerts.', serve: { fun: 50 }, dur: 6, price: 5, cap: 4, mode: 'enter', appeal: { r: 3, v: 3 }, light: { r: 100, c: '#a77bff', a: .45 } },
+
+  oeuf_paques: { name: 'Œuf de Pâques Géant', short: 'Œuf géant', cat: 'deco', w: 2, h: 2, cost: 240, upkeep: 1, tier: 0, promo: true, zmax: 100, power: { demand: 1 },
+    desc: 'Un œuf de Pâques décoré de motifs célestes. Quelqu’un a laissé une empreinte de lapin.', appeal: { r: 5, v: 4 }, light: { r: 90, c: '#ffb3d9', a: .4 } },
+  lapin_paques: { name: 'Jardin des Lapins', short: 'Lapins', cat: 'deco', w: 2, h: 2, cost: 200, upkeep: 2, tier: 0, promo: true, zmax: 84, power: { demand: 1 },
+    desc: 'Des lapins en peluche et des carottes en chocolat qui poussent sur les nuages.', serve: { fun: 20 }, dur: 5, price: 0, cap: 2, mode: 'stand', appeal: { r: 4, v: 3 }, light: { r: 80, c: '#ffb3d9', a: .35 } },
+  chocolaterie_paques: { name: 'Chocolaterie Volante', short: 'Chocolaterie', cat: 'manger', w: 2, h: 1, cost: 320, upkeep: 4, tier: 0, promo: true, zmax: 92, power: { demand: 2 },
+    desc: 'Un camion de chocolat fondu, d’œufs en sucre et de lapins en praline.', serve: { food: 55, fun: 15 }, dur: 5, price: 9, cap: 3, mode: 'stand', light: { r: 90, c: '#ffb36b', a: .4 } },
+
+  trefle_geant: { name: 'Trèfle Géant de Chance', short: 'Trèfle géant', cat: 'deco', w: 2, h: 2, cost: 250, upkeep: 1, tier: 0, promo: true, zmax: 98, power: { demand: 1 },
+    desc: 'Un trèfle à quatre feuilles géant qui porte chance… et fait un peu de magie.', appeal: { r: 5, v: 4 }, light: { r: 90, c: '#79e06a', a: .4 } },
+  pot_or_celeste: { name: 'Pot d’Or Céleste', short: 'Pot d’or', cat: 'deco', w: 1, h: 1, cost: 180, upkeep: 1, tier: 0, promo: true, zmax: 76, power: { demand: 1 },
+    desc: 'Un pot d’or au bout de l’arc-en-ciel céleste. Les pièces scintillent la nuit.', appeal: { r: 4, v: 3 }, light: { r: 100, c: '#ffd23f', a: .5 } },
+  pub_irlandais: { name: 'Pub du Trèfle', short: 'Pub irlandais', cat: 'manger', w: 2, h: 2, cost: 450, upkeep: 6, tier: 0, promo: true, zmax: 104, power: { demand: 2 },
+    desc: 'Un pub cosy avec musique irlandaise, ragoût de nuages et bières sans alcool.', serve: { food: 60, fun: 25, warmth: 15 }, dur: 6, price: 12, cap: 4, mode: 'enter', light: { r: 110, c: '#ffd37a', a: .45 } },
+
+  feux_artifice_2027: { name: 'Tour de Feux d’Artifice 2027', short: 'Feux d’artifice', cat: 'jouer', w: 2, h: 2, cost: 500, upkeep: 6, tier: 0, promo: true, zmax: 120, power: { demand: 3 },
+    desc: 'Une tour qui lance des gerbes de lumière colorées à chaque heure. Magique !', serve: { fun: 60 }, dur: 7, price: 6, cap: 5, mode: 'stand', appeal: { r: 4, v: 4 }, light: { r: 140, c: '#ff8fb8', a: .55 } },
+  horloge_minuit: { name: 'Horloge de Minuit Géante', short: 'Horloge de minuit', cat: 'deco', w: 2, h: 2, cost: 380, upkeep: 2, tier: 0, promo: true, zmax: 110, power: { demand: 1 },
+    desc: 'Une horloge dorée qui sonne minuit en permanence. Le temps n’existe plus ici.', appeal: { r: 5, v: 3 }, light: { r: 110, c: '#ffd23f', a: .45 } },
+  confettis_2027: { name: 'Cannon à Confettis 2027', short: 'Confettis', cat: 'jouer', w: 1, h: 1, cost: 160, upkeep: 2, tier: 0, promo: true, zmax: 72, power: { demand: 1 },
+    desc: 'Un canon à confettils qui fête chaque jour comme le jour de l’an. Nettoyage inclus.', serve: { fun: 35 }, dur: 4, price: 3, cap: 3, mode: 'stand', light: { r: 80, c: '#ff6b6b', a: .4 } },
 };
 const BUILDING_REQUIREMENTS = {
   suite_royale: { type: 'suite', level: 3, label: 'Suite Nuage niveau 3' },
@@ -743,6 +771,10 @@ const BUILDING_REQUIREMENTS = {
 Object.entries(BUILDING_REQUIREMENTS).forEach(([id, req]) => { BD[id].req = req; });
 const PROMO_CODES = {
   Christmas01: { name: 'Noël Céleste', buildings: ['sapin_noel', 'chalet_noel', 'traineau_noel', 'atelier_noel', 'boulangerie_noel', 'patinoire_noel', 'renne_noel', 'bonhomme_noel', 'guirlande_noel', 'gite_noel', 'marche_noel', 'piste_noel'] },
+  HALLOWEEN01: { name: 'Halloween Céleste', buildings: ['citrouille_halloween', 'bonbons_halloween', 'maison_hantee'] },
+  PAQUES01: { name: 'Pâques Céleste', buildings: ['oeuf_paques', 'lapin_paques', 'chocolaterie_paques'] },
+  STPATRICK01: { name: 'Saint-Patrick Céleste', buildings: ['trefle_geant', 'pot_or_celeste', 'pub_irlandais'] },
+  NOUVELAN2027: { name: 'Jour de l’An 2027', buildings: ['feux_artifice_2027', 'horloge_minuit', 'confettis_2027'] },
 };
 const BKEYS = Object.keys(BD);
 BKEYS.forEach(k => { BD[k].id = k; });
@@ -2367,6 +2399,18 @@ const BUILDING_STYLES = {
   gite_noel: { kind: 'christmasCottage', wall: '#f2b777', roof: '#2f9e62', accent: '#ffd0f0', trim: '#fff0d8', roofStyle: 'dome', awning: true, sign: 'ELFES' },
   marche_noel: { kind: 'christmasStand', wall: '#fff0d8', roof: '#2f9e62', accent: '#ff6b6b', trim: '#fff6e0', awning: true, sign: 'MARCHÉ' },
   piste_noel: { kind: 'christmasSlope', wall: '#f4f8ff', roof: '#5ea8ff', accent: '#ff6b6b', trim: '#fff' },
+  citrouille_halloween: { kind: 'statue', wall: '#ff9a3c', roof: '#c95a1e', accent: '#ffd23f', trim: '#fff0d8' },
+  bonbons_halloween: { kind: 'stand', wall: '#a77bff', roof: '#6b4a9e', accent: '#ffd23f', trim: '#fff0d8', awning: true, sign: 'BONBONS' },
+  maison_hantee: { kind: 'cottage', wall: '#6b5a86', roof: '#3a2d4d', accent: '#a77bff', trim: '#d8c4ff', roofStyle: 'gable' },
+  oeuf_paques: { kind: 'statue', wall: '#fff0f8', roof: '#ffb3d9', accent: '#ffd23f', trim: '#fff' },
+  lapin_paques: { kind: 'garden', wall: '#ffb3d9', roof: '#79e06a', accent: '#fff', trim: '#fff0f8' },
+  chocolaterie_paques: { kind: 'foodtruck', wall: '#a86b3c', roof: '#ffb3d9', accent: '#ffd23f', trim: '#fff0d8' },
+  trefle_geant: { kind: 'statue', wall: '#2f9e62', roof: '#1f7a4d', accent: '#ffd23f', trim: '#d8f6e0' },
+  pot_or_celeste: { kind: 'fountain', wall: '#ffd23f', roof: '#c9a227', accent: '#fff6a8', trim: '#fff6e0' },
+  pub_irlandais: { kind: 'cottage', wall: '#2f9e62', roof: '#ff8a3c', accent: '#ffd23f', trim: '#fff0d8', roofStyle: 'gable', awning: true, sign: 'PUB' },
+  feux_artifice_2027: { kind: 'lamp', wall: '#5ea8ff', roof: '#a77bff', accent: '#ffd23f', trim: '#fff' },
+  horloge_minuit: { kind: 'statue', wall: '#ffd23f', roof: '#6b5a86', accent: '#fff6a8', trim: '#fff6e0' },
+  confettis_2027: { kind: 'stand', wall: '#ff6b6b', roof: '#5ea8ff', accent: '#ffd23f', trim: '#fff', awning: true, sign: '2027' },
   accueil: { kind: 'reception', wall: '#ffd9a0', roof: '#35c4bb', accent: '#e0554f', trim: '#fff6e0', sign: 'ACCUEIL' },
   quai: { kind: 'quay', wall: '#d9a066', roof: '#fff6e0', accent: '#ff6b6b', trim: '#ffd37a' },
 };
@@ -4399,7 +4443,7 @@ const isUnlocked = id => {
   if (d.promo) return !!S.unlocked[id];
   return requirementMet(id) && (!!S.unlocked[id] || rating() >= d.tier);
 };
-const christmasUnlocked = () => Object.values(PROMO_CODES).some(p => p.buildings.some(id => !!(S.unlocked && S.unlocked[id])));
+const christmasUnlocked = () => !!(S.codes && S.codes.Christmas01);
 function sfx(n) { if (typeof SFXF !== 'undefined' && SFXF[n]) SFXF[n](); }
 
 const WEATHER_TYPES = {
